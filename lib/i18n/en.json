@@ -5158,7 +5158,7 @@
     "copy": "Copy link",
     "copyFailed": "Select the link and copy it manually.",
     "customize": "Make it yours",
-    "description": "Create a free VietQR bank transfer code from an account number. Add an amount, customize the card for your business, and download a PNG.",
+    "description": "Turn a bank account number into a free VietQR code. Customize the store name, color and logo, download a PNG for your counter, or share a payment link.",
     "details": "Transfer details",
     "download": "Download PNG",
     "downloadFailed": "Could not download the image. Try again.",
@@ -5166,8 +5166,18 @@
     "exportWidth": "PNG width",
     "footer": "Free VietQR generator",
     "generate": "Generate QR",
-    "howBody": "Choose the recipient’s bank and enter their account number. Leave the amount blank to let the payer enter it. To pay, scan the code with a banking app and confirm the recipient details before transferring.",
-    "howTitle": "How to use the VietQR code",
+    "guide": {
+      "bankStep": "Choose the recipient’s bank and enter their account number. Double-check both before generating the code.",
+      "banks": "Quick bank selection",
+      "downloadStep": "Generate the code, then customize the store name, colors and logo. Download a PNG or copy the link. Scan it in your banking app to check the recipient before using it.",
+      "howTitle": "How to turn an account number into a QR code",
+      "paymentStep": "Add the amount and a note for a specific order. Leave the amount blank if the customer should enter it after scanning.",
+      "printBody": "Leave the amount blank to reuse the same code for different orders. Choose the 2048 px PNG for a larger print. Keep the white margin clear and test the printed code before putting it out.",
+      "printTitle": "Print a QR sign for your counter",
+      "shareBody": "Pre-fill the amount and note so customers can match the payment to their order. Send the PNG or link in a message. The PNG includes your logo, and the link opens the code in the generator.",
+      "shareTitle": "Send customers a QR image or link",
+      "usesTitle": "Use VietQR to receive bank transfers"
+    },
     "ink": "QR color",
     "invalid": "Enter a supported bank, a valid account number, and a positive amount if needed.",
     "link": "QR link",
@@ -5181,6 +5191,7 @@
     "preview": "QR preview",
     "qrStyle": "QR color and logo",
     "removeLogo": "Remove logo",
+    "seoTitle": "Free VietQR generator for bank transfers",
     "shareHint": "Share this link only with people who should see the transfer details.",
     "template": "QR template",
     "templates": {
@@ -5188,7 +5199,7 @@
       "details": "With transfer details",
       "qr-only": "QR only"
     },
-    "title": "Convert a bank account number to a free VietQR code"
+    "title": "Create a free VietQR bank transfer code"
   },
   "welcome": {
     "common": {
