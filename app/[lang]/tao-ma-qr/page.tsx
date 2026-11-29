@@ -11,8 +11,11 @@ import {
   type LangParams,
 } from "@/lib/seo";
 import VietQrGenerator from "./generator";
+import { banks } from "./vietqr";
 
 export const dynamicParams = false;
+
+const quickBanks = banks.slice(0, 7);
 
 export async function generateMetadata({
   params,
@@ -21,15 +24,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = await pageLocale(params);
   const t = createServerTranslator(locale);
-  const title = t("vietqrPage.title");
+  const title = t("vietqrPage.seoTitle");
   const description = t("vietqrPage.description");
   const alternates = localeAlternates(VIETQR_PATH, locale);
   return {
     title,
     description,
-    keywords: [
-      locale === "vi" ? title.toLocaleLowerCase("vi") : "free VietQR generator",
-    ],
     alternates,
     openGraph: {
       title,
@@ -60,13 +60,58 @@ export default async function VietQrPage({ params }: { params: LangParams }) {
             {t("vietqrPage.description")}
           </p>
         </header>
-        <VietQrGenerator />
-        <section className="mt-9 max-w-2xl space-y-2">
-          <h2 className="text-lg font-semibold">{t("vietqrPage.howTitle")}</h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("vietqrPage.howBody")}
+        <nav
+          aria-label={t("vietqrPage.guide.banks")}
+          className="mb-4 flex flex-wrap items-center gap-2"
+        >
+          <p className="mr-1 text-sm font-medium">
+            {t("vietqrPage.guide.banks")}
           </p>
-        </section>
+          {quickBanks.map(({ bin, name }) => (
+            <a
+              key={bin}
+              id={`bank=${bin}`}
+              href={`#bank=${bin}`}
+              className="scroll-mt-24 rounded-full border bg-card px-3 py-1.5 text-sm font-medium hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              {name}
+            </a>
+          ))}
+        </nav>
+        <VietQrGenerator />
+        <div className="mt-10 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)]">
+          <section className="space-y-4" aria-labelledby="vietqr-how">
+            <h2 id="vietqr-how" className="text-xl font-semibold">
+              {t("vietqrPage.guide.howTitle")}
+            </h2>
+            <ol className="list-decimal space-y-3 pl-5 text-sm leading-relaxed text-muted-foreground marker:font-semibold marker:text-foreground">
+              <li>{t("vietqrPage.guide.bankStep")}</li>
+              <li>{t("vietqrPage.guide.paymentStep")}</li>
+              <li>{t("vietqrPage.guide.downloadStep")}</li>
+            </ol>
+          </section>
+          <section className="space-y-4" aria-labelledby="vietqr-uses">
+            <h2 id="vietqr-uses" className="text-xl font-semibold">
+              {t("vietqrPage.guide.usesTitle")}
+            </h2>
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold">
+                {t("vietqrPage.guide.printTitle")}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("vietqrPage.guide.printBody")}
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="text-sm font-semibold">
+                {t("vietqrPage.guide.shareTitle")}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("vietqrPage.guide.shareBody")}
+              </p>
+            </div>
+          </section>
+        </div>
       </div>
       <SiteFooter locale={locale} />
     </div>

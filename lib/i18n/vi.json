@@ -5158,7 +5158,7 @@
     "copy": "Sao chép link",
     "copyFailed": "Hãy chọn và sao chép đường dẫn theo cách thủ công.",
     "customize": "Trang trí mã QR",
-    "description": "Tạo mã VietQR chuyển khoản miễn phí từ số tài khoản ngân hàng. Thêm số tiền, tùy chỉnh thẻ cho cửa hàng và tải ảnh PNG.",
+    "description": "Chuyển số tài khoản thành mã QR VietQR miễn phí. Tùy chỉnh tên cửa hàng, màu và logo, tải ảnh PNG để in tại quầy hoặc chia sẻ link chuyển khoản.",
     "details": "Thông tin chuyển khoản",
     "download": "Tải ảnh PNG",
     "downloadFailed": "Không tải được ảnh. Vui lòng thử lại.",
@@ -5166,8 +5166,18 @@
     "exportWidth": "Chiều rộng ảnh PNG",
     "footer": "Tạo mã VietQR miễn phí",
     "generate": "Tạo mã QR",
-    "howBody": "Chọn ngân hàng và nhập số tài khoản người nhận. Để trống số tiền nếu muốn người chuyển tự nhập. Khi thanh toán, hãy quét mã bằng ứng dụng ngân hàng và kiểm tra thông tin người nhận trước khi chuyển khoản.",
-    "howTitle": "Cách dùng mã VietQR",
+    "guide": {
+      "bankStep": "Chọn ngân hàng nhận tiền và nhập số tài khoản. Kiểm tra lại hai thông tin này trước khi tạo mã.",
+      "banks": "Chọn nhanh ngân hàng",
+      "downloadStep": "Bấm Tạo mã QR, rồi tùy chỉnh tên cửa hàng, màu và logo. Tải ảnh PNG hoặc sao chép link. Dùng ứng dụng ngân hàng để quét thử và kiểm tra người nhận trước khi sử dụng.",
+      "howTitle": "Cách chuyển số tài khoản thành mã QR",
+      "paymentStep": "Thêm số tiền và nội dung nếu dùng mã cho một đơn cụ thể. Để trống số tiền nếu muốn khách tự nhập khi quét.",
+      "printBody": "Nếu dùng một mã cho nhiều đơn, hãy để trống số tiền. Chọn ảnh PNG 2048 px khi cần in lớn hơn. Để phần nền trắng quanh mã rõ ràng và quét thử bản in trước khi đặt tại quầy.",
+      "printTitle": "In mã QR để bàn hoặc dán tại quầy",
+      "shareBody": "Tạo mã có sẵn số tiền và nội dung để khách đối chiếu đơn hàng. Gửi ảnh PNG hoặc link trong tin nhắn. Ảnh PNG giữ logo đã chọn, còn link mở lại mã trong công cụ.",
+      "shareTitle": "Gửi ảnh QR hoặc link cho khách",
+      "usesTitle": "Dùng mã VietQR để nhận chuyển khoản"
+    },
     "ink": "Màu mã QR",
     "invalid": "Hãy chọn ngân hàng được hỗ trợ, nhập số tài khoản hợp lệ và điền số tiền lớn hơn 0 nếu cần.",
     "link": "Link mã QR",
@@ -5181,6 +5191,7 @@
     "preview": "Xem trước mã QR",
     "qrStyle": "Màu mã QR và logo",
     "removeLogo": "Xóa logo",
+    "seoTitle": "Tạo mã QR chuyển khoản online miễn phí",
     "shareHint": "Chỉ chia sẻ đường dẫn với người cần xem thông tin chuyển khoản.",
     "template": "Mẫu QR",
     "templates": {
@@ -5188,7 +5199,7 @@
       "details": "Có thông tin chuyển khoản",
       "qr-only": "Chỉ mã QR"
     },
-    "title": "Chuyển số tài khoản thành mã QR free"
+    "title": "Tạo mã QR chuyển khoản VietQR miễn phí"
   },
   "welcome": {
     "common": {
