@@ -516,6 +516,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
 
       {mode === "users" && (
         <UserPreviewSheet
+          key={previewUser?.id}
           user={previewUser}
           onOpenChange={(open) => {
             if (!open) setPreviewUser(null);
