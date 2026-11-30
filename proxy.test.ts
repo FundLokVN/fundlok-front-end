@@ -605,6 +605,8 @@ describe("login routing when a session cannot load", () => {
     );
 
     expect(response.headers.get("location")).toBeNull();
-    expect(response.cookies.get("access_token")?.value).toBe("rotated");
+    expect(response.headers.getSetCookie()).toContain(
+      "access_token=rotated; Path=/; HttpOnly",
+    );
   });
 });
