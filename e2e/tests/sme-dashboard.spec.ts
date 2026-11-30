@@ -177,7 +177,9 @@ test.describe("an SME whose request was approved", () => {
 
     // Seen once: a reload does not celebrate again.
     await page.reload();
-    await expect(page.getByTestId("approval-summary")).toBeVisible();
+    await expect(
+      page.getByRole("region", { name: t("dashboard.sme.approval.heading") }),
+    ).toBeVisible();
     await expect(
       page.getByRole("dialog", {
         name: t("dashboard.sme.approval.celebrateTitle"),
@@ -201,7 +203,9 @@ test.describe("an SME whose request was approved", () => {
       page.getByText(t("dashboard.sme.statusReviewNote")),
     ).toHaveCount(0);
 
-    const summary = page.getByTestId("approval-summary");
+    const summary = page.getByRole("region", {
+      name: t("dashboard.sme.approval.heading"),
+    });
     await expect(summary).toContainText("60.16");
     await expect(summary).toContainText("15.19%");
     await expect(summary).toContainText(/53[.,]164[.,]039/);

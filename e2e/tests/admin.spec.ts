@@ -693,7 +693,9 @@ test.describe("KYC review", () => {
     await showStatus(page, "MANUAL_REVIEW");
 
     const row = rowFor(page, STUB_KYC_REVIEW_LISTED.user);
-    await expect(row).toContainText(STUB_KYC_REVIEW_LISTED.person_number);
+    const idNumber = STUB_KYC_REVIEW_LISTED.person_number;
+    await expect(row).toContainText(`•••• ${idNumber.slice(-4)}`);
+    await expect(row).not.toContainText(idNumber);
     await expect(row).toContainText(t("admin.kycReviews.conflictOne"));
     await expect(row).toContainText(
       t("admin.kycReviews.filters.MANUAL_REVIEW"),
