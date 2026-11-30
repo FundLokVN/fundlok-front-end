@@ -588,7 +588,6 @@ describe("the phone gate", () => {
   });
 });
 
-
 describe("maintenance entry routes", () => {
   afterEach(() => vi.restoreAllMocks());
 

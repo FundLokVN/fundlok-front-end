@@ -362,7 +362,8 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
   // un-awaited is harmless.
   const isMaintenancePage = pathname === MAINTENANCE_ROUTE;
   const isRegistration =
-    pathname === "/login" && request.nextUrl.searchParams.get("mode") === "register";
+    pathname === "/login" &&
+    request.nextUrl.searchParams.get("mode") === "register";
   const maintenanceLookup =
     isMaintenancePage || isRegistration
       ? middlewareService.getMaintenance(request)
