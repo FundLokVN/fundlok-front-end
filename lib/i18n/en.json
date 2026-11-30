@@ -4243,6 +4243,7 @@
       "newQrFailed": "We couldn't make a new QR. Please try again.",
       "newQrTooSoon": "You just got a new QR. Try again in {seconds} seconds.",
       "qrExpiredBody": "Each QR is valid for {minutes} minutes. If you already paid with this one, upload your bank receipt below. If not, get a new QR before you transfer.",
+      "qrExpiredMemo": "Get a new QR to see the memo.",
       "qrExpiredTitle": "This QR has expired",
       "qrHint": "Scan with your bank app: the account, amount and memo fill in by themselves.",
       "reserveAgain": "Reserve again",

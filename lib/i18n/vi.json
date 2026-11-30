@@ -4243,6 +4243,7 @@
       "newQrFailed": "Không tạo được mã QR mới. Vui lòng thử lại.",
       "newQrTooSoon": "Bạn vừa lấy mã QR mới. Hãy thử lại sau {seconds} giây.",
       "qrExpiredBody": "Mỗi mã QR chỉ có hiệu lực trong {minutes} phút. Nếu bạn đã chuyển khoản bằng mã này, hãy tải lên biên lai bên dưới. Nếu chưa, hãy lấy mã QR mới trước khi chuyển khoản.",
+      "qrExpiredMemo": "Lấy mã QR mới để xem nội dung chuyển khoản.",
       "qrExpiredTitle": "Mã QR này đã hết hạn",
       "qrHint": "Quét bằng ứng dụng ngân hàng: số tài khoản, số tiền và nội dung sẽ tự điền.",
       "reserveAgain": "Giữ chỗ lại",
