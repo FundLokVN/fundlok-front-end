@@ -93,10 +93,11 @@ export function usePayWithReceipt(trancheId: string) {
     onSettled: (_, error) => {
       if (!error || error.timedOut) {
         // The schedule, the amounts due and the round's plan may have changed.
-        return Promise.all([
+        const refreshed = Promise.all([
           queryClient.invalidateQueries({ queryKey: repaymentKeys.all }),
           queryClient.invalidateQueries({ queryKey: fundingKeys.all }),
-        ]).then(() => undefined);
+        ]);
+        if (error) return refreshed;
       }
     },
   });
