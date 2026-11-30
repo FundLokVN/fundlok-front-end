@@ -3631,7 +3631,6 @@
       "methods": {
         "bankTransfer": "Chuyển khoản ngân hàng",
         "businessAccount": "Tài khoản doanh nghiệp",
-        "custodialAccount": "Chuyển khoản trực tiếp",
         "dailyRepayment": "Khoản trả hằng ngày",
         "invoicedSeparately": "Xuất hóa đơn riêng",
         "platformFee": "Phí dịch vụ nền tảng"

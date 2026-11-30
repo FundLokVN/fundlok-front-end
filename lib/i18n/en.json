@@ -3631,7 +3631,6 @@
       "methods": {
         "bankTransfer": "Bank transfer",
         "businessAccount": "Business account",
-        "custodialAccount": "Direct bank transfer",
         "dailyRepayment": "Daily repayment",
         "invoicedSeparately": "Invoiced separately",
         "platformFee": "Platform service fee"

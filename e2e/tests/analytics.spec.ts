@@ -38,44 +38,6 @@ test.describe("investor analytics", () => {
     await expect(page.locator("svg.recharts-surface")).toHaveCount(0);
   });
 
-  // Data-dependent assertions, commented out with the mock data. Restore them
-  // when a real portfolio-analytics endpoint replaces the mock.
-
-  // test("shows the portfolio charts", async ({ page }) => {
-  //   await expect(
-  //     page.getByRole("heading", {
-  //       name: t("dashboard.analytics.title"),
-  //       exact: true,
-  //     }),
-  //   ).toBeVisible();
-  //
-  //   for (const key of [
-  //     "dashboard.analytics.charts.capitalFlowTitle",
-  //     "dashboard.analytics.charts.monthlyReturnsTitle",
-  //     "dashboard.analytics.charts.allocationTitle",
-  //   ]) {
-  //     await expect(page.getByText(t(key), { exact: true })).toBeVisible();
-  //   }
-  // });
-  //
-  // test("renders the industry allocation chart, not just its heading", async ({
-  //   page,
-  // }) => {
-  //   // A Recharts pie that fails to mount leaves the card heading in place and
-  //   // an empty box beneath it, so the heading alone proves nothing.
-  //   const slices = page.locator(
-  //     "svg .recharts-pie-sector, svg path.recharts-sector",
-  //   );
-  //   await expect(slices.first()).toBeVisible({ timeout: 15_000 });
-  // });
-  //
-  // test("KPI tiles are present", async ({ page }) => {
-  //   await expect(page.locator("svg.recharts-surface").first()).toBeVisible();
-  //   await expect(
-  //     page.getByText(t("dashboard.analytics.mockNotice")),
-  //   ).toBeVisible();
-  // });
-
   test("does not show the SME loan view", async ({ page }) => {
     await expect(
       page.getByRole("heading", {
