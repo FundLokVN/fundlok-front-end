@@ -669,7 +669,7 @@ export const fundingService = {
     return apiClient.post<ReceiptResult>(
       FUNDING_ENDPOINTS.receipt(trancheId),
       form,
-      { headers: { "Idempotency-Key": idempotencyKey } },
+      { timeout: 60_000, headers: { "Idempotency-Key": idempotencyKey } },
     );
   },
 
@@ -710,6 +710,7 @@ export const fundingService = {
     return apiClient.post<SmeTicket>(
       FUNDING_ENDPOINTS.smeReceipt(trancheId),
       form,
+      { timeout: 60_000 },
     );
   },
 

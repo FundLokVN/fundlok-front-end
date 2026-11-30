@@ -225,6 +225,9 @@ class ApiClient {
           details,
           status,
           code,
+          ...(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT"
+            ? { timedOut: true }
+            : {}),
           ...(retryAfter === undefined
             ? {}
             : { retryAfterSeconds: retryAfter }),
