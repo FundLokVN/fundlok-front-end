@@ -21,7 +21,6 @@ import {
   INVESTOR_TARGET_RETURN_PCT,
   lastTicketVnd,
   targetReturnVnd,
-  ticketBounds,
 } from "@/lib/listing-figures";
 import { LIVE_TRANCHE_STATUSES } from "@/services/funding.service";
 import type { MarketplaceListing } from "@/services/projects.service";
@@ -71,12 +70,22 @@ export function InvestmentTab({
   const reserved = fundingWindow?.reserved_vnd ?? 0;
   const percent = (value: number) =>
     target > 0 ? Math.min(100, (value / target) * 100) : 0;
-  const takenPercent = Math.floor(percent(confirmed + reserved));
-  const bounds = fundingWindow ? ticketBounds(fundingWindow) : null;
-  const open = fundingWindow?.status === "OPEN" && (bounds?.max ?? 0) > 0;
+  const pledgeRound = fundingWindow?.flow === "COMMIT_THEN_ACCEPT";
+  const committed = fundingWindow?.committed_total_vnd ?? 0;
+  const remaining = pledgeRound
+    ? Math.max(0, target - committed)
+    : (fundingWindow?.capacity_vnd ?? 0);
+  const takenPercent = Math.floor(percent(pledgeRound ? committed : confirmed + reserved));
+  const bounds = fundingWindow
+    ? { min: Math.min(fundingWindow.min_ticket_vnd, remaining), max: remaining }
+    : null;
+  const fullyPledged =
+    pledgeRound && remaining === 0 &&
+    (fundingWindow.status === "OPEN" || fundingWindow.status === "FULL");
+  const open = fundingWindow?.status === "OPEN" && remaining > 0;
   // Less than a minimum ticket left: one last ticket of exactly that amount.
   const lastTicket = fundingWindow
-    ? lastTicketVnd(fundingWindow.capacity_vnd, fundingWindow.min_ticket_vnd)
+    ? lastTicketVnd(remaining, fundingWindow.min_ticket_vnd)
     : null;
 
   // Investing requires an approved KYC. An unverified investor gets KYC in a
@@ -85,7 +94,7 @@ export function InvestmentTab({
   // visit is bounced to /kyc?next=… in the same tab as before.
   const handleInvest = (e: React.FormEvent) => {
     e.preventDefault();
-    if (needsBankAccount || !bounds) return;
+    if (needsBankAccount || !open || !bounds) return;
     const numericAmount = parseFloat(amount);
 
     if (isNaN(numericAmount) || numericAmount <= 0) {
@@ -168,27 +177,33 @@ export function InvestmentTab({
               </span>
               <span className="text-foreground">{takenPercent}%</span>
             </div>
-            {/* Confirmed transfers, then reservations still being paid. */}
+
             <div
               className="flex w-full bg-muted h-3.5 rounded-full overflow-hidden"
               data-testid="funding-progress"
             >
               <div
                 className="bg-foreground h-full transition-[width] duration-300 ease-out"
-                style={{ width: `${percent(confirmed)}%` }}
+                style={{ width: `${percent(pledgeRound ? committed : confirmed)}%` }}
               />
-              <div
-                className="bg-foreground/35 h-full transition-[width] duration-300 ease-out"
-                style={{ width: `${percent(reserved)}%` }}
-              />
+              {!pledgeRound && (
+                <div
+                  className="bg-foreground/35 h-full transition-[width] duration-300 ease-out"
+                  style={{ width: `${percent(reserved)}%` }}
+                />
+              )}
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-4 pt-2 border-t min-[420px]:grid-cols-3">
             {[
-              { label: t(`${K}.confirmed`), value: confirmed },
-              { label: t(`${K}.reserved`), value: reserved },
-              { label: t(`${K}.remaining`), value: fundingWindow.capacity_vnd },
+              ...(pledgeRound
+                ? [{ label: t(`${K}.pledged`), value: committed }]
+                : [
+                    { label: t(`${K}.confirmed`), value: confirmed },
+                    { label: t(`${K}.reserved`), value: reserved },
+                  ]),
+              { label: t(`${K}.remaining`), value: remaining },
             ].map((item) => (
               <div key={item.label} className="min-w-0">
                 <p className="stat-label">{item.label}</p>
@@ -228,13 +243,17 @@ export function InvestmentTab({
       ) : !open ? (
         <Card className="p-6 md:p-8 rounded-2xl border shadow-sm bg-card space-y-2">
           <h3 className="text-xl font-bold text-foreground">
-            {fundingWindow?.status === "FULL"
-              ? t(`${K}.fullTitle`)
+            {fullyPledged
+              ? t("investConfirm.commit.fullTitle")
+              : fundingWindow?.status === "FULL"
+                ? t(`${K}.fullTitle`)
               : t(`${K}.notOpenTitle`)}
           </h3>
           <p className="text-sm text-muted-foreground">
-            {fundingWindow?.status === "FULL"
-              ? t(`${K}.fullBody`)
+            {fullyPledged
+              ? t("investConfirm.commit.fullBody")
+              : fundingWindow?.status === "FULL"
+                ? t(`${K}.fullBody`)
               : windowQuery.isError && windowQuery.error?.status !== 404
                 ? t(`${K}.windowLoadFailed`)
                 : t(fundingWindow ? `${K}.closedBody` : `${K}.notOpenBody`)}

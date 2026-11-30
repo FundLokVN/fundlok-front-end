@@ -115,6 +115,25 @@ describe("InvestmentTab — last ticket below the minimum", () => {
     );
   });
 
+  it("uses pledge capacity even when transfer capacity is untouched", () => {
+    fundingWindow = window_({
+      flow: "COMMIT_THEN_ACCEPT",
+      committed_total_vnd: 40_000_000,
+      confirmed_vnd: 0,
+      reserved_vnd: 0,
+      capacity_vnd: 45_000_000,
+    });
+    const { rerender } = render(<InvestmentTab projectId="p-1" listing={listing} />);
+    expect(screen.getByText("88%")).toBeInTheDocument();
+    expect(screen.getByTestId("last-ticket-notice")).toHaveTextContent("₫5,000,000");
+
+    fundingWindow = { ...fundingWindow, committed_total_vnd: 45_000_000 };
+    rerender(<InvestmentTab projectId="p-1" listing={listing} />);
+    expect(screen.getByText("100%")).toBeInTheDocument();
+    expect(screen.getByText("investConfirm.commit.fullTitle")).toBeInTheDocument();
+    expect(screen.queryByLabelText("investment.tab.investmentAmount")).toBeNull();
+  });
+
   it("shows the usual range while a full minimum ticket still fits", () => {
     fundingWindow = window_({ capacity_vnd: 15_000_000, reserved_vnd: 0 });
     render(<InvestmentTab projectId="p-1" listing={listing} />);
