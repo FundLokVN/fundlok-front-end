@@ -14,7 +14,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useNewQr, usePaymentInstructions } from "@/hooks/use-funding";
 import { formatCurrency } from "@/lib/format-currency";
-import { formatDateTimeIct, formatTimeIct } from "@/lib/format-date";
+import { formatDateTime, formatTimeIct } from "@/lib/format-date";
 import { cn } from "@/lib/utils";
 
 const K = "investConfirm.transfer";
@@ -306,7 +306,7 @@ export function TransferDetails({
           <Clock className="h-4 w-4 shrink-0 text-muted-foreground" />
           <span className="text-foreground">
             {t(`${K}.deadline`, {
-              time: formatDateTimeIct(new Date(qrEndsAt), locale),
+              time: formatDateTime(new Date(qrEndsAt), locale),
             })}
           </span>
           <span className="ml-auto font-mono font-semibold tabular-nums text-foreground">

@@ -15,7 +15,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "@/lib/api-error-message";
 import { formatCurrency } from "@/lib/format-currency";
-import { formatDateTimeIct } from "@/lib/format-date";
+import { formatDateTime } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
 import type { ApiError } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -118,7 +118,7 @@ function TicketRow({
     Boolean(ticket.dispute_until) &&
     new Date(ticket.dispute_until ?? "").getTime() > openedAt;
   const at = (iso: string | null | undefined) =>
-    formatDateTimeIct(iso ?? "", locale);
+    formatDateTime(iso ?? "", locale);
 
   const statusKey = reportedMissing
     ? "REPORTED_MISSING"

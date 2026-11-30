@@ -15,7 +15,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   dateIct,
   formatDateTime,
-  formatDateTimeIct,
   formatTimeIct,
   todayIct,
 } from "@/lib/format-date";
@@ -77,7 +76,7 @@ export function ReceiptUpload({
     ? ""
     : dateIct(receiptDeadlineAt) === todayIct()
       ? formatTimeIct(receiptDeadlineAt)
-      : formatDateTimeIct(receiptDeadlineAt, locale);
+      : formatDateTime(receiptDeadlineAt, locale);
   const deadlinePassed =
     // A fast device clock must not close the form while the API accepts receipts.
     upload.error?.code === "RECEIPT_DEADLINE_PASSED";

@@ -28,7 +28,7 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { useTranslations } from "@/lib/i18n";
 import { formatCurrency } from "@/lib/format-currency";
-import { formatDateTime, formatDateTimeIct } from "@/lib/format-date";
+import { formatDateTime } from "@/lib/format-date";
 import type {
   AdminInvestorTransfer,
   AdminReceiptFields,
@@ -410,7 +410,7 @@ function Actions({
         investor={transfer.investor_full_name || transfer.investor_email}
         amount={formatCurrency(transfer.amount_vnd, locale)}
         body={t("admin.transactions.sheet.lateMoneyBody", {
-          deadline: formatDateTimeIct(lateMoneyUntil, locale),
+          deadline: formatDateTime(lateMoneyUntil, locale),
         })}
         hint={t("admin.transactions.sheet.lateMoneyHint")}
         allowDeny={false}
