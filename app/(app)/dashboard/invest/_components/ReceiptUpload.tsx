@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   AlertCircle,
   CheckCircle2,
@@ -72,13 +72,6 @@ export function ReceiptUpload({
   const inputRef = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<File | null>(null);
   const [error, setError] = useState<string | null>(null);
-  // Re-read the clock every 15 s so the 15:30 cut-off closes the form on time.
-  const [now, setNow] = useState(() => Date.now());
-  useEffect(() => {
-    if (!receiptDeadlineAt) return;
-    const id = setInterval(() => setNow(Date.now()), 15_000);
-    return () => clearInterval(id);
-  }, [receiptDeadlineAt]);
   // "15:30" today; with the date on any other day (a lapsed ticket's page).
   const deadlineLabel = !receiptDeadlineAt
     ? ""
@@ -86,8 +79,8 @@ export function ReceiptUpload({
       ? formatTimeIct(receiptDeadlineAt)
       : formatDateTimeIct(receiptDeadlineAt, locale);
   const deadlinePassed =
-    upload.error?.code === "RECEIPT_DEADLINE_PASSED" ||
-    (receiptDeadlineAt != null && now > new Date(receiptDeadlineAt).getTime());
+    // A fast device clock must not close the form while the API accepts receipts.
+    upload.error?.code === "RECEIPT_DEADLINE_PASSED";
   // One key per chosen file: a retry of the same file replays, a new file is a
   // new upload.
   const [idempotencyKey, setIdempotencyKey] = useState(() =>
