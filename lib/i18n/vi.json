@@ -2372,6 +2372,7 @@
         "reportHint": "Nếu một kỳ được đánh dấu đã trả mà tiền chưa vào tài khoản, hãy báo trong vòng hai ngày làm việc.",
         "reportPlaceholder": "Chuyện gì đã xảy ra? Ví dụ: hôm nay không nhận được tiền từ doanh nghiệp này",
         "reportSend": "Báo",
+        "reported": "Doanh nghiệp báo đã trả {amount}, đang chờ bạn xác nhận.",
         "reportedToast": "Đã báo: FundLok sẽ kiểm tra với doanh nghiệp",
         "schedule": "Lịch trả nợ",
         "status": {

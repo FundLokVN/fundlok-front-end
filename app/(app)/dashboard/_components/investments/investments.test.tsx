@@ -88,7 +88,8 @@ describe("repaymentSummary", () => {
       }),
     ];
     const summary = repaymentSummary(rows);
-    expect(summary.paid).toBe(200); // a day reported missing does not count
+    expect(summary.paid).toBe(100);
+    expect(summary.reported).toBe(100);
     expect(summary.total).toBe(400);
     expect(summary.next?.repayment_day_id).toBe("d-4");
   });
@@ -117,7 +118,10 @@ describe("InvestmentCard", () => {
       'dashboard.investor.investments.termMonths:{"count":3}',
     );
     expect(screen.getByTestId("investment-card")).toHaveTextContent(
-      "dashboard.investor.investments.received",
+      'dashboard.investor.investments.received:{"paid":"₫0","total":"₫500,320"}',
+    );
+    expect(screen.getByTestId("investment-card")).toHaveTextContent(
+      'dashboard.investor.investments.reported:{"amount":"₫125,080"}',
     );
     fireEvent.click(
       screen.getByRole("button", {
