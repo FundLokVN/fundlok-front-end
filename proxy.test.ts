@@ -94,6 +94,7 @@ describe("the session user hand-off", () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.restoreAllMocks();
   });
 
   it("forwards the user the backend returned", async () => {
@@ -110,6 +111,25 @@ describe("the session user hand-off", () => {
     expect(
       decodeSessionUser(forwardedHeaders(response).get(SESSION_USER_HEADER)),
     ).toEqual(USER);
+  });
+
+  it("serves the form with a refreshed cookie when the user lookup fails", async () => {
+    vi.spyOn(middlewareService, "getCurrentUser").mockResolvedValue(null);
+    vi.spyOn(middlewareService, "refreshSession").mockResolvedValue([
+      "access_token=rotated; Path=/; HttpOnly",
+    ]);
+    vi.spyOn(middlewareService, "getMaintenance").mockResolvedValue(null);
+
+    const response = await proxy(
+      new NextRequest("https://www.fundlok.com/login", {
+        headers: { cookie: "access_token=old; refresh_token=present" },
+      }),
+    );
+
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.headers.getSetCookie()).toContain(
+      "access_token=rotated; Path=/; HttpOnly",
+    );
   });
 
   it("never passes on a copy the browser sent", async () => {
