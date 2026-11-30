@@ -163,7 +163,7 @@ describe("ReceiptUpload", () => {
       expect(screen.getByTestId("receipt-upload")).toBeInTheDocument();
     });
 
-    it("closes the upload after 15:30 on disbursement day", () => {
+    it("keeps the form open when only the device clock is past the cut-off", () => {
       render(
         <ReceiptUpload
           trancheId="tr-1"
@@ -174,10 +174,8 @@ describe("ReceiptUpload", () => {
           receiptDeadlineAt="2026-11-02T08:30:00Z"
         />,
       );
-      const closed = screen.getByTestId("receipt-closed");
-      expect(closed).toHaveTextContent("could be uploaded until");
-      expect(closed).toHaveTextContent("15:30");
-      expect(screen.queryByTestId("receipt-input")).toBeNull();
+      expect(screen.queryByTestId("receipt-closed")).toBeNull();
+      expect(screen.getByTestId("receipt-input")).toBeInTheDocument();
     });
 
     it("closes the upload when the server says the cut-off passed", () => {
