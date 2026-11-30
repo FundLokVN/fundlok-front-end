@@ -349,7 +349,7 @@ describe("InvestmentConfirmationTable", () => {
       "Mục / ItemGiá trị / Value",
       "Mã khoản gọi vốn / Listing ID1F2E3D4C",
       "Doanh nghiệp / SMEDelta Foods JSC",
-      "Số tiền cam kết / Committed amount (P)20.000.000 VND",
+      "Tổng số tiền đã đăng ký / Total pledged (P)20.000.000 VND",
       "Lãi suất, thời hạn / Rate, term16% a year, 4 months",
       "Phí dịch vụ dự kiến / Expected service feeP × 2.5% × M / 12 = 166.666 VND + VAT",
       "Ngày giải ngân dự kiến / Expected Disbursement Date09/11/2026",
