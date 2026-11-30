@@ -25,11 +25,12 @@ export function KybReviewQueue({ status }: { status: AdminReviewFilter }) {
   const { t, locale } = useTranslations();
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
-  const { data, isLoading, isFetching, isPlaceholderData } = useAdminKybVerifications({
-    status,
-    page,
-    page_size: REVIEW_PAGE_SIZE,
-  });
+  const { data, isLoading, isFetching, isPlaceholderData } =
+    useAdminKybVerifications({
+      status,
+      page,
+      page_size: REVIEW_PAGE_SIZE,
+    });
 
   if (data && !isFetching && !isPlaceholderData) {
     const lastPage = Math.max(1, Math.ceil(data.total / REVIEW_PAGE_SIZE));

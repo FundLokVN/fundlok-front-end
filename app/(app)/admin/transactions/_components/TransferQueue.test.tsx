@@ -12,16 +12,29 @@ vi.mock("./TransferReviewSheet", () => ({ TransferReviewSheet: () => null }));
 vi.mock("@/hooks/use-admin-funding", () => ({
   useAdminInvestorTransfers: ({ page }: { page: number }) => {
     queue.requestedPages.push(page);
-    const items = page === 1 || queue.total > 20
-      ? [{ id: "ticket", project_name: page === 1 ? "First project" : "Last project", amount_vnd: 1 }]
-      : [];
-    return { data: { items, total: queue.total }, isLoading: false, isFetching: false };
+    const items =
+      page === 1 || queue.total > 20
+        ? [
+            {
+              id: "ticket",
+              project_name: page === 1 ? "First project" : "Last project",
+              amount_vnd: 1,
+            },
+          ]
+        : [];
+    return {
+      data: { items, total: queue.total },
+      isLoading: false,
+      isFetching: false,
+    };
   },
 }));
 
 it("returns to the last existing page after the queue shrinks", () => {
   const { rerender } = render(<TransferQueue status="NEEDS_ACTION" />);
-  fireEvent.click(screen.getByRole("button", { name: "admin.pagination.next" }));
+  fireEvent.click(
+    screen.getByRole("button", { name: "admin.pagination.next" }),
+  );
   expect(screen.getByText("Last project")).toBeInTheDocument();
 
   queue.total = 20;
@@ -29,5 +42,7 @@ it("returns to the last existing page after the queue shrinks", () => {
 
   expect(queue.requestedPages.at(-1)).toBe(1);
   expect(screen.getByText("First project")).toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "admin.pagination.next" })).toBeDisabled();
+  expect(
+    screen.getByRole("button", { name: "admin.pagination.next" }),
+  ).toBeDisabled();
 });

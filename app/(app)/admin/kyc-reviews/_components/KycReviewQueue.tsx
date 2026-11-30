@@ -37,11 +37,12 @@ export function KycReviewQueue({ status }: { status: AdminReviewFilter }) {
   // Only the id is held: the panel fetches its own copy, so it shows the
   // conflict list as it is now rather than as it was when the queue loaded.
   const [openId, setOpenId] = useState<string | null>(null);
-  const { data, isLoading, isFetching, isPlaceholderData } = useAdminKycVerifications({
-    status,
-    page,
-    page_size: REVIEW_PAGE_SIZE,
-  });
+  const { data, isLoading, isFetching, isPlaceholderData } =
+    useAdminKycVerifications({
+      status,
+      page,
+      page_size: REVIEW_PAGE_SIZE,
+    });
 
   if (data && !isFetching && !isPlaceholderData) {
     const lastPage = Math.max(1, Math.ceil(data.total / REVIEW_PAGE_SIZE));
