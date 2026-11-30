@@ -6,6 +6,9 @@ import type { ReactNode } from "react";
 import { useNotificationsRealtime } from "./use-notifications-realtime";
 import { notificationKeys } from "./use-notifications";
 import { projectKeys } from "./use-projects";
+import { fundingKeys } from "./use-funding";
+import { repaymentKeys } from "./use-repayment";
+import { loanKeys } from "./use-loans";
 
 type Listener = (e: { data?: string }) => void;
 const sockets: {
@@ -70,6 +73,9 @@ describe("useNotificationsRealtime", () => {
     expect(spy).toHaveBeenCalledWith({ queryKey: notificationKeys.all });
     // The dashboard's application status comes from the projects query.
     expect(spy).toHaveBeenCalledWith({ queryKey: projectKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: fundingKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: repaymentKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: loanKeys.all });
   });
 
   it("ignores unrelated messages and closes on unmount", () => {
@@ -95,5 +101,8 @@ describe("useNotificationsRealtime", () => {
     sockets[0].listeners.open({});
     expect(spy).toHaveBeenCalledWith({ queryKey: notificationKeys.all });
     expect(spy).toHaveBeenCalledWith({ queryKey: projectKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: fundingKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: repaymentKeys.all });
+    expect(spy).toHaveBeenCalledWith({ queryKey: loanKeys.all });
   });
 });
