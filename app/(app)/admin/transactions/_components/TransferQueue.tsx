@@ -31,12 +31,18 @@ export function TransferQueue({
   const [page, setPage] = useState(1);
   // Only the id is held: the panel reads its own copy of the ticket.
   const [openId, setOpenId] = useState<string | null>(null);
-  const { data, isLoading, isFetching } = useAdminInvestorTransfers({
+  const { data, isLoading, isFetching, isPlaceholderData } = useAdminInvestorTransfers({
     status,
     ...(windowId ? { window_id: windowId } : {}),
     page,
     page_size: TRANSFER_PAGE_SIZE,
   });
+
+  if (data && !isFetching && !isPlaceholderData) {
+    const lastPage = Math.max(1, Math.ceil(data.total / TRANSFER_PAGE_SIZE));
+    if (page > lastPage) setPage(lastPage);
+  }
+  const loadingPage = isLoading || (isPlaceholderData && !data?.items.length);
 
   const columns: Column<AdminInvestorTransfer>[] = [
     {
@@ -109,7 +115,7 @@ export function TransferQueue({
         columns={columns}
         rows={data?.items ?? []}
         getRowKey={(row) => row.id}
-        isLoading={isLoading}
+        isLoading={loadingPage}
         isFetching={isFetching}
         emptyMessage={
           status === "NEEDS_ACTION"

@@ -25,11 +25,17 @@ export function KybReviewQueue({ status }: { status: AdminReviewFilter }) {
   const { t, locale } = useTranslations();
   const [page, setPage] = useState(1);
   const [openId, setOpenId] = useState<string | null>(null);
-  const { data, isLoading, isFetching } = useAdminKybVerifications({
+  const { data, isLoading, isFetching, isPlaceholderData } = useAdminKybVerifications({
     status,
     page,
     page_size: REVIEW_PAGE_SIZE,
   });
+
+  if (data && !isFetching && !isPlaceholderData) {
+    const lastPage = Math.max(1, Math.ceil(data.total / REVIEW_PAGE_SIZE));
+    if (page > lastPage) setPage(lastPage);
+  }
+  const loadingPage = isLoading || (isPlaceholderData && !data?.items.length);
 
   const columns: Column<AdminKybReview>[] = [
     {
@@ -89,7 +95,7 @@ export function KybReviewQueue({ status }: { status: AdminReviewFilter }) {
         columns={columns}
         rows={data?.items ?? []}
         getRowKey={(row) => row.id}
-        isLoading={isLoading}
+        isLoading={loadingPage}
         isFetching={isFetching}
         emptyMessage={reviewEmptyMessage(t, "kybReviews", status)}
         onRowClick={(row) => setOpenId(row.id)}
