@@ -70,7 +70,8 @@ export function KycReviewQueue({ status }: { status: AdminReviewFilter }) {
       key: "person_number",
       header: t("admin.kycReviews.table.idNumber"),
       cellClassName: "whitespace-nowrap font-mono text-xs tabular-nums",
-      render: (row) => row.person_number || "—",
+      render: (row) =>
+        row.person_number ? `•••• ${row.person_number.slice(-4)}` : "—",
     },
     {
       key: "full_name",
