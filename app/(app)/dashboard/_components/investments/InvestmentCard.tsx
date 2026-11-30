@@ -21,15 +21,17 @@ import { ProjectedRepayments } from "./ProjectedRepayments";
 
 const K = "dashboard.investor.investments";
 
-/** What the business has paid so far (by its own word, until confirmed), what
- *  the whole schedule pays, and the next day still due. */
+/** Confirmed and reported repayments, the schedule total, and the next day due. */
 export function repaymentSummary(rows: RepaymentRow[]) {
   const total = rows.reduce((sum, row) => sum + row.net_vnd, 0);
   const paid = rows
-    .filter((row) => row.status === "PRESUMED_PAID" || row.status === "MATCHED")
+    .filter((row) => row.status === "MATCHED")
+    .reduce((sum, row) => sum + row.net_vnd, 0);
+  const reported = rows
+    .filter((row) => row.status === "PRESUMED_PAID")
     .reduce((sum, row) => sum + row.net_vnd, 0);
   const next = rows.find((row) => row.status === "DUE" && row.net_vnd > 0);
-  return { total, paid, next };
+  return { total, paid, reported, next };
 }
 
 // One investment. While the transfer is awaited it links back to it; once the
@@ -127,6 +129,11 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
               </p>
             )}
           </div>
+          {summary.reported > 0 && (
+            <p className="text-xs text-muted-foreground">
+              {t(`${K}.reported`, { amount: money(summary.reported) })}
+            </p>
+          )}
           <Button
             type="button"
             size="sm"

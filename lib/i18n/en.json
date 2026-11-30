@@ -2366,6 +2366,7 @@
         },
         "received": "Paid to you so far, after tax: {paid} of {total}",
         "report": "Not received",
+        "reported": "{amount} reported by the business, awaiting your confirmation.",
         "reportClosed": "It's too late to report this day: the report window has closed.",
         "reportFailed": "Couldn't send the report",
         "reportHint": "If a day marked paid hasn't reached your account, report it within two working days.",

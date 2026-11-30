@@ -2366,6 +2366,7 @@
         },
         "received": "Đã trả cho bạn (đã trừ thuế): {paid} / {total}",
         "report": "Chưa nhận được",
+        "reported": "Doanh nghiệp báo đã trả {amount}, đang chờ bạn xác nhận.",
         "reportClosed": "Đã quá hạn để báo kỳ này: thời gian báo đã kết thúc.",
         "reportFailed": "Không gửi được",
         "reportHint": "Nếu một kỳ được đánh dấu đã trả mà tiền chưa vào tài khoản, hãy báo trong vòng hai ngày làm việc.",
