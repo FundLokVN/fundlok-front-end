@@ -31,6 +31,10 @@ const STATUS_STYLES: Record<
   },
 };
 
+export function transactionStatusLabelKey(status: TransactionStatus) {
+  return STATUS_STYLES[status].labelKey;
+}
+
 export function TransactionStatusBadge({
   status,
 }: {

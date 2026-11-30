@@ -19,8 +19,8 @@ import {
 } from "@/components/ui/interactive-table-head";
 import { formatDateTime } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
-import { TransactionStatusBadge } from "./TransactionStatusBadge";
-import { TransactionTypeCell } from "./TransactionTypeCell";
+import { TransactionStatusBadge, transactionStatusLabelKey } from "./TransactionStatusBadge";
+import { TransactionTypeCell, transactionTypeLabelKey } from "./TransactionTypeCell";
 import { formatAmount, type Transaction } from "./mock-transactions";
 
 export function TransactionsTable({
@@ -40,13 +40,13 @@ export function TransactionsTable({
   );
 
   const statusText = React.useCallback(
-    (txn: Transaction) => t(`dashboard.transactions.status.${txn.status}`),
+    (txn: Transaction) => t(transactionStatusLabelKey(txn.status)),
     [t],
   );
 
   const transactionText = React.useCallback(
     (txn: Transaction) =>
-      `${t(`dashboard.transactions.types.${txn.type}`)} ${txn.counterparty}`,
+      `${t(transactionTypeLabelKey(txn.type))} ${txn.counterparty}`,
     [t],
   );
 

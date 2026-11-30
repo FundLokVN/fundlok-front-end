@@ -1,5 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { testTranslator } from "@/lib/i18n/test-translator";
+import en from "@/lib/i18n/en.json";
 import TransactionsClient from "./client";
 import type { Transaction } from "@/services/portfolio.service";
 
@@ -28,8 +30,7 @@ vi.mock("@/hooks/use-portfolio", () => ({
 vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({
     locale: "en",
-    t: (key: string, values?: Record<string, string | number>) =>
-      values ? `${key}:${JSON.stringify(values)}` : key,
+    t: testTranslator(),
   }),
 }));
 
@@ -69,10 +70,23 @@ describe("TransactionsClient", () => {
     expect(
       screen.getAllByText("CÔNG TY CỔ PHẦN FUNDLOK").length,
     ).toBeGreaterThan(0);
-    expect(screen.queryByText("dashboard.transactions.mockNotice")).toBeNull();
+    expect(screen.queryByText(/sample data/i)).toBeNull();
     expect(
-      screen.getByText('dashboard.transactions.showing:{"shown":2,"total":2}'),
+      screen.getByText(testTranslator()("dashboard.transactions.showing", { shown: 2, total: 2 })),
     ).toBeInTheDocument();
+  });
+
+  it("uses translated status labels and matches a translated transaction type", () => {
+    render(<TransactionsClient />);
+    fireEvent.click(screen.getByRole("button", { name: "Filter by Status" }));
+    expect(screen.getByText("Completed", { selector: "label *" })).toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+
+    fireEvent.click(screen.getByRole("button", { name: "Filter by Transaction" }));
+    fireEvent.change(screen.getByPlaceholderText("Filter Transaction…"), {
+      target: { value: en.dashboard.transactions.types.repaymentReceived },
+    });
+    expect(screen.queryByText("₫10,000,000")).not.toBeInTheDocument();
   });
 
   it("shows the empty state before any money has moved", () => {
@@ -80,7 +94,7 @@ describe("TransactionsClient", () => {
     render(<TransactionsClient />);
 
     expect(
-      screen.getByText("dashboard.transactions.emptyTitle"),
+      screen.getByText(testTranslator()("dashboard.transactions.emptyTitle")),
     ).toBeInTheDocument();
   });
 
@@ -121,7 +135,7 @@ describe("TransactionsClient", () => {
     expect(screen.getByText("₫124,703")).toBeInTheDocument();
     expect(screen.getByText("₫330,000")).toBeInTheDocument();
     expect(
-      screen.getByText("dashboard.transactions.smeSummary.disbursed"),
+      screen.getByText(testTranslator()("dashboard.transactions.smeSummary.disbursed")),
     ).toBeInTheDocument();
   });
 
@@ -130,7 +144,7 @@ describe("TransactionsClient", () => {
     render(<TransactionsClient />);
 
     expect(
-      screen.getByText("dashboard.transactions.smeEmptyTitle"),
+      screen.getByText(testTranslator()("dashboard.transactions.smeEmptyTitle")),
     ).toBeInTheDocument();
   });
 
@@ -139,7 +153,7 @@ describe("TransactionsClient", () => {
     render(<TransactionsClient />);
 
     const refreshButtons = screen.getAllByRole("button", {
-      name: "common.refresh",
+      name: en.common.refresh,
     });
     expect(refreshButtons.length).toBeGreaterThan(0);
     fireEvent.click(refreshButtons[0]);
