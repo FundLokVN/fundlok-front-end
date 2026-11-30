@@ -165,6 +165,14 @@ describe("TransferDetails", () => {
     });
   });
 
+  it("hides the transfer memo once the QR expires", () => {
+    payment = { isLoading: false, data: withServerQr(16 * 60 * 1000) };
+    render(<TransferDetails trancheId="tr-1" locale="en" t={t} />);
+
+    expect(screen.queryByText("FLAB12CD34")).not.toBeInTheDocument();
+    expect(screen.getByText("Get a new QR to see the memo.")).toBeInTheDocument();
+  });
+
   it("shows the business's account, the amount, the memo and the QR", () => {
     render(<TransferDetails trancheId="tr-1" locale="en" t={t} />);
 

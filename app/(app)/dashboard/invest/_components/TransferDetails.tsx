@@ -359,7 +359,13 @@ export function TransferDetails({
             display={amount}
             t={t}
           />
-          <CopyRow label={t(`${K}.memo`)} value={memo} mono t={t} />
+          {qrLeft > 0 ? (
+            <CopyRow label={t(`${K}.memo`)} value={memo} mono t={t} />
+          ) : !expired ? (
+            <p className="py-2.5 text-sm text-muted-foreground">
+              {t(`${K}.qrExpiredMemo`)}
+            </p>
+          ) : null}
         </div>
       </div>
 
