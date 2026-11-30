@@ -31,7 +31,7 @@ it.each([
   mockRequest().mockRejectedValue(timeout);
   const client = new QueryClient();
   const invalidate = vi.spyOn(client, "invalidateQueries");
-  const { result } = renderHook(hook, {
+  const { result } = renderHook(() => hook(), {
     wrapper: ({ children }: { children: ReactNode }) => (
       <QueryClientProvider client={client}>{children}</QueryClientProvider>
     ),
