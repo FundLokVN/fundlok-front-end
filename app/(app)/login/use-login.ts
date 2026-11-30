@@ -95,6 +95,7 @@ export function useLogin() {
   };
 
   const emailPasswordLogin = useMutation<LoginResult, ApiError, LoginPayload>({
+    onMutate: () => queryClient.clear(),
     mutationFn: (payload) => authenticationService.login(payload),
     onSuccess: async (result, payload) => {
       // 2FA accounts get a challenge, not a session — nothing is cached and no
@@ -111,6 +112,7 @@ export function useLogin() {
   });
 
   const totpLogin = useMutation<User, ApiError, string>({
+    onMutate: () => queryClient.clear(),
     mutationFn: (code) => {
       if (!challenge) {
         // Unreachable through the UI (the step only renders with a challenge),
@@ -131,6 +133,7 @@ export function useLogin() {
     ApiError,
     OAuthLoginPayload
   >({
+    onMutate: () => queryClient.clear(),
     mutationFn: (payload) => authenticationService.oauthLogin(payload),
     onSuccess: async (result) => {
       // A 2FA account gets the same code step as the password form. remember is
