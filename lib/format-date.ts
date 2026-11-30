@@ -12,7 +12,9 @@ function toDate(value: DateInput): Date | null {
     if (/^\d{4}-\d{2}-\d{2}$/.test(input)) {
       // A calendar date starts at midnight in Vietnam.
       input += "T00:00:00+07:00";
-    } else if (/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(input)) {
+    } else if (
+      /^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/.test(input)
+    ) {
       // Treat ISO timestamps with no offset as UTC so SSR and browsers agree.
       input = input.replace(" ", "T") + "Z";
     }
@@ -25,16 +27,18 @@ function toDate(value: DateInput): Date | null {
 // browser's own time zone. The Day-14 cut-offs (14:45, 15:30) are Vietnam
 // times and must read the same for an investor abroad.
 const ictFormatter = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Ho_Chi_Minh",
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hourCycle: "h23",
+  timeZone: "Asia/Ho_Chi_Minh",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
 });
 function ictParts(d: Date): Record<string, string> {
-  return Object.fromEntries(ictFormatter.formatToParts(d).map((p) => [p.type, p.value]));
+  return Object.fromEntries(
+    ictFormatter.formatToParts(d).map((p) => [p.type, p.value]),
+  );
 }
 
 // 24-hour HH:mm in Vietnam, e.g. "14:45". Returns "" for empty/invalid input.
