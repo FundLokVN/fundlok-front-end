@@ -75,12 +75,15 @@ export function InvestmentTab({
   const remaining = pledgeRound
     ? Math.max(0, target - committed)
     : (fundingWindow?.capacity_vnd ?? 0);
-  const takenPercent = Math.floor(percent(pledgeRound ? committed : confirmed + reserved));
+  const takenPercent = Math.floor(
+    percent(pledgeRound ? committed : confirmed + reserved),
+  );
   const bounds = fundingWindow
     ? { min: Math.min(fundingWindow.min_ticket_vnd, remaining), max: remaining }
     : null;
   const fullyPledged =
-    pledgeRound && remaining === 0 &&
+    pledgeRound &&
+    remaining === 0 &&
     (fundingWindow.status === "OPEN" || fundingWindow.status === "FULL");
   const open = fundingWindow?.status === "OPEN" && remaining > 0;
   // Less than a minimum ticket left: one last ticket of exactly that amount.
@@ -184,7 +187,9 @@ export function InvestmentTab({
             >
               <div
                 className="bg-foreground h-full transition-[width] duration-300 ease-out"
-                style={{ width: `${percent(pledgeRound ? committed : confirmed)}%` }}
+                style={{
+                  width: `${percent(pledgeRound ? committed : confirmed)}%`,
+                }}
               />
               {!pledgeRound && (
                 <div
@@ -247,16 +252,16 @@ export function InvestmentTab({
               ? t("investConfirm.pledge.fullTitle")
               : fundingWindow?.status === "FULL"
                 ? t(`${K}.fullTitle`)
-              : t(`${K}.notOpenTitle`)}
+                : t(`${K}.notOpenTitle`)}
           </h3>
           <p className="text-sm text-muted-foreground">
             {fullyPledged
               ? t("investConfirm.pledge.fullBody")
               : fundingWindow?.status === "FULL"
                 ? t(`${K}.fullBody`)
-              : windowQuery.isError && windowQuery.error?.status !== 404
-                ? t(`${K}.windowLoadFailed`)
-                : t(fundingWindow ? `${K}.closedBody` : `${K}.notOpenBody`)}
+                : windowQuery.isError && windowQuery.error?.status !== 404
+                  ? t(`${K}.windowLoadFailed`)
+                  : t(fundingWindow ? `${K}.closedBody` : `${K}.notOpenBody`)}
           </p>
         </Card>
       ) : (

@@ -123,15 +123,23 @@ describe("InvestmentTab — last ticket below the minimum", () => {
       reserved_vnd: 0,
       capacity_vnd: 45_000_000,
     });
-    const { rerender } = render(<InvestmentTab projectId="p-1" listing={listing} />);
+    const { rerender } = render(
+      <InvestmentTab projectId="p-1" listing={listing} />,
+    );
     expect(screen.getByText("88%")).toBeInTheDocument();
-    expect(screen.getByTestId("last-ticket-notice")).toHaveTextContent("₫5,000,000");
+    expect(screen.getByTestId("last-ticket-notice")).toHaveTextContent(
+      "₫5,000,000",
+    );
 
     fundingWindow = { ...fundingWindow, committed_total_vnd: 45_000_000 };
     rerender(<InvestmentTab projectId="p-1" listing={listing} />);
     expect(screen.getByText("100%")).toBeInTheDocument();
-    expect(screen.getByText("investConfirm.pledge.fullTitle")).toBeInTheDocument();
-    expect(screen.queryByLabelText("investment.tab.investmentAmount")).toBeNull();
+    expect(
+      screen.getByText("investConfirm.pledge.fullTitle"),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByLabelText("investment.tab.investmentAmount"),
+    ).toBeNull();
   });
 
   it("shows the usual range while a full minimum ticket still fits", () => {
