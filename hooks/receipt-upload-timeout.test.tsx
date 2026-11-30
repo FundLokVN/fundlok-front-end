@@ -16,28 +16,28 @@ afterEach(() => vi.restoreAllMocks());
 
 it.each([
   {
-    hook: useUploadReceipt,
+    useReceiptMutation: useUploadReceipt,
     mockRequest: () => vi.spyOn(fundingService, "uploadReceipt"),
     keys: [fundingKeys.myTranches()],
   },
   {
-    hook: useConfirmTransferWithReceipt,
+    useReceiptMutation: useConfirmTransferWithReceipt,
     mockRequest: () => vi.spyOn(fundingService, "confirmTransferWithReceipt"),
     keys: [fundingKeys.myRounds()],
   },
   {
-    hook: () => usePayWithReceipt("ticket"),
+    useReceiptMutation: () => usePayWithReceipt("ticket"),
     mockRequest: () => vi.spyOn(repaymentService, "payWithReceipt"),
     keys: [repaymentKeys.all, fundingKeys.all],
   },
 ])(
   "refreshes affected queries after a receipt upload times out",
-  async ({ hook, mockRequest, keys }) => {
+  async ({ useReceiptMutation, mockRequest, keys }) => {
     const timeout = { message: "Upload timed out", timedOut: true };
     mockRequest().mockRejectedValue(timeout);
     const client = new QueryClient();
     const invalidate = vi.spyOn(client, "invalidateQueries");
-    const { result } = renderHook(() => hook(), {
+    const { result } = renderHook(() => useReceiptMutation(), {
       wrapper: ({ children }: { children: ReactNode }) => (
         <QueryClientProvider client={client}>{children}</QueryClientProvider>
       ),
