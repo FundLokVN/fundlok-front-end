@@ -6,6 +6,9 @@ import { PartySocket } from "partysocket";
 import { notificationsService } from "@/services/notifications.service";
 import { notificationKeys } from "@/hooks/use-notifications";
 import { projectKeys } from "@/hooks/use-projects";
+import { fundingKeys } from "@/hooks/use-funding";
+import { repaymentKeys } from "@/hooks/use-repayment";
+import { loanKeys } from "@/hooks/use-loans";
 
 /**
  * Live nudge for the bell.
@@ -15,7 +18,7 @@ import { projectKeys } from "@/hooks/use-projects";
  * second data path. Polling (`useNotifications` staleTime) is untouched and is
  * the whole behaviour whenever this is off, unconfigured, or disconnected.
  *
- * A push also refreshes the user's projects. The SME dashboard draws the
+ * A push also refreshes projects, funding, repayments, and loans. The SME dashboard draws the
  * application tracker, the approval summary and the project's status from
  * `useMyProjects` (cached for two minutes), and the push exists because that
  * data just changed -- an admin decision is the case it was built for. Without
@@ -35,6 +38,9 @@ export function useNotificationsRealtime(userId: string | undefined) {
     const refresh = () => {
       queryClient.invalidateQueries({ queryKey: notificationKeys.all });
       queryClient.invalidateQueries({ queryKey: projectKeys.all });
+      queryClient.invalidateQueries({ queryKey: fundingKeys.all });
+      queryClient.invalidateQueries({ queryKey: repaymentKeys.all });
+      queryClient.invalidateQueries({ queryKey: loanKeys.all });
     };
 
     const socket = new PartySocket({
@@ -66,8 +72,7 @@ export function useNotificationsRealtime(userId: string | undefined) {
       }
     });
     // A reconnect may have missed a push while we were away. Skip the initial
-    // open so we do not immediately invalidate and re-fetch the notifications
-    // and projects queries that just mounted with the page.
+    // open so we do not immediately re-fetch queries that just mounted.
     let hasConnectedOnce = false;
     socket.addEventListener("open", () => {
       if (hasConnectedOnce) {
