@@ -78,8 +78,9 @@ export function ReceiptUpload({
     : dateIct(receiptDeadlineAt) === todayIct()
       ? formatTimeIct(receiptDeadlineAt)
       : formatDateTimeIct(receiptDeadlineAt, locale);
-  // The server enforces the cut-off; the device clock may be ahead of it.
-  const deadlinePassed = upload.error?.code === "RECEIPT_DEADLINE_PASSED";
+  const deadlinePassed =
+    // A fast device clock must not close the form while the API accepts receipts.
+    upload.error?.code === "RECEIPT_DEADLINE_PASSED";
   // One key per chosen file: a retry of the same file replays, a new file is a
   // new upload.
   const [idempotencyKey, setIdempotencyKey] = useState(() =>
