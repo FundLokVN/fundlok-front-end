@@ -249,6 +249,10 @@ function PayPanel({
           onPaid();
         },
         onError: (failure) => {
+          if (failure.timedOut) {
+            setError(t("common.receiptUploadUnconfirmed"));
+            return;
+          }
           const code = failure.code ?? "";
           const message =
             code === "RECEIPT_MISMATCH"

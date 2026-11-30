@@ -48,6 +48,23 @@ describe("ReceiptUpload", () => {
     expect(vars.idempotencyKey).toEqual(expect.any(String));
   });
 
+  it("asks the investor to check the status when the upload could not be confirmed", () => {
+    mutate.mockImplementationOnce((_input, { onError }) =>
+      onError({ message: "Timed out", timedOut: true }),
+    );
+    render(
+      <ReceiptUpload trancheId="tr-1" submittedAt={null} locale="en" t={t} />,
+    );
+    fireEvent.change(screen.getByTestId("receipt-input"), {
+      target: { files: [file("receipt.png", "image/png")] },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Upload receipt" }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Check the receipt status before trying again.",
+    );
+  });
+
   it("refuses a file that is not a PDF or an image", () => {
     render(
       <ReceiptUpload trancheId="tr-1" submittedAt={null} locale="en" t={t} />,

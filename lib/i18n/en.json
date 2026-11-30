@@ -2077,6 +2077,7 @@
     "pageSections": "Page sections",
     "processing": "Processing...",
     "projectApplication": "Project application",
+    "receiptUploadUnconfirmed": "We couldn’t confirm the upload. Check the receipt status before trying again.",
     "refresh": "Refresh",
     "searchPlaceholder": "Search projects by name or industry...",
     "sidebar": {
