@@ -244,14 +244,14 @@ export function InvestmentTab({
         <Card className="p-6 md:p-8 rounded-2xl border shadow-sm bg-card space-y-2">
           <h3 className="text-xl font-bold text-foreground">
             {fullyPledged
-              ? t("investConfirm.commit.fullTitle")
+              ? t("investConfirm.pledge.fullTitle")
               : fundingWindow?.status === "FULL"
                 ? t(`${K}.fullTitle`)
               : t(`${K}.notOpenTitle`)}
           </h3>
           <p className="text-sm text-muted-foreground">
             {fullyPledged
-              ? t("investConfirm.commit.fullBody")
+              ? t("investConfirm.pledge.fullBody")
               : fundingWindow?.status === "FULL"
                 ? t(`${K}.fullBody`)
               : windowQuery.isError && windowQuery.error?.status !== 404

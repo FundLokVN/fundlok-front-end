@@ -130,7 +130,7 @@ describe("InvestmentTab — last ticket below the minimum", () => {
     fundingWindow = { ...fundingWindow, committed_total_vnd: 45_000_000 };
     rerender(<InvestmentTab projectId="p-1" listing={listing} />);
     expect(screen.getByText("100%")).toBeInTheDocument();
-    expect(screen.getByText("investConfirm.commit.fullTitle")).toBeInTheDocument();
+    expect(screen.getByText("investConfirm.pledge.fullTitle")).toBeInTheDocument();
     expect(screen.queryByLabelText("investment.tab.investmentAmount")).toBeNull();
   });
 
