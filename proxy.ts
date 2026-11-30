@@ -62,9 +62,6 @@ const MAINTENANCE_ROUTE = "/maintenance";
 // Where a suspended account lands. Reachable ONLY while suspended — see the
 // gate below.
 const SUSPENDED_ROUTE = "/suspended";
-// During maintenance only the auth entry points are blocked — public pages and
-// the rest of the site stay accessible.
-const MAINTENANCE_BLOCKED_ROUTES = ["/login"];
 
 // --- On-demand verification gates ---
 // KYC/KYB is NOT a blanket gate after login anymore. Users register, pick a
@@ -364,11 +361,11 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
   // rejects (failures resolve to null), so an early redirect that leaves it
   // un-awaited is harmless.
   const isMaintenancePage = pathname === MAINTENANCE_ROUTE;
-  const isBlockedDuringMaintenance = MAINTENANCE_BLOCKED_ROUTES.some(
-    (r) => pathname === r || pathname.startsWith(`${r}/`),
-  );
+  const isRegistration =
+    pathname === "/login" &&
+    request.nextUrl.searchParams.get("mode") === "register";
   const maintenanceLookup =
-    isMaintenancePage || isBlockedDuringMaintenance
+    isMaintenancePage || isRegistration
       ? middlewareService.getMaintenance(request)
       : null;
 
@@ -472,8 +469,8 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
   const hasRole = !!currentUser?.role;
 
   // --- Maintenance gate ---
-  // During maintenance only the auth entry point (/login, which also serves
-  // sign-up at ?mode=register) is blocked; public pages stay fully accessible.
+  // Block registration during maintenance and keep sign-in available so
+  // system admins can turn maintenance off.
   // System admins are never blocked.
   //
   // Scope is deliberate and load-bearing: the flag is only READ on that route
@@ -488,7 +485,7 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
     const maintenance = await maintenanceLookup;
     const maintenanceOn = !!maintenance?.enabled;
 
-    if (maintenanceOn && isBlockedDuringMaintenance && !isSystemAdmin) {
+    if (maintenanceOn && isRegistration && !isSystemAdmin) {
       return NextResponse.redirect(new URL(MAINTENANCE_ROUTE, request.url));
     }
 

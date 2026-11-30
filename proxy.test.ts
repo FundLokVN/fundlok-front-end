@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { proxy } from "./proxy";
+import { middlewareService } from "@/services/middleware.service";
 import { BRAND_ACCENT_HEADER } from "@/lib/appearance";
 import { NONCE_HEADER } from "@/lib/csp";
 import { LOCALE_HEADER } from "@/lib/locale-routing";
@@ -584,5 +585,25 @@ describe("the phone gate", () => {
       new NextRequest("https://www.fundlok.com/verify-phone"),
     );
     expect(redirectedTo(response)).toBe("/login");
+  });
+});
+
+describe("maintenance entry routes", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("keeps sign-in open and redirects registration to maintenance", async () => {
+    vi.spyOn(middlewareService, "getMaintenance").mockResolvedValue({
+      enabled: true,
+    });
+
+    const login = await proxy(new NextRequest("https://www.fundlok.com/login"));
+    expect(login.headers.get("location")).toBeNull();
+
+    const signup = await proxy(
+      new NextRequest("https://www.fundlok.com/login?mode=register"),
+    );
+    expect(signup.headers.get("location")).toBe(
+      "https://www.fundlok.com/maintenance",
+    );
   });
 });
