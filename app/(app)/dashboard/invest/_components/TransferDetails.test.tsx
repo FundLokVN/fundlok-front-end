@@ -170,7 +170,9 @@ describe("TransferDetails", () => {
     render(<TransferDetails trancheId="tr-1" locale="en" t={t} />);
 
     expect(screen.queryByText("FLAB12CD344821")).not.toBeInTheDocument();
-    expect(screen.getByText("Get a new QR to see the memo.")).toBeInTheDocument();
+    expect(
+      screen.getByText("Get a new QR to see the memo."),
+    ).toBeInTheDocument();
   });
 
   it("shows the business's account, the amount, the memo and the QR", () => {
