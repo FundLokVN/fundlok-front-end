@@ -4363,6 +4363,7 @@
       "notOpenBody": "This project is not taking investments yet. It opens once the business's bank account is approved.",
       "notOpenTitle": "Not open for investment",
       "placeholder": "Enter amount",
+      "pledged": "Pledged",
       "processing": "Processing...",
       "progress": "Progress",
       "remaining": "Still open",
