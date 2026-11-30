@@ -481,6 +481,7 @@ export function ProjectPreviewSheet({
         }}
       />
       <UserPreviewSheet
+        key={ownerOpen ? data?.owner?.id : undefined}
         user={
           ownerOpen && data?.owner
             ? {
