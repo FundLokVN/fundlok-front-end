@@ -73,15 +73,24 @@ describe("TransactionsClient", () => {
     ).toBeGreaterThan(0);
     expect(screen.queryByText(/sample data/i)).toBeNull();
     expect(
-      screen.getByText(testTranslator()("dashboard.transactions.showing", { shown: 2, total: 2 })),
+      screen.getByText(
+        testTranslator()("dashboard.transactions.showing", {
+          shown: 2,
+          total: 2,
+        }),
+      ),
     ).toBeInTheDocument();
   });
 
   it("uses translated status labels and matches a translated transaction type", () => {
     render(<TransactionsClient />);
     fireEvent.click(screen.getByRole("button", { name: "Filter Status" }));
-    expect(screen.getByText("Completed", { selector: "label *" })).toBeInTheDocument();
-    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(
+      screen.getByText("Completed", { selector: "label *" }),
+    ).toBeInTheDocument();
+    fireEvent.keyDown(document.activeElement ?? document.body, {
+      key: "Escape",
+    });
 
     fireEvent.click(screen.getByRole("button", { name: "Filter Transaction" }));
     fireEvent.change(screen.getByPlaceholderText("Search Transaction…"), {
@@ -137,7 +146,9 @@ describe("TransactionsClient", () => {
     expect(screen.getByText("₫124,703")).toBeInTheDocument();
     expect(screen.getByText("₫330,000")).toBeInTheDocument();
     expect(
-      screen.getByText(testTranslator()("dashboard.transactions.smeSummary.disbursed")),
+      screen.getByText(
+        testTranslator()("dashboard.transactions.smeSummary.disbursed"),
+      ),
     ).toBeInTheDocument();
   });
 
@@ -146,7 +157,9 @@ describe("TransactionsClient", () => {
     render(<TransactionsClient />);
 
     expect(
-      screen.getByText(testTranslator()("dashboard.transactions.smeEmptyTitle")),
+      screen.getByText(
+        testTranslator()("dashboard.transactions.smeEmptyTitle"),
+      ),
     ).toBeInTheDocument();
   });
 

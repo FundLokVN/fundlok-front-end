@@ -5,13 +5,15 @@ import vi from "./vi.json";
 export function testTranslator(locale: "en" | "vi" = "en") {
   return (key: string, values?: Record<string, string | number>) => {
     const lookup = (dictionary: typeof en) =>
-      key.split(".").reduce<unknown>(
-        (node, segment) =>
-          node && typeof node === "object"
-            ? (node as Record<string, unknown>)[segment]
-            : undefined,
-        dictionary,
-      );
+      key
+        .split(".")
+        .reduce<unknown>(
+          (node, segment) =>
+            node && typeof node === "object"
+              ? (node as Record<string, unknown>)[segment]
+              : undefined,
+          dictionary,
+        );
     const english = lookup(en);
     const vietnamese = lookup(vi);
     if (typeof english !== "string" || typeof vietnamese !== "string") {

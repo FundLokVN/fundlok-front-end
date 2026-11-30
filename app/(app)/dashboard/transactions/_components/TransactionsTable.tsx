@@ -19,8 +19,14 @@ import {
 } from "@/components/ui/interactive-table-head";
 import { formatDateTime } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
-import { TransactionStatusBadge, transactionStatusLabelKey } from "./TransactionStatusBadge";
-import { TransactionTypeCell, transactionTypeLabelKey } from "./TransactionTypeCell";
+import {
+  TransactionStatusBadge,
+  transactionStatusLabelKey,
+} from "./TransactionStatusBadge";
+import {
+  TransactionTypeCell,
+  transactionTypeLabelKey,
+} from "./TransactionTypeCell";
 import { formatAmount, type Transaction } from "./mock-transactions";
 
 export function TransactionsTable({
