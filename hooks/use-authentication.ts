@@ -51,6 +51,7 @@ export function useLogin() {
   const queryClient = useQueryClient();
 
   return useMutation<LoginResult, ApiError, LoginPayload>({
+    onMutate: () => queryClient.clear(),
     mutationFn: (payload) => authenticationService.login(payload),
     onSuccess: (result) => {
       // A 2FA account returns a challenge, not a user — there is no session to
@@ -100,7 +101,7 @@ export function useLogout() {
     mutationFn: () => authenticationService.logout(),
     onSettled: () => {
       // Clear cache regardless of server response — session must end locally.
-      queryClient.removeQueries({ queryKey: authKeys.all });
+      queryClient.clear();
       router.push("/login");
     },
   });
@@ -430,6 +431,7 @@ export function usePasskeyLogin() {
   const queryClient = useQueryClient();
 
   return useMutation<User, ApiError | Error, boolean | undefined>({
+    onMutate: () => queryClient.clear(),
     mutationFn: async (rememberMe) => {
       const options = await authenticationService.passkeyLoginOptions();
       const credential = await getPasskeyAssertion(options);

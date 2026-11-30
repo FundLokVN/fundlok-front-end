@@ -1,7 +1,15 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
-import type { User } from "@/services/authentication.service";
-import { landingRouteFor, signInReturnPath } from "./use-login";
+import { createElement, type ReactNode } from "react";
+import { act, renderHook } from "@testing-library/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import {
+  authenticationService,
+  type User,
+} from "@/services/authentication.service";
+import { usersService } from "@/services/users.service";
+import { authKeys, useLogout } from "@/hooks/use-authentication";
+import { landingRouteFor, signInReturnPath, useLogin } from "./use-login";
 
 const sme = { role: "SME" } as User;
 const repayment = "/dashboard/repayments/3f2b8c1e-5a7d-4e9b-9c21-7d4e8a6b1f02";
@@ -65,5 +73,67 @@ describe("signInReturnPath", () => {
   it("is null on a plain /login", () => {
     window.history.replaceState(null, "", "/login");
     expect(signInReturnPath()).toBeNull();
+  });
+});
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("@react-oauth/google", () => ({ useGoogleLogin: () => vi.fn() }));
+
+describe("session cache", () => {
+  const privateKeys = [
+    ["notifications"],
+    ["transactions"],
+    ["payment-accounts"],
+  ];
+  const account = { id: "next-account", role: "INVESTOR" } as User;
+
+  function setup() {
+    const client = new QueryClient();
+    for (const key of privateKeys)
+      client.setQueryData(key, ["previous account"]);
+    return {
+      client,
+      wrapper: ({ children }: { children: ReactNode }) =>
+        createElement(QueryClientProvider, { client }, children),
+    };
+  }
+
+  afterEach(() => vi.restoreAllMocks());
+
+  it("clears account data before the password request and seeds the new profile", async () => {
+    const { client, wrapper } = setup();
+    vi.spyOn(authenticationService, "login").mockImplementation(async () => {
+      for (const key of privateKeys)
+        expect(client.getQueryData(key)).toBeUndefined();
+      return account;
+    });
+    vi.spyOn(usersService, "getCurrentUser").mockResolvedValue(account);
+    const { result } = renderHook(useLogin, { wrapper });
+
+    await act(async () => {
+      await result.current.loginAsync({
+        email: "user@example.com",
+        password: "test",
+      });
+    });
+
+    expect(client.getQueryData(authKeys.currentUser())).toEqual(account);
+  });
+
+  it("clears all cached account data even if logout fails", async () => {
+    const { client, wrapper } = setup();
+    client.setQueryData(authKeys.currentUser(), account);
+    vi.spyOn(authenticationService, "logout").mockRejectedValue(
+      new Error("Network unavailable"),
+    );
+    const { result } = renderHook(useLogout, { wrapper });
+
+    await act(async () => {
+      await expect(result.current.mutateAsync()).rejects.toThrow(
+        "Network unavailable",
+      );
+    });
+
+    expect(client.getQueryCache().getAll()).toHaveLength(0);
   });
 });
