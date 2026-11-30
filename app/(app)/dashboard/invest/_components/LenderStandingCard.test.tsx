@@ -82,7 +82,7 @@ describe("LenderStandingCard", () => {
     };
     render(<LenderStandingCard locale="en" t={t} />);
     expect(screen.getByTestId("standing-top-ups")).toHaveTextContent(
-      "Your late transfer was recorded for manual follow-up.",
+      "FundLok recorded your late transfer. A staff member will follow up.",
     );
     expect(screen.queryByTestId("lender-standing")).toBeNull();
   });
@@ -104,7 +104,7 @@ describe("LenderStandingCard", () => {
       "Cong Ty Delta Foods",
     );
     expect(screen.getByTestId("standing-pledges")).toHaveTextContent(
-      "Your late transfer was recorded for manual follow-up. Unlock your account to invest again.",
+      "FundLok recorded your late transfer. A staff member will follow up. Unlock your account to invest again.",
     );
   });
 

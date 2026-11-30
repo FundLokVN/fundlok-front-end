@@ -76,7 +76,7 @@
           "secondaryKeywords": "Secondary keyword",
           "seoTitle": "SEO title"
         },
-        "nothingFilled": "Claude had nothing to add: your SEO fields are already filled.",
+        "nothingFilled": "Your SEO fields are already filled, so Claude had nothing to add.",
         "publishNow": "Publish now",
         "publishWithout": "Publish without SEO",
         "review": "Review first",
@@ -159,7 +159,7 @@
         "BLOG_CONTENT_INVALID": "The content has something the blog does not allow, such as an image pasted from another site. Remove it, or insert the image with the Image button.",
         "BLOG_DELETE_PUBLISHED": "A published post cannot be deleted. Unpublish it first.",
         "BLOG_PUBLISH_INCOMPLETE": "Add a title, slug, meta description and some content before publishing.",
-        "BLOG_SLUG_LOCKED": "The slug cannot change once the post has been published.",
+        "BLOG_SLUG_LOCKED": "You cannot change the slug of a published post.",
         "BLOG_SLUG_TAKEN": "Another post already uses this slug. Choose a different one.",
         "BLOG_VERSION_CONFLICT": "Someone else saved this post after you opened it. Reload to see their version; changes you have not saved here will be lost."
       },
@@ -241,7 +241,7 @@
         "errors": {
           "BLOG_SEO_BUSY": "Claude is slow or unavailable right now. Your draft is unchanged. Try again in a moment.",
           "BLOG_SEO_FAILED": "Claude's suggestions couldn't be used this time. Your draft is unchanged. Try again.",
-          "BLOG_SEO_NO_CREDIT": "Suggestions are paused: this month's Claude budget is used up. Your draft is unchanged. Try again later, or ask a system admin to raise the limit.",
+          "BLOG_SEO_NO_CREDIT": "Suggestions are paused because this month's Claude budget is used up. Your draft is unchanged. Try again later, or ask a system admin to raise the limit.",
           "BLOG_SEO_UNAVAILABLE": "SEO suggestions aren't switched on for your account.",
           "generic": "Couldn't get suggestions. Your draft is unchanged. Try again."
         },
@@ -351,12 +351,12 @@
         "errors": {
           "EMAIL_ASSIST_BUSY": "Claude is slow or unavailable right now. Your email is unchanged. Try again in a moment.",
           "EMAIL_ASSIST_FAILED": "Claude's draft couldn't be used this time. Your email is unchanged. Try again.",
-          "EMAIL_ASSIST_NO_CREDIT": "Drafting is paused: this month's Claude budget is used up. Your email is unchanged. Try again later, or ask a system admin to raise the limit.",
+          "EMAIL_ASSIST_NO_CREDIT": "Drafting is paused because this month's Claude budget is used up. Your email is unchanged. Try again later, or ask a system admin to raise the limit.",
           "EMAIL_ASSIST_PERSONAL_DATA": "Take out ID, phone and account numbers and outside email addresses, then try again. Write a [placeholder] instead.",
           "EMAIL_ASSIST_UNAVAILABLE": "Write with Claude isn't switched on for your account.",
           "generic": "Couldn't get a draft. Your email is unchanged. Try again."
         },
-        "hint": "Say what the email should cover, or how to change what you've written. Claude writes the subject, heading and message in the email language above. Recipients are never shared.",
+        "hint": "Say what the email should cover, or how to change what you've written. Claude writes the subject, heading and message in the email language above. Claude never sees the recipient list.",
         "instructionLabel": "What should this email say?",
         "instructionPlaceholder": "e.g. Remind businesses to upload their November VAT declaration before the 5th",
         "placeholders": "Fill in before sending: {list}",
@@ -364,7 +364,7 @@
         "privacy": "Leave out ID, phone and account numbers; write a [placeholder] instead.",
         "redraft": "Draft again",
         "replace": "Replace",
-        "replaceBody": "The subject, heading and message will be replaced with Claude's draft. Recipients and the button stay as they are.",
+        "replaceBody": "Claude's draft replaces the subject, heading and message. Recipients and the button stay as they are.",
         "replaceTitle": "Replace what you've written?",
         "retry": "Try again",
         "review": "Check the draft against the facts before you use it.",
@@ -396,7 +396,7 @@
         "presets": {
           "hint": "Fills in the subject, heading, message and button. You can still edit everything before sending.",
           "investor_onboarding": "Investor onboarding",
-          "investor_onboardingHint": "Welcome email: verify identity (KYC) and explore investment opportunities.",
+          "investor_onboardingHint": "Welcome email: verify identity (KYC) and browse fundraising projects.",
           "label": "Predefined content",
           "language": "Email language",
           "languages": {
@@ -404,7 +404,7 @@
             "vi": "Tiếng Việt"
           },
           "replace": "Replace",
-          "replaceBody": "The subject, heading, message and button will be replaced with the predefined content. Recipients stay as they are.",
+          "replaceBody": "The preset content replaces the subject, heading, message and button. Recipients stay as they are.",
           "replaceTitle": "Replace what you've written?",
           "sme_onboarding": "SME onboarding",
           "sme_onboardingHint": "Welcome email: verify the business (KYB) and post a fundraising project."
@@ -450,7 +450,7 @@
         "GMAIL_UNAVAILABLE": "Could not reach Gmail. Try again in a few minutes.",
         "RECIPIENT_DOMAIN_NOT_ALLOWED": "Some recipients are outside the allowed domains.",
         "REMINDER_SENDER_UNAVAILABLE": "Only an active admin with a connected Gmail account can send reminders. Choose another account.",
-        "SOME_RECIPIENTS_REFUSED": "Some recipients did not get it: Gmail refused them, or sending stopped part-way.",
+        "SOME_RECIPIENTS_REFUSED": "Some recipients did not get the email because Gmail refused them or sending stopped part-way.",
         "invalid": "Some fields are not valid. Check them and try again.",
         "saveTitle": "Settings not saved",
         "singleLine": "Keep this to a single line, without tabs or line breaks.",
@@ -464,7 +464,7 @@
         "errors": {
           "cancelled": "You cancelled on Google's screen. Nothing was changed.",
           "domain_not_allowed": "This Google account is not on an allowed domain. Use your FundLok account.",
-          "email_mismatch": "The Google account you selected does not match your signed-in account email. Please connect using the same email address as your current account.",
+          "email_mismatch": "The Google account you chose does not match your signed-in account email. Connect with the same email address as your current account.",
           "email_unverified": "Google has not verified this account's email address.",
           "encryption_unavailable": "The server cannot store the Google token yet because its encryption key is not configured. Ask the developer to set it.",
           "failed": "Google could not complete the connection. Try again in a few minutes.",
@@ -532,7 +532,7 @@
         "connectedAs": "Connected as",
         "connectedSince": "Connected {date}",
         "connecting": "Opening Google…",
-        "description": "Each admin connects their own Google account via Google OAuth, and your emails go out from that address. Your OAuth token is stored encrypted and only used to send emails on your behalf.",
+        "description": "Each admin connects their own Google account through Google OAuth. Your emails go out from that address. FundLok stores your OAuth token encrypted and uses it only to send email on your behalf.",
         "disconnect": "Disconnect",
         "disconnectBody": "Your Google access is revoked and the stored token deleted. You cannot send until you connect an account again. Your sender name and signature are kept.",
         "disconnectConfirm": "Disconnect",
@@ -629,16 +629,16 @@
       "externalConfirmAction": "Confirm and send invite",
       "externalConfirmDescription": "The email {email} is not in the internal @fundlok.com domain.",
       "externalConfirmTitle": "Warning: Inviting external administrator",
-      "externalConfirmWarning": "Granting full Administrator access to an account outside your organization may introduce security risks if the recipient is not authorized. Are you sure you want to proceed?",
+      "externalConfirmWarning": "You are giving full Administrator access to an account outside your organization. If the recipient is not part of the company, that is a security risk. Are you sure you want to continue?",
       "externalDomainBadge": "External organization",
-      "externalDomainReviewWarning": "Warning: You are about to grant Admin access to an external email address ({email}). Please verify the recipient's identity carefully before sending the invitation.",
+      "externalDomainReviewWarning": "Warning: You are about to give full Admin access to an external email address ({email}). Check who the recipient is before you send the invitation.",
       "externalDomainTitle": "External domain warning",
-      "externalDomainWarning": "This email address is outside the @fundlok.com organization domain. Granting Admin access to an external email may introduce security risks if the recipient is outside your organization.",
+      "externalDomainWarning": "This email address is outside the @fundlok.com domain. Giving Admin access to an outside account is a security risk if the recipient is not part of your organization.",
       "linkNote": "The link works once and expires in 24 hours. If it expires, they can request a new one from \"Forgot password\".",
       "nameLabel": "Full name",
       "namePlaceholder": "e.g. Nguyen Van A",
       "nameRequired": "Enter their full name.",
-      "reviewBody": "{email} will get admin access to the FundLok console. Make sure the address is right: whoever controls this inbox can set the password.",
+      "reviewBody": "{email} will get admin access to the FundLok console. Make sure the address is right. Whoever controls this inbox can set the password.",
       "reviewTitle": "Check before sending",
       "roleNote": "They get the Admin role: full access to this console, except adding admins or changing an admin's status.",
       "send": "Send invite",
@@ -765,8 +765,8 @@
       "notePlaceholder": "Why are you approving or rejecting? Required to approve. Only staff can see this note.",
       "notePlaceholderOptional": "Note for colleagues (optional). Only staff can see this note.",
       "noteRequired": "Add a note to approve. Approving overrides a fraud check, so the reason has to be on record.",
-      "overrideNotePlaceholder": "Explain why this ID conflict is being overridden (minimum 20 characters). Only staff can see this note.",
-      "overrideNoteRequired": "An explanation of at least 20 characters is required to override an ID conflict ({count}/20).",
+      "overrideNotePlaceholder": "Explain why you are overriding this ID conflict (at least 20 characters). Only staff can see this note.",
+      "overrideNoteRequired": "Enter a reason of at least 20 characters to override an ID conflict ({count}/20).",
       "reject": "Reject",
       "rejectHint": "If you reject, the investor sees: “We could not complete your identity verification. Please contact support.” They can submit again.",
       "resolveFailed": "Couldn't save the decision",
@@ -814,9 +814,9 @@
       "applicationDecided": "Decision recorded",
       "applicationsHeading": "Funding requests",
       "approve": "Approve",
-      "approveNeedsDocuments": "Approval is unavailable until every required document is on file. You can still reject.",
+      "approveNeedsDocuments": "You can't approve until every required document is on file. You can still reject.",
       "approveScore": "Approve score",
-      "approveScoreHint": "Locks this score as the basis for the decision. Together with the approval of the request, it puts the business live.",
+      "approveScoreHint": "Locks this score as the basis for the decision. Once the request is approved too, the business goes live.",
       "awaitingRequestApproval": "The score is approved. The business goes live as soon as the request is approved.",
       "awaitingScoreApproval": "The request is approved. The business stays in Draft until its score is approved too.",
       "awaitingScoreBlocked": "The request is approved, but this score has no verdict to approve, so the business stays in Draft.",
@@ -861,7 +861,7 @@
       "neac": {
         "check": "Check with NEAC",
         "checkedAt": "Checked {time} on neac.gov.vn",
-        "checking": "Sending the file to NEAC, this can take up to 45 seconds…",
+        "checking": "Sending the file to NEAC. This can take up to 45 seconds…",
         "failed": "Could not run the check right now.",
         "fields": {
           "guarantor": "Personal Guarantor",
@@ -910,7 +910,7 @@
       "noOwner": "No owner account is linked to this business.",
       "noScoreRun": "The grading engine has not run for this request yet.",
       "notPreviewable": "This file type cannot be shown in the browser. Download it to open it.",
-      "notePlaceholder": "Reason (optional) — the applicant sees this, and it is recorded in the audit log",
+      "notePlaceholder": "Reason (optional). The applicant sees it, and it is recorded in the audit log",
       "openRow": "Preview {name}",
       "ownerHeading": "Owner",
       "ownerKyc": "Identity check (KYC)",
@@ -918,14 +918,14 @@
       "reject": "Reject",
       "rescore": "Run again",
       "runScoring": "Run scoring",
-      "scoreAiPendingHint": "No score yet — the sector assessment for this request has not finished.",
+      "scoreAiPendingHint": "No score yet. The sector assessment for this request has not finished.",
       "scoreApproved": "Score approved",
       "scoreComplete": "Scoring complete",
       "scoreFailed": "Could not run scoring",
       "scoreGrade": "Business score",
       "scoreHeading": "Grading engine",
       "scoreInconclusive": "The engine could not reach a score",
-      "scoreInsufficientHint": "No score was produced — the engine is missing financial inputs for this request. Approving now approves it without one.",
+      "scoreInsufficientHint": "No score yet because the engine is missing financial inputs for this request. Approving now approves it without a score.",
       "scoreNeedsSubmitted": "Scoring runs once the business has submitted this request.",
       "scoreRate": "Reference rate",
       "subtitle": "A business goes live once its funding request and its score are both approved, and it has signed its Service Agreement, Standing Offer and Loan Contract template.",
@@ -950,7 +950,7 @@
         "generic": "Something went wrong. Try again in a moment."
       },
       "heading": "Investment",
-      "hint": "It opens on its own once the project is live and the business's bank account is approved.",
+      "hint": "The project opens for investment on its own once it is live and the business's bank account is approved.",
       "none": "Not open for investment yet.",
       "open": "Open for investment",
       "openFailed": "Couldn't open the project for investment",
@@ -988,7 +988,7 @@
       "technicalTitle": "Session & Client Telemetry"
     },
     "ratesPage": {
-      "subtitle": "Live inquiries and indicative rate calculations submitted from the public rate calculator.",
+      "subtitle": "Rate inquiries and calculations sent from the public rate calculator.",
       "tabInvestor": "Investor leads",
       "tabSme": "SME rate checks",
       "title": "Rate Inquiries & Calculator Logs"
@@ -1053,7 +1053,7 @@
       "repaid": "Repaid to investors",
       "repaidTrend": "Repaid per month (by due date), last 12 months",
       "repaymentsTitle": "Repayments",
-      "subtitle": "Every account at once: what investors have put into businesses and what businesses have repaid them. Each transfer goes straight between the two parties’ own bank accounts.",
+      "subtitle": "Totals across every account: what investors have put into businesses and what businesses have repaid them. Each transfer goes straight between the two parties’ own bank accounts.",
       "title": "Transactions in progress",
       "viewAll": "View all"
     },
@@ -1084,7 +1084,7 @@
     },
     "system": {
       "maintenance": {
-        "description": "When enabled, only the landing page stays reachable for everyone except system admins.",
+        "description": "When on, everyone except system admins can reach only the landing page.",
         "enabledLabel": "Enable maintenance mode",
         "error": "Could not save. Please try again.",
         "messageLabel": "Message to visitors",
@@ -1117,7 +1117,7 @@
         "status": {
           "NEEDS_RECONNECT": "Google no longer accepts the connection for {email}, so no reminders go out until its owner reconnects it.",
           "NOT_ADMIN": "The owner of {email} is no longer an active admin, so no reminders go out. Choose another account.",
-          "NOT_CONNECTED": "{email} was disconnected, so no reminders go out. Its owner can reconnect it, or choose another account.",
+          "NOT_CONNECTED": "{email} was disconnected, so no reminders go out. Its owner can reconnect it, or you can choose another account.",
           "PAUSED": "Sending is paused on {email}, so no reminders go out until its owner turns sending back on.",
           "READY": "Ready: reminders will go out from {email}."
         },
@@ -1135,7 +1135,7 @@
         "error": "Couldn't change the verification setting",
         "lastChanged": "Last changed {date}",
         "loadFailed": "Couldn't load the verification setting. Please try again.",
-        "manualActive": "Manual review is on: nothing is checked automatically until you switch back, so make sure someone is working the review queue.",
+        "manualActive": "Manual review is on. Nothing is checked automatically until you switch back, so someone must work the review queue.",
         "manualBody": "The provider isn't contacted. Submitted documents are stored and every submission waits in KYC / KYB reviews for an admin to approve or reject.",
         "manualTitle": "Manual review",
         "neverChanged": "Never changed: automatic is the default.",
@@ -1278,7 +1278,7 @@
         "loadFailed": "Couldn't load the service fees. Please try again.",
         "markFailed": "Couldn't mark the fee as paid",
         "markHeading": "Mark as paid",
-        "markHelp": "Check FundLok's bank statement for a transfer of {amount} with the memo {memo}. Marking it paid is final, is recorded with your name, and lets the business open its next funding round.",
+        "markHelp": "Check FundLok's bank statement for a transfer of {amount} with the memo {memo}. Marking it paid is final and recorded with your name. The business can then open its next funding round.",
         "markSubmit": "Mark as paid",
         "marked": "Service fee marked as paid",
         "marking": "Saving…",
@@ -1345,13 +1345,13 @@
           "daily": "Each day: ({principal} + {interest}) ÷ {count} = {daily}.",
           "dailyWithLast": "Each day: ({principal} + {interest}) ÷ {count} = {daily}; the last day is {last}, with the leftover đồng.",
           "dates": "Approved on {approved}; day 1 is {start} and the last day is {end}.",
-          "datesPreview": "Approved today, {approved}: the money is received and the loan works at once, so day 1 is the next working day, {start}. The last day is {end}.",
+          "datesPreview": "Approved today, {approved}: the money is received and the loan starts at once, so day 1 is the next working day, {start}. The last day is {end}.",
           "days": "Repaid over {term} months × {perMonth} working days = {count} working days.",
           "noTax": "The investor is an organisation: no tax is withheld.",
           "principal": "Investment: {principal}.",
           "rate": "Interest: {rate}% a year for {term} months, so {interest}.",
           "return": "Investor return: {return}% over the whole {term}-month loan, which is {rate}% a year (never above the business's {loanRate}% a year), so the interest is {interest}.",
-          "stub": "First-period interest: the money arrived on {received}, {days} working days before day 1: {principal} × {rate}% × {days} ÷ {basis} = {stub}, paid with day 1.",
+          "stub": "First-period interest: the money arrived on {received}, {days} working days before day 1, so {principal} × {rate}% × {days} ÷ {basis} = {stub}, paid with day 1.",
           "tax": "Personal income tax: {tax}% of the interest only, {amount} in all. The business keeps it back and pays it to the tax office; the investor receives the rest."
         },
         "total": "Total to repay",
@@ -1364,7 +1364,7 @@
         "PAYEE_MISMATCH": "It was paid into a different account than the investor's.",
         "PAYEE_NAME_MISMATCH": "The recipient isn't the holder of the investor's verified account.",
         "PAYER_NAME_MISMATCH": "The sender isn't the holder of the business's verified account.",
-        "REFERENCE_MISSING": "The memo doesn't contain the investment's memo.",
+        "REFERENCE_MISSING": "The memo doesn't contain the investment's memo code.",
         "TIME_OUT_OF_RANGE": "The transfer time is before the investment was confirmed or in the future."
       },
       "repayments": {
@@ -1510,7 +1510,7 @@
         "decideBody": "Decide whether the money reached the business's account.",
         "decideFailed": "Couldn't record the decision",
         "decideHeading": "Approve this transfer?",
-        "decideReceiptBody": "Look at the receipt: it should show the amount, the payment memo and the business's account above. Approve if it does: that marks the money received.",
+        "decideReceiptBody": "Look at the receipt. It should show the amount, the payment memo and the business's account above. If it does, approve, and the money is marked received.",
         "decided": {
           "NOT_RECEIVED": "Decided: the money didn't arrive and the investment is void.",
           "RECEIVED": "Decided: the money arrived and the investment counts."
@@ -1597,7 +1597,7 @@
         },
         "receiverHeading": "Recipient",
         "repayment": {
-          "acceptedBody": "Nothing was settled by the system: the investor still confirms the money reached their account.",
+          "acceptedBody": "The system settled nothing. The investor still confirms the money reached their account.",
           "businessAccount": "Business's verified account",
           "investorAccount": "Investor's verified account",
           "payerHeading": "Sender",
@@ -1701,7 +1701,7 @@
         "PENDING_KYC": "Pending KYC",
         "SUSPENDED": "Suspend"
       },
-      "subtitle": "Account profile, security posture, and associated entities.",
+      "subtitle": "Account profile, security and linked records.",
       "suspendWarning": "Suspending signs the account out everywhere and blocks sign-in until it is restored. Pending KYC does not restrict access.",
       "taxId": "Tax code",
       "title": "Account Details",
@@ -1775,7 +1775,7 @@
       "sendCode": "Send code to my email",
       "sending": "Sending…",
       "signOut": "Sign out",
-      "subtitle": "Before you use FundLok, read these terms and accept them: tick the three boxes, then enter the code we email you.",
+      "subtitle": "Before you use FundLok, read these terms and accept them. Tick the three boxes, then enter the code we email you.",
       "title": "Terms & Services and data consent"
     },
     "footer": {
@@ -1789,11 +1789,11 @@
       "description": "Enter your email address and we'll send you a link to reset your password.",
       "emailLabel": "Email address",
       "emailPlaceholder": "name@company.com",
-      "failedDescription": "Failed to send password reset email. Please try again.",
+      "failedDescription": "We couldn't send the reset email. Try again.",
       "failedTitle": "Couldn't send the link",
       "submit": "Send reset link",
       "submitting": "Sending...",
-      "successDescription": "If the email is registered, a password reset link has been sent.",
+      "successDescription": "If this email is registered, we've sent a password reset link to it.",
       "successTitle": "Reset link sent",
       "title": "Reset your password"
     },
@@ -1865,13 +1865,13 @@
       "passwordLabel": "Password",
       "passwordMismatch": "Passwords do not match.",
       "passwordPlaceholder": "••••••••",
-      "phoneInvalid": "Please enter a valid phone number. Vietnamese numbers like 09xxxxxxxx, +849xxxxxxxx, or international formats are allowed.",
+      "phoneInvalid": "Enter a valid phone number. Vietnamese numbers like 09xxxxxxxx or +849xxxxxxxx work, and so do international formats.",
       "phoneLabel": "Phone number",
       "phonePlaceholder": "09xx xxx xxx",
       "phoneTaken": "This phone number is already used by another account. Sign in to that account, or use a different number.",
       "submit": "Create account",
       "submitting": "Creating account...",
-      "successDescription": "Your account is ready. Please sign in to continue.",
+      "successDescription": "Your account is ready. Sign in to continue.",
       "successTitle": "Account created",
       "termsNotice": "After you create your account, you'll read and accept FundLok's {termsLink} before you start.",
       "validationErrorTitle": "Check the highlighted fields"
@@ -1880,7 +1880,7 @@
       "confirmPasswordLabel": "Confirm new password",
       "confirmPasswordPlaceholder": "••••••••",
       "description": "Enter a new password for your account.",
-      "failedDescription": "Failed to reset password. The link may have expired or is invalid.",
+      "failedDescription": "We couldn't reset your password. The link may have expired or be invalid.",
       "failedTitle": "Couldn't reset your password",
       "invalidToken": "This reset link is invalid or incomplete. Request a new one.",
       "inviteDescription": "Choose a password to finish setting up your FundLok admin account.",
@@ -1902,9 +1902,9 @@
     "selectRole": {
       "failedDescription": "Something went wrong. Please try again.",
       "failedTitle": "Couldn't save your selection",
-      "investorDescription": "Discover vetted opportunities, build your portfolio, and invest in private credit deals.",
+      "investorDescription": "Browse reviewed businesses, fund the ones you choose and track your portfolio.",
       "investorTitle": "Investor",
-      "onboardingSubtitle": "Hang tight while we set up your workspace.",
+      "onboardingSubtitle": "We're setting up your dashboard. This takes a moment.",
       "onboardingTitle": "Setting up your account",
       "select": "Select",
       "smeDescription": "Apply for funding, submit your business for review, and track your loan applications.",
@@ -1926,17 +1926,17 @@
     "verifyEmail": {
       "backToOptions": "Back to verification options",
       "checkStatus": "I have verified my email",
-      "checkStatusFailed": "An error occurred while checking status. Please try again.",
-      "description": "We've sent a verification link to your email. Please click the link in that email to verify your account.",
-      "emailNotFound": "User email address not found. Please log in again.",
+      "checkStatusFailed": "We couldn't check the status. Try again.",
+      "description": "We've sent a verification link to your email. Click it to verify your account.",
+      "emailNotFound": "We couldn't find your email address. Sign in again.",
       "failedTitle": "Verification failed",
       "invalidLink": "Invalid or expired verification link.",
       "loadingScreen": "Loading verification screen...",
       "logoutBtn": "Sign out",
-      "pendingDescription": "We couldn't confirm your verification. Please check your inbox and click the verification link first.",
+      "pendingDescription": "Your email isn't verified yet. Check your inbox and click the verification link first.",
       "pendingTitle": "Verification pending",
       "resendBtn": "Resend verification email",
-      "resendFailed": "Failed to resend verification email. Please try again.",
+      "resendFailed": "We couldn't resend the verification email. Try again.",
       "resendSuccess": "Verification email sent again.",
       "resendSuccessDescription": "Check your inbox for the new link.",
       "statusLabel": "Sent to",
@@ -1944,8 +1944,8 @@
       "verifiedRedirect": "Your email has been verified. Redirecting...",
       "verifiedTitle": "Email verified",
       "verifiedToast": "Email verified successfully.",
-      "verifyFailedGeneric": "We couldn't verify your email right now. Please try again.",
-      "verifyingDescription": "Please wait while we confirm your verification link.",
+      "verifyFailedGeneric": "We couldn't verify your email right now. Try again.",
+      "verifyingDescription": "Confirming your verification link...",
       "verifyingTitle": "Verifying email..."
     },
     "verifyPhone": {
@@ -1966,7 +1966,7 @@
         "sendFailed": "We couldn't send the code. Please try again.",
         "tooManyAttempts": "Too many incorrect attempts. Request a new code.",
         "tooManyRequests": "Please wait before requesting another code.",
-        "unavailable": "Phone verification is temporarily unavailable. Please try again later."
+        "unavailable": "Phone verification is temporarily unavailable. Try again later."
       },
       "loadingScreen": "Loading verification screen...",
       "logoutBtn": "Sign out",
@@ -1990,7 +1990,7 @@
     "breadcrumbLabel": "Breadcrumb",
     "empty": "No articles yet. Check back soon.",
     "heading": "FundLok blog",
-    "metaDescription": "Guides from FundLok on working capital, daily repayment, business scores and investing in Vietnamese SMEs.",
+    "metaDescription": "Guides from FundLok on working capital, daily repayment, business scores, reference rates and investing in Vietnamese SMEs.",
     "metaTitle": "Blog: funding guides for Vietnamese SMEs",
     "publishedOn": "Published {date}",
     "readMore": "Read article",
@@ -2099,13 +2099,13 @@
     "zaloCode": {
       "confirming": "Signing…",
       "errors": {
-        "CODE_COOLDOWN": "Please wait a moment before requesting another code.",
-        "CODE_DAILY_LIMIT": "You have requested too many codes today. Please try again later.",
+        "CODE_COOLDOWN": "Wait a moment before requesting another code.",
+        "CODE_DAILY_LIMIT": "You have requested too many codes today. Try again later.",
         "CODE_EXPIRED": "This code has expired. Request a new one.",
         "CODE_INCORRECT": "That code is not right. Check it and enter it again.",
-        "CODE_NOT_SENT": "The confirmation code could not be sent. Please try again.",
+        "CODE_NOT_SENT": "We couldn't send the confirmation code. Try again.",
         "CODE_TOO_MANY_ATTEMPTS": "Too many incorrect attempts. Request a new code.",
-        "CODE_UNAVAILABLE": "The confirmation code cannot be sent right now. Please try again later.",
+        "CODE_UNAVAILABLE": "We can't send the confirmation code right now. Try again later.",
         "PHONE_NO_ZALO": "Your phone number has no Zalo account that can receive the code. Use a number with Zalo.",
         "PHONE_REQUIRED": "Add a Vietnamese mobile number to your profile to receive the confirmation code by Zalo.",
         "generic": "Something went wrong. Please try again later."
@@ -2113,7 +2113,7 @@
       "expiry": "The code is valid for {minutes} minutes.",
       "intro": "We send a one-time code by Zalo to {phone}. Entering it is your signature.",
       "label": "Six-digit code",
-      "noPhone": "Verify a Vietnamese mobile number on your account first: the code is sent to it by Zalo.",
+      "noPhone": "Verify a Vietnamese mobile number on your account first. The code goes to that number by Zalo.",
       "noPhoneLink": "Go to your profile",
       "resend": "Send a new code",
       "resendIn": "New code in {seconds}s",
@@ -2123,7 +2123,7 @@
     }
   },
   "contactPage": {
-    "description": "Use this page for partnership requests, product questions, or support. We reply by email and route your message to the right team.",
+    "description": "Send partnership requests, product questions or support requests here. We route your message to the right team and reply by email.",
     "emailLabel": "Email",
     "eyebrow": "Contact",
     "form": {
@@ -2161,7 +2161,7 @@
         "allocationTitle": "Capital by industry",
         "capitalFlowDesc": "Cumulative totals to date, in VND.",
         "capitalFlowTitle": "Capital deployed vs returns received",
-        "capitalStatusDesc": "Share of deployed capital across loan lifecycle stages.",
+        "capitalStatusDesc": "Share of your deployed capital at each loan stage.",
         "capitalStatusTitle": "Capital status distribution",
         "monthlyReturnsDesc": "Principal and yield you received each month.",
         "monthlyReturnsTitle": "Total returned by month",
@@ -2177,7 +2177,7 @@
         "totalDeployed": "Total deployed"
       },
       "emptyAction": "Browse projects",
-      "emptyDescription": "Make your first investment to view portfolio analytics and performance.",
+      "emptyDescription": "Make your first investment to see your portfolio analytics.",
       "emptyTitle": "No analytics yet",
       "kpi": {
         "deltaIn": "{amount} in the last {range}",
@@ -2223,19 +2223,19 @@
       "open": "What is this form?",
       "steps": {
         "actions": {
-          "body": "Review everything on the last stage before you send. We come back within 3-5 business days with your business score, the rate and the one-time activation fee, the fixed amount you would repay each business day, and the backstop date — the day anything still outstanding falls due in full. Sending an application is not an approval, and nothing is owed until you sign.",
+          "body": "Review everything on the last stage before you send. Within 3-5 business days we send back your business score, the rate, the one-time activation fee, the fixed amount you would repay each business day, and the backstop date, the day anything still outstanding falls due in full. Sending an application is not an approval. Nothing is owed until you sign.",
           "title": "Sending, and what follows"
         },
         "documents": {
-          "body": "Nothing here is new paperwork. The charter and business registration are PDFs, and the e-invoice data must be the signed electronic original — XML files, or a ZIP of them. A PDF or a screenshot of an invoice is not accepted, because it can be edited and so proves nothing about your revenue.",
+          "body": "Nothing here is new paperwork. The charter and business registration are PDFs. The e-invoice data must be the signed electronic original (XML files, or a ZIP of them). We don't accept a PDF or a screenshot of an invoice, because it can be edited and so proves nothing about your revenue.",
           "title": "Documents you already file"
         },
         "stages": {
-          "body": "Your legal papers, then your e-invoices and tax filings — your revenue and costs are read from them — then your CIC report and a review screen. You can move back and forth freely; nothing is sent until you press send on the last stage.",
+          "body": "First your legal papers, then your e-invoices and tax filings (we read your revenue and costs from them), then your CIC report and a review screen. You can move back and forth freely. Nothing is sent until you press send on the last stage.",
           "title": "Four stages, in this order"
         },
         "why": {
-          "body": "This panel changes with the stage you are on. It says what the document is used for and where to get it — the CIC report, for instance, comes from the State Bank's own portal.",
+          "body": "This panel changes with the stage you are on. It says what the document is for and where to get it. The CIC report, for instance, comes from the State Bank's own portal.",
           "title": "Why each one is asked for"
         }
       },
@@ -2311,7 +2311,7 @@
           "firstValue": "{amount} on {date}",
           "heading": "Projected repayment",
           "hide": "Hide projected payments",
-          "note": "Projected, not guaranteed: it assumes the round closes on {date}, the latest it can. The real schedule is set when the loan forms; if the round closes earlier, every date moves earlier. If the business's revenue drops, the term can stretch out and the daily repayment gets smaller. Repayment depends on the business, and you bear the credit risk.",
+          "note": "Projected, not guaranteed. It assumes the round closes on {date}, the latest it can. The real schedule is set when the loan forms; if the round closes earlier, every date moves earlier. If the business's revenue drops, the term can stretch out and the daily repayment gets smaller. Repayment depends on the business, and you bear the credit risk.",
           "perDay": "You receive each working day, after tax",
           "perDayGross": "Each working day, tax included",
           "periods": "Periods",
@@ -2335,7 +2335,7 @@
               "PAYEE_MISMATCH": "It shows a different account number than yours.",
               "PAYEE_NAME_MISMATCH": "The recipient isn't the holder of your account.",
               "PAYER_NAME_MISMATCH": "It wasn't sent from the business's verified account.",
-              "REFERENCE_MISSING": "The memo doesn't contain this investment's memo.",
+              "REFERENCE_MISSING": "The memo is missing this investment's memo code.",
               "TIME_OUT_OF_RANGE": "The transfer time is before your investment or in the future."
             },
             "stillCheck": "Only your own bank account shows whether the money arrived. Check it before you confirm."
@@ -2367,12 +2367,12 @@
         },
         "received": "Paid to you so far, after tax: {paid} of {total}",
         "report": "Not received",
-        "reportClosed": "It's too late to report this day: the report window has closed.",
+        "reportClosed": "The window to report this day has closed.",
         "reportFailed": "Couldn't send the report",
         "reportHint": "If a day marked paid hasn't reached your account, report it within two working days.",
         "reportPlaceholder": "What happened? e.g. nothing arrived from this business today",
         "reportSend": "Report",
-        "reported": "{amount} reported by the business, awaiting your confirmation.",
+        "reported": "The business reports paying {amount}. Waiting for you to confirm.",
         "reportedToast": "Reported: FundLok will check with the business",
         "schedule": "Repayment schedule",
         "status": {
@@ -2391,7 +2391,7 @@
       },
       "investorBearsLoss": "The investor bears this loss.",
       "mockNotice": "The system isn't connected to live accounts yet. The portfolio below is sample data.",
-      "noInvestmentsDescription": "You haven't invested in a business yet. Please browse open listings and invest to view your portfolio analytics.",
+      "noInvestmentsDescription": "You haven't invested in a business yet. Browse open listings and invest to see your portfolio analytics.",
       "noInvestmentsTitle": "No investments yet",
       "subtitle": "What you've invested, what's come back, and what's due next.",
       "title": "Investment portfolio",
@@ -2451,11 +2451,11 @@
       "score": "Score {score}/100"
     },
     "projects": {
-      "comingSoonDescription": "We're still working on this section. Please check back later.",
+      "comingSoonDescription": "This section isn't ready yet. Check back later.",
       "comingSoonTitle": "Secondary market is coming soon",
       "filterLabel": "Filter:",
       "investNow": "Invest now",
-      "noProjectsDescription": "We couldn't find any opportunities matching your criteria. Try adjusting your search query or filters.",
+      "noProjectsDescription": "No projects match your criteria. Try a different search or filters.",
       "noProjectsTitle": "No projects match",
       "opportunitiesAvailable": "{count} opportunities available",
       "primaryMarket": "Primary market",
@@ -2491,13 +2491,13 @@
         "viewAndPurchase": "View details & purchase",
         "vsExpected": "+{percent}% vs expected"
       },
-      "secondaryEmptyDescription": "We couldn't find any pre-funded loan listings matching your criteria. Try adjusting your search query or filters.",
+      "secondaryEmptyDescription": "No pre-funded loans match your criteria. Try a different search or filters.",
       "secondaryEmptyTitle": "No secondary market listings match",
       "secondaryMarket": "Secondary market",
       "secondarySubtitle": "Browse pre-funded loan investments available for purchase",
       "secondaryTitle": "Investment marketplace",
       "showingListings": "Showing {shown} of {total} listings",
-      "subtitle": "Explore vetted SME projects and make your next investment",
+      "subtitle": "Browse vetted SME projects and pick your next investment",
       "title": "Investment opportunities"
     },
     "repaymentBreakdown": {
@@ -2545,10 +2545,10 @@
         "addFailedTitle": "Could not add that passkey",
         "addedBody": "{name} can now sign you in.",
         "addedTitle": "Passkey added",
-        "description": "Sign in with Face ID, Touch ID, Windows Hello or a security key instead of typing a password. Your passkey never leaves your device — only a public key is stored here.",
+        "description": "Sign in with Face ID, Touch ID, Windows Hello or a security key instead of typing a password. Your passkey never leaves your device. We store only a public key.",
         "empty": "No passkeys yet. Add one and you can sign in with a tap.",
         "lastUsed": "Last used {date}",
-        "nameHint": "Optional, and only for you — it is how you will tell your devices apart when you revoke one.",
+        "nameHint": "Optional, and only you see it. It helps you tell your devices apart when you revoke one.",
         "nameLabel": "Name this device",
         "namePlaceholder": "MacBook Touch ID",
         "neverUsed": "Never used",
@@ -2652,7 +2652,7 @@
           },
           "description": "Sets the colour of buttons, the active sidebar item, focus rings and selected states.",
           "heading": "Accent colour",
-          "scopeNote": "Status colours are not affected — money received stays green and overdue stays red, whichever accent you pick."
+          "scopeNote": "Status colours don't change. Money received stays green and overdue stays red, whichever accent you pick."
         },
         "language": {
           "description": "Changes every label, date and currency format across the app.",
@@ -2894,7 +2894,7 @@
         "pendingBody": "Our team is reviewing it. Your project is shown to investors once it's approved.",
         "pendingCta": "View bank account",
         "pendingTitle": "Your bank account is waiting for approval",
-        "title": "Add your bank account to make your project available"
+        "title": "Add your bank account so investors can see your project"
       },
       "chooseFile": "Choose file",
       "cicCreditReport": "Customer CIC credit report",
@@ -2923,7 +2923,7 @@
       },
       "cicReadSummary": "What your CIC report shows",
       "cicReading": "Reading your CIC report…",
-      "cicReportHelpText": "A CIC (Credit Information Centre) report is required to assess creditworthiness. You can obtain it from the State Bank of Vietnam's CIC portal.",
+      "cicReportHelpText": "We need a CIC (Credit Information Centre) report to assess creditworthiness. You can get it from the State Bank of Vietnam's CIC portal.",
       "cicReportSubtitle": "All fields marked * are required.",
       "cicReportTitle": "Step 5 – Customer CIC report",
       "cicScore": "CIC score",
@@ -2947,9 +2947,9 @@
         "acceptedBody": "Each investor now signs their contract with a Zalo code and transfers to your account by {time} (Vietnam time) (Day 14). Confirm each transfer within 24 hours of the investor's receipt.",
         "acceptedTitle": "You accepted",
         "acceptedToast": "Accepted. Investors sign and pay on Day 14.",
-        "autoAcceptedBody": "No decision by 15:00 (Vietnam time) and 50% of the target or more was pledged: the round counts as accepted and your business is bound by every contract. Investors sign and transfer by {time} (Vietnam time) (Day 14).",
-        "autoDeclinedBody": "Less than 50% of the target was pledged and you did not accept by 15:00 (Vietnam time) on Day 13: the round counts as declined. No loan, no money moved, no fee.",
-        "cutoff": "Below 50% of the target: signing must be finished by {time} (Vietnam time) so acceptance completes before 15:00 (Vietnam time). After that the round is declined.",
+        "autoAcceptedBody": "You made no decision by 15:00 (Vietnam time) and 50% of the target or more was pledged, so the round counts as accepted. Your business is bound by every contract. Investors sign and transfer by {time} (Vietnam time) (Day 14).",
+        "autoDeclinedBody": "Less than 50% of the target was pledged and you did not accept by 15:00 (Vietnam time) on Day 13, so the round counts as declined. No loan, no money moved, no fee.",
+        "cutoff": "Below 50% of the target, you must finish signing by {time} (Vietnam time) so acceptance completes before 15:00 (Vietnam time). After that the round is declined.",
         "day13Body": "Investors pledged {pledged} of {target}. Accept by signing every investor's loan contract below with your enterprise digital signature, or decline. Deadline: {deadline} (Vietnam time).",
         "day13Title": "Your decision, by 15:00 (Vietnam time) today",
         "decisionFailed": "The decision was not recorded",
@@ -2961,7 +2961,7 @@
         "download": "Download",
         "downloadFailed": "Could not download the contract",
         "errors": {
-          "CONTRACTS_NOT_SIGNED": "Sign and upload every investor's contract first: accepting means signing.",
+          "CONTRACTS_NOT_SIGNED": "Sign and upload every investor's contract first. Accepting means signing.",
           "CONTRACT_SIGNING_NOT_OPEN": "The contracts are signed on Day 13.",
           "DECISION_DEADLINE_PASSED": "The 15:00 (Vietnam time) deadline has passed; the automatic result stands.",
           "DECISION_NOT_OPEN": "The round is not waiting for your decision.",
@@ -2984,7 +2984,7 @@
         "guarantorSigned": "The guarantor signed every contract on {time}.",
         "guarantorTitle": "Personal Guarantor",
         "loadFailed": "Could not load the Day 13 loan contracts.",
-        "openBody": "{pledged} of {target} pledged so far. Pledges close at {closes} (Vietnam time) (the end of Day 12); then the list is final and you decide by {deadline} (Vietnam time) (Day 13).",
+        "openBody": "{pledged} of {target} pledged so far. Pledges close at {closes} (Vietnam time) (the end of Day 12). Then the list is final and you decide by {deadline} (Vietnam time) (Day 13).",
         "openTitle": "Investors are pledging",
         "signedAt": "signed {time}",
         "silenceAccepts": "If you do nothing by 15:00 (Vietnam time), the round counts as accepted (50% of the target or more) and your business is bound by every contract without signing.",
@@ -2994,7 +2994,7 @@
         "uploadFailed": "The signed contract was not accepted",
         "uploaded": "Signed contract accepted"
       },
-      "documentsStillUploadingDescription": "Please wait for all documents to finish uploading before submitting.",
+      "documentsStillUploadingDescription": "Wait until every document has finished uploading, then submit.",
       "documentsStillUploadingTitle": "Documents still uploading",
       "eInvoiceData": "12-month running e-invoice data",
       "eInvoiceError": {
@@ -3010,14 +3010,14 @@
         "UNREADABLE_LISTING": "A file in the .zip could not be read. Export it again from the tax portal.",
         "UNSUPPORTED_FILE": "The .zip may only contain the monthly .xlsx exports from the tax portal."
       },
-      "eInvoiceFilledFigures": "Your last 12 months of revenue, your best and worst month and your customer shares were read from these invoices.",
-      "eInvoicePartialYear": "Fewer than 12 consecutive months were found, so the last 12 months' revenue couldn't be read. Add the missing months and upload the folder again.",
+      "eInvoiceFilledFigures": "We read your last 12 months of revenue, your best and worst month and your customer shares from these invoices.",
+      "eInvoicePartialYear": "We found fewer than 12 consecutive months, so we couldn't read your last 12 months' revenue. Add the missing months and upload the folder again.",
       "eInvoiceReadSummary": "{count} months read ({start}–{end})",
       "eInvoiceReading": "Reading your invoices…",
       "eInvoiceRefusedTitle": "We couldn't use the e-invoice file",
       "eInvoiceZipFolder": "Put the monthly exports from the tax portal in one folder and upload that folder as a single .zip.",
       "emptyCta": "Apply for funding",
-      "emptyDescription": "You don't have a funding application yet. Start one to describe your business and request a loan — we'll verify your business (KYB) as part of the process.",
+      "emptyDescription": "You don't have a funding application yet. Start one to describe your business and request a loan. We'll verify your business (KYB) along the way.",
       "emptyTitle": "Ready to raise funding?",
       "figureFromFilings": "Read from your tax filings.",
       "figureFromFixed": "Read from your financial statements: management expense {admin} + financial expense {financial} (interest included).",
@@ -3045,7 +3045,7 @@
         "closingNote": "Your round is closing: no new investments. Each investment keeps repaying on its own schedule.",
         "confirmFailed": "Couldn't confirm the transfer",
         "confirmHint": "Received? Upload your bank's screenshot of this transfer by {date}. No answer by then counts as received.",
-        "confirmMismatchToast": "Your screenshot does not match the investor's receipt: FundLok will check",
+        "confirmMismatchToast": "Your screenshot doesn't match the investor's receipt. FundLok will check it.",
         "confirmReceived": "Received",
         "confirmedToast": "Thanks: the transfer is confirmed",
         "details": "Waiting on transfers: {reserved} · {count} investors · minimum {min}",
@@ -3060,8 +3060,8 @@
           "errors": {
             "ALREADY_FILED": "This month was already filed.",
             "FILING_CLOSED": "Filing for this month is closed (1st to 5th only).",
-            "LATE_DAY_BLOCKS_FILING": "A repayment day is overdue or in dispute: settle it first.",
-            "REVENUE_SHARE_UNKNOWN": "Your loan's revenue share is not set yet: contact FundLok."
+            "LATE_DAY_BLOCKS_FILING": "A repayment day is overdue or in dispute. Settle it first.",
+            "REVENUE_SHARE_UNKNOWN": "Your loan's revenue share isn't set yet. Contact FundLok."
           },
           "failed": "Couldn't file your revenue",
           "file": "Evidence file (PDF or image)",
@@ -3074,8 +3074,8 @@
           },
           "result": {
             "EXTENDED": "Extended by {days} working days from {date}. Interest accrues during those extra days, increasing the total you repay.",
-            "NO_ROOM": "No days are left before the backstop: no extension.",
-            "NO_SHORTFALL": "Your revenue covered the month: no extension needed."
+            "NO_ROOM": "No days left before the backstop, so no extension.",
+            "NO_SHORTFALL": "Your revenue covered the month. No extension needed."
           },
           "revenue": "Revenue in {month} (VND)",
           "submit": "File revenue"
@@ -3083,11 +3083,11 @@
         "failedNote": "The round closed without any investment received.",
         "heading": "Funding",
         "lastTicketCloseEarly": "You can also close the round now.",
-        "lastTicketNote": "{amount} is still open, below the {min} minimum investment. Only one investor investing exactly {amount} can fill it. If no one does before your round closes on {date}, the round closes without it: you receive only what investors have transferred, and repay only that.",
+        "lastTicketNote": "{amount} is still open, below the {min} minimum investment. Only one investor investing exactly {amount} can fill it. If no one does before your round closes on {date}, the round closes without it. You then receive only what investors have transferred, and repay only that.",
         "loadFailed": "Could not load funding status.",
         "noTickets": "No investor has reserved yet.",
         "none": "No investment yet",
-        "noneHint": "Your request is presented to investors once the three documents above are signed and the bank account you receive funds in is approved. Whether they fund it is their decision.",
+        "noneHint": "Investors see your request once the three documents above are signed and the bank account you receive funds in is approved. They decide whether to fund it.",
         "ofTarget": "confirmed of {target}",
         "openTickets": "Open this investment's repayment tickets",
         "repayingNote": "Your round is closed. Repayments started on {date}.",
@@ -3135,7 +3135,7 @@
         "noTickets": "No tickets here.",
         "notFound": "We couldn't find this investment",
         "notFoundHint": "It may belong to another business, or the link is out of date.",
-        "notReceived": "This investment has no repayment tickets yet: FundLok hasn't confirmed the money arrived.",
+        "notReceived": "This investment has no repayment tickets yet because FundLok hasn't confirmed the money arrived.",
         "pay": {
           "accountName": "Account holder",
           "accountNumber": "Account number",
@@ -3164,7 +3164,7 @@
             "PAYEE_MISMATCH": "It went to a different account number than the investor's.",
             "PAYEE_NAME_MISMATCH": "The recipient isn't the investor's account holder.",
             "PAYER_NAME_MISMATCH": "It wasn't sent from your business's verified account.",
-            "REFERENCE_MISSING": "The transfer's memo doesn't contain this repayment's memo.",
+            "REFERENCE_MISSING": "The transfer memo doesn't include this repayment's memo code.",
             "TIME_OUT_OF_RANGE": "The transfer time is before this investment started or in the future."
           },
           "noPayee": "The investor's receiving account isn't available yet. Contact FundLok before transferring.",
@@ -3192,7 +3192,7 @@
         "unavailable": "This investment's tickets aren't available right now."
       },
       "lastUpdated": "Last updated",
-      "legitInfoNotice": "Please provide legitimate, accurate information. We will review your submission once our checks are complete.",
+      "legitInfoNotice": "Give accurate, lawful information. We review your submission once our checks are complete.",
       "lite": {
         "cogsY1": "Cost of goods sold",
         "cogsY1Hint": "What the goods or services you sold cost you (B02-DN: “Giá vốn hàng bán”).",
@@ -3200,21 +3200,21 @@
         "concTop1Hint": "Share of revenue from your single biggest customer, worked out from your invoices.",
         "concTop3": "Top 3 customers, % of revenue",
         "concTop3Hint": "Combined share from your three biggest customers, worked out from your invoices.",
-        "costsBasis": "No filing says which costs are fixed and which move with sales, so one rule is applied. Fixed costs are your management expense (line 24 on a TT133 statement, line 26 on a TT200 one) plus your financial expense (line 22, interest included). Other variable costs are your selling expense (line 25); a TT133 statement has no such line, so for it this is 0.",
+        "costsBasis": "No filing says which costs are fixed and which move with sales, so we apply one rule. Fixed costs are your management expense (line 24 on a TT133 statement, line 26 on a TT200 one) plus your financial expense (line 22, interest included). Other variable costs are your selling expense (line 25); a TT133 statement has no such line, so for it this is 0.",
         "editFigures": "Change your files",
         "error": {
           "costs_exceed_revenue": "According to your files, cost of goods sold, fixed costs and variable costs add up to your last 12 months' revenue or more, which means no profit. Check that both files are for the same company and period.",
           "month_exceeds_year": "A single month cannot be higher than the 12-month total.",
           "not_a_number": "This figure couldn't be read as a number.",
           "out_of_range": "The value read from your files is outside the range we accept.",
-          "required": "We couldn't read this from your files, and it is needed to continue.",
+          "required": "We couldn't read this from your files. It is needed to continue.",
           "top1_exceeds_top3": "Your largest customer is one of the top three, so this cannot exceed the top-3 share.",
           "worst_exceeds_best": "The weakest month cannot be higher than the best month."
         },
-        "financialsSubtitle": "Upload your e-invoices and your tax filings. Every figure below is read from them — nothing is typed.",
+        "financialsSubtitle": "Upload your e-invoices and your tax filings. Every figure below is read from them. You don't type anything.",
         "financialsTitle": "Revenue & costs",
         "fixedCostY1": "Fixed costs",
-        "fixedCostY1Hint": "Rent, salaries, insurance and loan interest — costs you pay whether you sell or not.",
+        "fixedCostY1Hint": "Costs you pay whether you sell or not, such as rent, salaries, insurance and loan interest.",
         "group": {
           "costs": "Costs & customers",
           "revenue": "Revenue"
@@ -3231,12 +3231,12 @@
         "revenueLast12m": "Total revenue, last 12 months",
         "revenueLast12mHint": "All sales before tax, over the last 12 months.",
         "revenuePrior12m": "Total revenue, the 12 months before that",
-        "revenuePrior12mHint": "The same figure for the 12 months before that — it shows us your trend. Worked out from the monthly VAT declarations in your tax filings.",
+        "revenuePrior12mHint": "The same figure for the 12 months before that, which shows us your trend. Worked out from the monthly VAT declarations in your tax filings.",
         "revenueWorstMonth": "Weakest month's revenue",
         "revenueWorstMonthHint": "Your quietest single month. With the best month, this tells us how steady your sales are.",
         "reviewFiguresTitle": "Figures read from your files",
         "variableCostY1": "Other variable costs",
-        "variableCostY1Hint": "Costs that move with sales, excluding cost of goods — shipping, commission, packaging."
+        "variableCostY1Hint": "Costs that move with sales, excluding cost of goods: shipping, commission, packaging."
       },
       "loanPurpose": "Loan purpose",
       "maxFileSizeHint": "Max {maxSize} MB",
@@ -3263,7 +3263,7 @@
         "periodsValue": "{count} working days, {start} – {end}",
         "progress": "Paid",
         "progressValue": "{paid} of {count} days",
-        "projectedNote": "Projected from the {confirmed} confirmed so far, assuming the round closes on {date}: more investment makes each day larger, and the real schedule is set when the loan forms.",
+        "projectedNote": "Projected from the {confirmed} confirmed so far, assuming the round closes on {date}. More investment makes each day larger. The real schedule is set when the loan forms.",
         "range": "{low}–{high}",
         "show": "Show every day",
         "status": {
@@ -3273,7 +3273,7 @@
           "upcoming": "Upcoming"
         },
         "taxKept": "Tax you keep back for the tax office",
-        "taxNote": "Every amount here is after deducting the investors' personal income tax (5% of the interest only, {tax} in all): you keep it back and pay it to the tax office yourself.",
+        "taxNote": "Every amount here is after deducting the investors' personal income tax (5% of the interest only, {tax} in all). You keep it back and pay it to the tax office yourself.",
         "total": "Total you transfer to investors",
         "totalGross": "Total to repay, tax included",
         "transferShort": "you transfer {net}"
@@ -3315,7 +3315,7 @@
         "total": "To pay investors: {net}",
         "withheld": "Tax you keep back for the tax office (5% of the interest only): {tax}"
       },
-      "requiredDocsMissingDescription": "Please upload all required documentation to submit your loan application.",
+      "requiredDocsMissingDescription": "Upload every required document to submit your loan application.",
       "requiredDocsMissingTitle": "Required documents missing",
       "resumeSending": "Resume sending",
       "retryUpload": "Retry",
@@ -3344,22 +3344,22 @@
         "download": "Download (PDF)",
         "downloadSigned": "Save signed copy (PDF)",
         "errors": {
-          "NEAC_UNAVAILABLE": "The digital signature could not be checked with NEAC right now. Please try again in a few minutes.",
+          "NEAC_UNAVAILABLE": "We can't check the digital signature with NEAC right now. Try again in a few minutes.",
           "SIGNING_ALREADY_SIGNED": "This document is already signed and on file. Reload the page.",
           "SIGNING_DETAILS_MISSING": "This document still has blanks. Complete the missing details above, download it again and sign that copy.",
-          "SIGNING_DOCUMENT_OUTDATED": "The signed copy does not match the terms and details as they stand now (its check code differs): something changed after you downloaded it, or the file was edited. Download it again from this step, sign it and upload it.",
+          "SIGNING_DOCUMENT_OUTDATED": "The signed copy does not match the current terms and details (its check code differs). Something changed after you downloaded it, or the file was edited. Download it again from this step, sign it and upload it.",
           "SIGNING_FILE_TOO_LARGE": "The signed PDF is larger than 25 MB.",
           "SIGNING_GUARANTOR_MISSING": "This document needs two digital signatures, one in each box: the enterprise's and the Personal Guarantor's.",
-          "SIGNING_GUARANTOR_NOT_READY": "Signing opens once the Personal Guarantor is ready: an approved identity verification (eKYC) and a verified phone number, where their Zalo code goes.",
+          "SIGNING_GUARANTOR_NOT_READY": "Signing opens once the Personal Guarantor has an approved identity verification (eKYC) and a verified phone number for their Zalo code.",
           "SIGNING_GUARANTOR_UNVERIFIED": "The Personal Guarantor's identity is not verified yet. Complete identity verification (eKYC) first.",
           "SIGNING_NOT_OPEN": "There is nothing to sign until FundLok approves the request and locks its terms.",
           "SIGNING_NOT_PDF": "Upload the signed copy as a PDF.",
-          "SIGNING_OFFER_FIRST": "Sign and upload the Standing Offer first: the Loan Contract cites its number and date.",
+          "SIGNING_OFFER_FIRST": "Sign and upload the Standing Offer first, because the Loan Contract cites its number and date.",
           "SIGNING_SIGNATURE_INVALID": "NEAC does not accept the digital signature on the document.",
           "SIGNING_SIGNER_MISMATCH": "The document is not signed with your business's enterprise digital signature (its enterprise code).",
           "SIGNING_UNSIGNED": "This PDF has no digital signature. Sign the document digitally and upload the signed copy.",
           "SIGNING_WRONG_DOCUMENT": "This is not the current document for this request. Download it from this step, sign it, and upload that file.",
-          "generic": "Something went wrong uploading the signed document. Please try again."
+          "generic": "The signed document didn't upload. Try again."
         },
         "failed": "The signed document was not accepted",
         "guarantor": {
@@ -3387,7 +3387,7 @@
         },
         "how1": "Check the details in the preview: the business, the bank account, the amount, the rate, the term and the assessment.",
         "how2": "Download the PDF and sign it with your digital signature (USB token, or remote signing from your certificate provider) in the signature box it already has.",
-        "how3": "Upload the signed PDF here. The signatures are checked with NEAC and the figures against the approved assessment automatically. A printed and scanned copy is not accepted.",
+        "how3": "Upload the signed PDF here. The system checks the signatures with NEAC and the figures against the approved assessment. A printed and scanned copy is not accepted.",
         "howTitle": "How to sign",
         "intro": "Your request is approved. To list it for investors, sign the three documents below with your enterprise digital signature and upload the signed copies; the Personal Guarantor then signs the Standing Offer and the Loan Contract with a code sent by Zalo. Your listing is published as soon as everything is verified.",
         "loadFailed": "Could not load where signing stands.",
@@ -3420,7 +3420,7 @@
         "pending": "Your listing terms are being finalised. The documents to sign will appear here as soon as they are ready.",
         "previewLabel": "Preview, filled in with your details",
         "progress": "{count} of {total} signed",
-        "publishedBody": "All three documents are signed and verified with NEAC, and the Personal Guarantor has signed. Whether investors fund it is their decision.",
+        "publishedBody": "All three documents are signed and verified with NEAC, and the Personal Guarantor has signed. Investors decide whether to fund it.",
         "publishedTitle": "Your listing is published",
         "publishedToast": "All signed — your listing is published",
         "remove": "Remove file",
@@ -3445,7 +3445,7 @@
         "title": "Sign your listing documents",
         "uploaded": "Signed document verified",
         "viewSigned": "Get signed copy",
-        "waitingForOffer": "Opens once the Standing Offer is signed: this contract cites the Offer's number and date."
+        "waitingForOffer": "Opens once the Standing Offer is signed, because this contract cites the Offer's number and date."
       },
       "stateProvince": "State/Province",
       "statusApprovedBadge": "Approved",
@@ -3457,29 +3457,29 @@
       "statusMissingHeading": "Still missing",
       "statusMissingHint": "Send these to your contact at FundLok and we can look at the request again.",
       "statusPublishedBadge": "Published",
-      "statusPublishedNote": "Whether investors fund it is their decision. Investors transfer directly to your business's own bank account.",
+      "statusPublishedNote": "Investors decide whether to fund it. They transfer directly to your business's own bank account.",
       "statusPublishedSubtitle": "You signed all three documents and your listing is published. Below is what it was approved on and how funding stands.",
       "statusPublishedTitle": "Listing published",
       "statusReasonHeading": "What the reviewer said",
       "statusReceived": "Received",
       "statusReference": "Reference",
       "statusRejectedBadge": "Not approved",
-      "statusRejectedNote": "A decision on one request does not close the door on a later one. If your figures or documents have changed, tell us and we will look again.",
-      "statusRejectedSubtitle": "We are not able to take this request forward. Your documents stay on file, and our team can talk you through what would change the answer.",
+      "statusRejectedNote": "The outcome of this request does not affect later ones. If your figures or documents have changed, tell us and we will look again.",
+      "statusRejectedSubtitle": "We can't take this request forward. Your documents stay on file, and we can talk you through what would change the answer.",
       "statusRejectedTitle": "Not approved",
       "statusRepaymentPreference": "Repayment",
       "statusRequestedAmount": "Requested amount",
-      "statusReviewNote": "Reviews typically take a few business days. No action is needed from you right now.",
+      "statusReviewNote": "Review usually takes a few business days. You don't need to do anything yet.",
       "statusStepDecision": "Decision",
       "statusStepReview": "Under review",
       "statusStepSign": "Sign & publish",
       "statusStepSubmitted": "Submitted",
       "statusSubmittedEyebrow": "Loan application",
       "statusSubmittedOn": "Submitted {date}",
-      "statusSubmittedSubtitle": "We've received your documents. Our team is reviewing them and will reach out by email with the outcome.",
+      "statusSubmittedSubtitle": "We've received your documents. We're reviewing them and will email you the outcome.",
       "statusSubmittedTitle": "Submitted — awaiting review",
       "statusUnderReviewBadge": "Under review",
-      "step1How": "Retrieve the official signed copy of your Company Charter and the Certificate of Business Registration.",
+      "step1How": "Provide the signed copy of your Company Charter and your official Certificate of Business Registration.",
       "step1Title": "Step 1: Legal documents",
       "step1Why": "To verify the company's internal regulations, ownership structure, and legal registration status.",
       "step2HowFilings": "In HTKK, export your latest year-end financial statement package (XML) and the monthly VAT declarations for the last 24 months. Put them in one folder and upload it as a single .zip.",
@@ -3510,13 +3510,13 @@
       "taxFilingsVatMonths": "{count} months of VAT declarations",
       "taxId": "Tax ID",
       "uploadComplete": "Uploaded",
-      "uploadFailedDescription": "An error occurred while uploading your documents. Please try again.",
+      "uploadFailedDescription": "Your documents didn't upload. Try again.",
       "uploadFailedTitle": "Upload failed",
-      "uploadNecessaryDocuments": "Before your project goes live, please complete this documentation. We will review and get back to you in 3-5 working days.",
+      "uploadNecessaryDocuments": "Complete these documents before your project goes live. We review them and reply within 3-5 working days.",
       "uploadSuccess": "Uploaded: {name}",
       "uploadingFile": "Uploading... {percent}%",
       "vatDeclarations": "Monthly VAT Declarations – 24-month running",
-      "vatDeclarationsHelpText": "For each of the 24 months, you must upload two files — (1) the VAT declaration and (2) the successful submission confirmation — for a total of 48 files. Please compress all files into a single .zip archive before uploading.",
+      "vatDeclarationsHelpText": "For each of the 24 months, you must upload two files: (1) the VAT declaration and (2) the successful submission confirmation, 48 files in all. Compress them all into one .zip before uploading.",
       "vatDeclarationsHelpTitle": "48 files required:",
       "vatZipLabel": "Upload .zip containing all 48 VAT files (24 declarations + 24 confirmations)",
       "viewDocument": "View",
@@ -3536,7 +3536,7 @@
         "bcq": "Your margins, cost flexibility, and how large the loan is against revenue.",
         "behavioral": "Your CIC credit score, owner withdrawals, and repayment record.",
         "rsg": "How steady your monthly revenue is, its trend, and customer concentration.",
-        "sector": "Conditions in your industry — set by sector data, not by your own numbers."
+        "sector": "Conditions in your industry, set by sector data rather than your own numbers."
       },
       "factors": {
         "bcq": "Business cost quality",
@@ -3568,7 +3568,7 @@
           "strong": "Strong",
           "weak": "Needs work"
         },
-        "focusBody": "{factor} is your weakest group at {score}. Improving it moves your business score — and the reference rate it sets — more than anything else you can act on right now.",
+        "focusBody": "{factor} is your weakest group at {score}. Improving it moves your business score, and with it the reference rate, more than anything else you can act on right now.",
         "focusTitle": "Where to focus",
         "outOf": "out of 100",
         "weight": "{percent}% of the score"
@@ -3595,7 +3595,7 @@
           "title": "The detail behind the headline"
         },
         "investorOverview": {
-          "body": "Capital committed, what has come back, and what has been written down. You provide the capital and the agreement is with the business — if it underperforms, you bear the loss.",
+          "body": "Capital committed, what has come back, and what has been written down. You provide the capital and the agreement is with the business. If it underperforms, you bear the loss.",
           "title": "Your portfolio at a glance"
         },
         "investorProjects": {
@@ -3607,7 +3607,7 @@
           "title": "Protect your account"
         },
         "smeApply": {
-          "body": "Apply using your VAT declarations and e-invoices. We assess them and come back with terms — applying doesn't guarantee an offer, and you'll see the rate, the daily amount and the backstop date before you sign anything.",
+          "body": "Apply using your VAT declarations and e-invoices. We assess them and come back with terms. Applying doesn't guarantee an offer. You'll see the rate, the daily amount and the backstop date before you sign anything.",
           "title": "Start with the records you already file"
         },
         "smeOverview": {
@@ -3623,11 +3623,11 @@
     "transactions": {
       "count": "{count} transactions",
       "empty": {
-        "description": "We couldn't find any transactions matching your search or filters. Try clearing them to see the full history.",
+        "description": "No transactions match your search or filters. Clear them to see the full history.",
         "title": "No transactions match"
       },
       "emptyAction": "Browse projects",
-      "emptyDescription": "Make your first investment to view analytics and transaction history.",
+      "emptyDescription": "Analytics and transaction history appear after your first investment.",
       "emptyTitle": "No transactions yet",
       "filterByType": "Filter by type",
       "methods": {
@@ -3842,13 +3842,13 @@
     }
   },
   "errorPage": {
-    "description": "This page could not be loaded. Please try again, or go back to the home page.",
+    "description": "We couldn't load this page. Try again or go back to the home page.",
     "retry": "Try again",
     "title": "Something went wrong"
   },
   "faqPage": {
     "ctaButton": "Contact us",
-    "ctaText": "Our team is happy to walk you through the platform and how it fits your business or portfolio.",
+    "ctaText": "Ask our team how the platform fits your business or portfolio.",
     "ctaTitle": "Still have questions?",
     "eyebrow": "SUPPORT",
     "general": {
@@ -3856,7 +3856,7 @@
       "a2": "A bank loan usually has a fixed monthly instalment. FundLok uses a small fixed amount each business day, matched to a business that takes money in daily, and the term can stretch if verified revenue drops (with interest on the extra time).",
       "a3": "No. FundLok is not a bank or a lender. It is a technology platform that arranges funding between SMEs and investors, routes repayments and shows every transaction.",
       "a4": "Technology does the repetitive work: reading documents, checking them against tax records, preparing offers, routing funds and tracking every daily repayment. People review the decisions.",
-      "a5": "Accounts support two-factor authentication and passkeys, and connections are encrypted. FundLok never holds your money: it moves only between your bank and the business's.",
+      "a5": "Accounts support two-factor authentication and passkeys, and connections are encrypted. FundLok never holds your money. It moves only between your bank and the business's.",
       "a6": "No. Every application is reviewed, and funding and investing both carry risk. FundLok makes the process clearer, but it does not remove business or repayment risk. Whether a business gets funded is up to investors, and FundLok does not control that.",
       "a7": "Yes. FundLok arranges funding for SMEs in Vietnam. Investors provide the capital and the credit agreement is between the investor and the business. FundLok is not a bank, is not a lender, and does not lend its own money. A business declares a term of 1 to 6 months, repays a fixed amount each business day, and the total repayable is set at signing. If verified revenue drops, the term can stretch out and the daily repayment gets smaller. Interest applies to the extra time, so the total goes up.",
       "q1": "What is FundLok?",
@@ -3898,7 +3898,7 @@
       "q6": "Why is FundLok's model more flexible for SMEs?",
       "title": "For SMEs"
     },
-    "subtitle": "Everything you need to know about how FundLok works, for businesses raising capital and investors funding them.",
+    "subtitle": "How FundLok works, for businesses raising capital and the investors who fund them.",
     "title": "Frequently asked questions"
   },
   "footer": {
@@ -3914,7 +3914,7 @@
     "ourStory": "Our story",
     "projectApplication": "Project application",
     "register": "Register",
-    "tagline": "FundLok builds flexible capital tools for SMEs and investors.",
+    "tagline": "FundLok connects SMEs with investors.",
     "team": "Team",
     "terms": "Terms of service"
   },
@@ -3938,7 +3938,7 @@
   "investConfirm": {
     "agreement": {
       "agree": "I have read and agree to the Investor Service Agreement above, including this commitment's Investment Confirmation (Annex).",
-      "blanksNote": "A dotted line is a detail FundLok does not have on your profile yet, such as your address. You can still confirm; if you prefer, add it in your account and come back to read the updated agreement first.",
+      "blanksNote": "A dotted line is a detail FundLok does not have on your profile yet, such as your address. You can still confirm. If you like, add it in your account and come back to read the updated agreement first.",
       "codeExpiry": "The code is valid for {minutes} minutes. Do not share it with anyone.",
       "codeLabel": "6-digit confirmation code",
       "codeSentLog": "Test environment: the confirmation code for {phone} is in the server log.",
@@ -3950,13 +3950,13 @@
       "confirming": "Confirming…",
       "download": "Download PDF",
       "errors": {
-        "CODE_COOLDOWN": "Please wait a moment before requesting another code.",
-        "CODE_DAILY_LIMIT": "You have requested too many codes today. Please try again later.",
+        "CODE_COOLDOWN": "Wait a moment before requesting another code.",
+        "CODE_DAILY_LIMIT": "You have requested too many codes today. Try again later.",
         "CODE_EXPIRED": "This code has expired. Request a new one.",
         "CODE_INCORRECT": "That code is not right. Check it and enter it again.",
-        "CODE_NOT_SENT": "The confirmation code could not be sent. Please try again.",
+        "CODE_NOT_SENT": "We couldn't send the confirmation code. Try again.",
         "CODE_TOO_MANY_ATTEMPTS": "Too many incorrect attempts. Request a new code.",
-        "CODE_UNAVAILABLE": "The confirmation code cannot be sent right now. Please try again later.",
+        "CODE_UNAVAILABLE": "We can't send the confirmation code right now. Try again later.",
         "HOLD_EXPIRED": "This commitment's hold has lapsed. Reserve again and confirm the agreement with the new commitment.",
         "INVESTOR_AGREEMENT_ALREADY_SIGNED": "You have already confirmed this agreement. Reload the page to continue to the transfer.",
         "INVESTOR_AGREEMENT_OUTDATED": "The agreement has just been updated. Reload the page, read the new version and confirm again.",
@@ -3966,7 +3966,7 @@
       },
       "failed": "The agreement was not confirmed",
       "held": "Commitment {ref} is on hold and no money has moved. Read and confirm the agreement before {deadline} to get the transfer details; after that the hold lapses.",
-      "intro": "This is your first investment. Before you transfer anything, read the Service Agreement between you and FundLok, filled in with your details and this commitment's Investment Confirmation (Annex), then confirm it with a code sent by Zalo to your phone number. You confirm this agreement once; each later investment only confirms its Annex on the platform.",
+      "intro": "This is your first investment. Before you transfer anything, read the Service Agreement between you and FundLok (filled in with your details) and this commitment's Investment Confirmation (Annex). Then confirm with a code sent by Zalo to your phone number. You confirm this agreement once; each later investment only confirms its Annex on the platform.",
       "loadFailed": "The Investor Service Agreement could not be loaded.",
       "loading": "Preparing the agreement…",
       "noPhone": "Your account has no Vietnamese mobile number to receive the confirmation code by Zalo.",
@@ -3993,7 +3993,7 @@
       "amountValue": "{amount} VND",
       "feeValue": "P × 2.5% × M / 12 = {fee} VND + VAT",
       "intro": "You sign this confirmation together with your commitment. It takes effect only if the matching loan contract takes effect.",
-      "loadFailed": "The Investment Confirmation could not be loaded. Please try again.",
+      "loadFailed": "We couldn't load the Investment Confirmation. Try again.",
       "rateTermValue": "{rate}% a year, {months} months",
       "title": "Investment Confirmation (Annex)"
     },
@@ -4032,7 +4032,7 @@
     },
     "loanContract": {
       "body": "This is the Loan Contract template for this listing, digitally signed by the business and its personal guarantor. When you commit, the loan contract between you and the business is concluded on these terms. Read it before you agree.",
-      "dialogNote": "The copy the business signed and uploaded. It contains the guarantor's personal details; please do not share it.",
+      "dialogNote": "The copy the business signed and uploaded. It contains the guarantor's personal details. Do not share it.",
       "dialogTitle": "Loan Contract signed by the business",
       "download": "Download (PDF)",
       "loadFailed": "The Loan Contract could not be loaded.",
@@ -4072,14 +4072,14 @@
       "fullTitle": "This round is fully pledged",
       "mineTitle": "Your pledges",
       "mineTotal": "Total {amount}",
-      "noAccount": "Add and verify a bank account first: it is the account you will transfer from.",
+      "noAccount": "First add and verify the bank account you will transfer from.",
       "pledgeFailed": "The pledge was not recorded",
       "pledged": "Pledge recorded",
       "rules": {
         "day14": "If it accepts, on Day 14 you sign one loan contract for your total with a code sent by Zalo, then transfer it to the business's own account before 14:45 (Vietnam time). A no-show locks your account.",
         "decision": "On Day 13 the business accepts or declines the total pledged. If it declines, your pledge ends and nothing is owed.",
-        "noMoney": "You pledge {amount} to {business}. This is not a payment: no money moves and nothing is signed now.",
-        "risk": "Your investment is not guaranteed: you can lose some or all of it.",
+        "noMoney": "You pledge {amount} to {business}. This is not a payment. No money moves and nothing is signed now.",
+        "risk": "Your investment is not guaranteed. You can lose some or all of it.",
         "withdraw": "You can withdraw a pledge until the end of Day 12. After that the pledge list is final."
       },
       "status": {
@@ -4088,9 +4088,9 @@
         "VOID": "Withdrawn or ended"
       },
       "timeline": {
-        "decision": "The business accepts or declines the total pledged by {time} (Vietnam time) (Day 13).",
-        "pledges": "Pledge or withdraw until {time} (Vietnam time) (the end of Day 12). Nothing is signed and no money moves.",
-        "sign": "If it accepts: on Day 14, sign your loan contract with a Zalo code and transfer by {time} (Vietnam time)."
+        "decision": "On Day 13 the business accepts or declines the total pledged, by {time} (Vietnam time).",
+        "pledges": "Pledge or withdraw until the end of Day 12, at {time} (Vietnam time). Nothing is signed and no money moves.",
+        "sign": "If it accepts, on Day 14 you sign your loan contract with a Zalo code and transfer by {time} (Vietnam time)."
       },
       "timelineTitle": "How this round works",
       "title": "Confirm your pledge",
@@ -4127,7 +4127,7 @@
         "PAYEE_MISMATCH": "It wasn't paid into the business's account.",
         "PAYEE_NAME_MISMATCH": "The recipient isn't the business.",
         "PAYER_NAME_MISMATCH": "The sender's name isn't the name on your verified ID.",
-        "REFERENCE_MISSING": "The transfer memo doesn't contain your payment memo.",
+        "REFERENCE_MISSING": "The transfer memo doesn't include your payment code.",
         "TIME_OUT_OF_RANGE": "The transfer time is before your reservation.",
         "generic": "It doesn't match the transfer FundLok asked for."
       },
@@ -4138,14 +4138,14 @@
       "uploaded": "Receipt uploaded",
       "uploading": "Uploading…"
     },
-    "received": "FundLok checked your transfer: the business has received your investment. Its daily repayments start from the next working day.",
+    "received": "FundLok checked your transfer. The business has received your investment and starts daily repayments from the next working day.",
     "repaying": "Your investment is in the loan and being repaid daily. See the schedule on your dashboard.",
     "reserveFailed": "Couldn't reserve your investment",
     "signedAgreement": {
       "body": "You confirmed the Investor Service Agreement on {date} (version {version}). This time you only confirm the Investment Confirmation (Annex) below.",
       "dialogTitle": "Confirmed Service Agreement",
       "download": "Download the confirmed copy",
-      "loadFailed": "The confirmed agreement could not be opened. Please try again.",
+      "loadFailed": "We couldn't open the confirmed agreement. Try again.",
       "neacVerified": "Verified with NEAC: a valid digital signature by {signer} ({id}), issued by {issuer}.",
       "otpConfirmed": "Confirmed with a code sent by Zalo to {phone}.",
       "stamp": "Confirmed on {date} · {file} · version {version}",
@@ -4178,8 +4178,8 @@
       "lockedBody": "You did not pay on time on disbursement day, so your account was locked at {time}. Unlock your account to invest again.",
       "lockedTitle": "Your account is locked",
       "pledgeStatus": {
-        "AWAITING_SIGNING": "Your late transfer was recorded for manual follow-up.",
-        "AWAITING_UNLOCK": "Your late transfer was recorded for manual follow-up. Unlock your account to invest again.",
+        "AWAITING_SIGNING": "FundLok recorded your late transfer. A staff member will follow up.",
+        "AWAITING_UNLOCK": "FundLok recorded your late transfer. A staff member will follow up. Unlock your account to invest again.",
         "SIGNED": "Signed: the business is confirming the money arrived",
         "SME_CONFIRMED": "Confirmed by the business",
         "VOID": "Cancelled",
@@ -4236,7 +4236,7 @@
       "copy": "Copy",
       "copyLabel": "Copy {field}",
       "deadline": "Pay with this QR by {time} (Vietnam time)",
-      "expiredBody": "Your reservation was held for a limited time, and that time has passed. If you have already transferred, upload your bank receipt below for FundLok to review, and don't reserve again. If not, don't transfer to these details: reserve again to get a new deadline and payment memo.",
+      "expiredBody": "Your reservation was held for a limited time, and that time has passed. If you have already transferred, upload your bank receipt below for FundLok to review, and don't reserve again. If not, don't transfer to these details. Reserve again to get a new deadline and payment memo.",
       "expiredTitle": "The time to transfer has passed",
       "loadFailed": "We couldn't load the transfer details. Refresh the page to try again.",
       "memo": "Payment memo",
@@ -4250,9 +4250,9 @@
       "reserveAgain": "Reserve again",
       "rules": {
         "direct": "The money goes straight to {name}'s account. It does not pass through FundLok.",
-        "exact": "Don't change the amount or the memo: they link your transfer to this investment.",
+        "exact": "Don't change the amount or the memo. They link your transfer to this investment.",
         "ownAccount": "Pay from a bank account in your own name.",
-        "receipt": "Keep your bank's transfer receipt: it is the evidence of your investment."
+        "receipt": "Keep your bank's transfer receipt. It is the evidence of your investment."
       },
       "subtitle": "Send this amount to {name} from your bank app.",
       "timeLeft": "{time} left",
@@ -4272,9 +4272,9 @@
         "tax_filings": "Tax filings (VAT declarations and year-end statements)",
         "vat_tax_zip": "VAT declarations"
       },
-      "filesPrivate": "The files themselves stay private: they hold the business's tax, invoice and credit details, so only the FundLok team reviews them.",
+      "filesPrivate": "The files themselves stay private because they hold the business's tax, invoice and credit details. Only the FundLok team reviews them.",
       "noDocuments": "No documents have been reviewed for this project yet.",
-      "reminderText": "Weigh the risk level and business score before you invest. A document review does not remove the risk: if the business underperforms, you bear the loss.",
+      "reminderText": "Weigh the risk level and business score before you invest. A document review does not remove the risk. If the business underperforms, you bear the loss.",
       "reminderTitle": "Due diligence reminder",
       "subtitle": "What this business submitted. The FundLok team reviewed each document before the project was approved.",
       "title": "Documents & financial information",
@@ -4332,7 +4332,7 @@
         "Low customer acquisition cost relative to lifetime value"
       ],
       "strengths": "Strengths",
-      "subtitle": "Our analysis behind this business score and the reference rate it sets. Figures are targets, not guarantees, and the investor bears the credit risk.",
+      "subtitle": "Our analysis behind this business score and the reference rate it sets. The figures are targets and are not guaranteed. The investor bears the credit risk.",
       "title": "FundLok risk assessment"
     },
     "tab": {
@@ -4380,7 +4380,7 @@
     }
   },
   "kyc": {
-    "approvedHint": "You're all set. Taking you to your dashboard…",
+    "approvedHint": "You're verified. Taking you to your dashboard…",
     "approvedTitle": "Identity verified",
     "checking": "Checking your verification…",
     "contactSupportBtn": "Contact support",
@@ -4392,7 +4392,7 @@
       "cameraClose": "Close camera",
       "cameraDenied": "Camera access is blocked. Allow the camera for this site in your browser settings, then tap again.",
       "cameraFailed": "We couldn't start your camera. Check that it is connected and not in use by another app, then tap again.",
-      "cameraHintCard": "Fit your ID card inside the frame — fill it edge to edge, avoid glare",
+      "cameraHintCard": "Fit your ID card inside the frame, edge to edge, and avoid glare",
       "cameraHintFace": "Center your face in the oval, in good light",
       "cameraUnsupported": "This page can't open your camera. Use an up-to-date browser on a secure (https) connection.",
       "captureBtn": "Take photo",
@@ -4400,7 +4400,7 @@
       "consent": "Your photos are sent securely to our verification partner to read your ID and match your face, and are retained securely as required for identity-verification compliance.",
       "consentManual": "Your photos are stored securely and checked by our team to verify your identity, and are retained securely as required for identity-verification compliance.",
       "errorTitle": "Verification couldn't be completed",
-      "failedHint": "Our verification provider had a problem processing your request. Please try again in a moment.",
+      "failedHint": "Our verification provider couldn't process your request. Try again in a few minutes.",
       "failedTitle": "Something went wrong",
       "frontLabel": "ID card — front",
       "inReviewHint": "We need to check a few details on your ID by hand. Our team will contact you, and you don't need to submit again.",
@@ -4418,13 +4418,13 @@
       "processFailed": "Couldn't process this photo — please take it again",
       "qrBack": "Back to taking photos here",
       "qrExpiry": "The code expires after 10 minutes.",
-      "qrHint": "Open your phone camera and scan the code — you'll take the photos there, and this page updates by itself when you're done.",
+      "qrHint": "Open your phone camera and scan the code. You'll take the photos on your phone, and this page updates by itself when you're done.",
       "qrTitle": "Scan with your phone",
       "qrWaiting": "Waiting for your phone…",
       "retakeHint": "Tap to retake",
       "submitBtn": "Submit for verification",
       "submitting": "Verifying…",
-      "subtitle": "Verify your identity right here — take photos of your ID card and a selfie with your camera.",
+      "subtitle": "Verify your identity here. Take photos of your ID card and a selfie with your camera.",
       "tabBack": "ID back",
       "tabFront": "ID front",
       "tabSelfie": "Selfie",
@@ -4433,12 +4433,12 @@
     "helpDialog": {
       "closeBtn": "Try again later",
       "contactBtn": "Contact support",
-      "kybDescription": "We noticed you've encountered multiple verification issues with your business documents. Please contact our support team so we can assist you directly.",
-      "kycDescription": "We noticed you've had 3 unsuccessful verification attempts. Our support team is ready to help you complete your verification inquiry directly.",
+      "kybDescription": "Your business documents have failed verification several times. Contact our support team and we'll help you directly.",
+      "kycDescription": "Your verification has failed 3 times. FundLok's support team can help you finish it.",
       "title": "Need help with verification?"
     },
     "inProgress": "Verification in progress…",
-    "inReviewHint": "A team member is reviewing your documents. We'll email you when it's done — you can safely leave this page.",
+    "inReviewHint": "A team member is reviewing your documents. We'll email you when it's done, and you can leave this page.",
     "inReviewTitle": "Under review",
     "kyb": {
       "approvedHint": "Your business checks out. Taking you to your application…",
@@ -4456,15 +4456,15 @@
       "identityVerifiedTitle": "Identity verified",
       "invalidTypeDoc": "Must be a JPEG, PNG or PDF file",
       "kycRequired": "Verify your identity before submitting the business verification.",
-      "licenseCodeHint": "The registration/licence number on your certificate, if different from the tax code. Defaults to the tax code when left blank.",
+      "licenseCodeHint": "The registration or licence number on your certificate, if different from the tax code. Leave it blank to use the tax code.",
       "licenseCodeLabel": "Business registration number (optional)",
       "notRepresentativeHint": "Your verified identity isn't listed as a legal representative on this certificate. Only a legal representative of the business can verify it.",
       "reviewIdentity": "Verified identity",
       "stepDocument": "Certificate",
       "stepIdentity": "Your identity",
       "stepReview": "Review & submit",
-      "subtitle": "Upload your business registration certificate — we'll read it and check it against the tax registry.",
-      "taxCodeHint": "Fill this in if it's printed on your certificate — it helps when the automatic reading misses it.",
+      "subtitle": "Upload your business registration certificate. We'll read it and check it against the tax registry.",
+      "taxCodeHint": "Fill this in if it's printed on your certificate, in case the automatic reading misses it.",
       "taxCodeLabel": "Tax code (Mã số doanh nghiệp) — optional",
       "title": "Verify your business",
       "typeBranch": "Company branch",
@@ -4472,14 +4472,14 @@
       "typeLabel": "Certificate type"
     },
     "manualModeNotice": "Our team is checking verifications by hand at the moment, so you won't get an instant result. Submit your documents as usual and we'll update this page once they've been reviewed.",
-    "modeChanged": "The verification mode was updated. Please review and submit again.",
+    "modeChanged": "The verification mode has changed. Check your details and submit again.",
     "newTab": {
       "description": "Finish verifying there. This page continues on its own once you're approved.",
       "title": "Verification opened in a new tab"
     },
     "retryBtn": "Try again",
     "returnBtn": "Return",
-    "startErrorDescription": "Something went wrong starting verification. Please try again.",
+    "startErrorDescription": "We couldn't start verification. Try again.",
     "title": "Verify your identity"
   },
   "localeSwitcher": {
@@ -4487,7 +4487,7 @@
     "vietnamese": "Vietnamese"
   },
   "maintenancePage": {
-    "defaultMessage": "The platform is undergoing scheduled maintenance. Please check back shortly.",
+    "defaultMessage": "The platform is down for scheduled maintenance. Check back in a few minutes.",
     "title": "We'll be right back"
   },
   "mockup": {
@@ -4534,7 +4534,7 @@
     "yieldReturnProjection": "Yield return projection"
   },
   "notFound": {
-    "body": "We couldn't find what you were looking for. The URL may be misspelled or the page may have been removed.",
+    "body": "We couldn't find that page. The address may be mistyped, or the page may have been removed.",
     "description": "The page you're looking for doesn't exist or has moved.",
     "goHome": "Go to home",
     "headline": "Looks like you took a wrong turn",
@@ -4564,7 +4564,7 @@
       "investmentReceiptSubmitted": "Investor {investor} uploaded a transfer receipt of {amount} (memo {memo}). Check your bank account or report if it hasn't arrived.",
       "lenderLockedLate": "Your transfer for {project} arrived late, so your account is locked.",
       "lenderLockedNoShow": "You did not pay for {project} by 15:00 on disbursement day, so your account is locked.",
-      "repaymentDayLate": "Your repayment of {amount} due {date} (memo {memo}) has not been paid: it is overdue.",
+      "repaymentDayLate": "Your repayment of {amount} due {date} (memo {memo}) is unpaid and overdue.",
       "repaymentDayOverdueSme": "{count} repayment day(s) totalling {amount} are overdue since {date}. Pay the oldest first.",
       "repaymentReceiptConfirmed": "Investor {investor} confirmed receiving your repayment of {amount} (memo {memo}).",
       "repaymentReceiptRejected": "FundLok couldn't confirm your repayment of {amount} to investor {investor}: “{reason}”. Those days are due again.",
@@ -4702,7 +4702,7 @@
       "incorporationDate": "Incorporation date is required",
       "incorporationDateFormat": "Enter a real date in the format YYYY-MM-DD.",
       "incorporationDateFuture": "The incorporation date cannot be in the future.",
-      "incorporationDateTooEarly": "That date looks too far in the past — please check it.",
+      "incorporationDateTooEarly": "That date looks too far in the past. Check it.",
       "industry": "Industry is required",
       "legalName": "Legal name is required",
       "postalCode": "Postal code is required",
@@ -4719,7 +4719,7 @@
     "aprLabel": "Annual APR",
     "assumption": {
       "CIC_BRACKETED": "We don't have your CIC credit score yet, so the estimate covers the full range we calibrated against.",
-      "KYC_ASSUMED_PASS": "Identity and anti-money-laundering checks are assumed to pass; they are verified for real later.",
+      "KYC_ASSUMED_PASS": "The estimate assumes you pass the identity and anti-money-laundering checks. We run them for real later.",
       "REVENUE_FLAT": "No best or worst month given, so revenue is modelled as flat. A seasonal business may price differently.",
       "REVENUE_MODELLED": "Monthly revenue is modelled from the annual totals you gave, not read from filings.",
       "SECTOR_TABLE_DRAFT": "Industry risk data is still a draft pending review, so this estimate is provisional."
@@ -4841,7 +4841,7 @@
       "signingUp": "Signing you up…",
       "signup": "Sign up for more information",
       "subtitle": "See what a commitment could earn. About two minutes, and no paperwork yet.",
-      "successBody": "Reference {reference}. Someone from our team will get back to you directly. One to one, never published, never shared.",
+      "successBody": "Reference {reference}. Someone from our team will contact you directly. We never publish or share your details.",
       "successTitle": "You're signed up.",
       "tier": {
         "balanced": "Balanced",
@@ -4993,10 +4993,10 @@
       "manualEntry": "Or enter this key manually",
       "next": "I've scanned it",
       "recoveryCopied": "Recovery codes copied",
-      "recoveryCopyFailed": "Could not copy — select and copy them manually.",
+      "recoveryCopyFailed": "Could not copy. Select and copy them by hand.",
       "recoveryDescription": "Save these recovery codes somewhere safe. They are the only way back in if you lose your phone.",
-      "recoveryFileHeader": "FundLok recovery codes — each one works once. Keep them somewhere safe and private.",
-      "recoveryWarning": "This is the only time these codes will be shown. They are stored hashed, so nobody — including FundLok support — can show them to you again.",
+      "recoveryFileHeader": "FundLok recovery codes. Each one works once. Keep them somewhere safe and private.",
+      "recoveryWarning": "This is the only time these codes are shown. We store them hashed, so nobody, FundLok support included, can show them to you again.",
       "retry": "Try again",
       "savedThem": "I've saved my recovery codes",
       "setupFailedDescription": "Two-factor authentication could not be started. Try again in a moment.",
@@ -5012,7 +5012,7 @@
     "analyticsTitle": "Analytics",
     "appearanceDescription": "Choose your theme and display preferences.",
     "appearanceTitle": "Appearance",
-    "contactDescription": "Talk to the FundLok team about working-capital solutions for your SME, technical support, or a strategic partnership.",
+    "contactDescription": "Talk to the FundLok team about working capital for your SME, technical support, or a strategic partnership.",
     "contactTitle": "Contact FundLok: SME Capital Advisory & Partnerships",
     "dashboardDescription": "Manage your funding, review projects and track your investments on FundLok.",
     "dashboardTitle": "Dashboard",
@@ -5040,7 +5040,7 @@
     "projectsDescription": "Browse businesses seeking funding on FundLok, with their business score, verified revenue and repayment terms.",
     "projectsTitle": "Investment projects",
     "rateDescription": "Look up reference rates and estimate your cost of capital as an SME. Transparent pricing, no hidden fees, flexible working-capital support for Vietnamese businesses.",
-    "rateFaqA1": "A small or medium business operating in Vietnam with revenue that can be verified through VAT declarations and signed electronic-original e-invoices, declaring a funding term of 1 to 6 months. Investors provide the capital; FundLok is a technology platform that arranges and supports the process — not a bank, and it does not lend its own money.",
+    "rateFaqA1": "A small or medium business operating in Vietnam with revenue that can be verified through VAT declarations and signed electronic-original e-invoices, declaring a funding term of 1 to 6 months. Investors provide the capital. FundLok is a technology platform that arranges and supports the process; it is not a bank and does not lend its own money.",
     "rateFaqA2": "The process is fully digital: you enter your details, upload documents and receive the assessment on the same platform. Actual timing depends on verifying the tax records and revenue data; complete, clear documents are processed faster. FundLok does not commit to a fixed timeframe for every application.",
     "rateFaqA3": "The reference rate starts from what commercial banks charge for unsecured lending and moves with the business score: the stronger the score, the closer the rate is to the reference level, capped at the statutory 20%/year. The rate covers all the interest. The only other charge is a one-time activation fee, shown in your offer and invoiced separately, so your all-in cost is the interest plus that fee. The total repayable is set at signing and you repay a fixed amount each business day; if revenue drops, the term can stretch out and interest on the extra time raises the total.",
     "rateFaqQ1": "What does an SME need to receive capital through FundLok?",
@@ -5056,7 +5056,7 @@
     "resetPasswordTitle": "Reset password",
     "securityDescription": "Review the protections on your account, the devices signed in, and recent security activity.",
     "securityTitle": "Security",
-    "selectRoleDescription": "Tell us how you'll use FundLok — apply for SME funding or invest in private credit opportunities.",
+    "selectRoleDescription": "Tell us how you'll use FundLok: apply for SME funding or invest in private credit opportunities.",
     "selectRoleTitle": "Choose your account type",
     "siteDescription": "Flexible capital for MSMEs in Vietnam: SMEs raise funding fast, and investors invest in SMEs transparently, backed by verified revenue data and a quick application review.",
     "siteTitle": "FundLok | Flexible Capital for MSMEs in Vietnam",
@@ -5077,15 +5077,15 @@
     "subtitle": "Our vision, and how the model works for businesses and investors.",
     "title": "Why FundLok",
     "vision": {
-      "description": "When financing fits the business, SMEs grow more sustainably, investors gain greater confidence, and the economy functions more efficiently.",
+      "description": "When financing fits how a business earns, the business grows more steadily and investors can trust what they fund.",
       "header": "FundLok's vision",
       "highlight": "And SME credit becomes something investors can assess on evidence",
       "paragraph1": "Cash flow, growth pace, and repayment pressure are not the same for every business.",
-      "paragraph2": "That is why we build flexible capital solutions that adapt to each real-world situation.",
+      "paragraph2": "So on FundLok, the repayment term can stretch when a business's verified revenue drops.",
       "smeStory": "FundLok believes every SME has a different story"
     },
     "whySpecial": {
-      "fittingDesc": "Tailored financing that aligns with the natural cycles of business growth.",
+      "fittingDesc": "A repayment schedule that follows the business's cash flow.",
       "fittingItem1": "Repay from daily revenue",
       "fittingItem2": "Loan size to fit, terms from 1 to 6 months",
       "fittingItem3": "Apply with documents you already have",
@@ -5106,7 +5106,7 @@
   "suspended": {
     "body": "You cannot sign in or use FundLok while your account is suspended.",
     "contactBtn": "Contact support",
-    "contactHint": "If you think this is a mistake, contact our team and we will look into it. Please include the email address on the account.",
+    "contactHint": "If you think this is a mistake, contact us with the email address on the account and we will look into it.",
     "signOutBtn": "Sign out",
     "title": "Your account has been suspended"
   },
@@ -5144,7 +5144,7 @@
     },
     "share": "Share",
     "shareCopied": "Link copied",
-    "supportDesc": "Our legal and support teams are available to address any inquiries.",
+    "supportDesc": "Questions? Our legal and support teams will answer them.",
     "supportTitle": "Questions regarding these terms?",
     "tableOfContents": "Table of contents",
     "title": "Terms & Services and Data Consent",
@@ -5274,7 +5274,7 @@
       "rules": {
         "items": {
           "1": "Within a month, every day is paid in full.",
-          "2": "Paying less without approval counts as a missed payment, so contact FundLok and we'll help.",
+          "2": "Paying less without approval counts as a missed payment. Contact FundLok for help.",
           "3": "Anything left falls due on the final settlement date."
         },
         "title": "Three things to know."

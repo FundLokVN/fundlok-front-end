@@ -6,7 +6,7 @@ export const achievementsData = {
       subtitle: "Startup and Innovation Hub Ho Chi Minh City (SIHUB)",
       category: "Incubation & Acceleration",
       description:
-        "Selected for the premium incubation program by SIHUB, receiving strategic mentorship and access to a network of regional venture capital firms.",
+        "Selected by SIHUB for its premium incubation program, with mentoring and introductions to regional venture capital firms.",
       images: [
         "/achivements/sustainability-action-1.webp",
         "/achivements/sihub-announcement.webp",
@@ -19,7 +19,7 @@ export const achievementsData = {
       subtitle: "Sustainability in Action 2024 - Australian Government",
       category: "Government Recognition",
       description:
-        "FundLok was recognized as a top-3 fintech project by the Australian Government for facilitating sustainable cross-border investments and ESG-aligned SME funding.",
+        "The Australian Government named FundLok a top-3 fintech project for its work on sustainable cross-border investment and ESG-aligned SME funding.",
       images: ["/achivements/sustainability-action-landscape.webp"],
     },
     {
@@ -38,7 +38,7 @@ export const achievementsData = {
       subtitle: "Trung tâm Khởi nghiệp và Đổi mới sáng tạo TP.HCM (SIHUB)",
       category: "Ươm tạo & Tăng tốc",
       description:
-        "Được lựa chọn tham gia chương trình ươm tạo cao cấp của SIHUB, nhận tư vấn chiến lược và cơ hội kết nối với các quỹ đầu tư mạo hiểm trong khu vực.",
+        "Được SIHUB chọn vào chương trình ươm tạo cao cấp, nhận cố vấn và được giới thiệu với các quỹ đầu tư mạo hiểm trong khu vực.",
       images: [
         "/achivements/sustainability-action-1.webp",
         "/achivements/sihub-announcement.webp",
@@ -51,7 +51,7 @@ export const achievementsData = {
       subtitle: "Sustainability in Action 2024 - Chính phủ Úc",
       category: "Ghi nhận từ Chính phủ",
       description:
-        "FundLok được ghi nhận là một trong 3 dự án FinTech xuất sắc nhất bởi Chính phủ Úc trong việc thúc đẩy đầu tư bền vững và hỗ trợ vốn SME theo tiêu chuẩn ESG.",
+        "Chính phủ Úc ghi nhận FundLok là một trong 3 dự án FinTech hàng đầu nhờ thúc đẩy đầu tư bền vững và hỗ trợ vốn SME theo tiêu chuẩn ESG.",
       images: ["/achivements/sustainability-action-landscape.webp"],
     },
     {

@@ -43,8 +43,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-blue-500",
     glowColor: "bg-blue-500/20 blur-3xl",
     icon: Cpu,
-    tagline: "Scaling business infrastructure with smart, clean automation.",
-    taglineVi: "Tối ưu hóa hạ tầng kinh doanh bằng tự động hóa thông minh.",
+    tagline: "Building the software and automation other businesses run on.",
+    taglineVi: "Làm phần mềm và tự động hóa cho các doanh nghiệp khác.",
     patternClass:
       "bg-[linear-gradient(to_right,#3b82f60a_1px,transparent_1px),linear-gradient(to_bottom,#3b82f60a_1px,transparent_1px)] [bg-size:20px_20px]",
   },
@@ -60,8 +60,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-purple-500",
     glowColor: "bg-purple-500/20 blur-3xl",
     icon: ShoppingBag,
-    tagline: "Connecting digital storefronts with global consumer demands.",
-    taglineVi: "Kết nối cửa hàng trực tuyến với nhu cầu tiêu dùng toàn cầu.",
+    tagline: "Selling to customers in shops and online.",
+    taglineVi: "Bán hàng cho khách tại cửa hàng và trên mạng.",
     patternClass:
       "bg-[radial-gradient(#a855f710_1.5px,transparent_1.5px)] [bg-size:16px_16px]",
   },
@@ -77,8 +77,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-teal-500",
     glowColor: "bg-teal-500/20 blur-3xl",
     icon: HeartPulse,
-    tagline: "Empowering patient care and healthcare operational excellence.",
-    taglineVi: "Nâng cao chất lượng chăm sóc và tối ưu hóa vận hành y tế.",
+    tagline: "Caring for patients and running the clinics that treat them.",
+    taglineVi: "Chăm sóc người bệnh và vận hành cơ sở y tế.",
     patternClass:
       "bg-[linear-gradient(to_right,#0d94880a_1px,transparent_1px),linear-gradient(to_bottom,#0d94880a_1px,transparent_1px)] [bg-size:24px_24px]",
   },
@@ -94,9 +94,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-amber-500",
     glowColor: "bg-amber-500/20 blur-3xl",
     icon: Factory,
-    tagline:
-      "Driving precise assembly lines and sustainable factory operations.",
-    taglineVi: "Đẩy mạnh dây chuyền lắp ráp và vận hành nhà máy bền vững.",
+    tagline: "Running the factory lines that turn out finished goods.",
+    taglineVi: "Vận hành dây chuyền nhà máy làm ra thành phẩm.",
     patternClass:
       "bg-[linear-gradient(45deg,#d9770608_25%,transparent_25%,transparent_75%,#d9770608_75%,#d9770608),linear-gradient(45deg,#d9770608_25%,transparent_25%,transparent_75%,#d9770608_75%,#d9770608)] [bg-size:20px_20px] [bg-position:0_0,10px_10px]",
   },
@@ -112,8 +111,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-rose-500",
     glowColor: "bg-rose-500/20 blur-3xl",
     icon: Utensils,
-    tagline: "Serving quality culinary experiences and premium hospitality.",
-    taglineVi: "Mang đến trải nghiệm ẩm thực chất lượng và dịch vụ tận tâm.",
+    tagline: "Serving food and drink, and looking after guests.",
+    taglineVi: "Phục vụ đồ ăn, thức uống và chăm sóc khách.",
     patternClass:
       "bg-[radial-gradient(#f43f5e10_1.5px,transparent_1.5px)] [bg-size:20px_20px]",
   },
@@ -129,9 +128,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-sky-500",
     glowColor: "bg-sky-500/20 blur-3xl",
     icon: Truck,
-    tagline: "Optimizing supply route links and speed of cargo delivery.",
-    taglineVi:
-      "Tối ưu hóa các tuyến đường cung ứng và tốc độ giao vận hàng hóa.",
+    tagline: "Moving goods from suppliers to customers on time.",
+    taglineVi: "Chở hàng từ nhà cung cấp đến khách hàng đúng hẹn.",
     patternClass:
       "bg-[linear-gradient(to_right,#0284c70a_1px,transparent_1px),linear-gradient(to_bottom,#0284c70a_1px,transparent_1px)] [bg-size:30px_15px]",
   },
@@ -147,8 +145,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-stone-500",
     glowColor: "bg-stone-500/20 blur-3xl",
     icon: HardHat,
-    tagline: "Building strong foundations and sustainable modern architecture.",
-    taglineVi: "Xây dựng nền móng vững chắc và kiến trúc hiện đại bền vững.",
+    tagline: "Building homes and offices, and developing property.",
+    taglineVi: "Xây nhà ở, văn phòng và phát triển bất động sản.",
     patternClass:
       "bg-[linear-gradient(to_right,#78716c0a_1px,transparent_1px),linear-gradient(to_bottom,#78716c0a_1px,transparent_1px)] [bg-size:18px_18px]",
   },
@@ -164,8 +162,8 @@ export const INDUSTRY_THEMES: Record<string, IndustryTheme> = {
     pulseColor: "bg-violet-500",
     glowColor: "bg-violet-500/20 blur-3xl",
     icon: Briefcase,
-    tagline: "Providing trusted consultancy and professional expertise.",
-    taglineVi: "Cung cấp dịch vụ tư vấn uy tín và chuyên môn chuyên nghiệp.",
+    tagline: "Giving other businesses expert advice and services.",
+    taglineVi: "Tư vấn và cung cấp dịch vụ chuyên môn cho doanh nghiệp khác.",
     patternClass:
       "bg-[radial-gradient(#8b5cf610_1.5px,transparent_1.5px)] [bg-size:24px_24px]",
   },
