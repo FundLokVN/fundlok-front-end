@@ -53,22 +53,22 @@ const PRESETS: Record<
 > = {
   sme_onboarding: {
     vi: {
-      subject: "Chào mừng bạn đến với FundLok – Bắt đầu gọi vốn chỉ với 2 bước",
+      subject: "Chào mừng bạn đến với FundLok. Gọi vốn chỉ cần 2 bước",
       heading: "Bắt đầu chiến dịch gọi vốn đầu tiên của bạn",
       paragraphs: [
         "Xin chào,",
-        "Chào mừng bạn đã gia nhập cộng đồng FundLok! Chúng tôi rất vui mừng được đồng hành cùng bạn trên chặng đường phát triển doanh nghiệp.",
-        "FundLok được xây dựng nhằm giúp quá trình huy động vốn cho doanh nghiệp trở nên đơn giản, an toàn và hiệu quả hơn. Để bắt đầu tạo chiến dịch gọi vốn đầu tiên, bạn chỉ cần hoàn thành 2 bước sau:",
+        "Chào mừng bạn đến với FundLok.",
+        "Để tạo chiến dịch gọi vốn đầu tiên, bạn cần hoàn thành 2 bước:",
         {
           lead: "1. Xác minh doanh nghiệp (KYB):",
-          text: "Hoàn tất xác minh tài khoản doanh nghiệp để đảm bảo tính an toàn, bảo mật và mở khóa đầy đủ tính năng trên nền tảng.",
+          text: "Xác minh tài khoản doanh nghiệp để dùng được mọi tính năng trên nền tảng.",
         },
         {
           lead: "2. Đăng dự án gọi vốn:",
-          text: "Chia sẻ câu chuyện, mục tiêu tài chính và bắt đầu kết nối với các nhà đầu tư tiềm năng.",
+          text: "Giới thiệu doanh nghiệp, nêu mục tiêu gọi vốn và bắt đầu tiếp cận nhà đầu tư.",
         },
-        "Nhấn vào nút bên dưới để hoàn tất xác minh KYB và đăng dự án của bạn ngay hôm nay!",
-        "Nếu bạn cần hỗ trợ trong quá trình thực hiện, đừng ngần ngại phản hồi lại email này hoặc liên hệ với đội ngũ hỗ trợ của FundLok.",
+        "Nhấn nút bên dưới để xác minh KYB và đăng dự án.",
+        "Nếu cần hỗ trợ, bạn trả lời email này hoặc liên hệ đội ngũ hỗ trợ của FundLok.",
         "Trân trọng,",
       ],
       buttonLabel: "Hoàn tất xác minh KYB",
@@ -77,22 +77,22 @@ const PRESETS: Record<
       buttonPath: "/project-application",
     },
     en: {
-      subject: "Welcome to FundLok – start raising capital in 2 steps",
+      subject: "Welcome to FundLok. Raise capital in 2 steps",
       heading: "Start your first fundraising campaign",
       paragraphs: [
         "Hello,",
-        "Welcome to the FundLok community! We're delighted to be with you as your business grows.",
-        "FundLok is built to make raising capital simpler, safer and more efficient for businesses. To create your first fundraising campaign, just complete these 2 steps:",
+        "Welcome to FundLok.",
+        "To create your first fundraising campaign, complete these 2 steps:",
         {
           lead: "1. Verify your business (KYB):",
-          text: "Complete verification of your business account to keep it safe and secure, and to unlock every feature on the platform.",
+          text: "Verify your business account to use every feature on the platform.",
         },
         {
           lead: "2. Post your fundraising project:",
-          text: "Share your story and financial goals, and start connecting with potential investors.",
+          text: "Describe your business and your funding goal, and start reaching investors.",
         },
-        "Click the button below to complete your KYB verification and post your project today!",
-        "If you need any help along the way, simply reply to this email or contact the FundLok support team.",
+        "Use the button below to complete KYB and post your project.",
+        "If you need help, reply to this email or contact the FundLok support team.",
         "Best regards,",
       ],
       buttonLabel: "Complete KYB verification",
@@ -101,46 +101,46 @@ const PRESETS: Record<
   },
   investor_onboarding: {
     vi: {
-      subject: "Chào mừng bạn đến với FundLok – Bắt đầu đầu tư chỉ với 2 bước",
-      heading: "Bắt đầu hành trình đầu tư cùng FundLok",
+      subject: "Chào mừng bạn đến với FundLok. Đầu tư chỉ cần 2 bước",
+      heading: "Bắt đầu đầu tư cùng FundLok",
       paragraphs: [
         "Xin chào Quý nhà đầu tư,",
-        "Chào mừng bạn đến với cộng đồng FundLok! Chúng tôi rất vui mừng được đồng hành cùng bạn trên hành trình đầu tư sắp tới.",
+        "Chào mừng bạn đến với FundLok.",
         // Handbook §4/§5: "điểm doanh nghiệp và lãi suất tham khảo", never
         // "điểm tín nhiệm"; no "an toàn" next to investing.
-        "FundLok được xây dựng để giúp bạn tiếp cận các cơ hội đầu tư vào doanh nghiệp một cách minh bạch và hiệu quả — nơi bạn có thể xem điểm doanh nghiệp và lãi suất tham khảo, doanh thu đã được xác minh và các rủi ro trước khi ra quyết định. Để bắt đầu đầu tư, bạn chỉ cần hoàn thành 2 bước sau:",
+        "Trên FundLok, bạn xem được điểm doanh nghiệp và lãi suất tham khảo, doanh thu đã xác minh và các rủi ro của từng doanh nghiệp trước khi quyết định. Để bắt đầu đầu tư, bạn cần hoàn thành 2 bước:",
         {
           lead: "1. Xác minh danh tính (KYC):",
-          text: "Hoàn tất xác minh tài khoản cá nhân để đảm bảo an toàn, bảo mật và tuân thủ quy định, đồng thời mở khóa đầy đủ tính năng đầu tư trên nền tảng.",
+          text: "Xác minh tài khoản cá nhân theo quy định để dùng được mọi tính năng đầu tư trên nền tảng.",
         },
         {
           lead: "2. Khám phá cơ hội đầu tư:",
-          text: "Duyệt các dự án gọi vốn đã được xác minh, đánh giá điểm doanh nghiệp, doanh thu và mức độ rủi ro, rồi bắt đầu đầu tư vào những cơ hội phù hợp với bạn.",
+          text: "Xem các dự án gọi vốn đã xác minh, đánh giá điểm doanh nghiệp, doanh thu và mức độ rủi ro, rồi đầu tư vào dự án phù hợp với bạn.",
         },
-        "Nhấn vào nút bên dưới để hoàn tất xác minh KYC và khám phá các cơ hội đầu tư ngay hôm nay!",
-        "Nếu bạn cần hỗ trợ trong quá trình thực hiện, đừng ngần ngại phản hồi lại email này hoặc liên hệ với đội ngũ hỗ trợ của FundLok.",
+        "Nhấn nút bên dưới để xác minh KYC và xem các cơ hội đầu tư.",
+        "Nếu cần hỗ trợ, bạn trả lời email này hoặc liên hệ đội ngũ hỗ trợ của FundLok.",
         "Trân trọng,",
       ],
       buttonLabel: "Hoàn tất xác minh KYC",
       buttonPath: "/kyc",
     },
     en: {
-      subject: "Welcome to FundLok – start investing in 2 steps",
-      heading: "Start your investing journey with FundLok",
+      subject: "Welcome to FundLok. Start investing in 2 steps",
+      heading: "Start investing with FundLok",
       paragraphs: [
         "Dear Investor,",
-        "Welcome to the FundLok community! We're delighted to be with you on your investing journey.",
-        "FundLok is built to give you transparent, efficient access to opportunities to invest in businesses — where you can see each business's score and reference rate, its verified revenue and its risks before you decide. To start investing, just complete these 2 steps:",
+        "Welcome to FundLok.",
+        "On FundLok you see each business's score and reference rate, its verified revenue and its risks before you decide. To start investing, complete these 2 steps:",
         {
           lead: "1. Verify your identity (KYC):",
-          text: "Complete verification of your personal account to keep it safe and secure and meet compliance requirements, and to unlock every investing feature on the platform.",
+          text: "Verify your personal account, as the rules require, to use every investing feature on the platform.",
         },
         {
           lead: "2. Explore investment opportunities:",
-          text: "Browse verified fundraising projects, review each business's score, revenue and risk level, and start investing in the opportunities that suit you.",
+          text: "Browse verified fundraising projects, review each business's score, revenue and risk level, and invest in the ones that suit you.",
         },
-        "Click the button below to complete your KYC verification and explore investment opportunities today!",
-        "If you need any help along the way, simply reply to this email or contact the FundLok support team.",
+        "Use the button below to complete KYC and see the investment opportunities.",
+        "If you need help, reply to this email or contact the FundLok support team.",
         "Best regards,",
       ],
       buttonLabel: "Complete KYC verification",

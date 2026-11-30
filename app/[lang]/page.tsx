@@ -46,22 +46,22 @@ const dict = {
   en: {
     heroTitle: "Flexible capital for MSMEs in Vietnam",
     heroSubtitle:
-      "Connecting SMEs with investors through flexible funding. Fixed daily repayments that adapt with term extensions if revenue dips.",
+      "SMEs borrow directly from investors. They repay a fixed amount each working day, and the term can be extended if revenue dips.",
     processTitle: "A clearer, technology-enabled way to get funded",
     processSubtitle:
-      "Investors transfer directly to the business's own bank account, and the business repays each investor directly. FundLok never holds customer money. We provide data-driven assessments and repayment tracking.",
+      "Investors transfer directly to the business's own bank account, and the business repays each investor directly. FundLok never holds customer money. We assess each business from its data and track every repayment.",
     heroCtaPrimary: "Get started",
     heroCtaSecondary: "See reference rates",
     ourSolution: "Our Solution",
     partnersEyebrow: "BACKED BY",
     partnersTitle: "Partners & programs",
     partnersSubtitle:
-      "FundLok is supported by leading startup programs providing cloud infrastructure, mentorship, and ecosystem access.",
+      "Startup programs that give FundLok cloud infrastructure, mentoring and introductions.",
     partnersStrategic: "Strategic partner",
     partnersInfra: "Cloud infrastructure partners",
     teamTitle: "Meet the team",
     teamSubtitle:
-      "The builders and visionaries behind FundLok's technology, financial structuring, and growth.",
+      "The people who run FundLok's technology, finance and growth.",
     teamCfo: "Chief Financial Officer",
     linkedInOf: "{name} on LinkedIn",
     teamCeo: "Founder & Chief Executive Officer",
@@ -70,22 +70,22 @@ const dict = {
   vi: {
     heroTitle: "Sàn vốn linh hoạt cho SME tại Việt Nam",
     heroSubtitle:
-      "Nền tảng kết nối doanh nghiệp SME với nhà đầu tư qua nguồn vốn linh hoạt, hoàn trả theo ngày làm việc và có thể gia hạn khi doanh thu giảm.",
+      "Doanh nghiệp SME vay trực tiếp từ nhà đầu tư, trả một khoản cố định mỗi ngày làm việc và có thể gia hạn khi doanh thu giảm.",
     processTitle: "Vay vốn minh bạch hơn nhờ công nghệ",
     processSubtitle:
-      "Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư. FundLok không giữ tiền của khách hàng. Chúng tôi hỗ trợ thẩm định dựa trên dữ liệu và theo dõi các khoản hoàn trả.",
+      "Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư. FundLok không giữ tiền của khách hàng. Chúng tôi thẩm định doanh nghiệp dựa trên dữ liệu và theo dõi từng khoản hoàn trả.",
     heroCtaPrimary: "Bắt đầu ngay",
     heroCtaSecondary: "Xem lãi suất tham khảo",
     ourSolution: "Giải pháp của chúng tôi",
     partnersEyebrow: "ĐỒNG HÀNH CÙNG",
     partnersTitle: "Đối tác & chương trình",
     partnersSubtitle:
-      "FundLok được đồng hành bởi các chương trình khởi nghiệp hàng đầu, cung cấp hạ tầng đám mây, cố vấn và kết nối hệ sinh thái.",
+      "Các chương trình khởi nghiệp hỗ trợ FundLok về hạ tầng đám mây, cố vấn và kết nối.",
     partnersStrategic: "Đối tác chiến lược",
     partnersInfra: "Đối tác hạ tầng đám mây",
     teamTitle: "Đội ngũ sáng lập",
     teamSubtitle:
-      "Những người xây dựng và kiến tạo đằng sau công nghệ, cấu trúc tài chính và sự tăng trưởng của FundLok.",
+      "Những người phụ trách công nghệ, tài chính và tăng trưởng của FundLok.",
     teamCfo: "Giám đốc Tài chính (CFO)",
     linkedInOf: "LinkedIn của {name}",
     teamCeo: "Nhà sáng lập & Giám đốc Điều hành (CEO)",
@@ -366,8 +366,8 @@ export default async function Page({ params }: { params: LangParams }) {
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed font-sans font-medium">
                   {currentLocale === "vi"
-                    ? "Huy dẫn dắt kỷ luật tài chính và giám sát chiến lược của FundLok, giúp định hình một nền tảng được xây dựng trên cấu trúc vững chắc, uy tín và tăng trưởng bền vững. Tầm nhìn của anh hỗ trợ cam kết của FundLok đối với nền tảng tài chính mạnh mẽ và khả năng phục hồi dài hạn."
-                    : "Huy leads FundLok's financial discipline and strategic oversight, helping shape a platform built for sound structure, credibility, and sustainable growth. His perspective supports FundLok's commitment to strong financial foundations and long-term resilience."}
+                    ? "Huy phụ trách tài chính và giám sát chiến lược của FundLok. Anh giữ cho tài chính của công ty lành mạnh và tăng trưởng bền vững."
+                    : "Huy leads FundLok's finance and strategic oversight. He keeps the company's finances sound and its growth sustainable."}
                 </p>
               </div>
 
@@ -407,8 +407,8 @@ export default async function Page({ params }: { params: LangParams }) {
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed font-sans font-medium">
                   {currentLocale === "vi"
-                    ? "Lộc lớn lên trong môi trường doanh nghiệp vừa và nhỏ và hiểu rõ những thách thức tài chính mà nhiều doanh nghiệp phải đối mặt. Anh thành lập FundLok để xây dựng nền tảng vốn linh hoạt và minh bạch hơn, được thiết kế xoay quanh dòng tiền thực tế, tốc độ tăng trưởng và khả năng hoàn trả của doanh nghiệp để mọi doanh nghiệp đều có thể tiếp cận vốn và bất kỳ ai cũng có thể là nhà đầu tư."
-                    : "Loc grew up in an SME environment and understands firsthand the funding challenges many businesses face. He founded FundLok to build a more flexible and transparent capital platform designed around real business cash flow, growth pace, and repayment capacity so that everyone can access fundings, and anyone can be an investor."}
+                    ? "Lộc lớn lên trong môi trường doanh nghiệp vừa và nhỏ, nên hiểu những khó khăn về vốn mà nhiều doanh nghiệp gặp phải. Anh thành lập FundLok để cung cấp nguồn vốn linh hoạt, minh bạch hơn, dựa trên dòng tiền thực tế, tốc độ tăng trưởng và khả năng hoàn trả của doanh nghiệp. Mọi doanh nghiệp đều có thể tiếp cận vốn, và ai cũng có thể là nhà đầu tư."
+                    : "Loc grew up around small and medium businesses and knows the funding problems many of them face. He founded FundLok to offer more flexible, transparent funding built around a business's real cash flow, growth pace and capacity to repay. Any business can get funding, and anyone can be an investor."}
                 </p>
               </div>
 
@@ -448,8 +448,8 @@ export default async function Page({ params }: { params: LangParams }) {
                 </p>
                 <p className="text-xs text-muted-foreground leading-relaxed font-sans font-medium">
                   {currentLocale === "vi"
-                    ? "Edward dẫn dắt kiến trúc công nghệ của FundLok, với kiến thức sâu rộng về ngành fintech và tập trung mạnh mẽ vào tự động hóa, thiết kế hệ thống và cơ sở hạ tầng thông minh. Là một Chuyên gia Trí tuệ Nhân tạo Tác nhân (Agentic AI) được chứng nhận bởi NVIDIA, anh giúp định hình lớp công nghệ giúp FundLok có quy mô lớn, an toàn và hiệu quả."
-                    : "Edward leads FundLok's technology architecture, with deep knowledge of the fintech industry and a strong focus on automation, system design, and intelligent infrastructure. As an NVIDIA-certified Agentic AI Professional, he helps shape the technology layer that makes FundLok scalable, secure, and efficient."}
+                    ? "Edward phụ trách kiến trúc công nghệ của FundLok. Anh am hiểu ngành fintech và tập trung vào tự động hóa và thiết kế hệ thống. Là chuyên gia Agentic AI được NVIDIA chứng nhận, anh xây dựng phần công nghệ giúp FundLok mở rộng quy mô an toàn và hiệu quả."
+                    : "Edward leads FundLok's technology architecture. He knows the fintech industry well and focuses on automation and system design. An NVIDIA-certified Agentic AI Professional, he builds the technology that lets FundLok scale securely and efficiently."}
                 </p>
               </div>
             </div>

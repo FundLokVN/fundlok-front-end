@@ -76,7 +76,7 @@
           "secondaryKeywords": "Từ khóa phụ",
           "seoTitle": "Tiêu đề SEO"
         },
-        "nothingFilled": "Claude không cần thêm gì: các trường SEO của bạn đã được điền đủ.",
+        "nothingFilled": "Các trường SEO của bạn đã điền đủ nên Claude không cần thêm gì.",
         "publishNow": "Đăng ngay",
         "publishWithout": "Đăng không cần SEO",
         "review": "Xem lại trước",
@@ -159,8 +159,8 @@
         "BLOG_CONTENT_INVALID": "Nội dung có phần không được phép, ví dụ ảnh dán từ trang khác. Hãy xoá phần đó hoặc chèn ảnh bằng nút Ảnh.",
         "BLOG_DELETE_PUBLISHED": "Không thể xoá bài đã đăng. Hãy gỡ bài trước.",
         "BLOG_PUBLISH_INCOMPLETE": "Hãy thêm tiêu đề, đường dẫn, mô tả và nội dung trước khi đăng.",
-        "BLOG_SLUG_LOCKED": "Không thể đổi đường dẫn sau khi bài đã được đăng.",
-        "BLOG_SLUG_TAKEN": "Đường dẫn này đã được bài viết khác sử dụng. Hãy chọn đường dẫn khác.",
+        "BLOG_SLUG_LOCKED": "Không thể đổi đường dẫn của bài đã đăng.",
+        "BLOG_SLUG_TAKEN": "Bài viết khác đã dùng đường dẫn này. Hãy chọn đường dẫn khác.",
         "BLOG_VERSION_CONFLICT": "Có người khác đã lưu bài viết này sau khi bạn mở. Hãy tải lại trang để xem phiên bản mới; các thay đổi chưa lưu ở đây sẽ mất."
       },
       "filter": {
@@ -356,7 +356,7 @@
           "EMAIL_ASSIST_UNAVAILABLE": "Tính năng soạn cùng Claude chưa được bật cho tài khoản của bạn.",
           "generic": "Không lấy được bản nháp. Email của bạn không thay đổi. Vui lòng thử lại."
         },
-        "hint": "Cho Claude biết email cần nói gì, hoặc cần sửa nội dung đã viết ra sao. Claude viết chủ đề, tiêu đề lớn và nội dung bằng ngôn ngữ email đã chọn ở trên. Danh sách người nhận không bao giờ được gửi cho Claude.",
+        "hint": "Cho Claude biết email cần nói gì, hoặc cần sửa nội dung đã viết ra sao. Claude viết chủ đề, tiêu đề lớn và nội dung bằng ngôn ngữ email đã chọn ở trên. Claude không bao giờ thấy danh sách người nhận.",
         "instructionLabel": "Email này cần nói gì?",
         "instructionPlaceholder": "Ví dụ: Nhắc doanh nghiệp tải tờ khai thuế GTGT tháng 11 trước ngày 5",
         "placeholders": "Điền trước khi gửi: {list}",
@@ -364,7 +364,7 @@
         "privacy": "Không nhập số CCCD, số điện thoại hay số tài khoản; hãy viết [chỗ trống] thay vào đó.",
         "redraft": "Soạn lại",
         "replace": "Thay thế",
-        "replaceBody": "Chủ đề, tiêu đề lớn và nội dung sẽ được thay bằng bản nháp của Claude. Danh sách người nhận và nút được giữ nguyên.",
+        "replaceBody": "Bản nháp của Claude sẽ thay chủ đề, tiêu đề lớn và nội dung. Danh sách người nhận và nút giữ nguyên.",
         "replaceTitle": "Thay thế nội dung đã viết?",
         "retry": "Thử lại",
         "review": "Hãy đối chiếu bản nháp với thông tin thực tế trước khi dùng.",
@@ -396,7 +396,7 @@
         "presets": {
           "hint": "Điền sẵn chủ đề, tiêu đề lớn, nội dung và nút. Bạn vẫn có thể chỉnh sửa trước khi gửi.",
           "investor_onboarding": "Chào mừng nhà đầu tư",
-          "investor_onboardingHint": "Email chào mừng: xác minh danh tính (KYC) và khám phá cơ hội đầu tư.",
+          "investor_onboardingHint": "Email chào mừng: xác minh danh tính (KYC) và xem các dự án gọi vốn.",
           "label": "Nội dung soạn sẵn",
           "language": "Ngôn ngữ email",
           "languages": {
@@ -404,7 +404,7 @@
             "vi": "Tiếng Việt"
           },
           "replace": "Thay thế",
-          "replaceBody": "Chủ đề, tiêu đề lớn, nội dung và nút sẽ được thay bằng nội dung soạn sẵn. Danh sách người nhận được giữ nguyên.",
+          "replaceBody": "Nội dung soạn sẵn sẽ thay chủ đề, tiêu đề lớn, nội dung và nút. Danh sách người nhận giữ nguyên.",
           "replaceTitle": "Thay thế nội dung đã viết?",
           "sme_onboarding": "Chào mừng doanh nghiệp (SME)",
           "sme_onboardingHint": "Email chào mừng: xác minh doanh nghiệp (KYB) và đăng dự án gọi vốn."
@@ -450,7 +450,7 @@
         "GMAIL_UNAVAILABLE": "Không kết nối được Gmail. Vui lòng thử lại sau vài phút.",
         "RECIPIENT_DOMAIN_NOT_ALLOWED": "Một số người nhận nằm ngoài các tên miền được phép.",
         "REMINDER_SENDER_UNAVAILABLE": "Chỉ quản trị viên đang hoạt động và đã kết nối tài khoản Gmail mới có thể gửi email nhắc. Hãy chọn tài khoản khác.",
-        "SOME_RECIPIENTS_REFUSED": "Một số người nhận chưa nhận được: Gmail từ chối hoặc việc gửi bị dừng giữa chừng.",
+        "SOME_RECIPIENTS_REFUSED": "Một số người nhận chưa nhận được email vì Gmail từ chối hoặc lần gửi bị ngắt giữa chừng.",
         "invalid": "Một số trường chưa hợp lệ. Hãy kiểm tra rồi thử lại.",
         "saveTitle": "Chưa lưu được cài đặt",
         "singleLine": "Chỉ nhập trên một dòng, không có tab hoặc xuống dòng.",
@@ -464,10 +464,10 @@
         "errors": {
           "cancelled": "Bạn đã huỷ trên màn hình của Google. Không có gì thay đổi.",
           "domain_not_allowed": "Tài khoản Google này không thuộc tên miền được phép. Hãy dùng tài khoản FundLok của bạn.",
-          "email_mismatch": "Tài khoản Google bạn chọn không trùng với email tài khoản đang đăng nhập. Vui lòng kết nối bằng đúng địa chỉ email của tài khoản hiện tại.",
+          "email_mismatch": "Tài khoản Google bạn chọn không trùng với email tài khoản đang đăng nhập. Hãy kết nối bằng đúng địa chỉ email của tài khoản hiện tại.",
           "email_unverified": "Google chưa xác minh địa chỉ email của tài khoản này.",
           "encryption_unavailable": "Máy chủ chưa thể lưu mã Google vì chưa cấu hình khoá mã hoá. Hãy nhờ đội kỹ thuật thiết lập.",
-          "failed": "Google chưa hoàn tất việc kết nối. Vui lòng thử lại sau vài phút.",
+          "failed": "Google chưa kết nối xong. Vui lòng thử lại sau vài phút.",
           "invalid_state": "Phiên kết nối đã quá hạn hoặc được bắt đầu trên trình duyệt khác. Vui lòng thử lại.",
           "no_refresh_token": "Google chưa cấp quyền truy cập lâu dài. Vui lòng thử lại.",
           "not_admin": "Chỉ quản trị viên mới kết nối được tài khoản Gmail.",
@@ -532,7 +532,7 @@
         "connectedAs": "Đã kết nối với",
         "connectedSince": "Kết nối lúc {date}",
         "connecting": "Đang mở Google…",
-        "description": "Mỗi quản trị viên kết nối tài khoản Google của riêng mình qua Google OAuth, và email của bạn được gửi từ địa chỉ đó. Mã OAuth của bạn được mã hoá khi lưu và chỉ được dùng để gửi email thay mặt bạn.",
+        "description": "Mỗi quản trị viên kết nối tài khoản Google của riêng mình qua Google OAuth. Email của bạn được gửi từ địa chỉ đó. FundLok mã hoá mã OAuth của bạn khi lưu và chỉ dùng mã này để gửi email thay mặt bạn.",
         "disconnect": "Ngắt kết nối",
         "disconnectBody": "Quyền truy cập Google của bạn sẽ bị thu hồi và mã đã lưu bị xoá. Bạn không thể gửi email cho đến khi kết nối lại một tài khoản. Tên người gửi và chữ ký vẫn được giữ.",
         "disconnectConfirm": "Ngắt kết nối",
@@ -543,7 +543,7 @@
         "domainsInvalid": "Không phải tên miền: {list}. Hãy nhập dạng fundlok.com.",
         "domainsLabel": "Tên miền người nhận được phép",
         "domainsPlaceholder": "fundlok.com",
-        "emailMismatchWarning": "Tài khoản Google đã kết nối ({connectedEmail}) không trùng với tài khoản hiện tại của bạn ({accountEmail}). Việc gửi email bị chặn cho đến khi bạn kết nối {accountEmail}.",
+        "emailMismatchWarning": "Tài khoản Google đã kết nối ({connectedEmail}) không trùng với tài khoản hiện tại của bạn ({accountEmail}). Bạn không gửi được email cho đến khi kết nối {accountEmail}.",
         "enabledHelp": "Khi tắt, không thể gửi email nào. Email thử vẫn hoạt động.",
         "enabledLabel": "Bật gửi email",
         "enabledNeedsAccount": "Hãy kết nối tài khoản Google trước khi bật gửi email.",
@@ -554,7 +554,7 @@
         "loadFailed": "Không tải được cài đặt email.",
         "needsReconnect": "Google không còn chấp nhận kết nối của {email}. Hãy kết nối lại để tiếp tục gửi.",
         "neverVerified": "Chưa gửi email thử",
-        "notConnectedHelp": "Kết nối tài khoản Google mà email của bạn sẽ được gửi từ đó. Google sẽ hỏi bạn có cho phép FundLok gửi email thay mặt bạn không.",
+        "notConnectedHelp": "Kết nối tài khoản Google dùng để gửi email của bạn. Google sẽ hỏi bạn có cho phép FundLok gửi email thay mặt bạn không.",
         "reconnect": "Kết nối lại Google",
         "reminderSenderNotice": "Quản trị viên hệ thống đã chọn tài khoản này để gửi email nhắc trả nợ cho người dùng. Tạm dừng gửi hoặc ngắt kết nối cũng sẽ dừng các email nhắc đó.",
         "save": "Lưu",
@@ -629,16 +629,16 @@
       "externalConfirmAction": "Xác nhận gửi lời mời",
       "externalConfirmDescription": "Email {email} không thuộc tên miền nội bộ @fundlok.com.",
       "externalConfirmTitle": "Cảnh báo thêm quản trị viên ngoài tổ chức",
-      "externalConfirmWarning": "Việc cấp toàn quyền Quản trị viên cho một tài khoản ngoài tổ chức có thể tiềm ẩn rủi ro bảo mật nếu người nhận không thuộc công ty. Bạn có chắc chắn muốn tiếp tục?",
+      "externalConfirmWarning": "Bạn đang cấp toàn quyền Quản trị viên cho một tài khoản ngoài tổ chức. Nếu người nhận không thuộc công ty, đây là rủi ro bảo mật. Bạn có chắc muốn tiếp tục?",
       "externalDomainBadge": "Ngoài tổ chức",
-      "externalDomainReviewWarning": "Cảnh báo: Bạn đang chuẩn bị cấp toàn quyền Quản trị viên cho email ngoài tổ chức ({email}). Hãy kiểm tra kỹ thông tin người nhận trước khi gửi lời mời.",
+      "externalDomainReviewWarning": "Cảnh báo: Bạn sắp cấp toàn quyền Quản trị viên cho email ngoài tổ chức ({email}). Hãy kiểm tra kỹ người nhận trước khi gửi lời mời.",
       "externalDomainTitle": "Cảnh báo email ngoài tổ chức",
-      "externalDomainWarning": "Địa chỉ email này không thuộc tên miền nội bộ @fundlok.com. Việc cấp quyền Quản trị viên cho tài khoản ngoài có thể tiềm ẩn rủi ro bảo mật nếu người nhận không thuộc tổ chức.",
+      "externalDomainWarning": "Địa chỉ email này không thuộc tên miền nội bộ @fundlok.com. Cấp quyền Quản trị viên cho tài khoản ngoài là rủi ro bảo mật nếu người nhận không thuộc tổ chức.",
       "linkNote": "Liên kết chỉ dùng được một lần và hết hạn sau 24 giờ. Nếu hết hạn, họ có thể yêu cầu liên kết mới tại \"Quên mật khẩu\".",
       "nameLabel": "Họ và tên",
       "namePlaceholder": "VD: Nguyễn Văn A",
       "nameRequired": "Vui lòng nhập họ và tên.",
-      "reviewBody": "{email} sẽ được cấp quyền truy cập trang quản trị FundLok. Hãy chắc chắn địa chỉ này đúng: bất kỳ ai kiểm soát hộp thư này đều có thể đặt mật khẩu.",
+      "reviewBody": "{email} sẽ được cấp quyền truy cập trang quản trị FundLok. Hãy chắc chắn địa chỉ này đúng. Bất kỳ ai kiểm soát hộp thư này đều có thể đặt mật khẩu.",
       "reviewTitle": "Kiểm tra trước khi gửi",
       "roleNote": "Tài khoản có vai trò Quản trị viên: toàn quyền trên trang quản trị này, trừ việc thêm quản trị viên hoặc thay đổi trạng thái của quản trị viên.",
       "send": "Gửi lời mời",
@@ -714,14 +714,14 @@
       "approve": "Duyệt",
       "attemptHeading": "Lượt xác minh này",
       "cardDetailsHeading": "Thông tin trên CCCD",
-      "conflictAckLabel": "Tôi xác nhận rằng số giấy tờ này đã được xác minh trên {count} tài khoản khác và đồng ý phê duyệt ghi đè.",
+      "conflictAckLabel": "Tôi xác nhận số giấy tờ này đã được xác minh trên {count} tài khoản khác và đồng ý duyệt ghi đè.",
       "conflictHeading": "Đã xác minh trên",
       "conflictMany": "Đã xác minh trên {count} tài khoản khác",
       "conflictOne": "Đã xác minh trên 1 tài khoản khác",
-      "conflictWarningDescription": "Số giấy tờ này đã được xác minh trên các tài khoản khác. Vui lòng kiểm tra, đánh dấu xác nhận và nhập lý do tối thiểu 20 ký tự.",
+      "conflictWarningDescription": "Số giấy tờ này đã được xác minh trên các tài khoản khác. Hãy xem các tài khoản đó, đánh dấu ô xác nhận và nhập lý do dài ít nhất 20 ký tự.",
       "conflictWarningTitle": "Trùng lặp giấy tờ yêu cầu xác nhận",
       "decisionHeading": "Quyết định của bạn",
-      "detailLoadFailed": "Không thể tải chi tiết lượt xác minh danh tính. Vui lòng thử lại.",
+      "detailLoadFailed": "Không tải được chi tiết lượt xác minh danh tính. Vui lòng thử lại.",
       "detailsRequired": "Nhập số giấy tờ và họ tên trên thẻ để duyệt.",
       "empty": "Không có lượt xác minh danh tính nào cần xử lý.",
       "emptyAll": "Chưa có lượt xác minh danh tính nào.",
@@ -765,8 +765,8 @@
       "notePlaceholder": "Vì sao bạn duyệt hoặc từ chối? Bắt buộc khi duyệt. Chỉ nhân viên xem được ghi chú này.",
       "notePlaceholderOptional": "Ghi chú cho đồng nghiệp (không bắt buộc). Chỉ nhân viên xem được ghi chú này.",
       "noteRequired": "Hãy thêm ghi chú để duyệt. Duyệt sẽ bỏ qua một cảnh báo gian lận, nên lý do cần được lưu lại.",
-      "overrideNotePlaceholder": "Giải thích lý do phê duyệt ghi đè số giấy tờ này (tối thiểu 20 ký tự). Chỉ nhân viên mới thấy ghi chú này.",
-      "overrideNoteRequired": "Cần nhập lý do tối thiểu 20 ký tự để phê duyệt ghi đè số giấy tờ trùng lặp ({count}/20).",
+      "overrideNotePlaceholder": "Giải thích vì sao bạn duyệt ghi đè số giấy tờ này (ít nhất 20 ký tự). Chỉ nhân viên xem được ghi chú này.",
+      "overrideNoteRequired": "Nhập lý do ít nhất 20 ký tự để duyệt ghi đè số giấy tờ trùng ({count}/20).",
       "reject": "Từ chối",
       "rejectHint": "Nếu từ chối, nhà đầu tư sẽ thấy: “Chúng tôi không thể hoàn tất xác minh danh tính của bạn. Vui lòng liên hệ bộ phận hỗ trợ.” Họ có thể gửi lại.",
       "resolveFailed": "Không thể lưu quyết định",
@@ -814,9 +814,9 @@
       "applicationDecided": "Đã ghi nhận quyết định",
       "applicationsHeading": "Đề nghị vay",
       "approve": "Phê duyệt",
-      "approveNeedsDocuments": "Chưa thể phê duyệt khi còn thiếu hồ sơ bắt buộc. Bạn vẫn có thể từ chối.",
+      "approveNeedsDocuments": "Bạn chưa thể duyệt khi còn thiếu hồ sơ bắt buộc. Bạn vẫn có thể từ chối.",
       "approveScore": "Phê duyệt kết quả tính điểm",
-      "approveScoreHint": "Khóa điểm này làm căn cứ ra quyết định. Cùng với việc phê duyệt đề nghị vay, doanh nghiệp sẽ chuyển sang hoạt động.",
+      "approveScoreHint": "Khóa điểm này làm căn cứ ra quyết định. Khi đề nghị vay cũng được duyệt, doanh nghiệp chuyển sang hoạt động.",
       "awaitingRequestApproval": "Kết quả tính điểm đã được phê duyệt. Doanh nghiệp sẽ chuyển sang hoạt động ngay khi đề nghị vay được phê duyệt.",
       "awaitingScoreApproval": "Đề nghị vay đã được phê duyệt. Doanh nghiệp vẫn ở trạng thái Bản nháp cho đến khi kết quả tính điểm cũng được phê duyệt.",
       "awaitingScoreBlocked": "Đề nghị vay đã được phê duyệt, nhưng kết quả tính điểm này chưa có kết luận để phê duyệt, nên doanh nghiệp vẫn ở trạng thái Bản nháp.",
@@ -910,7 +910,7 @@
       "noOwner": "Doanh nghiệp này chưa gắn với tài khoản chủ sở hữu nào.",
       "noScoreRun": "Hệ thống tính điểm chưa chạy cho đề nghị này.",
       "notPreviewable": "Không thể xem loại tệp này trên trình duyệt. Hãy tải xuống để mở.",
-      "notePlaceholder": "Lý do (không bắt buộc) — doanh nghiệp sẽ đọc được nội dung này, và nó cũng được ghi vào nhật ký",
+      "notePlaceholder": "Lý do (không bắt buộc). Doanh nghiệp sẽ đọc được, và lý do được ghi vào nhật ký",
       "openRow": "Xem nhanh {name}",
       "ownerHeading": "Chủ sở hữu",
       "ownerKyc": "Xác minh danh tính (KYC)",
@@ -918,15 +918,15 @@
       "reject": "Từ chối",
       "rescore": "Chạy lại",
       "runScoring": "Chạy tính điểm",
-      "scoreAiPendingHint": "Chưa có điểm — phần đánh giá ngành cho đề nghị này chưa hoàn tất.",
+      "scoreAiPendingHint": "Chưa có điểm. Phần đánh giá ngành cho đề nghị này chưa xong.",
       "scoreApproved": "Đã phê duyệt kết quả tính điểm",
       "scoreComplete": "Đã tính điểm xong",
       "scoreFailed": "Không thể chạy tính điểm",
       "scoreGrade": "Điểm doanh nghiệp",
       "scoreHeading": "Hệ thống tính điểm",
       "scoreInconclusive": "Hệ thống chưa đủ dữ liệu để đưa ra điểm",
-      "scoreInsufficientHint": "Chưa có điểm — engine còn thiếu dữ liệu tài chính của đề nghị này. Phê duyệt lúc này là phê duyệt khi chưa có điểm.",
-      "scoreNeedsSubmitted": "Việc tính điểm chỉ chạy sau khi doanh nghiệp đã gửi đề nghị này.",
+      "scoreInsufficientHint": "Chưa có điểm vì hệ thống tính điểm còn thiếu dữ liệu tài chính của đề nghị này. Nếu duyệt lúc này, bạn duyệt khi chưa có điểm.",
+      "scoreNeedsSubmitted": "Hệ thống chỉ tính điểm sau khi doanh nghiệp gửi đề nghị này.",
       "scoreRate": "Lãi suất tham khảo",
       "subtitle": "Doanh nghiệp chỉ hoạt động khi cả đề nghị vay và kết quả tính điểm đều được phê duyệt, và doanh nghiệp đã ký Hợp đồng dịch vụ, Đề nghị giao kết hợp đồng cho vay và Mẫu hợp đồng cho vay.",
       "title": "Xem nhanh hồ sơ",
@@ -988,7 +988,7 @@
       "technicalTitle": "Thông tin phiên & Kỹ thuật"
     },
     "ratesPage": {
-      "subtitle": "Nhật ký các lượt tính lãi suất tham khảo từ khách hàng trên Landing Page.",
+      "subtitle": "Các yêu cầu và lượt tính lãi suất tham khảo khách gửi từ công cụ tính lãi trên trang chủ.",
       "tabInvestor": "Nhà đầu tư quan tâm",
       "tabSme": "Tra cứu lãi suất SME",
       "title": "Yêu cầu định phí & Lãi suất"
@@ -1084,7 +1084,7 @@
     },
     "system": {
       "maintenance": {
-        "description": "Khi bật, chỉ trang chủ còn truy cập được với mọi người, trừ quản trị hệ thống.",
+        "description": "Khi bật, mọi người chỉ vào được trang chủ, trừ quản trị viên hệ thống.",
         "enabledLabel": "Bật chế độ bảo trì",
         "error": "Không thể lưu. Vui lòng thử lại.",
         "messageLabel": "Thông báo tới người dùng",
@@ -1135,7 +1135,7 @@
         "error": "Không thể thay đổi cài đặt xác minh",
         "lastChanged": "Thay đổi lần cuối {date}",
         "loadFailed": "Không tải được cài đặt xác minh. Vui lòng thử lại.",
-        "manualActive": "Chế độ duyệt thủ công đang bật: không có kiểm tra tự động nào cho đến khi bạn chuyển lại, nên hãy bảo đảm có người xử lý hàng chờ.",
+        "manualActive": "Chế độ duyệt thủ công đang bật. Không có kiểm tra tự động nào cho đến khi bạn chuyển lại, nên cần có người xử lý hàng chờ.",
         "manualBody": "Hệ thống không liên hệ nhà cung cấp. Giấy tờ được lưu lại và mọi lượt gửi chờ trong mục Xét duyệt KYC / KYB để quản trị viên duyệt hoặc từ chối.",
         "manualTitle": "Duyệt thủ công",
         "neverChanged": "Chưa từng thay đổi: mặc định là tự động.",
@@ -1278,7 +1278,7 @@
         "loadFailed": "Không tải được phí dịch vụ. Vui lòng thử lại.",
         "markFailed": "Không thể đánh dấu đã thanh toán",
         "markHeading": "Đánh dấu đã thanh toán",
-        "markHelp": "Kiểm tra sao kê ngân hàng của FundLok có giao dịch {amount} với nội dung {memo}. Việc đánh dấu là cuối cùng, được ghi lại kèm tên bạn, và cho phép doanh nghiệp mở đợt gọi vốn tiếp theo.",
+        "markHelp": "Kiểm tra sao kê ngân hàng của FundLok có giao dịch {amount} với nội dung {memo}. Đánh dấu đã thanh toán là quyết định cuối cùng và được ghi kèm tên bạn. Sau đó doanh nghiệp có thể mở đợt gọi vốn tiếp theo.",
         "markSubmit": "Đánh dấu đã thanh toán",
         "marked": "Đã đánh dấu phí dịch vụ đã thanh toán",
         "marking": "Đang lưu…",
@@ -1351,7 +1351,7 @@
           "principal": "Số tiền đầu tư: {principal}.",
           "rate": "Lãi: {rate}%/năm trong {term} tháng, tức {interest}.",
           "return": "Lợi nhuận nhà đầu tư: {return}% cho cả khoản vay {term} tháng, tức {rate}%/năm (không vượt lãi suất {loanRate}%/năm của doanh nghiệp), nên tiền lãi là {interest}.",
-          "stub": "Lãi kỳ đầu: tiền đến ngày {received}, {days} ngày làm việc trước kỳ 1: {principal} × {rate}% × {days} ÷ {basis} = {stub}, trả cùng kỳ 1.",
+          "stub": "Lãi kỳ đầu: tiền đến ngày {received}, {days} ngày làm việc trước kỳ 1, nên {principal} × {rate}% × {days} ÷ {basis} = {stub}, trả cùng kỳ 1.",
           "tax": "Thuế TNCN: {tax}% chỉ trên phần lãi, tổng cộng {amount}. Doanh nghiệp giữ lại và nộp cho cơ quan thuế; nhà đầu tư nhận phần còn lại."
         },
         "total": "Tổng phải trả",
@@ -1477,7 +1477,7 @@
         "action": "Thao tác",
         "advance": "Tiến hành",
         "advanceFailed": "Không tiến hành được",
-        "advanceHint": "Thực hiện việc đến hạn ngay: đóng đợt nếu đến hạn, rồi lập khoản vay khi không còn gì chờ xử lý.",
+        "advanceHint": "Làm ngay những việc đã đến hạn: đóng đợt nếu đến hạn, rồi lập khoản vay khi không còn gì chờ xử lý.",
         "advancedToast": "Trạng thái đợt: {status}",
         "closes": "Đóng",
         "daysLeft": "Còn {days} ngày",
@@ -1510,7 +1510,7 @@
         "decideBody": "Quyết định tiền đã vào tài khoản của doanh nghiệp hay chưa.",
         "decideFailed": "Không ghi nhận được quyết định",
         "decideHeading": "Duyệt khoản chuyển này?",
-        "decideReceiptBody": "Hãy xem biên lai: biên lai cần thể hiện số tiền, nội dung chuyển khoản và tài khoản của doanh nghiệp như trên. Duyệt nếu đúng: tiền sẽ được ghi nhận là đã nhận.",
+        "decideReceiptBody": "Xem biên lai. Biên lai cần có số tiền, nội dung chuyển khoản và tài khoản doanh nghiệp như trên. Nếu đúng, hãy duyệt và tiền được ghi nhận là đã nhận.",
         "decided": {
           "NOT_RECEIVED": "Đã quyết định: tiền chưa đến và khoản đầu tư vô hiệu.",
           "RECEIVED": "Đã quyết định: tiền đã đến và khoản đầu tư được tính."
@@ -1597,7 +1597,7 @@
         },
         "receiverHeading": "Người nhận",
         "repayment": {
-          "acceptedBody": "Hệ thống không tất toán gì: nhà đầu tư vẫn tự xác nhận tiền đã vào tài khoản của họ.",
+          "acceptedBody": "Hệ thống không tất toán gì. Nhà đầu tư vẫn tự xác nhận tiền đã vào tài khoản của họ.",
           "businessAccount": "Tài khoản đã xác minh của doanh nghiệp",
           "investorAccount": "Tài khoản đã xác minh của nhà đầu tư",
           "payerHeading": "Người chuyển",
@@ -1701,7 +1701,7 @@
         "PENDING_KYC": "Chờ xác minh",
         "SUSPENDED": "Tạm khóa"
       },
-      "subtitle": "Hồ sơ tài khoản, bảo mật và các thực thể liên kết.",
+      "subtitle": "Hồ sơ tài khoản, bảo mật và các hồ sơ liên kết.",
       "suspendWarning": "Tạm khóa sẽ đăng xuất tài khoản trên mọi thiết bị và chặn đăng nhập cho đến khi được khôi phục. Trạng thái chờ xác minh không hạn chế truy cập.",
       "taxId": "Mã số thuế",
       "title": "Chi tiết tài khoản",
@@ -1775,7 +1775,7 @@
       "sendCode": "Gửi mã đến email của tôi",
       "sending": "Đang gửi…",
       "signOut": "Đăng xuất",
-      "subtitle": "Trước khi sử dụng FundLok, hãy đọc và chấp nhận các điều khoản này: đánh dấu ba ô, sau đó nhập mã chúng tôi gửi qua email.",
+      "subtitle": "Trước khi dùng FundLok, hãy đọc và chấp nhận các điều khoản này. Đánh dấu ba ô, rồi nhập mã chúng tôi gửi qua email.",
       "title": "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu"
     },
     "footer": {
@@ -1789,11 +1789,11 @@
       "description": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi liên kết để đặt lại mật khẩu.",
       "emailLabel": "Địa chỉ email",
       "emailPlaceholder": "name@company.com",
-      "failedDescription": "Gửi email đặt lại mật khẩu thất bại. Vui lòng thử lại.",
+      "failedDescription": "Chưa gửi được email đặt lại mật khẩu. Hãy thử lại.",
       "failedTitle": "Chưa gửi được liên kết",
       "submit": "Gửi liên kết đặt lại",
       "submitting": "Đang gửi...",
-      "successDescription": "Nếu email được đăng ký, liên kết đặt lại mật khẩu đã được gửi.",
+      "successDescription": "Nếu email này đã đăng ký, chúng tôi đã gửi liên kết đặt lại mật khẩu đến email đó.",
       "successTitle": "Đã gửi liên kết",
       "title": "Đặt lại mật khẩu của bạn"
     },
@@ -1865,13 +1865,13 @@
       "passwordLabel": "Mật khẩu",
       "passwordMismatch": "Mật khẩu không khớp.",
       "passwordPlaceholder": "••••••••",
-      "phoneInvalid": "Vui lòng nhập số điện thoại hợp lệ. Hỗ trợ số Việt Nam như 09xxxxxxxx, +849xxxxxxxx, hoặc định dạng quốc tế.",
+      "phoneInvalid": "Nhập số điện thoại hợp lệ. Có thể dùng số Việt Nam như 09xxxxxxxx, +849xxxxxxxx, hoặc định dạng quốc tế.",
       "phoneLabel": "Số điện thoại",
       "phonePlaceholder": "09xx xxx xxx",
       "phoneTaken": "Số điện thoại này đã được dùng cho một tài khoản khác. Hãy đăng nhập vào tài khoản đó hoặc dùng số khác.",
       "submit": "Tạo tài khoản",
       "submitting": "Đang tạo tài khoản...",
-      "successDescription": "Tài khoản của bạn đã sẵn sàng. Vui lòng đăng nhập để tiếp tục.",
+      "successDescription": "Tài khoản của bạn đã sẵn sàng. Đăng nhập để tiếp tục.",
       "successTitle": "Đã tạo tài khoản",
       "termsNotice": "Sau khi tạo tài khoản, bạn sẽ đọc và chấp nhận {termsLink} của FundLok trước khi bắt đầu.",
       "validationErrorTitle": "Vui lòng kiểm tra các ô được đánh dấu"
@@ -1880,7 +1880,7 @@
       "confirmPasswordLabel": "Xác nhận mật khẩu mới",
       "confirmPasswordPlaceholder": "••••••••",
       "description": "Nhập mật khẩu mới cho tài khoản của bạn.",
-      "failedDescription": "Đặt lại mật khẩu thất bại. Liên kết có thể đã hết hạn hoặc không hợp lệ.",
+      "failedDescription": "Chưa đặt lại được mật khẩu. Liên kết có thể đã hết hạn hoặc không hợp lệ.",
       "failedTitle": "Chưa đặt lại được mật khẩu",
       "invalidToken": "Liên kết đặt lại mật khẩu không hợp lệ hoặc thiếu. Hãy yêu cầu liên kết mới.",
       "inviteDescription": "Chọn mật khẩu để hoàn tất thiết lập tài khoản quản trị FundLok của bạn.",
@@ -1902,9 +1902,9 @@
     "selectRole": {
       "failedDescription": "Đã xảy ra lỗi. Vui lòng thử lại.",
       "failedTitle": "Không thể lưu lựa chọn",
-      "investorDescription": "Khám phá các cơ hội đã được thẩm định, xây dựng danh mục và đầu tư vào các thương vụ tín dụng tư nhân.",
+      "investorDescription": "Xem các doanh nghiệp đã được thẩm định, cấp vốn cho dự án bạn chọn và theo dõi danh mục của bạn.",
       "investorTitle": "Nhà đầu tư",
-      "onboardingSubtitle": "Vui lòng chờ trong khi chúng tôi chuẩn bị không gian làm việc của bạn.",
+      "onboardingSubtitle": "Chúng tôi đang thiết lập trang của bạn. Chờ một chút.",
       "onboardingTitle": "Đang thiết lập tài khoản cho bạn",
       "select": "Chọn",
       "smeDescription": "Đăng ký vay vốn, gửi hồ sơ doanh nghiệp để xét duyệt và theo dõi các khoản vay của bạn.",
@@ -1926,17 +1926,17 @@
     "verifyEmail": {
       "backToOptions": "Quay lại các tùy chọn xác minh",
       "checkStatus": "Tôi đã xác thực email",
-      "checkStatusFailed": "Đã xảy ra lỗi khi kiểm tra trạng thái. Vui lòng thử lại.",
-      "description": "Chúng tôi đã gửi một liên kết xác thực đến địa chỉ email của bạn. Vui lòng nhấp vào liên kết trong email đó để xác thực tài khoản.",
-      "emailNotFound": "Không tìm thấy địa chỉ email của bạn. Vui lòng đăng nhập lại.",
+      "checkStatusFailed": "Chưa kiểm tra được trạng thái. Hãy thử lại.",
+      "description": "Chúng tôi đã gửi liên kết xác thực đến email của bạn. Bấm vào liên kết đó để xác thực tài khoản.",
+      "emailNotFound": "Không tìm thấy địa chỉ email của bạn. Hãy đăng nhập lại.",
       "failedTitle": "Xác minh không thành công",
       "invalidLink": "Liên kết xác minh không hợp lệ hoặc đã hết hạn.",
       "loadingScreen": "Đang tải màn hình xác minh...",
       "logoutBtn": "Đăng xuất",
-      "pendingDescription": "Chúng tôi chưa xác nhận được email của bạn. Vui lòng kiểm tra hộp thư và bấm vào liên kết xác minh trước.",
+      "pendingDescription": "Email của bạn chưa được xác minh. Hãy kiểm tra hộp thư và bấm vào liên kết xác minh trước.",
       "pendingTitle": "Chưa hoàn tất xác minh",
       "resendBtn": "Gửi lại email xác thực",
-      "resendFailed": "Gửi lại email xác thực thất bại. Vui lòng thử lại.",
+      "resendFailed": "Chưa gửi lại được email xác thực. Hãy thử lại.",
       "resendSuccess": "Đã gửi lại email xác thực.",
       "resendSuccessDescription": "Vui lòng kiểm tra hộp thư để nhận liên kết mới.",
       "statusLabel": "Đã gửi đến",
@@ -1944,8 +1944,8 @@
       "verifiedRedirect": "Email của bạn đã được xác minh. Đang chuyển hướng...",
       "verifiedTitle": "Đã xác minh email",
       "verifiedToast": "Đã xác minh email thành công.",
-      "verifyFailedGeneric": "Hiện chưa thể xác minh email của bạn. Vui lòng thử lại.",
-      "verifyingDescription": "Vui lòng chờ trong giây lát, chúng tôi đang xác nhận liên kết xác minh của bạn.",
+      "verifyFailedGeneric": "Hiện chưa thể xác minh email của bạn. Hãy thử lại.",
+      "verifyingDescription": "Đang xác nhận liên kết xác minh của bạn...",
       "verifyingTitle": "Đang xác minh email..."
     },
     "verifyPhone": {
@@ -1990,7 +1990,7 @@
     "breadcrumbLabel": "Đường dẫn",
     "empty": "Chưa có bài viết nào. Hãy quay lại sau.",
     "heading": "Blog FundLok",
-    "metaDescription": "Bài viết của FundLok về vốn lưu động, trả góp hằng ngày, điểm doanh nghiệp và lãi suất tham khảo, và đầu tư vào doanh nghiệp vừa và nhỏ Việt Nam.",
+    "metaDescription": "Bài viết của FundLok về vốn lưu động, trả góp hằng ngày, điểm doanh nghiệp, lãi suất tham khảo và cách đầu tư vào doanh nghiệp vừa và nhỏ Việt Nam.",
     "metaTitle": "Blog: kiến thức về vốn cho doanh nghiệp vừa và nhỏ",
     "publishedOn": "Đăng ngày {date}",
     "readMore": "Đọc bài viết",
@@ -2113,7 +2113,7 @@
       "expiry": "Mã có hiệu lực trong {minutes} phút.",
       "intro": "Chúng tôi gửi mã dùng một lần qua Zalo tới {phone}. Nhập mã này là chữ ký của bạn.",
       "label": "Mã gồm sáu chữ số",
-      "noPhone": "Hãy xác minh số di động Việt Nam trên tài khoản trước: mã được gửi tới số đó qua Zalo.",
+      "noPhone": "Hãy xác minh số di động Việt Nam trên tài khoản trước. Mã được gửi tới số đó qua Zalo.",
       "noPhoneLink": "Đến hồ sơ của bạn",
       "resend": "Gửi mã mới",
       "resendIn": "Gửi mã mới sau {seconds} giây",
@@ -2123,7 +2123,7 @@
     }
   },
   "contactPage": {
-    "description": "Dùng trang này để gửi yêu cầu hợp tác, câu hỏi về sản phẩm hoặc cần hỗ trợ. Chúng tôi phản hồi qua email và chuyển đến đúng bộ phận.",
+    "description": "Gửi yêu cầu hợp tác, câu hỏi về sản phẩm hoặc yêu cầu hỗ trợ tại đây. Chúng tôi chuyển tin nhắn đến đúng bộ phận và trả lời qua email.",
     "emailLabel": "Email",
     "eyebrow": "Liên hệ",
     "form": {
@@ -2177,7 +2177,7 @@
         "totalDeployed": "Tổng đã giải ngân"
       },
       "emptyAction": "Khám phá dự án",
-      "emptyDescription": "Thực hiện khoản đầu tư đầu tiên để xem phân tích hiệu quả danh mục.",
+      "emptyDescription": "Hãy đầu tư khoản đầu tiên để xem phân tích danh mục.",
       "emptyTitle": "Chưa có dữ liệu phân tích",
       "kpi": {
         "deltaIn": "{amount} trong {range} gần nhất",
@@ -2223,19 +2223,19 @@
       "open": "Biểu mẫu này là gì?",
       "steps": {
         "actions": {
-          "body": "Hãy xem lại toàn bộ ở bước cuối trước khi gửi. Chúng tôi phản hồi trong vòng 3-5 ngày làm việc kèm điểm doanh nghiệp, lãi suất và phí kích hoạt một lần, số tiền cố định bạn sẽ trả mỗi ngày làm việc, và hạn tất toán cuối cùng — ngày mà mọi khoản còn lại đến hạn thanh toán đầy đủ. Việc gửi hồ sơ không đồng nghĩa được duyệt, và bạn không nợ gì cho đến khi ký.",
+          "body": "Xem lại toàn bộ ở bước cuối trước khi gửi. Trong 3-5 ngày làm việc, chúng tôi gửi lại điểm doanh nghiệp, lãi suất, phí kích hoạt một lần, số tiền cố định bạn trả mỗi ngày làm việc và hạn tất toán cuối cùng, tức ngày mọi khoản còn lại đến hạn trả đủ. Gửi hồ sơ chưa phải là được duyệt. Bạn không nợ gì cho đến khi ký.",
           "title": "Gửi hồ sơ, và điều gì diễn ra sau đó"
         },
         "documents": {
-          "body": "Không có giấy tờ nào phải làm mới. Điều lệ công ty và giấy đăng ký kinh doanh nộp dạng PDF, còn dữ liệu hóa đơn điện tử phải là bản gốc điện tử có chữ ký — tệp XML, hoặc một tệp ZIP chứa chúng. Ảnh chụp màn hình hay bản PDF của hóa đơn không được chấp nhận, vì có thể chỉnh sửa nên không chứng minh được doanh thu.",
+          "body": "Không có giấy tờ nào phải làm mới. Điều lệ công ty và giấy đăng ký kinh doanh nộp dạng PDF. Dữ liệu hóa đơn điện tử phải là bản gốc điện tử có chữ ký (tệp XML, hoặc một tệp ZIP chứa các tệp đó). Chúng tôi không nhận ảnh chụp màn hình hay bản PDF của hóa đơn, vì các bản này sửa được nên không chứng minh được doanh thu.",
           "title": "Những hồ sơ bạn vẫn nộp hằng kỳ"
         },
         "stages": {
-          "body": "Hồ sơ pháp lý, sau đó là hóa đơn điện tử và hồ sơ thuế — doanh thu và chi phí của bạn được đọc từ đó — rồi đến báo cáo CIC và màn hình xem lại. Bạn có thể quay tới quay lui thoải mái; không có gì được gửi đi cho đến khi bạn bấm gửi ở bước cuối.",
+          "body": "Đầu tiên là hồ sơ pháp lý, tiếp theo là hóa đơn điện tử và hồ sơ thuế (chúng tôi đọc doanh thu và chi phí của bạn từ đây), rồi đến báo cáo CIC và màn hình xem lại. Bạn có thể quay tới quay lui thoải mái. Chưa có gì được gửi đi cho đến khi bạn bấm gửi ở bước cuối.",
           "title": "Bốn bước, theo thứ tự này"
         },
         "why": {
-          "body": "Khung này thay đổi theo bước bạn đang ở. Nó cho biết hồ sơ được dùng để làm gì và lấy ở đâu — ví dụ báo cáo CIC lấy từ cổng thông tin của Ngân hàng Nhà nước.",
+          "body": "Khung này thay đổi theo bước bạn đang ở. Khung cho biết hồ sơ dùng để làm gì và lấy ở đâu. Ví dụ, báo cáo CIC lấy từ cổng thông tin của Ngân hàng Nhà nước.",
           "title": "Vì sao cần từng hồ sơ"
         }
       },
@@ -2311,7 +2311,7 @@
           "firstValue": "{amount} ngày {date}",
           "heading": "Lịch trả nợ dự kiến",
           "hide": "Ẩn các kỳ dự kiến",
-          "note": "Dự kiến, không đảm bảo: giả định đợt gọi vốn đóng vào {date}, muộn nhất có thể. Lịch thật được lập khi khoản vay hình thành; nếu đợt đóng sớm hơn, mọi ngày sẽ sớm hơn. Nếu doanh thu của doanh nghiệp giảm, thời hạn có thể kéo dài và khoản trả mỗi ngày nhỏ hơn. Việc trả nợ phụ thuộc vào doanh nghiệp và bạn chịu rủi ro tín dụng.",
+          "note": "Số dự kiến, không được bảo đảm. Giả định đợt gọi vốn đóng vào {date}, ngày muộn nhất có thể. Lịch thật được lập khi khoản vay hình thành; nếu đợt đóng sớm hơn, mọi ngày sẽ sớm hơn. Nếu doanh thu của doanh nghiệp giảm, thời hạn có thể kéo dài và khoản trả mỗi ngày nhỏ hơn. Việc trả nợ phụ thuộc vào doanh nghiệp và bạn chịu rủi ro tín dụng.",
           "perDay": "Bạn nhận mỗi ngày làm việc (đã trừ thuế)",
           "perDayGross": "Mỗi ngày làm việc (đã gồm thuế)",
           "periods": "Số kỳ",
@@ -2367,7 +2367,7 @@
         },
         "received": "Đã trả cho bạn (đã trừ thuế): {paid} / {total}",
         "report": "Chưa nhận được",
-        "reportClosed": "Đã quá hạn để báo kỳ này: thời gian báo đã kết thúc.",
+        "reportClosed": "Đã hết thời gian báo cho kỳ này.",
         "reportFailed": "Không gửi được",
         "reportHint": "Nếu một kỳ được đánh dấu đã trả mà tiền chưa vào tài khoản, hãy báo trong vòng hai ngày làm việc.",
         "reportPlaceholder": "Chuyện gì đã xảy ra? Ví dụ: hôm nay không nhận được tiền từ doanh nghiệp này",
@@ -2387,11 +2387,11 @@
         },
         "taxNote": "Số tiền đã trừ thuế TNCN 5% chỉ tính trên phần lãi (không tính trên tiền gốc bạn nhận lại), do doanh nghiệp khấu trừ thay bạn.",
         "termMonths": "Kỳ hạn: {count} tháng",
-        "waitingClose": "Tiền của bạn đã được xác nhận. Việc trả nợ hằng ngày bắt đầu từ ngày làm việc tiếp theo."
+        "waitingClose": "Tiền của bạn đã được xác nhận. Doanh nghiệp bắt đầu trả nợ hằng ngày từ ngày làm việc tiếp theo."
       },
       "investorBearsLoss": "Nhà đầu tư chịu khoản lỗ này.",
       "mockNotice": "Hệ thống chưa được kết nối với tài khoản thật, danh mục bên dưới là danh mục mẫu.",
-      "noInvestmentsDescription": "Bạn chưa đầu tư vào doanh nghiệp nào. Vui lòng khám phá các dự án đang gọi vốn và đầu tư để xem phân tích danh mục.",
+      "noInvestmentsDescription": "Bạn chưa đầu tư vào doanh nghiệp nào. Hãy đầu tư vào một dự án đang gọi vốn để xem phân tích danh mục.",
       "noInvestmentsTitle": "Chưa có khoản đầu tư nào",
       "subtitle": "Số tiền bạn đã đầu tư, đã nhận về và kỳ nhận tiếp theo.",
       "title": "Danh mục đầu tư",
@@ -2451,11 +2451,11 @@
       "score": "Điểm {score}/100"
     },
     "projects": {
-      "comingSoonDescription": "Chúng tôi đang hoàn thiện mục này. Vui lòng quay lại sau.",
+      "comingSoonDescription": "Mục này chưa sẵn sàng. Hãy quay lại sau.",
       "comingSoonTitle": "Thị trường thứ cấp sắp ra mắt",
       "filterLabel": "Lọc:",
       "investNow": "Đầu tư ngay",
-      "noProjectsDescription": "Chúng tôi không tìm thấy cơ hội nào phù hợp với tiêu chí của bạn. Hãy thử điều chỉnh truy vấn tìm kiếm hoặc bộ lọc.",
+      "noProjectsDescription": "Không có dự án nào khớp với tiêu chí của bạn. Hãy thử đổi từ khóa hoặc bộ lọc.",
       "noProjectsTitle": "Không có dự án phù hợp",
       "opportunitiesAvailable": "Có {count} cơ hội",
       "primaryMarket": "Thị trường sơ cấp",
@@ -2491,13 +2491,13 @@
         "viewAndPurchase": "Xem chi tiết & mua",
         "vsExpected": "+{percent}% so với dự kiến"
       },
-      "secondaryEmptyDescription": "Chúng tôi không tìm thấy khoản vay nào phù hợp với tiêu chí của bạn. Hãy thử điều chỉnh từ khóa hoặc bộ lọc.",
+      "secondaryEmptyDescription": "Không có khoản vay nào khớp với tiêu chí của bạn. Hãy thử đổi từ khóa hoặc bộ lọc.",
       "secondaryEmptyTitle": "Không có tin nào trên thị trường thứ cấp",
       "secondaryMarket": "Thị trường thứ cấp",
       "secondarySubtitle": "Xem các khoản vay đã được tài trợ đang mở bán lại",
       "secondaryTitle": "Sàn giao dịch đầu tư",
       "showingListings": "Đang hiển thị {shown} trong {total} tin",
-      "subtitle": "Khám phá các dự án SME đã được thẩm định và thực hiện khoản đầu tư tiếp theo của bạn",
+      "subtitle": "Xem các dự án SME đã thẩm định và chọn khoản đầu tư tiếp theo của bạn",
       "title": "Cơ hội đầu tư"
     },
     "repaymentBreakdown": {
@@ -2545,10 +2545,10 @@
         "addFailedTitle": "Không thể thêm passkey",
         "addedBody": "{name} giờ có thể dùng để đăng nhập.",
         "addedTitle": "Đã thêm passkey",
-        "description": "Đăng nhập bằng Face ID, Touch ID, Windows Hello hoặc khóa bảo mật thay vì nhập mật khẩu. Passkey không bao giờ rời khỏi thiết bị của bạn — chúng tôi chỉ lưu khóa công khai.",
+        "description": "Đăng nhập bằng Face ID, Touch ID, Windows Hello hoặc khóa bảo mật thay vì nhập mật khẩu. Passkey không bao giờ rời khỏi thiết bị của bạn. Chúng tôi chỉ lưu khóa công khai.",
         "empty": "Chưa có passkey nào. Thêm một passkey để đăng nhập chỉ bằng một chạm.",
         "lastUsed": "Dùng lần cuối {date}",
-        "nameHint": "Không bắt buộc và chỉ hiển thị cho bạn — dùng để phân biệt các thiết bị khi cần thu hồi.",
+        "nameHint": "Không bắt buộc và chỉ bạn nhìn thấy. Tên này giúp bạn phân biệt các thiết bị khi cần thu hồi.",
         "nameLabel": "Đặt tên thiết bị",
         "namePlaceholder": "MacBook Touch ID",
         "neverUsed": "Chưa dùng lần nào",
@@ -2652,7 +2652,7 @@
           },
           "description": "Đặt màu cho các nút, mục đang chọn trên thanh bên, viền focus và trạng thái đã chọn.",
           "heading": "Màu nhấn",
-          "scopeNote": "Màu trạng thái không thay đổi — tiền đã nhận vẫn xanh và quá hạn vẫn đỏ, dù bạn chọn màu nhấn nào."
+          "scopeNote": "Màu trạng thái không đổi. Tiền đã nhận vẫn màu xanh, quá hạn vẫn màu đỏ, dù bạn chọn màu nhấn nào."
         },
         "language": {
           "description": "Thay đổi toàn bộ nhãn, định dạng ngày và tiền tệ trong ứng dụng.",
@@ -2923,7 +2923,7 @@
       },
       "cicReadSummary": "Nội dung báo cáo CIC của bạn",
       "cicReading": "Đang đọc báo cáo CIC…",
-      "cicReportHelpText": "Báo cáo CIC (Trung tâm thông tin tín dụng) là bắt buộc để đánh giá mức độ uy tín tín dụng. Bạn có thể lấy báo cáo này từ cổng thông tin CIC của Ngân hàng Nhà nước Việt Nam.",
+      "cicReportHelpText": "Chúng tôi cần báo cáo CIC (Trung tâm thông tin tín dụng) để đánh giá tín dụng. Bạn lấy báo cáo này từ cổng thông tin CIC của Ngân hàng Nhà nước Việt Nam.",
       "cicReportSubtitle": "Tất cả các trường đánh dấu * là bắt buộc.",
       "cicReportTitle": "Bước 5 – Báo cáo CIC khách hàng",
       "cicScore": "Điểm tín dụng CIC",
@@ -2947,9 +2947,9 @@
         "acceptedBody": "Mỗi nhà đầu tư sẽ ký hợp đồng bằng mã Zalo và chuyển khoản vào tài khoản của bạn trước {time} (giờ Việt Nam) (Ngày 14). Hãy xác nhận từng khoản nhận trong 24 giờ kể từ khi nhà đầu tư gửi biên lai.",
         "acceptedTitle": "Bạn đã chấp nhận",
         "acceptedToast": "Đã chấp nhận. Nhà đầu tư ký và chuyển khoản vào Ngày 14.",
-        "autoAcceptedBody": "Không có quyết định trước 15:00 (giờ Việt Nam) và đã có từ 50% mục tiêu được cam kết: khoản gọi vốn được xem là chấp nhận và doanh nghiệp bị ràng buộc bởi mọi hợp đồng. Nhà đầu tư ký và chuyển khoản trước {time} (giờ Việt Nam) (Ngày 14).",
-        "autoDeclinedBody": "Số tiền cam kết dưới 50% mục tiêu và bạn không chấp nhận trước 15:00 (giờ Việt Nam) Ngày 13: khoản gọi vốn được xem là từ chối. Không có khoản vay, không có tiền chuyển, không có phí.",
-        "cutoff": "Dưới 50% mục tiêu: việc ký phải xong trước {time} (giờ Việt Nam) để chấp nhận hoàn tất trước 15:00 (giờ Việt Nam). Sau đó khoản gọi vốn được xem là từ chối.",
+        "autoAcceptedBody": "Bạn không quyết định trước 15:00 (giờ Việt Nam) và số tiền cam kết đạt từ 50% mục tiêu, nên khoản gọi vốn được xem là chấp nhận. Doanh nghiệp bị ràng buộc bởi mọi hợp đồng. Nhà đầu tư ký và chuyển khoản trước {time} (giờ Việt Nam) (Ngày 14).",
+        "autoDeclinedBody": "Số tiền cam kết dưới 50% mục tiêu và bạn không chấp nhận trước 15:00 (giờ Việt Nam) Ngày 13, nên khoản gọi vốn được xem là từ chối. Không có khoản vay, không có tiền chuyển, không có phí.",
+        "cutoff": "Dưới 50% mục tiêu, bạn phải ký xong trước {time} (giờ Việt Nam) để chấp nhận hoàn tất trước 15:00 (giờ Việt Nam). Sau thời điểm đó, khoản gọi vốn được xem là từ chối.",
         "day13Body": "Nhà đầu tư đã cam kết {pledged} trên {target}. Hãy chấp nhận bằng cách ký số từng hợp đồng cho vay dưới đây bằng chữ ký số doanh nghiệp, hoặc từ chối. Hạn chót: {deadline} (giờ Việt Nam).",
         "day13Title": "Quyết định của bạn, trước 15:00 (giờ Việt Nam) hôm nay",
         "decisionFailed": "Chưa ghi nhận được quyết định",
@@ -2961,14 +2961,14 @@
         "download": "Tải xuống",
         "downloadFailed": "Không tải được hợp đồng",
         "errors": {
-          "CONTRACTS_NOT_SIGNED": "Hãy ký và tải lên hợp đồng của từng nhà đầu tư trước: chấp nhận nghĩa là ký.",
+          "CONTRACTS_NOT_SIGNED": "Hãy ký và tải lên hợp đồng của từng nhà đầu tư trước. Chấp nhận nghĩa là ký.",
           "CONTRACT_SIGNING_NOT_OPEN": "Các hợp đồng được ký vào Ngày 13.",
           "DECISION_DEADLINE_PASSED": "Đã quá hạn 15:00 (giờ Việt Nam); kết quả tự động được giữ nguyên.",
           "DECISION_NOT_OPEN": "Khoản gọi vốn không ở bước chờ bạn quyết định.",
           "GUARANTOR_ALREADY_SIGNED": "Người bảo lãnh đã ký rồi. Hãy tải lại trang.",
           "NEAC_UNAVAILABLE": "Hiện chưa kiểm tra được chữ ký với NEAC. Vui lòng thử lại sau ít phút.",
           "SIGNING_ALREADY_SIGNED": "Hợp đồng này đã được ký. Hãy tải lại trang.",
-          "SIGNING_CUTOFF_PASSED": "Dưới 50% mục tiêu, việc ký đã đóng lúc 12:00 (giờ Việt Nam) hôm nay.",
+          "SIGNING_CUTOFF_PASSED": "Dưới 50% mục tiêu, thời hạn ký đã đóng lúc 12:00 (giờ Việt Nam) hôm nay.",
           "SIGNING_DOCUMENT_OUTDATED": "Bản đã ký không khớp với hợp đồng đã tạo. Hãy tải lại và ký bản đó.",
           "SIGNING_NOT_PDF": "Hãy tải hợp đồng đã ký lên dưới dạng PDF.",
           "SIGNING_SIGNATURE_INVALID": "NEAC không chấp nhận chữ ký số trên hợp đồng.",
@@ -2984,7 +2984,7 @@
         "guarantorSigned": "Người bảo lãnh đã ký mọi hợp đồng lúc {time}.",
         "guarantorTitle": "Người bảo lãnh",
         "loadFailed": "Không tải được hợp đồng vay của Ngày 13.",
-        "openBody": "Đã có {pledged} trên {target} được cam kết. Việc cam kết kết thúc lúc {closes} (giờ Việt Nam) (hết Ngày 12); sau đó danh sách được chốt và bạn quyết định trước {deadline} (giờ Việt Nam) (Ngày 13).",
+        "openBody": "Đã có {pledged} trên {target} được cam kết. Nhận cam kết đến {closes} (giờ Việt Nam) (hết Ngày 12). Sau đó danh sách được chốt và bạn quyết định trước {deadline} (giờ Việt Nam) (Ngày 13).",
         "openTitle": "Nhà đầu tư đang cam kết",
         "signedAt": "đã ký lúc {time}",
         "silenceAccepts": "Nếu bạn không quyết định trước 15:00 (giờ Việt Nam), khoản gọi vốn được xem là chấp nhận (từ 50% mục tiêu trở lên) và doanh nghiệp bị ràng buộc bởi mọi hợp đồng mà không cần ký.",
@@ -2994,7 +2994,7 @@
         "uploadFailed": "Hợp đồng đã ký chưa được chấp nhận",
         "uploaded": "Hợp đồng đã ký được chấp nhận"
       },
-      "documentsStillUploadingDescription": "Vui lòng đợi tất cả tài liệu tải lên xong trước khi gửi hồ sơ.",
+      "documentsStillUploadingDescription": "Hãy đợi tất cả tài liệu tải lên xong rồi mới gửi hồ sơ.",
       "documentsStillUploadingTitle": "Tài liệu đang được tải lên",
       "eInvoiceData": "Dữ liệu hóa đơn điện tử trong 12 tháng gần nhất",
       "eInvoiceError": {
@@ -3010,14 +3010,14 @@
         "UNREADABLE_LISTING": "Không đọc được một tệp trong .zip. Vui lòng xuất lại từ cổng hóa đơn điện tử.",
         "UNSUPPORTED_FILE": "Tệp .zip chỉ được chứa các tệp .xlsx xuất theo tháng từ cổng hóa đơn điện tử."
       },
-      "eInvoiceFilledFigures": "Doanh thu 12 tháng gần nhất, tháng cao nhất, tháng thấp nhất và tỷ trọng khách hàng đã được đọc từ các hóa đơn này.",
+      "eInvoiceFilledFigures": "Chúng tôi đã đọc doanh thu 12 tháng gần nhất, tháng cao nhất, tháng thấp nhất và tỷ trọng khách hàng từ các hóa đơn này.",
       "eInvoicePartialYear": "Không đủ 12 tháng liên tiếp nên chưa đọc được doanh thu 12 tháng gần nhất. Hãy bổ sung các tháng còn thiếu rồi tải thư mục lên lại.",
       "eInvoiceReadSummary": "Đã đọc {count} tháng ({start}–{end})",
       "eInvoiceReading": "Đang đọc hóa đơn…",
       "eInvoiceRefusedTitle": "Chưa thể sử dụng tệp hóa đơn điện tử",
       "eInvoiceZipFolder": "Hãy đặt các tệp xuất theo tháng từ cổng hóa đơn điện tử vào một thư mục rồi tải cả thư mục đó lên dưới dạng một tệp .zip.",
       "emptyCta": "Đăng ký vay vốn",
-      "emptyDescription": "Bạn chưa có hồ sơ vay vốn nào. Hãy bắt đầu để mô tả doanh nghiệp và yêu cầu khoản vay — chúng tôi sẽ xác minh doanh nghiệp (KYB) trong quá trình này.",
+      "emptyDescription": "Bạn chưa có hồ sơ vay vốn nào. Hãy tạo hồ sơ để mô tả doanh nghiệp và yêu cầu khoản vay. Trong quá trình này, chúng tôi sẽ xác minh doanh nghiệp của bạn (KYB).",
       "emptyTitle": "Sẵn sàng huy động vốn?",
       "figureFromFilings": "Đọc từ hồ sơ thuế của bạn.",
       "figureFromFixed": "Đọc từ báo cáo tài chính của bạn: chi phí quản lý {admin} + chi phí tài chính {financial} (đã gồm lãi vay).",
@@ -3035,7 +3035,7 @@
       "funding": {
         "autoConfirmed": "Đã tự động xác nhận. Bạn có thể khiếu nại kèm sao kê ngân hàng đến {date}.",
         "cancel": "Hủy",
-        "closeBody": "Sau khi đóng sẽ không nhận thêm đầu tư. Mỗi khoản đầu tư (hiện là {confirmed}) đã được trả theo lịch riêng; đóng đợt chỉ kết thúc việc huy động.",
+        "closeBody": "Sau khi đóng, bạn không nhận thêm khoản đầu tư nào. Mỗi khoản đầu tư (hiện là {confirmed}) đã có lịch trả riêng; đóng đợt chỉ kết thúc việc huy động.",
         "closeEarly": "Đóng đợt gọi vốn",
         "closeEarlyHint": "Bạn có thể đóng sớm khi đã xác nhận ít nhất {min}.",
         "closeFailed": "Không đóng được đợt gọi vốn",
@@ -3045,7 +3045,7 @@
         "closingNote": "Đợt gọi vốn đang đóng: không nhận thêm đầu tư. Mỗi khoản đầu tư vẫn được trả theo lịch riêng.",
         "confirmFailed": "Không xác nhận được khoản chuyển",
         "confirmHint": "Đã nhận tiền? Tải ảnh chụp giao dịch từ ngân hàng của bạn trước {date}. Không phản hồi trước thời điểm đó được xem là đã nhận.",
-        "confirmMismatchToast": "Ảnh chụp của bạn không khớp với biên lai của nhà đầu tư: FundLok sẽ kiểm tra",
+        "confirmMismatchToast": "Ảnh chụp của bạn không khớp với biên lai của nhà đầu tư. FundLok sẽ kiểm tra.",
         "confirmReceived": "Đã nhận",
         "confirmedToast": "Cảm ơn: khoản chuyển đã được xác nhận",
         "details": "Đang chờ chuyển khoản: {reserved} · {count} nhà đầu tư · tối thiểu {min}",
@@ -3060,8 +3060,8 @@
           "errors": {
             "ALREADY_FILED": "Tháng này đã được kê khai.",
             "FILING_CLOSED": "Đã hết hạn kê khai cho tháng này (chỉ từ ngày 1 đến ngày 5).",
-            "LATE_DAY_BLOCKS_FILING": "Có ngày trả nợ quá hạn hoặc đang khiếu nại: hãy xử lý trước.",
-            "REVENUE_SHARE_UNKNOWN": "Tỷ lệ doanh thu của khoản vay chưa được thiết lập: hãy liên hệ FundLok."
+            "LATE_DAY_BLOCKS_FILING": "Có ngày trả nợ quá hạn hoặc đang khiếu nại. Hãy xử lý trước.",
+            "REVENUE_SHARE_UNKNOWN": "Tỷ lệ doanh thu của khoản vay chưa được thiết lập. Hãy liên hệ FundLok."
           },
           "failed": "Không kê khai được doanh thu",
           "file": "Tệp chứng từ (PDF hoặc ảnh)",
@@ -3074,8 +3074,8 @@
           },
           "result": {
             "EXTENDED": "Đã gia hạn thêm {days} ngày làm việc từ {date}. Tiền lãi phát sinh trong những ngày gia hạn làm tăng tổng số tiền phải trả.",
-            "NO_ROOM": "Không còn ngày nào trước ngày chặn: không gia hạn.",
-            "NO_SHORTFALL": "Doanh thu đủ cho tháng này: không cần gia hạn."
+            "NO_ROOM": "Không còn ngày nào trước ngày chặn nên không gia hạn.",
+            "NO_SHORTFALL": "Doanh thu tháng này đủ, không cần gia hạn."
           },
           "revenue": "Doanh thu tháng {month} (VND)",
           "submit": "Kê khai doanh thu"
@@ -3083,14 +3083,14 @@
         "failedNote": "Đợt gọi vốn đã đóng mà không nhận được khoản đầu tư nào.",
         "heading": "Huy động vốn",
         "lastTicketCloseEarly": "Bạn cũng có thể đóng đợt gọi vốn ngay bây giờ.",
-        "lastTicketNote": "Còn {amount} chưa có nhà đầu tư, thấp hơn mức đầu tư tối thiểu {min}. Chỉ một nhà đầu tư đầu tư đúng {amount} mới lấp đầy được phần này. Nếu không ai đầu tư trước khi đợt gọi vốn đóng vào {date}, đợt gọi vốn sẽ đóng mà không có phần này: bạn chỉ nhận số tiền nhà đầu tư đã chuyển và chỉ hoàn trả số đó.",
+        "lastTicketNote": "Còn {amount} chưa có nhà đầu tư, thấp hơn mức đầu tư tối thiểu {min}. Chỉ một nhà đầu tư đầu tư đúng {amount} mới lấp đầy được phần này. Nếu không ai đầu tư trước khi đợt gọi vốn đóng vào {date}, đợt gọi vốn sẽ đóng mà không có phần này. Khi đó bạn chỉ nhận số tiền nhà đầu tư đã chuyển và chỉ hoàn trả số đó.",
         "loadFailed": "Không tải được trạng thái huy động vốn.",
         "noTickets": "Chưa có nhà đầu tư nào giữ chỗ.",
         "none": "Chưa có khoản đầu tư",
-        "noneHint": "Hồ sơ của bạn được giới thiệu tới nhà đầu tư khi ba văn bản ở trên đã được ký và tài khoản ngân hàng nhận vốn đã được duyệt. Việc có đầu tư hay không do nhà đầu tư quyết định.",
+        "noneHint": "Nhà đầu tư thấy hồ sơ của bạn khi ba văn bản ở trên đã ký xong và tài khoản ngân hàng nhận vốn đã được duyệt. Nhà đầu tư tự quyết định có đầu tư hay không.",
         "ofTarget": "đã xác nhận / mục tiêu {target}",
         "openTickets": "Mở phiếu trả nợ của khoản đầu tư này",
-        "repayingNote": "Đợt gọi vốn đã đóng. Việc trả nợ đã bắt đầu từ {date}.",
+        "repayingNote": "Đợt gọi vốn đã đóng. Bạn bắt đầu trả nợ từ {date}.",
         "report": "Chưa nhận được",
         "reportClosed": "Đã hết thời hạn báo chưa nhận được khoản chuyển này.",
         "reportFailed": "Không thể gửi báo cáo",
@@ -3135,7 +3135,7 @@
         "noTickets": "Không có phiếu nào.",
         "notFound": "Không tìm thấy khoản đầu tư này",
         "notFoundHint": "Khoản đầu tư có thể thuộc doanh nghiệp khác, hoặc đường dẫn đã cũ.",
-        "notReceived": "Khoản đầu tư này chưa có phiếu trả nợ: FundLok chưa xác nhận đã nhận được tiền.",
+        "notReceived": "Khoản đầu tư này chưa có phiếu trả nợ vì FundLok chưa xác nhận tiền đã về.",
         "pay": {
           "accountName": "Chủ tài khoản",
           "accountNumber": "Số tài khoản",
@@ -3148,7 +3148,7 @@
             "DUPLICATE_FILE": "Biên lai này đã được dùng. Hãy tải lên biên lai của lần chuyển khoản này.",
             "FILE_TOO_LARGE": "Tệp lớn hơn 10 MB.",
             "NOT_DUE_YET": "Các ngày này chưa đến hạn.",
-            "RECEIPT_MISMATCH": "Biên lai này không khớp với khoản trả nợ này nên chưa có ngày nào được ghi nhận là đã trả. Hãy tải lên biên lai của lần chuyển khoản bạn đã thực hiện bằng mã QR này.",
+            "RECEIPT_MISMATCH": "Biên lai này không khớp với khoản trả nợ này nên chưa ngày nào được ghi là đã trả. Hãy tải lên biên lai của lần chuyển khoản bạn đã làm bằng mã QR này.",
             "UNSUPPORTED_TYPE": "Hãy tải lên tệp PDF, PNG, JPEG hoặc WEBP.",
             "generic": "Đã có lỗi xảy ra. Vui lòng thử lại."
           },
@@ -3192,7 +3192,7 @@
         "unavailable": "Hiện chưa xem được phiếu trả nợ của khoản đầu tư này."
       },
       "lastUpdated": "Cập nhật lần cuối",
-      "legitInfoNotice": "Vui lòng cung cấp thông tin chính xác và hợp pháp. Chúng tôi sẽ xem xét hồ sơ của bạn sau khi hoàn tất kiểm tra.",
+      "legitInfoNotice": "Hãy cung cấp thông tin chính xác và hợp pháp. Chúng tôi xem xét hồ sơ của bạn sau khi kiểm tra xong.",
       "lite": {
         "cogsY1": "Giá vốn hàng bán",
         "cogsY1Hint": "Chi phí của hàng hoá hoặc dịch vụ bạn đã bán (Mẫu B02-DN: “Giá vốn hàng bán”).",
@@ -3207,14 +3207,14 @@
           "month_exceeds_year": "Doanh thu một tháng không thể cao hơn tổng 12 tháng.",
           "not_a_number": "Không đọc được chỉ tiêu này dưới dạng số.",
           "out_of_range": "Giá trị đọc từ tệp của bạn nằm ngoài phạm vi chúng tôi chấp nhận.",
-          "required": "Chưa đọc được chỉ tiêu này từ tệp của bạn, mà chỉ tiêu này cần có để tiếp tục.",
+          "required": "Chưa đọc được chỉ tiêu này từ tệp của bạn. Cần có chỉ tiêu này để tiếp tục.",
           "top1_exceeds_top3": "Khách hàng lớn nhất nằm trong nhóm 3 khách hàng lớn nhất, nên tỷ lệ này không thể vượt quá tỷ lệ của nhóm 3.",
           "worst_exceeds_best": "Tháng thấp nhất không thể cao hơn tháng cao nhất."
         },
-        "financialsSubtitle": "Tải lên hóa đơn điện tử và hồ sơ thuế của bạn. Mọi số liệu bên dưới đều được đọc từ hai tệp này — bạn không cần nhập gì.",
+        "financialsSubtitle": "Tải lên hóa đơn điện tử và hồ sơ thuế của bạn. Mọi số liệu bên dưới được đọc từ hai tệp này. Bạn không cần nhập gì.",
         "financialsTitle": "Doanh thu & chi phí",
         "fixedCostY1": "Chi phí cố định",
-        "fixedCostY1Hint": "Tiền thuê, lương, bảo hiểm và lãi vay — các chi phí phải trả dù có bán được hay không.",
+        "fixedCostY1Hint": "Những chi phí phải trả dù có bán được hay không, như tiền thuê, lương, bảo hiểm và lãi vay.",
         "group": {
           "costs": "Chi phí & khách hàng",
           "revenue": "Doanh thu"
@@ -3231,12 +3231,12 @@
         "revenueLast12m": "Tổng doanh thu 12 tháng gần nhất",
         "revenueLast12mHint": "Toàn bộ doanh thu trước thuế trong 12 tháng gần nhất.",
         "revenuePrior12m": "Tổng doanh thu 12 tháng trước đó",
-        "revenuePrior12mHint": "Cùng chỉ tiêu cho 12 tháng trước đó — giúp chúng tôi thấy xu hướng của bạn. Được tính từ các tờ khai thuế GTGT hằng tháng trong hồ sơ thuế của bạn.",
+        "revenuePrior12mHint": "Cùng chỉ tiêu cho 12 tháng trước đó, cho chúng tôi thấy xu hướng của bạn. Tính từ các tờ khai thuế GTGT hằng tháng trong hồ sơ thuế của bạn.",
         "revenueWorstMonth": "Doanh thu tháng thấp nhất",
         "revenueWorstMonthHint": "Tháng thấp nhất. Cùng với tháng cao nhất, số này cho biết doanh thu của bạn ổn định đến đâu.",
         "reviewFiguresTitle": "Số liệu đọc từ tệp của bạn",
         "variableCostY1": "Chi phí biến đổi khác",
-        "variableCostY1Hint": "Chi phí thay đổi theo doanh thu, không tính giá vốn — vận chuyển, hoa hồng, đóng gói."
+        "variableCostY1Hint": "Chi phí thay đổi theo doanh thu, không tính giá vốn: vận chuyển, hoa hồng, đóng gói."
       },
       "loanPurpose": "Mục đích vay",
       "maxFileSizeHint": "Tối đa {maxSize} MB",
@@ -3263,7 +3263,7 @@
         "periodsValue": "{count} ngày làm việc, {start} – {end}",
         "progress": "Đã trả",
         "progressValue": "{paid} / {count} ngày",
-        "projectedNote": "Dự kiến theo {confirmed} đã xác nhận đến nay, giả định đợt gọi vốn đóng vào {date}: có thêm khoản đầu tư thì mỗi kỳ sẽ tăng, và lịch thật được lập khi khoản vay hình thành.",
+        "projectedNote": "Dự kiến theo {confirmed} đã xác nhận đến nay, giả định đợt gọi vốn đóng vào {date}. Có thêm khoản đầu tư thì mỗi kỳ sẽ tăng. Lịch thật được lập khi khoản vay hình thành.",
         "range": "{low}–{high}",
         "show": "Xem từng ngày",
         "status": {
@@ -3273,7 +3273,7 @@
           "upcoming": "Sắp tới"
         },
         "taxKept": "Thuế bạn giữ lại để nộp",
-        "taxNote": "Mọi số tiền ở đây đã trừ thuế TNCN của nhà đầu tư (chỉ 5% trên phần lãi, tổng cộng {tax}): bạn giữ lại khoản này và tự nộp cho cơ quan thuế.",
+        "taxNote": "Mọi số tiền ở đây đã trừ thuế TNCN của nhà đầu tư (chỉ 5% trên phần lãi, tổng cộng {tax}). Bạn giữ lại khoản này và tự nộp cho cơ quan thuế.",
         "total": "Tổng bạn chuyển cho nhà đầu tư",
         "totalGross": "Tổng phải trả (đã gồm thuế)",
         "transferShort": "chuyển {net}"
@@ -3315,14 +3315,14 @@
         "total": "Cần chuyển cho nhà đầu tư: {net}",
         "withheld": "Thuế bạn giữ lại để nộp cho cơ quan thuế (chỉ 5% trên phần lãi): {tax}"
       },
-      "requiredDocsMissingDescription": "Vui lòng tải lên tất cả các tài liệu bắt buộc để gửi hồ sơ vay.",
+      "requiredDocsMissingDescription": "Tải lên đủ các tài liệu bắt buộc để gửi hồ sơ vay.",
       "requiredDocsMissingTitle": "Thiếu tài liệu bắt buộc",
       "resumeSending": "Tiếp tục gửi",
       "retryUpload": "Thử lại",
       "reusedFromKyb": "Đã cung cấp",
       "reusedFromKybHint": "Lấy từ giấy tờ bạn đã nộp khi xác minh doanh nghiệp.",
       "reviewAllReadyHint": "Tất cả tài liệu đã sẵn sàng. Nhấn Gửi để tải lên lần lượt từng tệp.",
-      "reviewMissingHint": "Vui lòng bổ sung các tài liệu còn thiếu trước khi gửi.",
+      "reviewMissingHint": "Hãy bổ sung các tài liệu còn thiếu trước khi gửi.",
       "reviewStepLabel": "Xem lại",
       "reviewSubtitle": "Kiểm tra các tài liệu bên dưới rồi gửi. Mỗi tệp được tải lên lần lượt.",
       "reviewTitle": "Xem lại & gửi",
@@ -3344,22 +3344,22 @@
         "download": "Tải văn bản (PDF)",
         "downloadSigned": "Lưu bản đã ký (PDF)",
         "errors": {
-          "NEAC_UNAVAILABLE": "Chưa thể kiểm tra chữ ký số với NEAC lúc này. Vui lòng thử lại sau vài phút.",
+          "NEAC_UNAVAILABLE": "Hiện chưa kiểm tra được chữ ký số với NEAC. Hãy thử lại sau vài phút.",
           "SIGNING_ALREADY_SIGNED": "Văn bản này đã được ký và lưu. Hãy tải lại trang.",
           "SIGNING_DETAILS_MISSING": "Văn bản còn thông tin trống. Hãy bổ sung thông tin còn thiếu ở trên, tải lại văn bản và ký bản đó.",
-          "SIGNING_DOCUMENT_OUTDATED": "Bản đã ký không khớp với điều kiện và thông tin hiện tại (mã đối chiếu khác): có thông tin đã thay đổi sau khi bạn tải văn bản, hoặc tệp đã bị sửa. Hãy tải lại văn bản tại bước này, ký và tải lên.",
+          "SIGNING_DOCUMENT_OUTDATED": "Bản đã ký không khớp với điều kiện và thông tin hiện tại (mã đối chiếu khác). Có thông tin đã thay đổi sau khi bạn tải văn bản, hoặc tệp đã bị sửa. Hãy tải lại văn bản tại bước này, ký và tải lên.",
           "SIGNING_FILE_TOO_LARGE": "Tệp PDF đã ký vượt quá 25 MB.",
           "SIGNING_GUARANTOR_MISSING": "Văn bản này cần hai chữ ký số: chữ ký số doanh nghiệp và chữ ký số cá nhân của Người bảo lãnh, mỗi chữ ký vào một ô.",
-          "SIGNING_GUARANTOR_NOT_READY": "Việc ký được mở khi Người bảo lãnh đã sẵn sàng: đã xác minh danh tính (eKYC) và đã xác minh số điện thoại để nhận mã Zalo.",
+          "SIGNING_GUARANTOR_NOT_READY": "Bước ký mở khi Người bảo lãnh đã được duyệt xác minh danh tính (eKYC) và đã xác minh số điện thoại nhận mã Zalo.",
           "SIGNING_GUARANTOR_UNVERIFIED": "Người bảo lãnh chưa xác minh danh tính. Hãy hoàn tất xác minh danh tính (eKYC) trước.",
           "SIGNING_NOT_OPEN": "Chưa có văn bản để ký cho đến khi FundLok duyệt hồ sơ và chốt điều kiện gọi vốn.",
           "SIGNING_NOT_PDF": "Hãy tải lên bản đã ký dưới dạng tệp PDF.",
-          "SIGNING_OFFER_FIRST": "Hãy ký và tải lên Đề nghị giao kết trước: Hợp đồng cho vay ghi số và ngày của Đề nghị.",
+          "SIGNING_OFFER_FIRST": "Hãy ký và tải lên Đề nghị giao kết trước, vì Hợp đồng cho vay ghi số và ngày của Đề nghị.",
           "SIGNING_SIGNATURE_INVALID": "NEAC không chấp nhận chữ ký số trên văn bản.",
           "SIGNING_SIGNER_MISMATCH": "Văn bản chưa được ký bằng chữ ký số của doanh nghiệp (đúng mã số doanh nghiệp).",
           "SIGNING_UNSIGNED": "Tệp PDF này chưa có chữ ký số. Hãy ký văn bản bằng chữ ký số rồi tải bản đã ký lên.",
           "SIGNING_WRONG_DOCUMENT": "Đây không phải văn bản hiện hành của hồ sơ này. Hãy tải văn bản tại bước này, ký và tải lên chính tệp đó.",
-          "generic": "Đã có lỗi khi tải văn bản đã ký lên. Vui lòng thử lại."
+          "generic": "Chưa tải được văn bản đã ký lên. Hãy thử lại."
         },
         "failed": "Chưa thể nhận văn bản đã ký",
         "guarantor": {
@@ -3420,7 +3420,7 @@
         "pending": "Điều kiện gọi vốn của bạn đang được hoàn tất. Các văn bản cần ký sẽ xuất hiện tại đây ngay khi sẵn sàng.",
         "previewLabel": "Bản xem trước, đã điền thông tin của bạn",
         "progress": "Đã ký {count}/{total}",
-        "publishedBody": "Cả ba văn bản đã được ký và xác minh với NEAC, và Người bảo lãnh đã ký. Việc có đầu tư hay không do nhà đầu tư quyết định.",
+        "publishedBody": "Cả ba văn bản đã được ký và xác minh với NEAC, và Người bảo lãnh đã ký. Nhà đầu tư tự quyết định có đầu tư hay không.",
         "publishedTitle": "Khoản gọi vốn đã được đăng",
         "publishedToast": "Đã ký đủ — khoản gọi vốn của bạn đã được đăng",
         "remove": "Bỏ tệp",
@@ -3445,7 +3445,7 @@
         "title": "Ký hồ sơ gọi vốn",
         "uploaded": "Đã xác minh văn bản đã ký",
         "viewSigned": "Tải bản đã ký",
-        "waitingForOffer": "Mở sau khi Đề nghị giao kết được ký: hợp đồng này ghi số và ngày của Đề nghị."
+        "waitingForOffer": "Mở sau khi Đề nghị giao kết được ký, vì hợp đồng này ghi số và ngày của Đề nghị."
       },
       "stateProvince": "Bang/Tỉnh",
       "statusApprovedBadge": "Đã duyệt",
@@ -3457,7 +3457,7 @@
       "statusMissingHeading": "Còn thiếu",
       "statusMissingHint": "Gửi những tài liệu này cho người phụ trách của bạn tại FundLok để chúng tôi xem xét lại hồ sơ.",
       "statusPublishedBadge": "Đã đăng",
-      "statusPublishedNote": "Việc có đầu tư hay không do nhà đầu tư quyết định. Nhà đầu tư chuyển tiền trực tiếp vào tài khoản ngân hàng của doanh nghiệp.",
+      "statusPublishedNote": "Nhà đầu tư tự quyết định có đầu tư hay không. Họ chuyển tiền trực tiếp vào tài khoản ngân hàng của doanh nghiệp.",
       "statusPublishedSubtitle": "Bạn đã ký ba văn bản và khoản gọi vốn đã được đăng. Dưới đây là căn cứ duyệt và tình hình gọi vốn.",
       "statusPublishedTitle": "Đã đăng gọi vốn",
       "statusReasonHeading": "Nhận xét của người xét duyệt",
@@ -3465,18 +3465,18 @@
       "statusReference": "Mã hồ sơ",
       "statusRejectedBadge": "Không được duyệt",
       "statusRejectedNote": "Kết quả của hồ sơ này không ảnh hưởng đến các hồ sơ sau. Nếu số liệu hoặc tài liệu của bạn thay đổi, hãy cho chúng tôi biết để xem xét lại.",
-      "statusRejectedSubtitle": "Chúng tôi chưa thể tiếp tục với hồ sơ này. Tài liệu của bạn vẫn được lưu, và đội ngũ của chúng tôi có thể trao đổi với bạn về những điều có thể thay đổi kết quả.",
+      "statusRejectedSubtitle": "Chúng tôi chưa thể tiếp tục với hồ sơ này. Tài liệu của bạn vẫn được lưu, và chúng tôi có thể trao đổi với bạn về những gì có thể thay đổi kết quả.",
       "statusRejectedTitle": "Không được duyệt",
       "statusRepaymentPreference": "Trả nợ",
       "statusRequestedAmount": "Số tiền yêu cầu",
-      "statusReviewNote": "Quá trình xét duyệt thường mất vài ngày làm việc. Hiện tại bạn không cần thực hiện thêm thao tác nào.",
+      "statusReviewNote": "Xét duyệt thường mất vài ngày làm việc. Bạn chưa cần làm gì thêm.",
       "statusStepDecision": "Quyết định",
       "statusStepReview": "Đang xét duyệt",
       "statusStepSign": "Ký & đăng",
       "statusStepSubmitted": "Đã gửi",
       "statusSubmittedEyebrow": "Hồ sơ vay vốn",
       "statusSubmittedOn": "Đã gửi {date}",
-      "statusSubmittedSubtitle": "Chúng tôi đã nhận được tài liệu của bạn. Đội ngũ của chúng tôi đang xem xét và sẽ liên hệ qua email về kết quả.",
+      "statusSubmittedSubtitle": "Chúng tôi đã nhận tài liệu của bạn, đang xem xét và sẽ báo kết quả qua email.",
       "statusSubmittedTitle": "Đã gửi — chờ xét duyệt",
       "statusUnderReviewBadge": "Đang xét duyệt",
       "step1How": "Cung cấp bản sao Điều lệ công ty có chữ ký và Giấy chứng nhận đăng ký doanh nghiệp chính thức.",
@@ -3510,13 +3510,13 @@
       "taxFilingsVatMonths": "{count} tháng tờ khai thuế GTGT",
       "taxId": "Mã số thuế",
       "uploadComplete": "Đã tải lên",
-      "uploadFailedDescription": "Đã xảy ra lỗi khi tải lên tài liệu của bạn. Vui lòng thử lại.",
+      "uploadFailedDescription": "Chưa tải lên được tài liệu của bạn. Hãy thử lại.",
       "uploadFailedTitle": "Tải lên thất bại",
-      "uploadNecessaryDocuments": "Trước khi dự án của bạn hoạt động chính thức, vui lòng hoàn thiện các hồ sơ này. Chúng tôi sẽ xem xét và phản hồi trong vòng 3-5 ngày làm việc.",
+      "uploadNecessaryDocuments": "Hãy hoàn thiện các hồ sơ này trước khi dự án của bạn chính thức hoạt động. Chúng tôi xem xét và phản hồi trong 3-5 ngày làm việc.",
       "uploadSuccess": "Đã tải lên: {name}",
       "uploadingFile": "Đang tải lên... {percent}%",
       "vatDeclarations": "Tờ khai thuế GTGT hàng tháng – 24 tháng gần nhất",
-      "vatDeclarationsHelpText": "Với mỗi tháng trong 24 tháng, bạn phải tải lên hai tệp — (1) tờ khai thuế GTGT và (2) xác nhận nộp thuế thành công — tổng cộng 48 tệp. Vui lòng nén tất cả các tệp thành một kho lưu trữ định dạng .zip duy nhất trước khi tải lên.",
+      "vatDeclarationsHelpText": "Với mỗi tháng trong 24 tháng, bạn phải tải lên hai tệp: (1) tờ khai thuế GTGT và (2) xác nhận nộp thuế thành công, tổng cộng 48 tệp. Nén tất cả vào một tệp .zip trước khi tải lên.",
       "vatDeclarationsHelpTitle": "Yêu cầu 48 tệp:",
       "vatZipLabel": "Tải lên tệp .zip chứa tất cả 48 tệp thuế GTGT (24 tờ khai + 24 xác nhận)",
       "viewDocument": "Xem",
@@ -3536,7 +3536,7 @@
         "bcq": "Tỷ suất lợi nhuận, khả năng linh hoạt chi phí và quy mô khoản vay so với doanh thu.",
         "behavioral": "Điểm tín dụng CIC, các khoản chủ sở hữu rút ra và lịch sử trả nợ.",
         "rsg": "Mức ổn định của doanh thu hằng tháng, xu hướng và mức tập trung khách hàng.",
-        "sector": "Điều kiện ngành của bạn — dựa trên dữ liệu ngành, không phải số liệu riêng của bạn."
+        "sector": "Điều kiện ngành của bạn, dựa trên dữ liệu ngành chứ không dựa trên số liệu riêng của bạn."
       },
       "factors": {
         "bcq": "Chất lượng chi phí kinh doanh",
@@ -3568,7 +3568,7 @@
           "strong": "Tốt",
           "weak": "Cần cải thiện"
         },
-        "focusBody": "{factor} là nhóm yếu nhất của bạn với {score} điểm. Cải thiện nhóm này sẽ nâng điểm doanh nghiệp — và lãi suất tham khảo đi kèm — nhiều hơn bất kỳ việc nào khác bạn có thể làm ngay.",
+        "focusBody": "{factor} là nhóm yếu nhất của bạn với {score} điểm. Cải thiện nhóm này tác động đến điểm doanh nghiệp, và do đó đến lãi suất tham khảo, nhiều hơn mọi việc khác bạn làm được ngay.",
         "focusTitle": "Nên tập trung vào đâu",
         "outOf": "trên 100",
         "weight": "{percent}% của điểm"
@@ -3591,11 +3591,11 @@
       "skip": "Bỏ qua",
       "steps": {
         "analytics": {
-          "body": "Tiến độ hoàn trả, và những yếu tố ảnh hưởng đến điểm doanh nghiệp — yếu tố quyết định lãi suất tham khảo của bạn.",
+          "body": "Tiến độ hoàn trả và những yếu tố ảnh hưởng đến điểm doanh nghiệp, điểm quyết định lãi suất tham khảo của bạn.",
           "title": "Chi tiết phía sau con số tổng"
         },
         "investorOverview": {
-          "body": "Vốn đã cam kết, số đã nhận về, và phần đã ghi giảm. Bạn là bên cấp vốn và hợp đồng được ký với doanh nghiệp — nếu doanh nghiệp không đạt kỳ vọng, bạn chịu khoản lỗ.",
+          "body": "Vốn đã cam kết, số đã nhận về và phần đã ghi giảm. Bạn là bên cấp vốn và hợp đồng được ký với doanh nghiệp. Nếu doanh nghiệp không đạt kỳ vọng, bạn chịu khoản lỗ.",
           "title": "Tổng quan danh mục của bạn"
         },
         "investorProjects": {
@@ -3607,7 +3607,7 @@
           "title": "Bảo vệ tài khoản của bạn"
         },
         "smeApply": {
-          "body": "Nộp hồ sơ bằng tờ khai thuế GTGT và hóa đơn điện tử của bạn. Chúng tôi thẩm định và phản hồi bằng điều khoản cụ thể — việc nộp hồ sơ không đồng nghĩa được duyệt, và bạn sẽ thấy lãi suất, khoản trả mỗi ngày và hạn tất toán cuối cùng trước khi ký bất cứ điều gì.",
+          "body": "Nộp hồ sơ bằng tờ khai thuế GTGT và hóa đơn điện tử của bạn. Chúng tôi thẩm định và phản hồi bằng điều khoản cụ thể. Nộp hồ sơ không có nghĩa là được duyệt. Bạn sẽ thấy lãi suất, khoản trả mỗi ngày và hạn tất toán cuối cùng trước khi ký bất cứ điều gì.",
           "title": "Bắt đầu từ hồ sơ bạn vẫn nộp hằng kỳ"
         },
         "smeOverview": {
@@ -3627,7 +3627,7 @@
         "title": "Không có giao dịch phù hợp"
       },
       "emptyAction": "Khám phá dự án",
-      "emptyDescription": "Thực hiện khoản đầu tư đầu tiên để xem phân tích và lịch sử giao dịch.",
+      "emptyDescription": "Phân tích và lịch sử giao dịch hiện ở đây sau khoản đầu tư đầu tiên.",
       "emptyTitle": "Chưa có giao dịch nào",
       "filterByType": "Lọc theo loại",
       "methods": {
@@ -3848,7 +3848,7 @@
   },
   "faqPage": {
     "ctaButton": "Liên hệ với chúng tôi",
-    "ctaText": "Đội ngũ FundLok sẵn sàng giải đáp và đồng hành cùng doanh nghiệp hoặc danh mục đầu tư của bạn.",
+    "ctaText": "Hỏi đội ngũ FundLok về cách nền tảng phù hợp với doanh nghiệp hoặc danh mục đầu tư của bạn.",
     "ctaTitle": "Vẫn còn thắc mắc?",
     "eyebrow": "HỖ TRỢ",
     "general": {
@@ -3856,7 +3856,7 @@
       "a2": "Khoản vay ngân hàng thường trả góp cố định hằng tháng. FundLok dùng một khoản nhỏ cố định mỗi ngày làm việc, hợp với doanh nghiệp có tiền vào hằng ngày, và thời hạn có thể kéo dài khi doanh thu đã xác minh giảm (có tính lãi cho phần thời gian thêm).",
       "a3": "Không. FundLok không phải ngân hàng hay bên cho vay. Đây là nền tảng công nghệ thu xếp vốn giữa doanh nghiệp và nhà đầu tư, điều phối khoản trả nợ và hiển thị mọi giao dịch.",
       "a4": "Công nghệ đảm nhận phần việc lặp lại: đọc tài liệu, đối chiếu với chứng từ thuế, chuẩn bị đề nghị tài trợ, điều phối dòng tiền và theo dõi từng khoản trả hằng ngày. Con người rà soát các quyết định.",
-      "a5": "Tài khoản hỗ trợ xác thực hai lớp và passkey, kết nối được mã hóa. FundLok không bao giờ giữ tiền của bạn: tiền chỉ đi giữa ngân hàng của bạn và ngân hàng của doanh nghiệp.",
+      "a5": "Tài khoản hỗ trợ xác thực hai lớp và passkey, kết nối được mã hóa. FundLok không bao giờ giữ tiền của bạn. Tiền chỉ đi giữa ngân hàng của bạn và ngân hàng của doanh nghiệp.",
       "a6": "Không. Mọi hồ sơ đều được thẩm định, và cả huy động vốn lẫn đầu tư đều có rủi ro. FundLok giúp quy trình rõ ràng hơn, nhưng không loại bỏ rủi ro kinh doanh hay rủi ro trả nợ. Doanh nghiệp có được cấp vốn hay không là do nhà đầu tư quyết định, FundLok không kiểm soát việc đó.",
       "a7": "Có. FundLok thu xếp nguồn vốn cho doanh nghiệp vừa và nhỏ tại Việt Nam. Nhà đầu tư là bên cấp vốn và hợp đồng tín dụng được ký giữa nhà đầu tư và doanh nghiệp. FundLok không phải ngân hàng, không phải bên cho vay, và không cho vay bằng tiền của mình. Doanh nghiệp chọn kỳ hạn từ 1 đến 6 tháng, hoàn trả một khoản cố định mỗi ngày làm việc, và tổng số tiền phải trả được ấn định khi ký. Nếu doanh thu đã xác minh giảm, thời hạn có thể kéo dài và khoản trả hằng ngày sẽ nhỏ hơn. Lãi được tính cho phần thời gian thêm, nên tổng số tiền sẽ tăng.",
       "q1": "FundLok là gì?",
@@ -3898,7 +3898,7 @@
       "q6": "Vì sao mô hình của FundLok linh hoạt hơn cho doanh nghiệp?",
       "title": "Dành cho doanh nghiệp"
     },
-    "subtitle": "Mọi điều bạn cần biết về cách FundLok vận hành, cho doanh nghiệp cần vốn và nhà đầu tư cấp vốn.",
+    "subtitle": "Cách FundLok vận hành, cho doanh nghiệp cần vốn và nhà đầu tư cấp vốn.",
     "title": "Câu hỏi thường gặp"
   },
   "footer": {
@@ -3914,7 +3914,7 @@
     "ourStory": "Câu chuyện",
     "projectApplication": "Đăng ký dự án",
     "register": "Đăng ký",
-    "tagline": "FundLok xây dựng công cụ vốn linh hoạt cho doanh nghiệp vừa và nhỏ và nhà đầu tư.",
+    "tagline": "FundLok kết nối doanh nghiệp vừa và nhỏ với nhà đầu tư.",
     "team": "Đội ngũ",
     "terms": "Điều khoản dịch vụ"
   },
@@ -3938,7 +3938,7 @@
   "investConfirm": {
     "agreement": {
       "agree": "Tôi đã đọc và đồng ý với Hợp đồng dịch vụ dành cho Nhà đầu tư ở trên, gồm Xác nhận đầu tư (Phụ lục) của khoản cam kết này.",
-      "blanksNote": "Dòng chấm là thông tin FundLok chưa có trong hồ sơ của bạn, ví dụ địa chỉ. Bạn vẫn có thể xác nhận; nếu cần, hãy bổ sung trong tài khoản rồi quay lại để xem hợp đồng đã cập nhật trước khi xác nhận.",
+      "blanksNote": "Dòng chấm là thông tin FundLok chưa có trong hồ sơ của bạn, ví dụ địa chỉ. Bạn vẫn có thể xác nhận. Nếu muốn, hãy bổ sung trong tài khoản rồi quay lại đọc hợp đồng đã cập nhật trước khi xác nhận.",
       "codeExpiry": "Mã có hiệu lực trong {minutes} phút. Không chia sẻ mã này với bất kỳ ai.",
       "codeLabel": "Mã xác nhận gồm 6 chữ số",
       "codeSentLog": "Môi trường thử nghiệm: mã xác nhận cho số {phone} được ghi trong nhật ký máy chủ.",
@@ -3966,7 +3966,7 @@
       },
       "failed": "Chưa xác nhận được hợp đồng",
       "held": "Khoản cam kết {ref} đã được giữ chỗ, chưa có tiền nào được chuyển. Hãy đọc và xác nhận hợp đồng trước {deadline} để nhận thông tin chuyển khoản; sau thời điểm này lượt giữ chỗ hết hiệu lực.",
-      "intro": "Đây là khoản đầu tư đầu tiên của bạn. Trước khi chuyển tiền, hãy đọc Hợp đồng dịch vụ giữa bạn và FundLok, đã điền thông tin của bạn và Xác nhận đầu tư (Phụ lục) của khoản cam kết này, rồi xác nhận bằng mã gửi qua Zalo đến số điện thoại của bạn. Bạn chỉ xác nhận hợp đồng này một lần; mỗi khoản đầu tư sau chỉ cần xác nhận Phụ lục trên nền tảng.",
+      "intro": "Đây là khoản đầu tư đầu tiên của bạn. Trước khi chuyển tiền, hãy đọc Hợp đồng dịch vụ giữa bạn và FundLok (đã điền thông tin của bạn) và Xác nhận đầu tư (Phụ lục) của khoản cam kết này. Sau đó xác nhận bằng mã gửi qua Zalo đến số điện thoại của bạn. Bạn chỉ xác nhận hợp đồng này một lần; mỗi khoản đầu tư sau chỉ cần xác nhận Phụ lục trên nền tảng.",
       "loadFailed": "Không tải được Hợp đồng dịch vụ dành cho Nhà đầu tư.",
       "loading": "Đang chuẩn bị hợp đồng…",
       "noPhone": "Tài khoản của bạn chưa có số di động Việt Nam để nhận mã xác nhận qua Zalo.",
@@ -4009,7 +4009,7 @@
         "TRANCHE_NOT_SIGNABLE": "Hợp đồng này đã được ký hoặc không còn mở. Hãy tải lại trang."
       },
       "firstTime": "Đây là hợp đồng cho vay đầu tiên của bạn: cùng mã này cũng ký Hợp đồng dịch vụ dành cho Nhà đầu tư của FundLok.",
-      "intro": "Doanh nghiệp đã chấp nhận. Hãy đọc hợp đồng cho vay {amount} của bạn, rồi ký bằng mã gửi qua Zalo. Thông tin chuyển khoản hiện ngay sau đó. Việc ký đóng lúc {time} (giờ Việt Nam).",
+      "intro": "Doanh nghiệp đã chấp nhận. Hãy đọc hợp đồng cho vay {amount} của bạn, rồi ký bằng mã gửi qua Zalo. Thông tin chuyển khoản hiện ngay sau đó. Hạn ký là {time} (giờ Việt Nam).",
       "loadFailed": "Không tải được hợp đồng cho vay. Hãy tải lại trang.",
       "previewLabel": "Hợp đồng cho vay của bạn",
       "send": "Gửi mã ký cho tôi",
@@ -4072,14 +4072,14 @@
       "fullTitle": "Khoản gọi vốn đã đủ cam kết",
       "mineTitle": "Cam kết của bạn",
       "mineTotal": "Tổng {amount}",
-      "noAccount": "Hãy thêm và xác minh tài khoản ngân hàng trước: đây là tài khoản bạn sẽ chuyển khoản.",
+      "noAccount": "Hãy thêm và xác minh trước tài khoản ngân hàng mà bạn sẽ dùng để chuyển khoản.",
       "pledgeFailed": "Chưa ghi nhận được cam kết",
       "pledged": "Đã ghi nhận cam kết",
       "rules": {
         "day14": "Nếu chấp nhận, vào Ngày 14 bạn ký một hợp đồng cho vay cho tổng số tiền bằng mã gửi qua Zalo, rồi chuyển khoản vào tài khoản của chính doanh nghiệp trước 14:45 (giờ Việt Nam). Không chuyển khoản sẽ bị khóa tài khoản.",
         "decision": "Vào Ngày 13, doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết. Nếu từ chối, cam kết của bạn chấm dứt và bạn không nợ gì.",
-        "noMoney": "Bạn cam kết {amount} cho {business}. Đây không phải thanh toán: chưa có tiền nào được chuyển và chưa ký gì lúc này.",
-        "risk": "Khoản đầu tư không được bảo đảm: bạn có thể mất một phần hoặc toàn bộ số tiền.",
+        "noMoney": "Bạn cam kết {amount} cho {business}. Đây không phải thanh toán. Lúc này chưa có tiền nào được chuyển và bạn chưa ký gì.",
+        "risk": "Khoản đầu tư không được bảo đảm. Bạn có thể mất một phần hoặc toàn bộ số tiền.",
         "withdraw": "Bạn có thể rút cam kết đến hết Ngày 12. Sau đó danh sách cam kết là cuối cùng."
       },
       "status": {
@@ -4088,9 +4088,9 @@
         "VOID": "Đã rút hoặc chấm dứt"
       },
       "timeline": {
-        "decision": "Doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết trước {time} (giờ Việt Nam) (Ngày 13).",
-        "pledges": "Cam kết hoặc rút cam kết đến {time} (giờ Việt Nam) (hết Ngày 12). Chưa ký gì và chưa có tiền nào được chuyển.",
-        "sign": "Nếu doanh nghiệp chấp nhận: vào Ngày 14, bạn ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time} (giờ Việt Nam)."
+        "decision": "Vào Ngày 13, doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết trước {time} (giờ Việt Nam).",
+        "pledges": "Cam kết hoặc rút cam kết đến hết Ngày 12, lúc {time} (giờ Việt Nam). Chưa ký gì và chưa có tiền nào được chuyển.",
+        "sign": "Nếu doanh nghiệp chấp nhận, vào Ngày 14 bạn ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time} (giờ Việt Nam)."
       },
       "timelineTitle": "Khoản gọi vốn này diễn ra thế nào",
       "title": "Xác nhận cam kết",
@@ -4116,10 +4116,10 @@
       },
       "failed": "Không tải lên được biên lai",
       "hint": "PDF, PNG, JPEG hoặc WEBP, tối đa 10 MB.",
-      "lateBody": "Biên lai được gửi sau khi đã hết thời gian chuyển khoản, nên nhân viên FundLok sẽ xem xét và xác nhận khoản chuyển của bạn có được tính hay không.",
+      "lateBody": "Bạn gửi biên lai sau khi đã hết thời gian chuyển khoản, nên nhân viên FundLok sẽ xem xét và xác nhận khoản chuyển của bạn có được tính hay không.",
       "receivedBody": "Bạn đã tải lên biên lai lúc {date}. FundLok đang đối chiếu với lượt giữ chỗ của bạn; khoản đầu tư được xác nhận khi khoản chuyển được kiểm tra xong.",
       "receivedTitle": "Đã nhận biên lai",
-      "rejectedBody": "Hãy tải lên biên lai của khoản chuyển bạn đã thực hiện vào tài khoản của doanh nghiệp cho lượt giữ chỗ này, trước khi hết thời gian chuyển khoản. Nếu bạn cho rằng có nhầm lẫn, hãy liên hệ FundLok.",
+      "rejectedBody": "Hãy tải lên biên lai của khoản bạn đã chuyển vào tài khoản của doanh nghiệp cho lượt giữ chỗ này, trước khi hết thời gian chuyển khoản. Nếu bạn cho rằng có nhầm lẫn, hãy liên hệ FundLok.",
       "rejectedReasons": {
         "AMOUNT_MISMATCH": "Số tiền khác với số tiền bạn đã giữ chỗ.",
         "DUPLICATE_BANK_TXN": "Giao dịch ngân hàng này đã được dùng cho một khoản đầu tư khác.",
@@ -4138,7 +4138,7 @@
       "uploaded": "Đã tải lên biên lai",
       "uploading": "Đang tải lên…"
     },
-    "received": "FundLok đã kiểm tra khoản chuyển: doanh nghiệp đã nhận khoản đầu tư của bạn. Việc trả nợ hằng ngày bắt đầu từ ngày làm việc tiếp theo.",
+    "received": "FundLok đã kiểm tra khoản chuyển. Doanh nghiệp đã nhận khoản đầu tư của bạn và bắt đầu trả nợ hằng ngày từ ngày làm việc tiếp theo.",
     "repaying": "Khoản đầu tư của bạn đã nằm trong khoản vay và đang được trả hằng ngày. Xem lịch trả nợ trên trang tổng quan.",
     "reserveFailed": "Không giữ chỗ được khoản đầu tư",
     "signedAgreement": {
@@ -4146,7 +4146,7 @@
       "dialogTitle": "Hợp đồng dịch vụ đã xác nhận",
       "download": "Tải bản đã xác nhận",
       "loadFailed": "Không mở được hợp đồng đã xác nhận. Vui lòng thử lại.",
-      "neacVerified": "Đã xác minh với NEAC: chữ ký số hợp lệ của {signer} ({id}), cấp bởi {issuer}.",
+      "neacVerified": "Đã xác minh với NEAC: chữ ký số hợp lệ của {signer} ({id}), do {issuer} cấp.",
       "otpConfirmed": "Đã xác nhận bằng mã gửi qua Zalo đến số {phone}.",
       "stamp": "Xác nhận ngày {date} · {file} · phiên bản {version}",
       "title": "Hợp đồng dịch vụ bạn đã xác nhận áp dụng cho khoản này",
@@ -4178,8 +4178,8 @@
       "lockedBody": "Bạn chưa chuyển tiền đúng hạn vào ngày giải ngân nên tài khoản đã bị khóa lúc {time}. Hãy mở khóa tài khoản để tiếp tục đầu tư.",
       "lockedTitle": "Tài khoản của bạn đã bị khóa",
       "pledgeStatus": {
-        "AWAITING_SIGNING": "Khoản chuyển tiền muộn của bạn đã được ghi nhận để nhân viên xử lý.",
-        "AWAITING_UNLOCK": "Khoản chuyển tiền muộn của bạn đã được ghi nhận để nhân viên xử lý. Hãy mở khóa tài khoản để tiếp tục đầu tư.",
+        "AWAITING_SIGNING": "FundLok đã ghi nhận khoản chuyển muộn của bạn. Nhân viên sẽ xử lý tiếp.",
+        "AWAITING_UNLOCK": "FundLok đã ghi nhận khoản chuyển muộn của bạn. Nhân viên sẽ xử lý tiếp. Hãy mở khóa tài khoản để tiếp tục đầu tư.",
         "SIGNED": "Đã ký: doanh nghiệp đang xác nhận đã nhận tiền",
         "SME_CONFIRMED": "Doanh nghiệp đã xác nhận",
         "VOID": "Đã hủy",
@@ -4236,7 +4236,7 @@
       "copy": "Sao chép",
       "copyLabel": "Sao chép {field}",
       "deadline": "Chuyển khoản bằng mã QR này trước {time} (giờ Việt Nam)",
-      "expiredBody": "Lượt giữ chỗ chỉ có hiệu lực trong thời gian giới hạn và đã hết hạn. Nếu bạn đã chuyển khoản, hãy tải lên biên lai bên dưới để FundLok xem xét và đừng giữ chỗ lại. Nếu chưa, đừng chuyển theo thông tin này: hãy giữ chỗ lại để nhận hạn chuyển khoản và nội dung chuyển khoản mới.",
+      "expiredBody": "Lượt giữ chỗ chỉ có hiệu lực trong thời gian giới hạn và đã hết hạn. Nếu bạn đã chuyển khoản, hãy tải lên biên lai bên dưới để FundLok xem xét và đừng giữ chỗ lại. Nếu chưa, đừng chuyển theo thông tin này. Hãy giữ chỗ lại để nhận hạn chuyển khoản và nội dung chuyển khoản mới.",
       "expiredTitle": "Đã hết thời gian chuyển khoản",
       "loadFailed": "Không tải được thông tin chuyển khoản. Hãy tải lại trang để thử lại.",
       "memo": "Nội dung chuyển khoản",
@@ -4250,9 +4250,9 @@
       "reserveAgain": "Giữ chỗ lại",
       "rules": {
         "direct": "Tiền được chuyển thẳng vào tài khoản của {name}, không đi qua FundLok.",
-        "exact": "Không thay đổi số tiền hay nội dung chuyển khoản: chúng liên kết khoản chuyển với khoản đầu tư này.",
+        "exact": "Không thay đổi số tiền hay nội dung chuyển khoản. Hai thông tin này gắn khoản chuyển với khoản đầu tư.",
         "ownAccount": "Hãy chuyển từ tài khoản ngân hàng đứng tên chính bạn.",
-        "receipt": "Hãy giữ biên lai chuyển khoản của ngân hàng: đó là bằng chứng cho khoản đầu tư của bạn."
+        "receipt": "Hãy giữ biên lai chuyển khoản của ngân hàng. Đây là bằng chứng cho khoản đầu tư của bạn."
       },
       "subtitle": "Chuyển số tiền này cho {name} từ ứng dụng ngân hàng của bạn.",
       "timeLeft": "Còn {time}",
@@ -4272,9 +4272,9 @@
         "tax_filings": "Hồ sơ thuế (tờ khai GTGT và báo cáo cuối năm)",
         "vat_tax_zip": "Tờ khai thuế GTGT"
       },
-      "filesPrivate": "Bản gốc của tài liệu được giữ kín vì chứa thông tin thuế, hóa đơn và tín dụng của doanh nghiệp; chỉ đội ngũ FundLok xem xét các tài liệu này.",
+      "filesPrivate": "Bản gốc tài liệu được giữ kín vì chứa thông tin thuế, hóa đơn và tín dụng của doanh nghiệp. Chỉ đội ngũ FundLok xem xét các tài liệu này.",
       "noDocuments": "Dự án này chưa có tài liệu nào được xem xét.",
-      "reminderText": "Hãy cân nhắc mức độ rủi ro và điểm doanh nghiệp trước khi đầu tư. Việc xem xét tài liệu không loại bỏ rủi ro: nếu doanh nghiệp không đạt kỳ vọng, bạn là người chịu khoản lỗ.",
+      "reminderText": "Hãy cân nhắc mức độ rủi ro và điểm doanh nghiệp trước khi đầu tư. Xem xét tài liệu không loại bỏ được rủi ro. Nếu doanh nghiệp không đạt kỳ vọng, bạn là người chịu khoản lỗ.",
       "reminderTitle": "Nhắc nhở thẩm định",
       "subtitle": "Những tài liệu doanh nghiệp đã nộp. Đội ngũ FundLok đã xem xét từng tài liệu trước khi dự án được phê duyệt.",
       "title": "Tài liệu & thông tin tài chính",
@@ -4332,7 +4332,7 @@
         "Chi phí thu hút khách hàng thấp so với giá trị vòng đời"
       ],
       "strengths": "Điểm mạnh",
-      "subtitle": "Phân tích của chúng tôi đằng sau điểm doanh nghiệp và lãi suất tham khảo tương ứng. Các con số là mục tiêu, không phải cam kết, và nhà đầu tư chịu rủi ro tín dụng.",
+      "subtitle": "Phân tích của chúng tôi về điểm doanh nghiệp và lãi suất tham khảo tương ứng. Các con số là mục tiêu, không phải cam kết. Nhà đầu tư chịu rủi ro tín dụng.",
       "title": "Đánh giá rủi ro FundLok"
     },
     "tab": {
@@ -4380,7 +4380,7 @@
     }
   },
   "kyc": {
-    "approvedHint": "Mọi thứ đã sẵn sàng. Đang đưa bạn đến bảng điều khiển…",
+    "approvedHint": "Bạn đã được xác minh. Đang chuyển tới bảng điều khiển…",
     "approvedTitle": "Đã xác minh danh tính",
     "checking": "Đang kiểm tra xác minh của bạn…",
     "contactSupportBtn": "Liên hệ hỗ trợ",
@@ -4392,7 +4392,7 @@
       "cameraClose": "Đóng máy ảnh",
       "cameraDenied": "Quyền truy cập camera đang bị chặn. Hãy cho phép camera cho trang này trong cài đặt trình duyệt rồi nhấn lại.",
       "cameraFailed": "Không khởi động được camera. Hãy kiểm tra camera đã kết nối và không bị ứng dụng khác sử dụng, rồi nhấn lại.",
-      "cameraHintCard": "Đặt CCCD/CMND vừa khít trong khung — lấp đầy khung, tránh lóa sáng",
+      "cameraHintCard": "Đặt CCCD/CMND vừa khít trong khung, lấp đầy khung và tránh lóa sáng",
       "cameraHintFace": "Căn khuôn mặt vào giữa khung bầu dục, trong điều kiện đủ sáng",
       "cameraUnsupported": "Trang này không mở được camera. Hãy dùng trình duyệt mới trên kết nối bảo mật (https).",
       "captureBtn": "Chụp ảnh",
@@ -4400,7 +4400,7 @@
       "consent": "Ảnh của bạn được gửi an toàn tới đối tác xác minh để đọc thông tin giấy tờ và đối chiếu khuôn mặt, và được lưu trữ an toàn theo yêu cầu tuân thủ về xác minh danh tính.",
       "consentManual": "Ảnh của bạn được lưu trữ an toàn và được đội ngũ của chúng tôi kiểm tra để xác minh danh tính, và được lưu trữ an toàn theo yêu cầu tuân thủ về xác minh danh tính.",
       "errorTitle": "Không thể hoàn tất xác minh",
-      "failedHint": "Đối tác xác minh gặp sự cố khi xử lý yêu cầu của bạn. Vui lòng thử lại sau ít phút.",
+      "failedHint": "Đối tác xác minh gặp sự cố khi xử lý yêu cầu của bạn. Hãy thử lại sau ít phút.",
       "failedTitle": "Đã xảy ra sự cố",
       "frontLabel": "CCCD/CMND — mặt trước",
       "inReviewHint": "Chúng tôi cần kiểm tra thủ công một số thông tin trên giấy tờ của bạn. Đội ngũ FundLok sẽ liên hệ với bạn, bạn không cần gửi lại.",
@@ -4418,13 +4418,13 @@
       "processFailed": "Không xử lý được ảnh này — vui lòng chụp lại",
       "qrBack": "Quay lại chụp ảnh tại đây",
       "qrExpiry": "Mã sẽ hết hạn sau 10 phút.",
-      "qrHint": "Mở camera điện thoại và quét mã — bạn sẽ chụp ảnh trên điện thoại, trang này sẽ tự cập nhật khi bạn hoàn tất.",
+      "qrHint": "Mở camera điện thoại và quét mã. Bạn sẽ chụp ảnh trên điện thoại; trang này tự cập nhật khi bạn hoàn tất.",
       "qrTitle": "Quét bằng điện thoại của bạn",
       "qrWaiting": "Đang chờ điện thoại của bạn…",
       "retakeHint": "Nhấn để chụp lại",
       "submitBtn": "Gửi xác minh",
       "submitting": "Đang xác minh…",
-      "subtitle": "Xác minh danh tính ngay tại đây — chụp ảnh CCCD/CMND và ảnh chân dung bằng camera của bạn.",
+      "subtitle": "Xác minh danh tính ngay tại đây. Chụp ảnh CCCD/CMND và ảnh chân dung bằng camera của bạn.",
       "tabBack": "CCCD mặt sau",
       "tabFront": "CCCD mặt trước",
       "tabSelfie": "Chân dung",
@@ -4433,12 +4433,12 @@
     "helpDialog": {
       "closeBtn": "Thử lại sau",
       "contactBtn": "Liên hệ hỗ trợ",
-      "kybDescription": "Hệ thống ghi nhận bạn đã gặp sự cố khi xác minh giấy tờ doanh nghiệp nhiều lần. Vui lòng liên hệ với đội ngũ hỗ trợ của chúng tôi để được trợ giúp trực tiếp.",
-      "kycDescription": "Hệ thống ghi nhận bạn đã xác minh không thành công 3 lần. Đội ngũ hỗ trợ của FundLok sẵn sàng hướng dẫn và giải quyết yêu cầu xác minh cho bạn.",
+      "kybDescription": "Giấy tờ doanh nghiệp của bạn đã xác minh không thành công nhiều lần. Hãy liên hệ đội ngũ hỗ trợ để được giúp trực tiếp.",
+      "kycDescription": "Bạn đã xác minh không thành công 3 lần. Đội ngũ hỗ trợ của FundLok có thể giúp bạn hoàn tất xác minh.",
       "title": "Cần hỗ trợ xác minh?"
     },
     "inProgress": "Đang xác minh…",
-    "inReviewHint": "Đội ngũ của chúng tôi đang xem xét hồ sơ của bạn. Chúng tôi sẽ gửi email khi hoàn tất — bạn có thể rời khỏi trang này.",
+    "inReviewHint": "Đội ngũ của chúng tôi đang xem xét hồ sơ của bạn. Chúng tôi sẽ gửi email khi xong; bạn có thể rời khỏi trang này.",
     "inReviewTitle": "Đang xét duyệt",
     "kyb": {
       "approvedHint": "Doanh nghiệp của bạn hợp lệ. Đang chuyển tới hồ sơ vay…",
@@ -4463,8 +4463,8 @@
       "stepDocument": "Giấy chứng nhận",
       "stepIdentity": "Danh tính",
       "stepReview": "Kiểm tra & gửi",
-      "subtitle": "Tải lên Giấy đăng ký kinh doanh — chúng tôi sẽ đọc thông tin và đối chiếu với cơ quan thuế.",
-      "taxCodeHint": "Điền nếu có in trên giấy chứng nhận — hữu ích khi hệ thống đọc tự động bỏ sót.",
+      "subtitle": "Tải lên Giấy đăng ký kinh doanh. Chúng tôi sẽ đọc thông tin và đối chiếu với cơ quan thuế.",
+      "taxCodeHint": "Điền nếu có in trên giấy chứng nhận, phòng khi hệ thống đọc tự động bỏ sót.",
       "taxCodeLabel": "Mã số doanh nghiệp (MST) — không bắt buộc",
       "title": "Xác minh doanh nghiệp",
       "typeBranch": "Chi nhánh doanh nghiệp",
@@ -4472,7 +4472,7 @@
       "typeLabel": "Loại giấy chứng nhận"
     },
     "manualModeNotice": "Hiện đội ngũ của chúng tôi đang kiểm tra hồ sơ xác minh thủ công, nên bạn sẽ không nhận được kết quả ngay. Hãy gửi giấy tờ như bình thường, chúng tôi sẽ cập nhật trang này sau khi duyệt xong.",
-    "modeChanged": "Chế độ xác minh đã được cập nhật. Vui lòng kiểm tra và gửi lại.",
+    "modeChanged": "Chế độ xác minh vừa thay đổi. Hãy kiểm tra và gửi lại.",
     "newTab": {
       "description": "Vui lòng hoàn tất xác minh ở tab đó. Trang này sẽ tự tiếp tục khi bạn được duyệt.",
       "title": "Đã mở xác minh trong tab mới"
@@ -4534,7 +4534,7 @@
     "yieldReturnProjection": "Dự phóng Lợi nhuận"
   },
   "notFound": {
-    "body": "Chúng tôi không thể tìm thấy nội dung bạn đang tìm kiếm. URL có thể bị sai hoặc trang đã bị xóa.",
+    "body": "Không tìm thấy trang bạn cần. Địa chỉ có thể bị gõ sai hoặc trang đã bị xóa.",
     "description": "Trang bạn đang tìm không tồn tại hoặc đã được chuyển đi.",
     "goHome": "Về trang chủ",
     "headline": "Có vẻ bạn đã đi nhầm hướng",
@@ -4564,7 +4564,7 @@
       "investmentReceiptSubmitted": "Nhà đầu tư {investor} đã tải lên biên lai chuyển khoản {amount} (nội dung {memo}). Hãy kiểm tra tài khoản ngân hàng hoặc báo cáo nếu chưa nhận được tiền.",
       "lenderLockedLate": "Khoản chuyển của bạn cho {project} đến muộn nên tài khoản đã bị khóa.",
       "lenderLockedNoShow": "Bạn chưa chuyển tiền cho {project} trước 15:00 ngày giải ngân nên tài khoản đã bị khóa.",
-      "repaymentDayLate": "Khoản trả nợ {amount} đến hạn ngày {date} (nội dung {memo}) chưa được thanh toán: đã quá hạn.",
+      "repaymentDayLate": "Khoản trả nợ {amount} đến hạn ngày {date} (nội dung {memo}) chưa được thanh toán và đã quá hạn.",
       "repaymentDayOverdueSme": "{count} ngày trả nợ, tổng {amount}, đã quá hạn từ {date}. Hãy trả ngày cũ nhất trước.",
       "repaymentReceiptConfirmed": "Nhà đầu tư {investor} đã xác nhận nhận được khoản trả nợ {amount} của bạn (nội dung {memo}).",
       "repaymentReceiptRejected": "FundLok chưa xác nhận được khoản trả nợ {amount} cho nhà đầu tư {investor}: “{reason}”. Các ngày đó đến hạn lại.",
@@ -4702,7 +4702,7 @@
       "incorporationDate": "Vui lòng nhập ngày thành lập",
       "incorporationDateFormat": "Vui lòng nhập ngày hợp lệ theo định dạng YYYY-MM-DD.",
       "incorporationDateFuture": "Ngày thành lập không thể ở tương lai.",
-      "incorporationDateTooEarly": "Ngày này có vẻ quá xa trong quá khứ — vui lòng kiểm tra lại.",
+      "incorporationDateTooEarly": "Ngày này có vẻ quá xa trong quá khứ. Hãy kiểm tra lại.",
       "industry": "Vui lòng nhập ngành",
       "legalName": "Vui lòng nhập tên pháp lý",
       "postalCode": "Vui lòng nhập mã bưu chính",
@@ -4719,7 +4719,7 @@
     "aprLabel": "Lãi suất năm (APR)",
     "assumption": {
       "CIC_BRACKETED": "Chúng tôi chưa có điểm tín dụng CIC của bạn, nên ước tính được tính trên toàn bộ khoảng đã hiệu chỉnh.",
-      "KYC_ASSUMED_PASS": "Giả định các bước xác minh danh tính và phòng chống rửa tiền đều đạt; điều này được kiểm tra thực tế ở bước sau.",
+      "KYC_ASSUMED_PASS": "Ước tính giả định bạn đạt các bước xác minh danh tính và phòng chống rửa tiền. Chúng tôi kiểm tra thực tế ở bước sau.",
       "REVENUE_FLAT": "Bạn chưa nhập tháng cao nhất và thấp nhất, nên doanh thu được mô hình hóa đều. Doanh nghiệp có tính mùa vụ có thể ra mức khác.",
       "REVENUE_MODELLED": "Doanh thu theo tháng được mô hình hóa từ tổng doanh thu năm bạn cung cấp, không lấy từ hồ sơ khai thuế.",
       "SECTOR_TABLE_DRAFT": "Dữ liệu rủi ro ngành vẫn là bản nháp đang chờ rà soát, nên ước tính này chỉ là tạm tính."
@@ -4841,7 +4841,7 @@
       "signingUp": "Đang đăng ký…",
       "signup": "Đăng ký để nhận thêm thông tin",
       "subtitle": "Xem số tiền của bạn sinh lời ra sao. Khoảng 2 phút, chưa cần hồ sơ.",
-      "successBody": "Mã tham chiếu {reference}. Đội ngũ của chúng tôi sẽ liên hệ trực tiếp với bạn. Một đối một, không công khai, không chia sẻ.",
+      "successBody": "Mã tham chiếu {reference}. Đội ngũ của chúng tôi sẽ liên hệ trực tiếp với bạn. Chúng tôi không công khai hay chia sẻ thông tin của bạn.",
       "successTitle": "Đã đăng ký.",
       "tier": {
         "balanced": "Cân bằng",
@@ -4870,7 +4870,7 @@
     "operatingMonthsHint": "Doanh nghiệp đã hoạt động bao lâu, tính bằng tháng.",
     "operatingProfitNotice": "Doanh nghiệp vận hành sinh lời ổn định",
     "operatingStatusLabel": "Sức khỏe dòng tiền",
-    "optionalHint": "Không bắt buộc. Các số này thu hẹp khoảng ước tính. Để trống nghĩa là mô hình hóa một năm đều đặn, điều này có lợi quá mức cho doanh nghiệp có tính mùa vụ.",
+    "optionalHint": "Không bắt buộc. Các số này thu hẹp khoảng ước tính. Nếu để trống, mô hình coi doanh thu đều cả năm, khiến doanh nghiệp có tính mùa vụ trông tốt hơn thực tế.",
     "optionalTitle": "Làm rõ thêm ước tính",
     "perMonth": "mỗi tháng",
     "perYear": "mỗi năm",
@@ -4993,10 +4993,10 @@
       "manualEntry": "Hoặc nhập khóa này thủ công",
       "next": "Tôi đã quét xong",
       "recoveryCopied": "Đã sao chép mã dự phòng",
-      "recoveryCopyFailed": "Không sao chép được — hãy chọn và sao chép thủ công.",
+      "recoveryCopyFailed": "Không sao chép được. Hãy chọn và sao chép thủ công.",
       "recoveryDescription": "Hãy lưu các mã dự phòng này ở nơi an toàn. Đây là cách duy nhất để đăng nhập nếu bạn mất điện thoại.",
-      "recoveryFileHeader": "Mã dự phòng FundLok — mỗi mã chỉ dùng được một lần. Hãy lưu ở nơi an toàn và riêng tư.",
-      "recoveryWarning": "Đây là lần duy nhất các mã này được hiển thị. Chúng được lưu dưới dạng băm, nên không ai — kể cả bộ phận hỗ trợ FundLok — có thể hiển thị lại cho bạn.",
+      "recoveryFileHeader": "Mã dự phòng FundLok. Mỗi mã chỉ dùng được một lần. Hãy lưu ở nơi an toàn và riêng tư.",
+      "recoveryWarning": "Đây là lần duy nhất các mã này được hiển thị. Chúng tôi lưu mã dưới dạng băm, nên không ai, kể cả bộ phận hỗ trợ FundLok, có thể hiển thị lại cho bạn.",
       "retry": "Thử lại",
       "savedThem": "Tôi đã lưu mã dự phòng",
       "setupFailedDescription": "Không thể bắt đầu xác thực hai lớp. Vui lòng thử lại sau một chút.",
@@ -5012,7 +5012,7 @@
     "analyticsTitle": "Phân tích",
     "appearanceDescription": "Chọn chủ đề và tùy chọn hiển thị.",
     "appearanceTitle": "Giao diện",
-    "contactDescription": "Kết nối với đội ngũ chuyên gia FundLok để được tư vấn giải pháp vốn lưu động cho doanh nghiệp SME, hỗ trợ kỹ thuật hoặc đăng ký hợp tác đối tác chiến lược.",
+    "contactDescription": "Liên hệ đội ngũ FundLok để được tư vấn vốn lưu động cho doanh nghiệp SME, hỗ trợ kỹ thuật hoặc đăng ký hợp tác chiến lược.",
     "contactTitle": "Liên Hệ Tư Vấn Nguồn Vốn Doanh Nghiệp & Hợp Tác | FundLok",
     "dashboardDescription": "Quản lý nguồn vốn, xem các dự án và theo dõi khoản đầu tư của bạn trên FundLok.",
     "dashboardTitle": "Tổng quan",
@@ -5077,15 +5077,15 @@
     "subtitle": "Tầm nhìn của chúng tôi, và cách mô hình vận hành cho doanh nghiệp lẫn nhà đầu tư.",
     "title": "Vì sao chọn FundLok",
     "vision": {
-      "description": "Khi tài chính phù hợp với doanh nghiệp, các SME sẽ phát triển bền vững hơn, các nhà đầu tư có được niềm tin lớn hơn và nền kinh tế hoạt động hiệu quả hơn.",
+      "description": "Khi khoản vốn hợp với cách doanh nghiệp kiếm tiền, doanh nghiệp tăng trưởng vững hơn và nhà đầu tư tin hơn vào khoản mình cấp vốn.",
       "header": "Tầm nhìn của FundLok",
       "highlight": "Và tín dụng doanh nghiệp trở thành thứ nhà đầu tư có thể đánh giá dựa trên dữ liệu",
       "paragraph1": "Dòng tiền, tốc độ tăng trưởng và áp lực trả nợ không giống nhau đối với mọi doanh nghiệp.",
-      "paragraph2": "Đó là lý do tại sao chúng tôi xây dựng các giải pháp vốn linh hoạt thích ứng với từng tình huống thực tế.",
+      "paragraph2": "Vì vậy, trên FundLok, thời hạn trả nợ có thể kéo dài khi doanh thu đã xác minh của doanh nghiệp giảm.",
       "smeStory": "FundLok tin rằng mỗi doanh nghiệp SME đều có một câu chuyện khác nhau"
     },
     "whySpecial": {
-      "fittingDesc": "Giải pháp tài chính phù hợp, liên kết chặt chẽ với chu kỳ tăng trưởng tự nhiên của doanh nghiệp.",
+      "fittingDesc": "Lịch trả nợ đi theo nhịp dòng tiền của doanh nghiệp.",
       "fittingItem1": "Trả nợ từ doanh thu hằng ngày",
       "fittingItem2": "Quy mô vốn phù hợp, kỳ hạn 1–6 tháng",
       "fittingItem3": "Nộp hồ sơ bằng chứng từ sẵn có",
@@ -5106,7 +5106,7 @@
   "suspended": {
     "body": "Bạn không thể đăng nhập hoặc sử dụng FundLok khi tài khoản đang bị tạm khóa.",
     "contactBtn": "Liên hệ hỗ trợ",
-    "contactHint": "Nếu bạn cho rằng đây là nhầm lẫn, vui lòng liên hệ với chúng tôi để được kiểm tra. Hãy cung cấp địa chỉ email của tài khoản.",
+    "contactHint": "Nếu bạn cho rằng có nhầm lẫn, hãy liên hệ với chúng tôi kèm địa chỉ email của tài khoản để được kiểm tra.",
     "signOutBtn": "Đăng xuất",
     "title": "Tài khoản của bạn đã bị tạm khóa"
   },
@@ -5144,7 +5144,7 @@
     },
     "share": "Chia sẻ",
     "shareCopied": "Đã sao chép liên kết",
-    "supportDesc": "Bộ phận pháp chế và hỗ trợ FundLok sẵn sàng giải đáp mọi câu hỏi của bạn.",
+    "supportDesc": "Bạn có câu hỏi? Bộ phận pháp chế và hỗ trợ của FundLok sẽ trả lời.",
     "supportTitle": "Bạn có thắc mắc về điều khoản dịch vụ?",
     "tableOfContents": "Mục lục điều khoản",
     "title": "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu",
@@ -5274,7 +5274,7 @@
       "rules": {
         "items": {
           "1": "Trong tháng, mỗi ngày vẫn trả đủ.",
-          "2": "Trả thiếu khi chưa được duyệt được tính là trễ hạn, vì vậy hãy liên hệ với FundLok để hỗ trợ bạn",
+          "2": "Trả thiếu khi chưa được duyệt bị tính là trễ hạn. Hãy liên hệ FundLok để được hỗ trợ.",
           "3": "Mọi khoản còn lại đến hạn vào ngày tất toán cuối cùng."
         },
         "title": "Ba điều cần biết."

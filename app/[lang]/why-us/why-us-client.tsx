@@ -277,8 +277,8 @@ export default function WhyUsClient({ footer }: { footer: React.ReactNode }) {
             </h2>
             <p className="font-sans text-sm md:text-base text-muted-foreground leading-relaxed">
               {currentLocale === "vi"
-                ? "Được ghi nhận trong nước và quốc tế vì sự đổi mới sáng tạo, tầm ảnh hưởng và công nghệ trong lĩnh vực FinTech và thúc đẩy đầu tư."
-                : "Recognized locally and globally for innovation, impact, and technology in FinTech and investment facilitation."}
+                ? "Các giải thưởng và chương trình trong nước và quốc tế đã ghi nhận FundLok trong lĩnh vực FinTech và đầu tư."
+                : "Awards and programs in Vietnam and abroad that have recognised FundLok's work in fintech and investment."}
             </p>
           </m.div>
 

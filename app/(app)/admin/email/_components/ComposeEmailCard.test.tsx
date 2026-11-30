@@ -110,7 +110,7 @@ describe("ComposeEmailCard predefined content", () => {
       }),
     );
     expect(subject().value).toBe(
-      "Welcome to FundLok – start raising capital in 2 steps",
+      "Welcome to FundLok. Raise capital in 2 steps",
     );
   });
 });

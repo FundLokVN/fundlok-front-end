@@ -368,7 +368,7 @@ describe("InvestmentConfirmationTable", () => {
       />,
     );
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "The Investment Confirmation could not be loaded",
+      "We couldn't load the Investment Confirmation",
     );
     await userEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(onRetry).toHaveBeenCalledTimes(1);
