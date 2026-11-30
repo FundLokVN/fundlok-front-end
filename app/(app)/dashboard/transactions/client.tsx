@@ -23,6 +23,7 @@ import {
   SME_TYPE_FILTERS,
   summarizeSme,
 } from "./_components/sme/mock-sme-transactions";
+import { transactionStatusLabelKey } from "./_components/TransactionStatusBadge";
 import { transactionTypeLabelKey } from "./_components/TransactionTypeCell";
 import { summarize } from "./_components/mock-transactions";
 import type {
@@ -46,12 +47,6 @@ const TYPE_FILTERS: TransactionType[] = [
 ];
 
 const STATUS_FILTERS: TransactionStatus[] = ["COMPLETED", "PENDING", "FAILED"];
-
-const STATUS_LABEL_KEYS: Record<TransactionStatus, string> = {
-  COMPLETED: "dashboard.transactions.status.completed",
-  PENDING: "dashboard.transactions.status.pending",
-  FAILED: "dashboard.transactions.status.failed",
-};
 
 function TransactionsSkeleton() {
   return (
@@ -253,7 +248,7 @@ export default function TransactionsClient() {
                   >
                     {status === "ALL"
                       ? t("common.all")
-                      : t(STATUS_LABEL_KEYS[status])}
+                      : t(transactionStatusLabelKey(status))}
                   </button>
                 ))}
               </div>
