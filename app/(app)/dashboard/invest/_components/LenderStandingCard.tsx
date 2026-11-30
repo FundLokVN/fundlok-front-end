@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useStanding, useUnlockStanding } from "@/hooks/use-funding";
 import { useToast } from "@/hooks/use-toast";
 import { formatCurrency } from "@/lib/format-currency";
-import { formatDateTimeIct } from "@/lib/format-date";
+import { formatDateTime } from "@/lib/format-date";
 import type { TopUpPledge } from "@/services/funding.service";
 
 const K = "investConfirm.standing";
@@ -145,7 +145,7 @@ export function LenderStandingCard({ locale, t }: LenderStandingCardProps) {
               ? t(`${K}.closedBody`)
               : t(`${K}.lockedBody`, {
                   time: view.locked_at
-                    ? formatDateTimeIct(view.locked_at, locale)
+                    ? formatDateTime(view.locked_at, locale)
                     : "",
                 })}
           </p>

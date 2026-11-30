@@ -2942,14 +2942,14 @@
       "decision": {
         "accept": "Chấp nhận và giao kết các hợp đồng",
         "acceptNeedsSigning": "Nút chấp nhận mở khi mọi hợp đồng đã có chữ ký số doanh nghiệp của bạn.",
-        "acceptedBody": "Mỗi nhà đầu tư sẽ ký hợp đồng bằng mã Zalo và chuyển khoản vào tài khoản của bạn trước {time} (Ngày 14). Hãy xác nhận từng khoản nhận trong 24 giờ kể từ khi nhà đầu tư gửi biên lai.",
+        "acceptedBody": "Mỗi nhà đầu tư sẽ ký hợp đồng bằng mã Zalo và chuyển khoản vào tài khoản của bạn trước {time} (giờ Việt Nam) (Ngày 14). Hãy xác nhận từng khoản nhận trong 24 giờ kể từ khi nhà đầu tư gửi biên lai.",
         "acceptedTitle": "Bạn đã chấp nhận",
         "acceptedToast": "Đã chấp nhận. Nhà đầu tư ký và chuyển khoản vào Ngày 14.",
-        "autoAcceptedBody": "Không có quyết định trước 15:00 và đã có từ 50% mục tiêu được cam kết: khoản gọi vốn được xem là chấp nhận và doanh nghiệp bị ràng buộc bởi mọi hợp đồng. Nhà đầu tư ký và chuyển khoản trước {time} (Ngày 14).",
-        "autoDeclinedBody": "Số tiền cam kết dưới 50% mục tiêu và bạn không chấp nhận trước 15:00 Ngày 13: khoản gọi vốn được xem là từ chối. Không có khoản vay, không có tiền chuyển, không có phí.",
-        "cutoff": "Dưới 50% mục tiêu: việc ký phải xong trước {time} để chấp nhận hoàn tất trước 15:00. Sau đó khoản gọi vốn được xem là từ chối.",
-        "day13Body": "Nhà đầu tư đã cam kết {pledged} trên {target}. Hãy chấp nhận bằng cách ký số từng hợp đồng cho vay dưới đây bằng chữ ký số doanh nghiệp, hoặc từ chối. Hạn chót: {deadline}.",
-        "day13Title": "Quyết định của bạn, trước 15:00 hôm nay",
+        "autoAcceptedBody": "Không có quyết định trước 15:00 (giờ Việt Nam) và đã có từ 50% mục tiêu được cam kết: khoản gọi vốn được xem là chấp nhận và doanh nghiệp bị ràng buộc bởi mọi hợp đồng. Nhà đầu tư ký và chuyển khoản trước {time} (giờ Việt Nam) (Ngày 14).",
+        "autoDeclinedBody": "Số tiền cam kết dưới 50% mục tiêu và bạn không chấp nhận trước 15:00 (giờ Việt Nam) Ngày 13: khoản gọi vốn được xem là từ chối. Không có khoản vay, không có tiền chuyển, không có phí.",
+        "cutoff": "Dưới 50% mục tiêu: việc ký phải xong trước {time} (giờ Việt Nam) để chấp nhận hoàn tất trước 15:00 (giờ Việt Nam). Sau đó khoản gọi vốn được xem là từ chối.",
+        "day13Body": "Nhà đầu tư đã cam kết {pledged} trên {target}. Hãy chấp nhận bằng cách ký số từng hợp đồng cho vay dưới đây bằng chữ ký số doanh nghiệp, hoặc từ chối. Hạn chót: {deadline} (giờ Việt Nam).",
+        "day13Title": "Quyết định của bạn, trước 15:00 (giờ Việt Nam) hôm nay",
         "decisionFailed": "Chưa ghi nhận được quyết định",
         "decline": "Từ chối",
         "declineConfirm": "Xác nhận: từ chối khoản gọi vốn",
@@ -2961,12 +2961,12 @@
         "errors": {
           "CONTRACTS_NOT_SIGNED": "Hãy ký và tải lên hợp đồng của từng nhà đầu tư trước: chấp nhận nghĩa là ký.",
           "CONTRACT_SIGNING_NOT_OPEN": "Các hợp đồng được ký vào Ngày 13.",
-          "DECISION_DEADLINE_PASSED": "Đã quá hạn 15:00; kết quả tự động được giữ nguyên.",
+          "DECISION_DEADLINE_PASSED": "Đã quá hạn 15:00 (giờ Việt Nam); kết quả tự động được giữ nguyên.",
           "DECISION_NOT_OPEN": "Khoản gọi vốn không ở bước chờ bạn quyết định.",
           "GUARANTOR_ALREADY_SIGNED": "Người bảo lãnh đã ký rồi. Hãy tải lại trang.",
           "NEAC_UNAVAILABLE": "Hiện chưa kiểm tra được chữ ký với NEAC. Vui lòng thử lại sau ít phút.",
           "SIGNING_ALREADY_SIGNED": "Hợp đồng này đã được ký. Hãy tải lại trang.",
-          "SIGNING_CUTOFF_PASSED": "Dưới 50% mục tiêu, việc ký đã đóng lúc 12:00 hôm nay.",
+          "SIGNING_CUTOFF_PASSED": "Dưới 50% mục tiêu, việc ký đã đóng lúc 12:00 (giờ Việt Nam) hôm nay.",
           "SIGNING_DOCUMENT_OUTDATED": "Bản đã ký không khớp với hợp đồng đã tạo. Hãy tải lại và ký bản đó.",
           "SIGNING_NOT_PDF": "Hãy tải hợp đồng đã ký lên dưới dạng PDF.",
           "SIGNING_SIGNATURE_INVALID": "NEAC không chấp nhận chữ ký số trên hợp đồng.",
@@ -2982,10 +2982,10 @@
         "guarantorSigned": "Người bảo lãnh đã ký mọi hợp đồng lúc {time}.",
         "guarantorTitle": "Người bảo lãnh",
         "loadFailed": "Không tải được hợp đồng vay của Ngày 13.",
-        "openBody": "Đã có {pledged} trên {target} được cam kết. Việc cam kết kết thúc lúc {closes} (hết Ngày 12); sau đó danh sách được chốt và bạn quyết định trước {deadline} (Ngày 13).",
+        "openBody": "Đã có {pledged} trên {target} được cam kết. Việc cam kết kết thúc lúc {closes} (giờ Việt Nam) (hết Ngày 12); sau đó danh sách được chốt và bạn quyết định trước {deadline} (giờ Việt Nam) (Ngày 13).",
         "openTitle": "Nhà đầu tư đang cam kết",
         "signedAt": "đã ký lúc {time}",
-        "silenceAccepts": "Nếu bạn không quyết định trước 15:00, khoản gọi vốn được xem là chấp nhận (từ 50% mục tiêu trở lên) và doanh nghiệp bị ràng buộc bởi mọi hợp đồng mà không cần ký.",
+        "silenceAccepts": "Nếu bạn không quyết định trước 15:00 (giờ Việt Nam), khoản gọi vốn được xem là chấp nhận (từ 50% mục tiêu trở lên) và doanh nghiệp bị ràng buộc bởi mọi hợp đồng mà không cần ký.",
         "silenceRule": "Vào Ngày 13, bạn chấp nhận bằng cách ký số hợp đồng cho vay của từng nhà đầu tư bằng chữ ký số doanh nghiệp, hoặc từ chối. Nếu không quyết định, từ 50% mục tiêu trở lên được xem là chấp nhận và doanh nghiệp bị ràng buộc bởi mọi hợp đồng; dưới 50% được xem là từ chối.",
         "toSign": "cần ký",
         "upload": "Tải bản đã ký",
@@ -4003,16 +4003,16 @@
       "download": "Tải hợp đồng (PDF)",
       "errors": {
         "CLICK_REQUIRED": "Hãy đánh dấu rằng bạn ký hợp đồng cho vay.",
-        "CONTRACT_DEADLINE_PASSED": "Việc ký đã đóng lúc 14:45 hôm nay.",
+        "CONTRACT_DEADLINE_PASSED": "Việc ký đã đóng lúc 14:45 (giờ Việt Nam) hôm nay.",
         "CONTRACT_UNAVAILABLE": "Hợp đồng cho vay của bạn chưa sẵn sàng. Hãy thử lại sau ít phút.",
         "TRANCHE_NOT_SIGNABLE": "Hợp đồng này đã được ký hoặc không còn mở. Hãy tải lại trang."
       },
       "firstTime": "Đây là hợp đồng cho vay đầu tiên của bạn: cùng mã này cũng ký Hợp đồng dịch vụ dành cho Nhà đầu tư của FundLok.",
-      "intro": "Doanh nghiệp đã chấp nhận. Hãy đọc hợp đồng cho vay {amount} của bạn, rồi ký bằng mã gửi qua Zalo. Thông tin chuyển khoản hiện ngay sau đó. Việc ký đóng lúc {time}.",
+      "intro": "Doanh nghiệp đã chấp nhận. Hãy đọc hợp đồng cho vay {amount} của bạn, rồi ký bằng mã gửi qua Zalo. Thông tin chuyển khoản hiện ngay sau đó. Việc ký đóng lúc {time} (giờ Việt Nam).",
       "loadFailed": "Không tải được hợp đồng cho vay. Hãy tải lại trang.",
       "previewLabel": "Hợp đồng cho vay của bạn",
       "send": "Gửi mã ký cho tôi",
-      "signed": "Đã ký hợp đồng. Hãy chuyển khoản ngay, trước 14:45.",
+      "signed": "Đã ký hợp đồng. Hãy chuyển khoản ngay, trước 14:45 (giờ Việt Nam).",
       "title": "Ký hợp đồng cho vay"
     },
     "errors": {
@@ -4043,12 +4043,12 @@
     "notOpenBody": "Dự án này hiện không nhận đầu tư.",
     "notOpenTitle": "Chưa mở nhận đầu tư",
     "pledge": {
-      "acceptedBody": "Vào Ngày 14, hãy ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time}.",
+      "acceptedBody": "Vào Ngày 14, hãy ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time} (giờ Việt Nam).",
       "acceptedTitle": "Doanh nghiệp đã chấp nhận",
       "agree": "Tôi đã đọc điều khoản đầu tư và cam kết số tiền này theo các điều kiện trên. Tôi hiểu khoản đầu tư của tôi không được bảo đảm.",
       "amountBody": "Mỗi cam kết tối thiểu {min}, hoặc đúng số còn lại ({left}).",
       "amountTitle": "Hãy chọn số tiền khác",
-      "awaitingSmeBody": "{business} chấp nhận hoặc từ chối tổng số tiền cam kết trước {time}. Chúng tôi sẽ báo bạn ngay khi doanh nghiệp quyết định.",
+      "awaitingSmeBody": "{business} chấp nhận hoặc từ chối tổng số tiền cam kết trước {time} (giờ Việt Nam). Chúng tôi sẽ báo bạn ngay khi doanh nghiệp quyết định.",
       "awaitingSmeTitle": "Danh sách cam kết đã chốt",
       "confirm": "Xác nhận cam kết {amount}",
       "declinedBody": "Doanh nghiệp đã từ chối, hoặc số tiền cam kết chưa đủ. Cam kết của bạn đã chấm dứt; chưa có tiền nào được chuyển và bạn không nợ gì.",
@@ -4075,7 +4075,7 @@
       "pledgeFailed": "Chưa ghi nhận được cam kết",
       "pledged": "Đã ghi nhận cam kết",
       "rules": {
-        "day14": "Nếu chấp nhận, vào Ngày 14 bạn ký một hợp đồng cho vay cho tổng số tiền bằng mã gửi qua Zalo, rồi chuyển khoản vào tài khoản của chính doanh nghiệp trước 14:45. Không chuyển khoản sẽ bị khóa tài khoản.",
+        "day14": "Nếu chấp nhận, vào Ngày 14 bạn ký một hợp đồng cho vay cho tổng số tiền bằng mã gửi qua Zalo, rồi chuyển khoản vào tài khoản của chính doanh nghiệp trước 14:45 (giờ Việt Nam). Không chuyển khoản sẽ bị khóa tài khoản.",
         "decision": "Vào Ngày 13, doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết. Nếu từ chối, cam kết của bạn chấm dứt và bạn không nợ gì.",
         "noMoney": "Bạn cam kết {amount} cho {business}. Đây không phải thanh toán: chưa có tiền nào được chuyển và chưa ký gì lúc này.",
         "risk": "Khoản đầu tư không được bảo đảm: bạn có thể mất một phần hoặc toàn bộ số tiền.",
@@ -4087,9 +4087,9 @@
         "VOID": "Đã rút hoặc chấm dứt"
       },
       "timeline": {
-        "decision": "Doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết trước {time} (Ngày 13).",
-        "pledges": "Cam kết hoặc rút cam kết đến {time} (hết Ngày 12). Chưa ký gì và chưa có tiền nào được chuyển.",
-        "sign": "Nếu doanh nghiệp chấp nhận: vào Ngày 14, bạn ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time}."
+        "decision": "Doanh nghiệp chấp nhận hoặc từ chối tổng số tiền cam kết trước {time} (giờ Việt Nam) (Ngày 13).",
+        "pledges": "Cam kết hoặc rút cam kết đến {time} (giờ Việt Nam) (hết Ngày 12). Chưa ký gì và chưa có tiền nào được chuyển.",
+        "sign": "Nếu doanh nghiệp chấp nhận: vào Ngày 14, bạn ký hợp đồng cho vay bằng mã Zalo và chuyển khoản trước {time} (giờ Việt Nam)."
       },
       "timelineTitle": "Khoản gọi vốn này diễn ra thế nào",
       "title": "Xác nhận cam kết",
@@ -4229,7 +4229,7 @@
       "accountNumber": "Số tài khoản",
       "amount": "Số tiền",
       "bank": "Ngân hàng",
-      "closedBody": "Không còn mã QR mới sau {time}. Nếu bạn đã chuyển khoản, hãy tải lên biên lai bên dưới trước {receiptTime}. Nếu bạn chưa chuyển đúng hạn, tài khoản sẽ bị khóa lúc 15:00. Hãy mở khóa tài khoản để tiếp tục đầu tư.",
+      "closedBody": "Không còn mã QR mới sau {time} (giờ Việt Nam). Nếu bạn đã chuyển khoản, hãy tải lên biên lai bên dưới trước {receiptTime} (giờ Việt Nam). Nếu bạn chưa chuyển đúng hạn, tài khoản sẽ bị khóa lúc 15:00 (giờ Việt Nam). Hãy mở khóa tài khoản để tiếp tục đầu tư.",
       "closedTitle": "Đã hết thời gian chuyển tiền giải ngân",
       "copied": "Đã sao chép",
       "copy": "Sao chép",
@@ -4253,7 +4253,7 @@
         "receipt": "Hãy giữ biên lai chuyển khoản của ngân hàng: đó là bằng chứng cho khoản đầu tư của bạn."
       },
       "subtitle": "Chuyển số tiền này cho {name} từ ứng dụng ngân hàng của bạn.",
-      "timeLeft": "Còn {time}",
+      "timeLeft": "Còn {time} (giờ Việt Nam)",
       "title": "Chuyển khoản cho doanh nghiệp"
     },
     "verifiedBadge": "Đã xác minh danh tính"

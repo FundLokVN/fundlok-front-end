@@ -1,4 +1,4 @@
-import { dateIct, formatDateIct } from "@/lib/format-date";
+import { dateIct, formatDate } from "@/lib/format-date";
 import type { ServerTranslate } from "@/lib/i18n/server";
 import type { PublicBlogPostSummary } from "@/lib/blog/types";
 import type { SeoLocale } from "@/lib/seo";
@@ -26,7 +26,7 @@ export function PostMeta({
     <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted-foreground">
       <time dateTime={post.published_at}>
         {t("blog.publishedOn", {
-          date: formatDateIct(post.published_at, locale),
+          date: formatDate(post.published_at, locale),
         })}
       </time>
       {updatedLater && (
@@ -34,7 +34,7 @@ export function PostMeta({
           <span aria-hidden>·</span>
           <time dateTime={post.updated_at}>
             {t("blog.updatedOn", {
-              date: formatDateIct(post.updated_at, locale),
+              date: formatDate(post.updated_at, locale),
             })}
           </time>
         </>

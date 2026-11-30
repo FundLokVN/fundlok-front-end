@@ -15,7 +15,6 @@ import { useToast } from "@/hooks/use-toast";
 import {
   dateIct,
   formatDateTime,
-  formatDateTimeIct,
   formatTimeIct,
   todayIct,
 } from "@/lib/format-date";
@@ -84,7 +83,7 @@ export function ReceiptUpload({
     ? ""
     : dateIct(receiptDeadlineAt) === todayIct()
       ? formatTimeIct(receiptDeadlineAt)
-      : formatDateTimeIct(receiptDeadlineAt, locale);
+      : formatDateTime(receiptDeadlineAt, locale);
   const deadlinePassed =
     upload.error?.code === "RECEIPT_DEADLINE_PASSED" ||
     (receiptDeadlineAt != null && now > new Date(receiptDeadlineAt).getTime());
