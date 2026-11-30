@@ -49,6 +49,7 @@ const investment: Transaction = {
 const repaid: Transaction = {
   ...investment,
   id: "ret-tr-1-2026-11-03",
+  reference: "REPAYMENT-1",
   type: "RETURN",
   status: "PENDING",
   created_at: "2026-11-03T05:00:00Z",
@@ -78,15 +79,16 @@ describe("TransactionsClient", () => {
 
   it("uses translated status labels and matches a translated transaction type", () => {
     render(<TransactionsClient />);
-    fireEvent.click(screen.getByRole("button", { name: "Filter by Status" }));
+    fireEvent.click(screen.getByRole("button", { name: "Filter Status" }));
     expect(screen.getByText("Completed", { selector: "label *" })).toBeInTheDocument();
     fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
 
-    fireEvent.click(screen.getByRole("button", { name: "Filter by Transaction" }));
-    fireEvent.change(screen.getByPlaceholderText("Filter Transaction…"), {
-      target: { value: en.dashboard.transactions.types.repaymentReceived },
+    fireEvent.click(screen.getByRole("button", { name: "Filter Transaction" }));
+    fireEvent.change(screen.getByPlaceholderText("Search Transaction…"), {
+      target: { value: en.dashboard.transactions.types.return },
     });
-    expect(screen.queryByText("₫10,000,000")).not.toBeInTheDocument();
+    expect(screen.queryByText("FL8TKK1UAQ")).not.toBeInTheDocument();
+    expect(screen.getByText("REPAYMENT-1")).toBeInTheDocument();
   });
 
   it("shows the empty state before any money has moved", () => {
