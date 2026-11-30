@@ -588,7 +588,6 @@ describe("the phone gate", () => {
   });
 });
 
-
 describe("login routing when a session cannot load", () => {
   afterEach(() => vi.restoreAllMocks());
 
