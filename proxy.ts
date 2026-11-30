@@ -687,7 +687,7 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
   }
 
   // Redirect authenticated users away from auth pages to their landing page.
-  if (isAuthenticated && AUTH_ROUTES.some((r) => pathname === r)) {
+  if (currentUser && AUTH_ROUTES.some((r) => pathname === r)) {
     return NextResponse.redirect(new URL(authRedirectTarget, request.url));
   }
 

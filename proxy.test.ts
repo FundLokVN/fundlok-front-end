@@ -3,6 +3,7 @@ import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { proxy } from "./proxy";
+import { middlewareService } from "@/services/middleware.service";
 import { BRAND_ACCENT_HEADER } from "@/lib/appearance";
 import { NONCE_HEADER } from "@/lib/csp";
 import { LOCALE_HEADER } from "@/lib/locale-routing";
@@ -584,5 +585,27 @@ describe("the phone gate", () => {
       new NextRequest("https://www.fundlok.com/verify-phone"),
     );
     expect(redirectedTo(response)).toBe("/login");
+  });
+});
+
+
+describe("login routing when a session cannot load", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("serves the form with a refreshed cookie when the user lookup fails", async () => {
+    vi.spyOn(middlewareService, "getCurrentUser").mockResolvedValue(null);
+    vi.spyOn(middlewareService, "refreshSession").mockResolvedValue([
+      "access_token=rotated; Path=/; HttpOnly",
+    ]);
+    vi.spyOn(middlewareService, "getMaintenance").mockResolvedValue(null);
+
+    const response = await proxy(
+      new NextRequest("https://www.fundlok.com/login", {
+        headers: { cookie: "access_token=old; refresh_token=present" },
+      }),
+    );
+
+    expect(response.headers.get("location")).toBeNull();
+    expect(response.cookies.get("access_token")?.value).toBe("rotated");
   });
 });
