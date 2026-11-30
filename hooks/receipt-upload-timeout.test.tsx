@@ -5,7 +5,11 @@ import { afterEach, expect, it, vi } from "vitest";
 
 import { fundingService } from "@/services/funding.service";
 import { repaymentService } from "@/services/repayment.service";
-import { fundingKeys, useConfirmTransferWithReceipt, useUploadReceipt } from "./use-funding";
+import {
+  fundingKeys,
+  useConfirmTransferWithReceipt,
+  useUploadReceipt,
+} from "./use-funding";
 import { repaymentKeys, usePayWithReceipt } from "./use-repayment";
 
 afterEach(() => vi.restoreAllMocks());
@@ -26,27 +30,32 @@ it.each([
     mockRequest: () => vi.spyOn(repaymentService, "payWithReceipt"),
     keys: [repaymentKeys.all, fundingKeys.all],
   },
-])("refreshes affected queries after a receipt upload times out", async ({ hook, mockRequest, keys }) => {
-  const timeout = { message: "Upload timed out", timedOut: true };
-  mockRequest().mockRejectedValue(timeout);
-  const client = new QueryClient();
-  const invalidate = vi.spyOn(client, "invalidateQueries");
-  const { result } = renderHook(() => hook(), {
-    wrapper: ({ children }: { children: ReactNode }) => (
-      <QueryClientProvider client={client}>{children}</QueryClientProvider>
-    ),
-  });
+])(
+  "refreshes affected queries after a receipt upload times out",
+  async ({ hook, mockRequest, keys }) => {
+    const timeout = { message: "Upload timed out", timedOut: true };
+    mockRequest().mockRejectedValue(timeout);
+    const client = new QueryClient();
+    const invalidate = vi.spyOn(client, "invalidateQueries");
+    const { result } = renderHook(() => hook(), {
+      wrapper: ({ children }: { children: ReactNode }) => (
+        <QueryClientProvider client={client}>{children}</QueryClientProvider>
+      ),
+    });
 
-  await act(async () => {
-    await expect(result.current.mutateAsync({
-      trancheId: "ticket",
-      repaymentDayIds: ["day"],
-      file: new File([], "receipt.png"),
-      idempotencyKey: "receipt-key",
-    })).rejects.toEqual(timeout);
-  });
+    await act(async () => {
+      await expect(
+        result.current.mutateAsync({
+          trancheId: "ticket",
+          repaymentDayIds: ["day"],
+          file: new File([], "receipt.png"),
+          idempotencyKey: "receipt-key",
+        }),
+      ).rejects.toEqual(timeout);
+    });
 
-  for (const queryKey of keys) {
-    expect(invalidate).toHaveBeenCalledWith({ queryKey });
-  }
-});
+    for (const queryKey of keys) {
+      expect(invalidate).toHaveBeenCalledWith({ queryKey });
+    }
+  },
+);

@@ -474,7 +474,9 @@ export function useUploadReceipt() {
     onSettled: (_, error) => {
       // A timed-out upload may already have changed the ticket.
       if (!error || error.timedOut) {
-        const refreshed = queryClient.invalidateQueries({ queryKey: fundingKeys.myTranches() });
+        const refreshed = queryClient.invalidateQueries({
+          queryKey: fundingKeys.myTranches(),
+        });
         if (error) return refreshed;
       }
     },
@@ -501,7 +503,9 @@ function useRoundMutation<TVars, TResult>(
     mutationFn,
     onSettled: (_, error) => {
       if (!error || (refreshOnTimeout && error.timedOut)) {
-        const refreshed = queryClient.invalidateQueries({ queryKey: fundingKeys.myRounds() });
+        const refreshed = queryClient.invalidateQueries({
+          queryKey: fundingKeys.myRounds(),
+        });
         if (error) return refreshed;
       }
     },
