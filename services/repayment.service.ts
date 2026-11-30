@@ -273,7 +273,7 @@ export const repaymentService = {
     return apiClient.post<RepaymentRow[]>(
       REPAYMENT_ENDPOINTS.pay(trancheId),
       form,
-      { headers: { "Idempotency-Key": idempotencyKey } },
+      { timeout: 60_000, headers: { "Idempotency-Key": idempotencyKey } },
     );
   },
 

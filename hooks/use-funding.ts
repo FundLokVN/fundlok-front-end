@@ -471,11 +471,14 @@ export function useUploadReceipt() {
   >({
     mutationFn: ({ trancheId, file, idempotencyKey }) =>
       fundingService.uploadReceipt(trancheId, file, idempotencyKey),
-    onSuccess: () => {
-      // The ticket now carries receipt_submitted_at (or went UNDER_REVIEW).
-      void queryClient.invalidateQueries({
-        queryKey: fundingKeys.myTranches(),
-      });
+    onSettled: (_, error) => {
+      // A timed-out upload may already have changed the ticket.
+      if (!error || error.timedOut) {
+        const refreshed = queryClient.invalidateQueries({
+          queryKey: fundingKeys.myTranches(),
+        });
+        if (error) return refreshed;
+      }
     },
   });
 }
@@ -493,12 +496,18 @@ export function useMyRounds(enabled = true) {
 // Closing early moves the round's status and figures.
 function useRoundMutation<TVars, TResult>(
   mutationFn: (vars: TVars) => Promise<TResult>,
+  refreshOnTimeout = false,
 ) {
   const queryClient = useQueryClient();
   return useMutation<TResult, ApiError, TVars>({
     mutationFn,
-    onSuccess: () => {
-      void queryClient.invalidateQueries({ queryKey: fundingKeys.myRounds() });
+    onSettled: (_, error) => {
+      if (!error || (refreshOnTimeout && error.timedOut)) {
+        const refreshed = queryClient.invalidateQueries({
+          queryKey: fundingKeys.myRounds(),
+        });
+        if (error) return refreshed;
+      }
     },
   });
 }
@@ -522,6 +531,7 @@ export function useConfirmTransferWithReceipt() {
   return useRoundMutation<{ trancheId: string; file: File }, SmeTicket>(
     ({ trancheId, file }) =>
       fundingService.confirmTransferWithReceipt(trancheId, file),
+    true,
   );
 }
 

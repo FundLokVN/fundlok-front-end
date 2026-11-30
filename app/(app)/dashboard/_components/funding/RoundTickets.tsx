@@ -170,7 +170,13 @@ function TicketRow({
                 : `${K}.confirmMismatchToast`,
             ),
           }),
-        onError: failed(`${K}.confirmFailed`, `${K}.reportClosed`),
+        onError: (error) => {
+          if (error.timedOut) {
+            toast({ title: t("common.receiptUploadUnconfirmed") });
+            return;
+          }
+          failed(`${K}.confirmFailed`, `${K}.reportClosed`)(error);
+        },
       },
     );
 

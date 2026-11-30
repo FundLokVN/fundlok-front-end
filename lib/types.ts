@@ -16,6 +16,7 @@ export interface ApiError {
   message: string;
   details?: Record<string, unknown>;
   status?: number;
+  timedOut?: boolean;
   /**
    * A stable, translatable identifier for the failure, from the response's
    * `X-Error-Code` header. `message` is the server's English prose: fine in a

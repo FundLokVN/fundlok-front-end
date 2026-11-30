@@ -90,10 +90,15 @@ export function usePayWithReceipt(trancheId: string) {
         file,
         idempotencyKey,
       ),
-    onSuccess: () => {
-      // The schedule, what is due, today's list and the round's plan all move.
-      void queryClient.invalidateQueries({ queryKey: repaymentKeys.all });
-      void queryClient.invalidateQueries({ queryKey: fundingKeys.all });
+    onSettled: (_, error) => {
+      if (!error || error.timedOut) {
+        // The schedule, the amounts due and the round's plan may have changed.
+        const refreshed = Promise.all([
+          queryClient.invalidateQueries({ queryKey: repaymentKeys.all }),
+          queryClient.invalidateQueries({ queryKey: fundingKeys.all }),
+        ]);
+        if (error) return refreshed;
+      }
     },
   });
 }

@@ -171,6 +171,10 @@ export function ReceiptUpload({
           toast({ title: t(`${K}.uploaded`) });
         },
         onError: (failure) => {
+          if (failure.timedOut) {
+            setError(t("common.receiptUploadUnconfirmed"));
+            return;
+          }
           const code = failure.code ?? "";
           const message = KNOWN_ERRORS.has(code)
             ? t(`${K}.errors.${code}`)
