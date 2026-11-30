@@ -4253,7 +4253,7 @@
         "receipt": "Keep your bank's transfer receipt: it is the evidence of your investment."
       },
       "subtitle": "Send this amount to {name} from your bank app.",
-      "timeLeft": "{time} (Vietnam time) left",
+      "timeLeft": "{time} left",
       "title": "Transfer to the business"
     },
     "verifiedBadge": "Identity verified"

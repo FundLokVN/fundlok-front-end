@@ -4253,7 +4253,7 @@
         "receipt": "Hãy giữ biên lai chuyển khoản của ngân hàng: đó là bằng chứng cho khoản đầu tư của bạn."
       },
       "subtitle": "Chuyển số tiền này cho {name} từ ứng dụng ngân hàng của bạn.",
-      "timeLeft": "Còn {time} (giờ Việt Nam)",
+      "timeLeft": "Còn {time}",
       "title": "Chuyển khoản cho doanh nghiệp"
     },
     "verifiedBadge": "Đã xác minh danh tính"
