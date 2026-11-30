@@ -94,7 +94,7 @@ describe("session cache", () => {
     return {
       client,
       wrapper: ({ children }: { children: ReactNode }) =>
-        createElement(QueryClientProvider, { client, children }),
+        createElement(QueryClientProvider, { client }, children),
     };
   }
 
