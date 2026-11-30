@@ -150,8 +150,6 @@ export const MOCK_CAPITAL_STATUS: CapitalStatusAllocation[] = [
   { statusKey: "writtenDown", amount: 100000000 },
 ];
 
-export const MOCK_ACTIVE_POSITIONS = 8;
-
 export type RangeKey = "3M" | "6M" | "12M";
 
 export const RANGE_MONTHS: Record<RangeKey, number> = {

@@ -28,20 +28,11 @@ import { HoldingsList } from "./HoldingsList";
 import { MyInvestments, isInvestment } from "./investments/MyInvestments";
 import { useMyTranches } from "@/hooks/use-funding";
 import { SampleDataNotice } from "./SampleDataNotice";
-import {
-  // MOCK_HOLDINGS commented out — an investor sees the clean empty state until
-  // live portfolio data exists, prompting them to invest first.
-  // MOCK_HOLDINGS,
-  summarizePortfolio,
-  type Holding,
-} from "./mock-investor-dashboard";
+import { summarizePortfolio, type Holding } from "./mock-investor-dashboard";
 
 export function InvestorDashboard() {
   const { locale, t } = useTranslations();
 
-  // MOCK_HOLDINGS commented out — an investor sees the clean empty state until
-  // live portfolio data exists, prompting them to invest first.
-  // const holdings = MOCK_HOLDINGS;
   const holdings = useMemo<Holding[]>(() => [], []);
   const summary = useMemo(() => summarizePortfolio(holdings), [holdings]);
   // The investor's real tickets. Until the portfolio figures above are live,
