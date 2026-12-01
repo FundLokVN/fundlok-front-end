@@ -108,6 +108,7 @@
     "vitest": "^4.1.12"
   },
   "overrides": {
+    "cross-spawn": "7.1.2",
     "js-yaml": "4.3.2",
     "postcss": "8.5.26",
     "nanoid": "3.3.18",
