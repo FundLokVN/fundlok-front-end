@@ -21,7 +21,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({
-    locale: "vi",
+    locale: "en",
     setLocale: vi.fn(),
     t: (key: string) => key,
   }),
@@ -69,7 +69,7 @@ const subject = () =>
   screen.getByLabelText("admin.email.compose.subjectLabel") as HTMLInputElement;
 
 describe("ComposeEmailCard predefined content", () => {
-  it("fills the form in the chosen language", () => {
+  it("defaults to Vietnamese content in the English console", () => {
     render(<ComposeEmailCard />);
 
     fireEvent.click(presetButton("investor_onboarding"));
