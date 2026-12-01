@@ -114,9 +114,8 @@ export function ComposeEmailCard() {
   const [previewOpen, setPreviewOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   // The language of the predefined content, not of the console.
-  const [presetLanguage, setPresetLanguage] = useState<EmailPresetLanguage>(
-    locale === "en" ? "en" : "vi",
-  );
+  const [presetLanguage, setPresetLanguage] =
+    useState<EmailPresetLanguage>("vi");
   // A preset waiting on "Replace what you've written?".
   const [pendingPreset, setPendingPreset] = useState<EmailPresetId | null>(
     null,

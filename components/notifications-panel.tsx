@@ -92,6 +92,56 @@ const EVENT_PRESENTATION: Record<
       | ((notification: AppNotification) => NotificationAction);
   }
 > = {
+  ACCEPTANCE_DUE_1D: {
+    messageKey: "notifications.items.acceptanceDueOneDay",
+    tone: "action",
+    icon: Clock,
+  },
+  ACCEPTANCE_DUE_3D: {
+    messageKey: "notifications.items.acceptanceDueThreeDays",
+    tone: "action",
+    icon: Clock,
+  },
+  COMMITMENT_RECEIVED: {
+    messageKey: "notifications.items.commitmentReceived",
+    tone: "info",
+    icon: FileCheck2,
+  },
+  CONTRACT_SIGNING_OPEN: {
+    messageKey: "notifications.items.contractSigningOpen",
+    tone: "action",
+    icon: FileCheck2,
+  },
+  EXTENSION_APPLIED: {
+    messageKey: "notifications.items.extensionApplied",
+    tone: "info",
+    icon: Clock,
+  },
+  LATE_MONEY_APPROVED: {
+    messageKey: "notifications.items.lateMoneyApproved",
+    tone: "positive",
+    icon: Banknote,
+  },
+  LOAN_FORMED: {
+    messageKey: "notifications.items.loanFormed",
+    tone: "positive",
+    icon: CircleCheck,
+  },
+  TRANCHE_CONFIRMED: {
+    messageKey: "notifications.items.trancheConfirmed",
+    tone: "positive",
+    icon: Banknote,
+  },
+  WINDOW_ACCEPTED: {
+    messageKey: "notifications.items.windowAccepted",
+    tone: "positive",
+    icon: CircleCheck,
+  },
+  WINDOW_DECLINED: {
+    messageKey: "notifications.items.windowDeclined",
+    tone: "info",
+    icon: FileCheck2,
+  },
   APPLICATION_APPROVED: {
     messageKey: "notifications.items.applicationApproved",
     tone: "positive",

@@ -72,7 +72,17 @@ export type NotificationEvent =
    * To the business, once per run: repayment days now overdue. `data` has
    * `days`, `net_vnd` and `oldest_due_date`.
    */
-  | "REPAYMENT_DAY_OVERDUE_SME";
+  | "REPAYMENT_DAY_OVERDUE_SME"
+  | "ACCEPTANCE_DUE_1D"
+  | "ACCEPTANCE_DUE_3D"
+  | "COMMITMENT_RECEIVED"
+  | "CONTRACT_SIGNING_OPEN"
+  | "EXTENSION_APPLIED"
+  | "LATE_MONEY_APPROVED"
+  | "LOAN_FORMED"
+  | "TRANCHE_CONFIRMED"
+  | "WINDOW_ACCEPTED"
+  | "WINDOW_DECLINED";
 
 export interface AppNotification {
   id: string;

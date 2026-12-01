@@ -5,9 +5,11 @@ import userEvent from "@testing-library/user-event";
 import {
   NotificationsPanel,
   NotificationsPopover,
+  presentNotification,
 } from "./notifications-panel";
 import { useNotificationsRealtime } from "@/hooks/use-notifications-realtime";
 import type { NotificationList } from "@/services/notifications.service";
+import vietnamese from "@/lib/i18n/vi.json";
 
 vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({
@@ -138,6 +140,19 @@ describe("NotificationsPanel", () => {
     expect(
       await screen.findByText("notifications.items.unknown"),
     ).toBeInTheDocument();
+  });
+
+  it("explains a term extension in Vietnamese", () => {
+    const { message } = presentNotification(
+      notification({ event: "EXTENSION_APPLIED" }),
+      (key) =>
+        vietnamese.notifications.items[
+          key.split(".")[2] as keyof typeof vietnamese.notifications.items
+        ],
+      "vi",
+    );
+
+    expect(message).toContain("Khoản vay đã được gia hạn.");
   });
 
   it("marks one read when its row is clicked", async () => {
