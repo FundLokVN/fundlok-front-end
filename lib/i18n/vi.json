@@ -2375,6 +2375,7 @@
         "reported": "Doanh nghiệp báo đã trả {amount}, đang chờ bạn xác nhận.",
         "reportedToast": "Đã báo: FundLok sẽ kiểm tra với doanh nghiệp",
         "schedule": "Lịch trả nợ",
+        "scheduleLoadFailed": "Không tải được lịch trả nợ.",
         "status": {
           "ACTIVE": "Đang trả nợ",
           "ATTESTED": "Đang xác nhận",
