@@ -4169,6 +4169,17 @@
       "title": "Xác nhận đầu tư (Phụ lục) đã ký",
       "view": "Xem"
     },
+    "signedContracts": {
+      "agreement": "Hợp đồng dịch vụ nhà đầu tư với FundLok",
+      "agreementNote": "Bạn ký ngày {date}. Hợp đồng này áp dụng cho mọi khoản đầu tư của bạn.",
+      "download": "Tải PDF",
+      "loadFailed": "Chưa tải được bản PDF. Vui lòng thử lại sau.",
+      "loanContract": "Hợp đồng cho vay của bạn",
+      "loanContractNote": "Bản của riêng bạn cho khoản đầu tư này, có chữ ký của doanh nghiệp.",
+      "loanContractNotReady": "Hợp đồng cho vay của khoản này chưa có. Hợp đồng được lập vào ngày thứ 13 của đợt gọi vốn.",
+      "title": "Hợp đồng đã ký",
+      "view": "Xem"
+    },
     "standing": {
       "closedBody": "Tài khoản của bạn đã bị đóng sau lần thứ hai không chuyển tiền đúng hạn vào ngày giải ngân. Nếu bạn cho rằng có nhầm lẫn, hãy liên hệ bộ phận hỗ trợ FundLok.",
       "closedTitle": "Tài khoản của bạn đã bị đóng",

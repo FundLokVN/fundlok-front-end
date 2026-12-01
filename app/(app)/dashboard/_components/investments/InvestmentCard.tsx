@@ -18,6 +18,7 @@ import type { Tranche } from "@/services/funding.service";
 import type { RepaymentRow } from "@/services/repayment.service";
 import { InvestmentSchedule } from "./InvestmentSchedule";
 import { ProjectedRepayments } from "./ProjectedRepayments";
+import { SignedContracts } from "./SignedContracts";
 
 const K = "dashboard.investor.investments";
 
@@ -154,6 +155,9 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
           )}
         </div>
       )}
+
+      {/* Signed on Day 14: both contracts can be reopened at any time. */}
+      {tranche.signed_at && <SignedContracts trancheId={tranche.id} />}
     </article>
   );
 }

@@ -4169,6 +4169,17 @@
       "title": "Signed Investment Confirmation (Annex)",
       "view": "View"
     },
+    "signedContracts": {
+      "agreement": "Investor Service Agreement with FundLok",
+      "agreementNote": "You signed it on {date}. It covers all your investments.",
+      "download": "Download PDF",
+      "loadFailed": "The PDF could not be loaded. Please try again later.",
+      "loanContract": "Your loan contract",
+      "loanContractNote": "Your own copy for this investment, signed by the business.",
+      "loanContractNotReady": "The loan contract for this investment is not ready yet. It is made on Day 13 of the round.",
+      "title": "Signed contracts",
+      "view": "View"
+    },
     "standing": {
       "closedBody": "Your account was closed after a second missed disbursement day. Contact FundLok support if you think this is wrong.",
       "closedTitle": "Your account is closed",
