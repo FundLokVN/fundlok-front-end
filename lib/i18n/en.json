@@ -2375,6 +2375,7 @@
         "reported": "The business reports paying {amount}. Waiting for you to confirm.",
         "reportedToast": "Reported: FundLok will check with the business",
         "schedule": "Repayment schedule",
+        "scheduleLoadFailed": "Could not load the repayment schedule.",
         "status": {
           "ACTIVE": "Repaying",
           "ATTESTED": "Being confirmed",

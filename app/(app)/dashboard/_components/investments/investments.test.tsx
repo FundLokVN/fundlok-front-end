@@ -10,8 +10,10 @@ import type {
 } from "@/services/repayment.service";
 
 const reportMock = vi.fn();
+const refetchScheduleMock = vi.fn();
 const confirmMock = vi.fn();
 let schedule: RepaymentRow[] | undefined;
+let scheduleFailed: boolean;
 let projection: ProjectedSchedule | undefined;
 let receipts: RepaymentReceipt[] | undefined;
 
@@ -22,7 +24,13 @@ let scheduleCalls: { id: string; enabled: boolean }[] = [];
 vi.mock("@/hooks/use-repayment", () => ({
   useRepaymentSchedule: (id: string, enabled = true) => {
     scheduleCalls.push({ id, enabled });
-    return { data: enabled ? schedule : undefined, isLoading: false };
+    return {
+      data: enabled ? schedule : undefined,
+      isLoading: false,
+      isError: enabled && scheduleFailed,
+      isFetching: false,
+      refetch: refetchScheduleMock,
+    };
   },
   useRepaymentProjection: () => ({ data: projection, isLoading: false }),
   useReportMissingDay: () => ({ mutate: reportMock, isPending: false }),
@@ -75,6 +83,8 @@ const day = (over: Partial<RepaymentRow>): RepaymentRow => ({
 
 beforeEach(() => {
   reportMock.mockReset();
+  refetchScheduleMock.mockReset();
+  scheduleFailed = false;
   confirmMock.mockReset();
   schedule = undefined;
   scheduleCalls = [];
@@ -144,6 +154,23 @@ describe("InvestmentCard with the list's repayment summary", () => {
 
     expect(scheduleCalls.at(-1)).toEqual({ id: "tr-1", enabled: true });
     expect(screen.getByTestId("investment-schedule")).toBeInTheDocument();
+  });
+
+  it("lets the investor retry when opening the schedule fails", () => {
+    scheduleFailed = true;
+    render(<InvestmentCard tranche={tranche({ repayment: summary })} />);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "dashboard.investor.investments.schedule",
+      }),
+    );
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "dashboard.investor.investments.scheduleLoadFailed",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "common.refresh" }));
+    expect(refetchScheduleMock).toHaveBeenCalledOnce();
   });
 
   it("makes no schedule request for a list of many repaying investments", () => {

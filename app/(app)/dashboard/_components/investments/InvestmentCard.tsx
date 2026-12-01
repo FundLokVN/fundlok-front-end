@@ -176,19 +176,33 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
             )}
             {open ? t(`${K}.hideSchedule`) : t(`${K}.schedule`)}
           </Button>
-          {open &&
-            (schedule.data ? (
-              <InvestmentSchedule trancheId={tranche.id} rows={schedule.data} />
-            ) : (
-              schedule.isLoading && (
-                <div className="flex justify-center py-4">
-                  <Loader2
-                    className="h-5 w-5 animate-spin text-muted-foreground"
-                    aria-label={t("common.loading")}
-                  />
-                </div>
-              )
-            ))}
+          {open && schedule.data && (
+            <InvestmentSchedule trancheId={tranche.id} rows={schedule.data} />
+          )}
+          {open && schedule.isLoading && (
+            <div
+              role="status"
+              aria-label={t("common.loading")}
+              className="flex justify-center py-4"
+            >
+              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            </div>
+          )}
+        </div>
+      )}
+
+      {repaying && (open || fromList === undefined) && schedule.isError && (
+        <div className="flex items-center gap-2 text-sm">
+          <p role="alert">{t(`${K}.scheduleLoadFailed`)}</p>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={schedule.isFetching}
+            onClick={() => void schedule.refetch()}
+          >
+            {t("common.refresh")}
+          </Button>
         </div>
       )}
 
