@@ -151,7 +151,7 @@ test.describe("switching language on the marketing site", () => {
     );
     expect(vietnamese, "partners section").toContain("Đối tác & chương trình");
     expect(vietnamese, "team section").toContain("Đội ngũ sáng lập");
-    expect(vietnamese, "team bio").toContain("Huy dẫn dắt");
+    expect(vietnamese, "team bio").toContain("Huy phụ trách tài chính");
     expect(vietnamese, "old language must be gone").not.toContain(
       "Flexible capital for MSMEs",
     );
