@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Loader2 } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +14,10 @@ import { formatCurrency } from "@/lib/format-currency";
 import { formatDate } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
-import type { Tranche } from "@/services/funding.service";
+import type {
+  Tranche,
+  TrancheRepaymentSummary,
+} from "@/services/funding.service";
 import type { RepaymentRow } from "@/services/repayment.service";
 import { InvestmentSchedule } from "./InvestmentSchedule";
 import { ProjectedRepayments } from "./ProjectedRepayments";
@@ -35,20 +38,43 @@ export function repaymentSummary(rows: RepaymentRow[]) {
   return { total, paid, reported, next };
 }
 
+/** The list's own summary (GET /funding/me/tranches `repayment`), in the shape the card shows. */
+function listSummary(repayment: TrancheRepaymentSummary) {
+  return {
+    total: repayment.total_net_vnd,
+    paid: repayment.paid_net_vnd,
+    reported: repayment.reported_net_vnd,
+    next: repayment.next,
+  };
+}
+
 // One investment. While the transfer is awaited it links back to it; once the
 // money is received it shows the projected repayment (until the round closes);
 // once repaying, what has been paid, the next payment and the real schedule.
+//
+// The figures come with the list itself, so a list of N investments makes no
+// schedule request per card (an N+1); the whole schedule is fetched only when
+// the investor opens it. A backend that does not send `repayment` yet falls
+// back to working it out from the schedule.
 export function InvestmentCard({ tranche }: { tranche: Tranche }) {
   const { t, locale } = useTranslations();
   const repaying = tranche.status === "ACTIVE";
-  const schedule = useRepaymentSchedule(tranche.id, repaying);
+  const [open, setOpen] = useState(false);
+  const fromList = tranche.repayment;
+  const schedule = useRepaymentSchedule(
+    tranche.id,
+    repaying && (open || fromList === undefined),
+  );
   const received = tranche.status === "CONFIRMED";
   const projection = useRepaymentProjection(tranche.id, received);
-  const [open, setOpen] = useState(false);
   const money = (vnd: number) => formatCurrency(vnd, locale);
   const awaitingTransfer =
     tranche.status === "RESERVED" || tranche.status === "SIGNED";
-  const summary = schedule.data ? repaymentSummary(schedule.data) : null;
+  const summary = fromList
+    ? listSummary(fromList)
+    : schedule.data
+      ? repaymentSummary(schedule.data)
+      : null;
 
   return (
     <article
@@ -150,9 +176,19 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
             )}
             {open ? t(`${K}.hideSchedule`) : t(`${K}.schedule`)}
           </Button>
-          {open && schedule.data && (
-            <InvestmentSchedule trancheId={tranche.id} rows={schedule.data} />
-          )}
+          {open &&
+            (schedule.data ? (
+              <InvestmentSchedule trancheId={tranche.id} rows={schedule.data} />
+            ) : (
+              schedule.isLoading && (
+                <div className="flex justify-center py-4">
+                  <Loader2
+                    className="h-5 w-5 animate-spin text-muted-foreground"
+                    aria-label={t("common.loading")}
+                  />
+                </div>
+              )
+            ))}
         </div>
       )}
 
