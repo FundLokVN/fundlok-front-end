@@ -4000,6 +4000,13 @@
     "confirming": "Khoản chuyển của bạn đã được báo và đang được xác nhận.",
     "day14": {
       "agree": "Tôi đã đọc hợp đồng cho vay và ký bằng mã gửi tới điện thoại của tôi.",
+      "agreeFirstTime": "Tôi đã đọc hợp đồng cho vay và Hợp đồng dịch vụ dành cho Nhà đầu tư, và ký cả hai bằng mã gửi tới điện thoại của tôi.",
+      "agreementDownload": "Tải Hợp đồng dịch vụ (PDF)",
+      "agreementFirstTime": "Hợp đồng giữa bạn và FundLok, áp dụng cho mọi khoản đầu tư của bạn. Bạn ký hợp đồng này cùng mã với hợp đồng cho vay ở trên. Phụ lục ở cuối ghi khoản đầu tư này.",
+      "agreementLoadFailed": "Không tải được Hợp đồng dịch vụ. Hãy tải lại trang.",
+      "agreementPreviewLabel": "Hợp đồng dịch vụ dành cho Nhà đầu tư của bạn",
+      "agreementSignedBefore": "Bạn đã ký hợp đồng này trước đây, và nó áp dụng cho khoản đầu tư này. Phụ lục ở cuối ghi khoản đầu tư này.",
+      "agreementTitle": "Hợp đồng dịch vụ dành cho Nhà đầu tư",
       "confirm": "Ký hợp đồng cho vay",
       "download": "Tải hợp đồng (PDF)",
       "errors": {

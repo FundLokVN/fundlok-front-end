@@ -4000,6 +4000,13 @@
     "confirming": "Your transfer has been reported and is being confirmed.",
     "day14": {
       "agree": "I have read my loan contract and I sign it with the code sent to my phone.",
+      "agreeFirstTime": "I have read my loan contract and the Investor Service Agreement, and I sign both with the code sent to my phone.",
+      "agreementDownload": "Download the Service Agreement (PDF)",
+      "agreementFirstTime": "The agreement between you and FundLok, for all your investments. You sign it with the same code as the loan contract above. The Annex at the end shows this investment.",
+      "agreementLoadFailed": "Could not load the Service Agreement. Reload the page.",
+      "agreementPreviewLabel": "Your Investor Service Agreement",
+      "agreementSignedBefore": "You signed this agreement before, and it applies to this investment. The Annex at the end shows this investment.",
+      "agreementTitle": "Investor Service Agreement",
       "confirm": "Sign the loan contract",
       "download": "Download the contract (PDF)",
       "errors": {
