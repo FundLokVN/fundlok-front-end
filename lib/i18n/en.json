@@ -4175,8 +4175,8 @@
       "download": "Download PDF",
       "loadFailed": "The PDF could not be loaded. Please try again later.",
       "loanContract": "Your loan contract",
-      "loanContractNote": "Your own copy for this investment, signed by the business.",
       "loanContractNotReady": "The loan contract for this investment is not ready yet. It is made on Day 13 of the round.",
+      "loanContractNote": "Your own copy for this investment, signed by the business.",
       "title": "Signed contracts",
       "view": "View"
     },

@@ -4175,8 +4175,8 @@
       "download": "Tải PDF",
       "loadFailed": "Chưa tải được bản PDF. Vui lòng thử lại sau.",
       "loanContract": "Hợp đồng cho vay của bạn",
-      "loanContractNote": "Bản của riêng bạn cho khoản đầu tư này, có chữ ký của doanh nghiệp.",
       "loanContractNotReady": "Hợp đồng cho vay của khoản này chưa có. Hợp đồng được lập vào ngày thứ 13 của đợt gọi vốn.",
+      "loanContractNote": "Bản của riêng bạn cho khoản đầu tư này, có chữ ký của doanh nghiệp.",
       "title": "Hợp đồng đã ký",
       "view": "Xem"
     },
