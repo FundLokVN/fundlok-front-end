@@ -54,7 +54,9 @@ describe("BankAccountPrompt", () => {
     render(<BankAccountPrompt t={t} audience="sme" />);
 
     expect(
-      screen.getByText("Add your bank account so investors can see your project"),
+      screen.getByText(
+        "Add your bank account so investors can see your project",
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Add bank account" }),
