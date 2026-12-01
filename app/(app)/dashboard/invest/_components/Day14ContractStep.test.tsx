@@ -10,7 +10,10 @@ document.elementFromPoint = () => null;
 const sendMutate = vi.fn();
 const signMutate = vi.fn();
 // The Investor Service Agreement PDF: loaded, loading or failed, per test.
-let agreementState: { data?: { blob: Blob; filename: string }; isError: boolean };
+let agreementState: {
+  data?: { blob: Blob; filename: string };
+  isError: boolean;
+};
 vi.mock("@/hooks/use-funding", () => ({
   useTrancheContractPdf: () => ({
     data: { blob: new Blob(["%PDF"]), filename: "c.pdf" },
@@ -145,7 +148,9 @@ describe("Day14ContractStep (Money flow FINAL v1.0, Day 14)", () => {
       />,
     );
     const agreement = screen.getByTestId("day14-agreement");
-    expect(within(agreement).getByTitle("Your Investor Service Agreement")).toBeInTheDocument();
+    expect(
+      within(agreement).getByTitle("Your Investor Service Agreement"),
+    ).toBeInTheDocument();
     expect(agreement).toHaveTextContent(
       "You signed this agreement before, and it applies to this investment.",
     );
