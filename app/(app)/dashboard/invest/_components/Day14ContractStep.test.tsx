@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Tranche } from "@/services/funding.service";
 import { Day14ContractStep } from "./Day14ContractStep";
@@ -9,11 +9,14 @@ document.elementFromPoint = () => null;
 
 const sendMutate = vi.fn();
 const signMutate = vi.fn();
+// The Investor Service Agreement PDF: loaded, loading or failed, per test.
+let agreementState: { data?: { blob: Blob; filename: string }; isError: boolean };
 vi.mock("@/hooks/use-funding", () => ({
   useTrancheContractPdf: () => ({
     data: { blob: new Blob(["%PDF"]), filename: "c.pdf" },
     isError: false,
   }),
+  useInvestorAgreementPdf: () => agreementState,
   useSendContractCode: () => ({ mutate: sendMutate, isPending: false }),
   useSignContract: () => ({
     mutate: signMutate,
@@ -37,10 +40,16 @@ const ticket = {
   reference_code: "FLAB12CD34",
 } as Tranche;
 
+const loaded = () => ({
+  data: { blob: new Blob(["%PDF"]), filename: "agreement.pdf" },
+  isError: false,
+});
+
 describe("Day14ContractStep (Money flow FINAL v1.0, Day 14)", () => {
   beforeEach(() => {
     sendMutate.mockReset();
     signMutate.mockReset();
+    agreementState = loaded();
   });
 
   it("asks for the code only after the investor ticks that they sign, then signs with it", async () => {
@@ -74,6 +83,100 @@ describe("Day14ContractStep (Money flow FINAL v1.0, Day 14)", () => {
       { trancheId: "tr-1", code: "654321" },
       expect.anything(),
     );
+  });
+
+  it("shows a first-time investor the Investor Service Agreement they sign with the same code", () => {
+    render(
+      <Day14ContractStep
+        ticket={ticket}
+        payDeadlineAt={null}
+        phone="0903***489"
+        firstTime
+        locale="en"
+        t={t}
+      />,
+    );
+    const agreement = screen.getByTestId("day14-agreement");
+    expect(
+      within(agreement).getByTitle("Your Investor Service Agreement"),
+    ).toHaveAttribute("src", "blob:contract");
+    expect(agreement).toHaveTextContent(
+      "You sign it with the same code as the loan contract above.",
+    );
+    expect(
+      within(agreement).getByRole("link", {
+        name: "Download the Service Agreement (PDF)",
+      }),
+    ).toHaveAttribute("download", "agreement.pdf");
+    expect(
+      screen.getByText(
+        "I have read my loan contract and the Investor Service Agreement, and I sign both with the code sent to my phone.",
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("keeps a first-time investor's code locked until the agreement has loaded", async () => {
+    const user = userEvent.setup();
+    agreementState = { isError: false };
+    render(
+      <Day14ContractStep
+        ticket={ticket}
+        payDeadlineAt={null}
+        phone="0903***489"
+        firstTime
+        locale="en"
+        t={t}
+      />,
+    );
+    await user.click(screen.getByRole("checkbox"));
+    expect(screen.getByTestId("day14-code-send")).toBeDisabled();
+  });
+
+  it("shows a returning investor the agreement they already signed, with this investment's Annex", async () => {
+    const user = userEvent.setup();
+    render(
+      <Day14ContractStep
+        ticket={ticket}
+        payDeadlineAt={null}
+        phone="0903***489"
+        firstTime={false}
+        locale="en"
+        t={t}
+      />,
+    );
+    const agreement = screen.getByTestId("day14-agreement");
+    expect(within(agreement).getByTitle("Your Investor Service Agreement")).toBeInTheDocument();
+    expect(agreement).toHaveTextContent(
+      "You signed this agreement before, and it applies to this investment.",
+    );
+    expect(screen.queryByTestId("day14-first-time")).toBeNull();
+    expect(
+      screen.getByText(
+        "I have read my loan contract and I sign it with the code sent to my phone.",
+      ),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("checkbox"));
+    expect(screen.getByTestId("day14-code-send")).toBeEnabled();
+  });
+
+  it("lets a returning investor sign even if the agreement copy fails to load, and says so", async () => {
+    const user = userEvent.setup();
+    agreementState = { isError: true };
+    render(
+      <Day14ContractStep
+        ticket={ticket}
+        payDeadlineAt={null}
+        phone="0903***489"
+        firstTime={false}
+        locale="en"
+        t={t}
+      />,
+    );
+    expect(screen.getByTestId("day14-agreement-error")).toHaveTextContent(
+      "Could not load the Service Agreement. Reload the page.",
+    );
+    await user.click(screen.getByRole("checkbox"));
+    expect(screen.getByTestId("day14-code-send")).toBeEnabled();
   });
 
   it("points to the profile when there is no phone for the Zalo code", () => {

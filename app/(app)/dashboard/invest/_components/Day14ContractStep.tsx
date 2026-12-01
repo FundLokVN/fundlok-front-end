@@ -10,6 +10,7 @@ import {
   type ZaloCodeSent,
 } from "@/components/zalo-code-confirm";
 import {
+  useInvestorAgreementPdf,
   useSendContractCode,
   useSignContract,
   useTrancheContractPdf,
@@ -36,6 +37,12 @@ const STEP_ERRORS = new Set([
  * agreement the first time) with one OTP sent by Zalo. It then gets a VietQR."
  * The investor reads their own contract, ticks that they sign it (the logged
  * click), asks for the code by Zalo and enters it. Signing closes at 14:45.
+ *
+ * Every investor also sees the Investor Service Agreement (Contract 4) filled
+ * in with their details and this investment's Annex: the first time it is
+ * signed with the same code, so the code waits until both documents load;
+ * later it is the agreement already signed, shown so the terms are always
+ * one scroll away from the loan contract they govern.
  */
 export function Day14ContractStep({
   ticket,
@@ -57,6 +64,8 @@ export function Day14ContractStep({
   const { toast } = useToast();
   const pdf = useTrancheContractPdf(ticket.id);
   const url = useObjectUrl(pdf.data?.blob ?? null);
+  const agreementPdf = useInvestorAgreementPdf(ticket.id);
+  const agreementUrl = useObjectUrl(agreementPdf.data?.blob ?? null);
   const send = useSendContractCode();
   const sign = useSignContract();
   const [read, setRead] = useState(false);
@@ -121,6 +130,51 @@ export function Day14ContractStep({
         </Button>
       )}
 
+      <div className="space-y-2" data-testid="day14-agreement">
+        <h3 className="text-sm font-semibold text-foreground">
+          {t(`${K}.agreementTitle`)}
+        </h3>
+        <p className="text-xs text-muted-foreground">
+          {firstTime
+            ? t(`${K}.agreementFirstTime`)
+            : t(`${K}.agreementSignedBefore`)}
+        </p>
+        <div className="overflow-hidden rounded-xl border">
+          {agreementUrl ? (
+            <iframe
+              title={t(`${K}.agreementPreviewLabel`)}
+              src={agreementUrl}
+              className="h-[480px] w-full bg-muted"
+            />
+          ) : agreementPdf.isError ? (
+            <p
+              className="p-4 text-sm text-destructive"
+              data-testid="day14-agreement-error"
+            >
+              {t(`${K}.agreementLoadFailed`)}
+            </p>
+          ) : (
+            <div className="flex justify-center p-6">
+              <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
+            </div>
+          )}
+        </div>
+        {agreementUrl && (
+          <Button asChild variant="outline" size="sm" className="gap-2">
+            <a
+              href={agreementUrl}
+              download={
+                agreementPdf.data?.filename ??
+                "FundLok-hop-dong-dich-vu-nha-dau-tu.pdf"
+              }
+            >
+              <Download className="h-4 w-4" />
+              {t(`${K}.agreementDownload`)}
+            </a>
+          </Button>
+        )}
+      </div>
+
       <div className="space-y-3 rounded-xl border p-4">
         <div className="flex items-start gap-3">
           <Checkbox
@@ -134,14 +188,14 @@ export function Day14ContractStep({
             htmlFor="day14-read"
             className="text-sm font-medium leading-relaxed text-foreground"
           >
-            {t(`${K}.agree`)}
+            {firstTime ? t(`${K}.agreeFirstTime`) : t(`${K}.agree`)}
           </Label>
         </div>
         <ZaloCodeConfirm
           testId="day14-code"
           phone={phone}
           sent={sent}
-          disabled={!read || !url}
+          disabled={!read || !url || (firstTime && !agreementUrl)}
           sending={send.isPending}
           confirming={sign.isPending}
           done={sign.isSuccess}
