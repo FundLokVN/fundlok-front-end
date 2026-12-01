@@ -186,6 +186,29 @@ export interface Tranche {
   payment_timing?: PaymentTiming | null;
   /** Why a LATE transfer was late. */
   late_reason?: LateReason | null;
+  /**
+   * In the investor's own list, once the loan formed: the repayment at a
+   * glance, so the list needs no schedule request per ticket. Null before the
+   * ticket has repayment days; absent from an older backend.
+   */
+  repayment?: TrancheRepaymentSummary | null;
+}
+
+// Mirrors backend TrancheRepaymentSummaryOut. Amounts are net of withheld tax.
+export interface TrancheRepaymentSummary {
+  /** Every day of the schedule. */
+  total_net_vnd: number;
+  /** Days the investor confirmed (MATCHED). */
+  paid_net_vnd: number;
+  /** Days the business reported paid, awaiting the investor (PRESUMED_PAID). */
+  reported_net_vnd: number;
+  /** The first DUE day with money in it, in schedule order. */
+  next: {
+    due_date: string;
+    net_vnd: number;
+    gross_vnd: number;
+    tax_withheld_vnd: number;
+  } | null;
 }
 
 export type PaymentTiming = "ON_TIME" | "LATE" | "PENDING_CHECK";

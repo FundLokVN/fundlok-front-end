@@ -15,8 +15,15 @@ let schedule: RepaymentRow[] | undefined;
 let projection: ProjectedSchedule | undefined;
 let receipts: RepaymentReceipt[] | undefined;
 
+// Every schedule fetch a card asks for: (ticket, enabled). A disabled query
+// sends no request.
+let scheduleCalls: { id: string; enabled: boolean }[] = [];
+
 vi.mock("@/hooks/use-repayment", () => ({
-  useRepaymentSchedule: () => ({ data: schedule, isLoading: false }),
+  useRepaymentSchedule: (id: string, enabled = true) => {
+    scheduleCalls.push({ id, enabled });
+    return { data: enabled ? schedule : undefined, isLoading: false };
+  },
   useRepaymentProjection: () => ({ data: projection, isLoading: false }),
   useReportMissingDay: () => ({ mutate: reportMock, isPending: false }),
   useRepaymentReceipts: () => ({ data: receipts, isLoading: false }),
@@ -70,6 +77,7 @@ beforeEach(() => {
   reportMock.mockReset();
   confirmMock.mockReset();
   schedule = undefined;
+  scheduleCalls = [];
   projection = undefined;
   receipts = undefined;
 });
@@ -92,6 +100,82 @@ describe("repaymentSummary", () => {
     expect(summary.reported).toBe(100);
     expect(summary.total).toBe(400);
     expect(summary.next?.repayment_day_id).toBe("d-4");
+  });
+});
+
+describe("InvestmentCard with the list's repayment summary", () => {
+  const summary = {
+    total_net_vnd: 500_320,
+    paid_net_vnd: 125_080,
+    reported_net_vnd: 125_080,
+    next: {
+      due_date: "2099-01-01",
+      net_vnd: 125_080,
+      gross_vnd: 125_397,
+      tax_withheld_vnd: 317,
+    },
+  };
+
+  it("shows the figures from the list, with no schedule request", () => {
+    schedule = [day({})];
+    render(<InvestmentCard tranche={tranche({ repayment: summary })} />);
+
+    const card = screen.getByTestId("investment-card");
+    expect(card).toHaveTextContent(
+      'dashboard.investor.investments.received:{"paid":"₫125,080","total":"₫500,320"}',
+    );
+    expect(card).toHaveTextContent(
+      'dashboard.investor.investments.reported:{"amount":"₫125,080"}',
+    );
+    expect(card).toHaveTextContent("dashboard.investor.investments.next");
+    expect(scheduleCalls.some((call) => call.enabled)).toBe(false);
+  });
+
+  it("fetches the whole schedule only when the investor opens it", () => {
+    schedule = [day({})];
+    render(<InvestmentCard tranche={tranche({ repayment: summary })} />);
+    expect(screen.queryByTestId("investment-schedule")).toBeNull();
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: "dashboard.investor.investments.schedule",
+      }),
+    );
+
+    expect(scheduleCalls.at(-1)).toEqual({ id: "tr-1", enabled: true });
+    expect(screen.getByTestId("investment-schedule")).toBeInTheDocument();
+  });
+
+  it("makes no schedule request for a list of many repaying investments", () => {
+    schedule = [day({})];
+    const ids = ["tr-1", "tr-2", "tr-3", "tr-4", "tr-5", "tr-6"];
+    render(
+      <>
+        {ids.map((id) => (
+          <InvestmentCard
+            key={id}
+            tranche={tranche({ id, repayment: summary })}
+          />
+        ))}
+      </>,
+    );
+
+    expect(screen.getAllByTestId("investment-card")).toHaveLength(ids.length);
+    // Each card asked, but none enabled: zero requests, whatever N is.
+    expect(new Set(scheduleCalls.map((call) => call.id))).toEqual(new Set(ids));
+    expect(scheduleCalls.filter((call) => call.enabled)).toHaveLength(0);
+  });
+
+  it("shows no repayment figures before the loan formed", () => {
+    render(
+      <InvestmentCard
+        tranche={tranche({ status: "SIGNED", repayment: null })}
+      />,
+    );
+    expect(screen.getByTestId("investment-card")).not.toHaveTextContent(
+      "dashboard.investor.investments.received",
+    );
+    expect(scheduleCalls.some((call) => call.enabled)).toBe(false);
   });
 });
 

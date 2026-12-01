@@ -61,6 +61,10 @@ export function useReportMissingDay(trancheId: string) {
       void queryClient.invalidateQueries({
         queryKey: repaymentKeys.all,
       });
+      // The investments list carries each ticket's repayment summary.
+      void queryClient.invalidateQueries({
+        queryKey: fundingKeys.myTranches(),
+      });
     },
   });
 }
