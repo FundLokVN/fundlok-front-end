@@ -26,6 +26,7 @@ import {
 } from "@/hooks/use-funding";
 import { useToast } from "@/hooks/use-toast";
 import { BankAccountPrompt } from "../_components/BankAccountPrompt";
+import { SignedContracts } from "../_components/investments/SignedContracts";
 import { LastTicketNotice } from "../_components/LastTicketNotice";
 import { CommitThenAccept } from "./_components/CommitThenAccept";
 import { Day14ContractStep } from "./_components/Day14ContractStep";
@@ -400,6 +401,12 @@ export default function InvestClient() {
       <>
         {confirmationCard}
         {ticketBody}
+        {ticket.signed_at && (
+          <SignedContracts
+            key={`contracts-${ticket.id}`}
+            trancheId={ticket.id}
+          />
+        )}
       </>
     );
   } else if (locked) {
