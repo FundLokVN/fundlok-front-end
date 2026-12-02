@@ -407,6 +407,8 @@
           "replace": "Replace",
           "replaceBody": "The preset content replaces the subject, heading, message and button. Recipients stay as they are.",
           "replaceTitle": "Replace what you've written?",
+          "role_reminder": "Role selection reminder",
+          "role_reminderHint": "Remind users who haven’t chosen Business or Investor.",
           "sme_onboarding": "SME onboarding",
           "sme_onboardingHint": "Welcome email: verify the business (KYB) and post a fundraising project."
         },

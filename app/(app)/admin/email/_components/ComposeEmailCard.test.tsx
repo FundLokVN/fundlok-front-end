@@ -86,6 +86,22 @@ describe("ComposeEmailCard predefined content", () => {
     ).toMatch(/^https:\/\/.+\/kyc$/);
   });
 
+  it("fills the role reminder with a link to choose a role", () => {
+    render(<ComposeEmailCard />);
+    fireEvent.click(
+      screen.getByRole("radio", {
+        name: "admin.email.compose.presets.languages.en",
+      }),
+    );
+    fireEvent.click(presetButton("role_reminder"));
+
+    expect(subject().value).toBe("Choose your role on FundLok");
+    expect(bodyEditor().textContent).toContain("Business (SME)");
+    expect(bodyEditor().textContent).toContain("Investor");
+    expect(buttonUrl().value).toMatch(/^https:\/\/.+\/select-role$/);
+    expect(mocks.send).not.toHaveBeenCalled();
+  });
+
   it("asks before replacing what was written, and keeps it on cancel", () => {
     render(<ComposeEmailCard />);
     fireEvent.change(subject(), { target: { value: "My own subject" } });

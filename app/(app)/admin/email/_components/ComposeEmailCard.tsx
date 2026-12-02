@@ -12,6 +12,7 @@ import {
   ListOrdered,
   Building2,
   UserRound,
+  Signpost,
 } from "lucide-react";
 
 import {
@@ -80,6 +81,7 @@ const TEMPLATES: EmailTemplate[] = [
 const PRESET_ICONS: Record<EmailPresetId, typeof Building2> = {
   sme_onboarding: Building2,
   investor_onboarding: UserRound,
+  role_reminder: Signpost,
 };
 
 interface FieldErrors {
@@ -514,7 +516,7 @@ export function ComposeEmailCard() {
               </div>
             </div>
           </div>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {EMAIL_PRESET_IDS.map((id) => {
               const Icon = PRESET_ICONS[id];
               return (
