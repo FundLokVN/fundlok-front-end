@@ -326,6 +326,7 @@
     "consent": {
       "accepted": "Accepted",
       "acceptedOn": "Accepted {date}",
+      "accountSession": "Accepted while signed in",
       "boxDataProcessing": "Personal data processing (Art. 10.1–10.2)",
       "boxDataSharing": "Sharing identity data with TPV Datatrust for eKYC/eKYB and cloud storage outside Vietnam (Art. 10.3, 10.7)",
       "boxTerms": "Terms & Services and the Article 3 disclosures",
@@ -1757,25 +1758,16 @@
       "accepted": "Thank you. Your acceptance is recorded.",
       "accepting": "Accepting…",
       "article3SeeAbove": "Article 3 is shown in full above.",
-      "codeLabel": "Confirmation code",
-      "codeSent": "We sent a 6-digit code to {email}. It expires in 10 minutes.",
       "confirmHelp": "Tick each box. All three are needed to use FundLok.",
       "confirmTitle": "Your confirmation",
       "disclosuresTitle": "Read before you accept: key disclosures (Article 3)",
       "errorTitle": "Could not continue",
       "errors": {
-        "CONSENT_CODE_EXPIRED": "That code has expired or was already used. Send a new code.",
-        "CONSENT_CODE_INVALID": "That code is not right. Check the email and try again.",
-        "CONSENT_CODE_RATE_LIMITED": "Too many codes requested. Wait a moment, then try again.",
         "CONSENT_VERSION_CHANGED": "The terms were just updated. Reload the page to read the current version."
       },
       "fullTermsTitle": "Full Terms & Services",
-      "resend": "Send a new code",
-      "resendIn": "New code in {seconds}s",
-      "sendCode": "Send code to my email",
-      "sending": "Sending…",
       "signOut": "Sign out",
-      "subtitle": "Before you use FundLok, read these terms and accept them. Tick the three boxes, then enter the code we email you.",
+      "subtitle": "Read the terms, tick all three boxes, then select Accept and continue.",
       "title": "Terms & Services and data consent"
     },
     "footer": {
@@ -5158,8 +5150,7 @@
     "badge": "Legal documents",
     "complianceDesc": "We protect personal data with controlled access and handle it under Vietnam's personal data protection rules.",
     "complianceTitle": "Personal data protection",
-    "effectiveDate": "Locked 17 November 2026",
-    "lastUpdated": "Locked 17 November 2026",
+    "lastUpdated": "Updated 2 December 2026",
     "noResults": "No clauses found matching your search term.",
     "noticeBanner": "FundLok is a technology and arranger platform operating within reviewed legal boundaries. We never hold customer money. Investors transfer straight to the business's own bank account, and the business repays each investor directly. Our fees are invoiced separately and never taken out of loan money. FundLok is not a bank and does not lend its own money. The credit agreement is between the investor and the business, and the investor bears the credit risk.",
     "noticeTitle": "How FundLok works and how money moves",
@@ -5177,7 +5168,7 @@
     "supportTitle": "Questions regarding these terms?",
     "tableOfContents": "Table of contents",
     "title": "Terms & Services and Data Consent",
-    "version": "Version 1.0 – Final"
+    "version": "Version {version}"
   },
   "vietqrPage": {
     "accent": "Card color",

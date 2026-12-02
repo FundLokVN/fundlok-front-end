@@ -1,22 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { REGEXP_ONLY_DIGITS } from "input-otp";
-import { FileText, Loader2, LogOut, Mail, ShieldCheck } from "lucide-react";
+import { FileText, Loader2, LogOut, ShieldCheck } from "lucide-react";
 
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import {
-  InputOTP,
-  InputOTPGroup,
-  InputOTPSlot,
-} from "@/components/ui/input-otp";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLogout } from "@/hooks/use-authentication";
-import { useAcceptConsent, useSendConsentCode } from "@/hooks/use-consent";
+import { useAcceptConsent } from "@/hooks/use-consent";
 import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "@/lib/api-error-message";
 import { useTranslations } from "@/lib/i18n";
@@ -33,15 +27,6 @@ import {
 } from "@/lib/legal/terms";
 import type { ApiError } from "@/lib/types";
 import { safeNextPath } from "@/lib/safe-next-path";
-import type { ConsentCodeSent } from "@/services/consent.service";
-
-// The backend's X-Error-Code values for /consent (app/consent/service.py).
-const KNOWN_ERRORS = new Set([
-  "CONSENT_CODE_INVALID",
-  "CONSENT_CODE_EXPIRED",
-  "CONSENT_CODE_RATE_LIMITED",
-  "CONSENT_VERSION_CHANGED",
-]);
 
 const BOXES: TickBox[] = ["terms", "data_processing", "data_sharing_tpv"];
 
@@ -89,7 +74,6 @@ export function ConsentClient() {
   const { t, locale } = useTranslations();
   const { toast } = useToast();
   const next = safeNextPath(useSearchParams().get("next"));
-  const { mutateAsync: sendCode, isPending: sending } = useSendConsentCode();
   const { mutateAsync: accept, isPending: accepting } = useAcceptConsent();
   const { mutate: logout, isPending: loggingOut } = useLogout();
 
@@ -98,60 +82,30 @@ export function ConsentClient() {
     data_processing: false,
     data_sharing_tpv: false,
   });
-  const [sent, setSent] = useState<ConsentCodeSent | null>(null);
-  const [code, setCode] = useState("");
-  const [resendAt, setResendAt] = useState<number | null>(null);
-  const [now, setNow] = useState(() => Date.now());
   // Accepted and on the way out: keeps the button busy until the page goes.
   const [leaving, setLeaving] = useState(false);
 
-  // Ticks the "new code in Ns" countdown while one is running.
-  useEffect(() => {
-    if (resendAt === null) return;
-    const timer = window.setInterval(() => setNow(Date.now()), 1000);
-    return () => window.clearInterval(timer);
-  }, [resendAt]);
-
   const allTicked = BOXES.every((box) => ticked[box]);
-  const resendSeconds =
-    resendAt === null ? 0 : Math.max(0, Math.ceil((resendAt - now) / 1000));
   const disclosures = TERMS_ARTICLES.find(
     (article) => article.id === DISCLOSURES_ARTICLE_ID,
   );
 
   const errorText = (err: unknown) => {
     const { code: errorCode } = (err as ApiError | null) ?? {};
-    return errorCode && KNOWN_ERRORS.has(errorCode)
-      ? t(`auth.consent.errors.${errorCode}`)
+    return errorCode === "CONSENT_VERSION_CHANGED"
+      ? t("auth.consent.errors.CONSENT_VERSION_CHANGED")
       : apiErrorMessage(err, locale, t("common.tryAgain"));
-  };
-
-  const handleSend = async () => {
-    try {
-      const result = await sendCode();
-      setSent(result);
-      setCode("");
-      setNow(Date.now());
-      setResendAt(Date.now() + result.resend_after_seconds * 1000);
-    } catch (err) {
-      toast({
-        variant: "destructive",
-        title: t("auth.consent.errorTitle"),
-        description: errorText(err),
-      });
-    }
   };
 
   const handleAccept = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!allTicked || code.length !== 6 || leaving) return;
+    if (!allTicked || accepting || leaving) return;
     try {
       await accept({
         version: TERMS_VERSION,
         terms: true,
         data_processing: true,
         data_sharing_tpv: true,
-        code,
       });
       toast({ title: t("auth.consent.accepted") });
       setLeaving(true);
@@ -163,7 +117,6 @@ export function ConsentClient() {
       // account, else where they were going.
       window.location.replace(next ?? "/dashboard");
     } catch (err) {
-      setCode("");
       toast({
         variant: "destructive",
         title: t("auth.consent.errorTitle"),
@@ -313,78 +266,18 @@ export function ConsentClient() {
           </div>
 
           <div className="flex flex-col gap-4 border-t pt-5">
-            {!sent ? (
-              <Button
-                type="button"
-                className="self-start"
-                disabled={!allTicked || sending}
-                onClick={handleSend}
-              >
-                {sending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                ) : (
-                  <Mail className="h-4 w-4" aria-hidden />
-                )}
-                {sending
-                  ? t("auth.consent.sending")
-                  : t("auth.consent.sendCode")}
-              </Button>
-            ) : (
-              <>
-                <p role="status" className="text-sm text-muted-foreground">
-                  {t("auth.consent.codeSent").replace("{email}", sent.sent_to)}
-                </p>
-                <div className="flex flex-col gap-2">
-                  <Label htmlFor="consent-code">
-                    {t("auth.consent.codeLabel")}
-                  </Label>
-                  <InputOTP
-                    id="consent-code"
-                    maxLength={6}
-                    pattern={REGEXP_ONLY_DIGITS}
-                    inputMode="numeric"
-                    autoComplete="one-time-code"
-                    value={code}
-                    onChange={setCode}
-                    disabled={accepting}
-                  >
-                    <InputOTPGroup>
-                      {[0, 1, 2, 3, 4, 5].map((index) => (
-                        <InputOTPSlot key={index} index={index} />
-                      ))}
-                    </InputOTPGroup>
-                  </InputOTP>
-                </div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Button
-                    type="submit"
-                    disabled={
-                      !allTicked || code.length !== 6 || accepting || leaving
-                    }
-                  >
-                    {(accepting || leaving) && (
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
-                    )}
-                    {accepting || leaving
-                      ? t("auth.consent.accepting")
-                      : t("auth.consent.accept")}
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    disabled={resendSeconds > 0 || sending || accepting}
-                    onClick={handleSend}
-                  >
-                    {resendSeconds > 0
-                      ? t("auth.consent.resendIn").replace(
-                          "{seconds}",
-                          String(resendSeconds),
-                        )
-                      : t("auth.consent.resend")}
-                  </Button>
-                </div>
-              </>
-            )}
+            <Button
+              type="submit"
+              className="self-start"
+              disabled={!allTicked || accepting || leaving}
+            >
+              {(accepting || leaving) && (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
+              )}
+              {accepting || leaving
+                ? t("auth.consent.accepting")
+                : t("auth.consent.accept")}
+            </Button>
           </div>
         </form>
 

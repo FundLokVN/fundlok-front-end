@@ -1,18 +1,12 @@
 // Contract 1: "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu / Terms & Services
-// and Data Consent", version 1.0 FINAL (locked 17 Nov 2026), copied verbatim
-// from the "FundLok money flow and contracts – FINAL v1.0" doc, tab
-// "1. Terms & Services + data consent". If the Vietnamese and English differ,
-// the Vietnamese prevails.
-//
-// The one copy of the text: the public /terms page (app/[lang]/terms) and the
-// sign-up gate (/consent, three tick boxes and a one-time code) both read it
-// from here, so what a user accepts is what the website shows.
-//
-// TERMS_VERSION must equal CURRENT_VERSION in the backend's
-// app/consent/documents.py. Changing the text below means bumping BOTH, so
-// everyone accepts the new text: an acceptance names the version it was for.
+// and Data Consent", version 1.1. Based on the v1.0 final text locked on
+// 17 November 2026 in “FundLok money flow and contracts – FINAL v1.0”,
+// tab “1. Terms & Services + data consent”. Version 1.1 updates signup acceptance.
+// The Vietnamese text prevails. The public /terms page and signup gate
+// share this text. TERMS_VERSION must match app/consent/documents.py.
 
-export const TERMS_VERSION = "tos-v1.0";
+export const TERMS_DISPLAY_VERSION = "1.1";
+export const TERMS_VERSION = `tos-v${TERMS_DISPLAY_VERSION}`;
 
 export interface Bilingual {
   vi: string;
@@ -45,8 +39,8 @@ export const TERMS_PREFACE: Bilingual[] = [
     en: "If the Vietnamese and English texts differ, the Vietnamese text prevails.",
   },
   {
-    vi: "Ký kết: tại màn hình đăng ký, Doanh nghiệp, Nhà đầu tư và người bảo lãnh cá nhân, bằng ba ô đánh dấu riêng biệt và mã OTP gửi qua Zalo; hệ thống ghi nhận phiên bản đã chấp nhận và thời điểm.",
-    en: "Signed: on the sign-up screen, by SMEs, investors and personal guarantors, with three separate tick boxes and an OTP sent by Zalo; the system logs the version accepted and the time.",
+    vi: "Ký kết: tại màn hình đăng ký, Doanh nghiệp, Nhà đầu tư và người bảo lãnh cá nhân, bằng cách đánh dấu cả ba ô xác nhận riêng biệt rồi chọn “Chấp nhận và tiếp tục”; hệ thống ghi nhận phiên bản đã chấp nhận và thời điểm.",
+    en: "Signed: on the sign-up screen, by SMEs, investors and personal guarantors, by ticking all three separate boxes and selecting ‘Accept and continue’; the system logs the version accepted and the time.",
   },
 ];
 
@@ -104,8 +98,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
             en: "2.2. Individual users must be Vietnamese citizens aged 18 or over with full civil capacity. Organisations must be lawfully established in Vietnam and act through their legal representative or a duly authorised person.",
           },
           {
-            vi: "2.3. Người dùng chấp nhận Điều khoản này bằng cách đánh dấu ô xác nhận và nhập mã OTP gửi qua Zalo tới tài khoản đã đăng ký. Các hợp đồng khác trên nền tảng được ký theo phương thức ghi trong từng hợp đồng: Doanh nghiệp và FundLok ký bằng chữ ký số của doanh nghiệp; Nhà đầu tư và người bảo lãnh ký bằng mã OTP gửi qua Zalo kèm xác nhận được ghi nhận trên nền tảng. Việc chấp nhận điện tử có giá trị như chữ ký theo Luật Giao dịch điện tử 2023.",
-            en: "2.3. Users accept these Terms by ticking the confirmation box and entering an OTP sent by Zalo to their registered account. Other contracts on the platform are signed by the method stated in each contract: SMEs and FundLok sign with their company digital signatures; Investors and personal guarantors sign with an OTP sent by Zalo and a confirmation logged on the platform. Electronic acceptance has the effect of a signature under the Law on Electronic Transactions 2023.",
+            vi: "2.3. Người dùng chấp nhận Điều khoản này sau khi đăng nhập bằng cách đánh dấu cả ba ô xác nhận và chọn “Chấp nhận và tiếp tục”. Các hợp đồng khác trên nền tảng được ký theo phương thức ghi trong từng hợp đồng: Doanh nghiệp và FundLok ký bằng chữ ký số của doanh nghiệp; Nhà đầu tư và người bảo lãnh ký bằng mã OTP gửi qua Zalo kèm xác nhận được ghi nhận trên nền tảng. Việc chấp nhận điện tử có giá trị như chữ ký theo Luật Giao dịch điện tử 2023.",
+            en: "2.3. Users accept these Terms after signing in by ticking all three confirmation boxes and selecting ‘Accept and continue’. Other contracts on the platform are signed by the method stated in each contract: SMEs and FundLok sign with their company digital signatures; Investors and personal guarantors sign with an OTP sent by Zalo and a confirmation logged on the platform. Electronic acceptance has the effect of a signature under the Law on Electronic Transactions 2023.",
           },
         ],
       },
