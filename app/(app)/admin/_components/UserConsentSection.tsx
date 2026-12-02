@@ -186,7 +186,9 @@ function ConsentRecord({
         <dd className="text-foreground">
           {record.verified_by === "EMAIL_OTP"
             ? t("admin.consent.emailOtp")
-            : record.verified_by}
+            : record.verified_by === "ACCOUNT_SESSION"
+              ? t("admin.consent.accountSession")
+              : record.verified_by}
         </dd>
         <dt className="text-muted-foreground">
           {t("admin.consent.ipAddress")}

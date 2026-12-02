@@ -11,7 +11,6 @@ import { termsSectionsFor } from "@/app/[lang]/terms/terms-content";
 import { TERMS_VERSION } from "@/lib/legal/terms";
 import { ConsentClient } from "./consent-client";
 
-const mockSendCode = vi.fn();
 const mockAccept = vi.fn();
 const mockReplace = vi.fn();
 let mockNext: string | null = "/dashboard";
@@ -48,19 +47,13 @@ vi.mock("@/hooks/use-authentication", () => ({
 }));
 
 vi.mock("@/hooks/use-consent", () => ({
-  useSendConsentCode: () => ({ mutateAsync: mockSendCode, isPending: false }),
   useAcceptConsent: () => ({ mutateAsync: mockAccept, isPending: false }),
 }));
 
 const originalLocation = window.location;
 
-async function acceptWithCode() {
+async function acceptTerms() {
   for (const box of screen.getAllByRole("checkbox")) fireEvent.click(box);
-  fireEvent.click(
-    screen.getByRole("button", { name: "auth.consent.sendCode" }),
-  );
-  const code = await screen.findByRole("textbox");
-  fireEvent.change(code, { target: { value: "123456" } });
   await act(async () => {
     fireEvent.click(
       screen.getByRole("button", { name: "auth.consent.accept" }),
@@ -70,13 +63,8 @@ async function acceptWithCode() {
 
 describe("ConsentClient", () => {
   beforeEach(() => {
-    mockSendCode.mockReset().mockResolvedValue({
-      sent_to: "ph***@fundlok.com",
-      expires_in_seconds: 600,
-      resend_after_seconds: 60,
-    });
     mockAccept.mockReset().mockResolvedValue({
-      version: "v1",
+      version: TERMS_VERSION,
       required: false,
       accepted_at: "2026-11-12T08:00:00Z",
     });
@@ -100,11 +88,14 @@ describe("ConsentClient", () => {
   // "/dashboard → /consent" redirect, so the page stayed put until a reload.
   it("leaves with a full page load once accepted", async () => {
     render(<ConsentClient />);
-    await acceptWithCode();
+    await acceptTerms();
 
-    expect(mockAccept).toHaveBeenCalledWith(
-      expect.objectContaining({ code: "123456", terms: true }),
-    );
+    expect(mockAccept).toHaveBeenCalledWith({
+      version: TERMS_VERSION,
+      terms: true,
+      data_processing: true,
+      data_sharing_tpv: true,
+    });
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/dashboard"));
     // Busy until the page goes, so a second click cannot resubmit.
     const accept = screen.getByRole("button", {
@@ -116,7 +107,7 @@ describe("ConsentClient", () => {
   it("goes back to where the user was headed, never off-site", async () => {
     mockNext = "/dashboard/loans?tab=active";
     const { unmount } = render(<ConsentClient />);
-    await acceptWithCode();
+    await acceptTerms();
     await waitFor(() =>
       expect(mockReplace).toHaveBeenCalledWith("/dashboard/loans?tab=active"),
     );
@@ -125,7 +116,7 @@ describe("ConsentClient", () => {
     mockReplace.mockReset();
     mockNext = "//evil.example";
     render(<ConsentClient />);
-    await acceptWithCode();
+    await acceptTerms();
     await waitFor(() => expect(mockReplace).toHaveBeenCalledWith("/dashboard"));
   });
 
@@ -147,24 +138,36 @@ describe("ConsentClient", () => {
       }
     }
 
-    await acceptWithCode();
+    await acceptTerms();
     expect(mockAccept).toHaveBeenCalledWith(
       expect.objectContaining({ version: TERMS_VERSION }),
     );
   });
 
-  it("stays on the page when the code is refused", async () => {
-    mockAccept.mockRejectedValue({ status: 400, code: "CONSENT_CODE_INVALID" });
+  it("requires all three checkboxes before accepting", async () => {
     render(<ConsentClient />);
-    await acceptWithCode();
+    const accept = screen.getByRole("button", { name: "auth.consent.accept" });
+    const [terms, processing, sharing] = screen.getAllByRole("checkbox");
+
+    expect(accept).toBeDisabled();
+    fireEvent.click(terms);
+    fireEvent.click(processing);
+    expect(accept).toBeDisabled();
+    fireEvent.click(accept);
+    expect(mockAccept).not.toHaveBeenCalled();
+    fireEvent.click(sharing);
+    expect(accept).toBeEnabled();
+    expect(screen.queryByRole("textbox")).not.toBeInTheDocument();
+  });
+
+  it("stays on the page and allows a retry if acceptance fails", async () => {
+    mockAccept.mockRejectedValue({ status: 500 });
+    render(<ConsentClient />);
+    await acceptTerms();
 
     expect(mockReplace).not.toHaveBeenCalled();
     expect(
-      (
-        screen.getByRole("button", {
-          name: "auth.consent.accept",
-        }) as HTMLButtonElement
-      ).disabled,
-    ).toBe(true); // the code was cleared, so it waits for a new one
+      screen.getByRole("button", { name: "auth.consent.accept" }),
+    ).toBeEnabled();
   });
 });

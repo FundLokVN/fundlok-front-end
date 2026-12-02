@@ -3,6 +3,7 @@ import { TermsClient } from "./terms-client";
 import { termsPrefaceFor, termsSectionsFor } from "./terms-content";
 import SiteFooter from "@/components/site-footer";
 import { SITE_URL } from "@/lib/site";
+import { TERMS_DISPLAY_VERSION } from "@/lib/legal/terms";
 import { createServerTranslator } from "@/lib/i18n/server";
 import {
   localeAlternates,
@@ -66,8 +67,7 @@ const termsJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
   name: "FundLok Terms & Services and Data Consent",
-  description:
-    "Terms & Services and Data Consent (version 1.0) governing the FundLok platform.",
+  description: `Terms & Services and Data Consent (version ${TERMS_DISPLAY_VERSION}) governing the FundLok platform.`,
   url: `${SITE_URL}/terms`,
   publisher: {
     "@type": "Organization",
@@ -87,6 +87,7 @@ export default async function TermsPage({ params }: { params: LangParams }) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(termsJsonLd) }}
       />
       <TermsClient
+        version={TERMS_DISPLAY_VERSION}
         preface={termsPrefaceFor(locale)}
         sections={termsSectionsFor(locale)}
         footer={<SiteFooter locale={locale} />}

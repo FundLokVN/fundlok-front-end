@@ -22,10 +22,12 @@ import { Button } from "@/components/ui/button";
 import type { TermsSection } from "./terms-content";
 
 export function TermsClient({
+  version,
   preface,
   sections,
   footer,
 }: {
+  version: string;
   /** Above Article 1: which language prevails and how the Terms are signed. */
   preface: string[];
   /** The terms in this page's language, from page.tsx (see terms-content.ts). */
@@ -93,9 +95,9 @@ export function TermsClient({
           </h1>
 
           <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-muted-foreground">
-            <span>{t("termsPage.version")}</span>
+            <span>{t("termsPage.version").replace("{version}", version)}</span>
             <span aria-hidden>•</span>
-            <span>{t("termsPage.effectiveDate")}</span>
+            <span>{t("termsPage.lastUpdated")}</span>
             <span aria-hidden>•</span>
             <button
               type="button"

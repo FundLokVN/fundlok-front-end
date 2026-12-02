@@ -6,16 +6,9 @@ import { CONSENT_ENDPOINTS } from "@/lib/endpoints";
 
 export interface ConsentStatus {
   version: string;
-  // True until the user has accepted all three documents of `version`.
+  // True until the user has a valid acceptance.
   required: boolean;
   accepted_at: string | null;
-}
-
-export interface ConsentCodeSent {
-  // The account's address, mostly hidden: "ph***@fundlok.com".
-  sent_to: string;
-  expires_in_seconds: number;
-  resend_after_seconds: number;
 }
 
 // Every box is its own field and must be true: the backend refuses anything
@@ -25,16 +18,11 @@ export interface ConsentAcceptPayload {
   terms: true;
   data_processing: true;
   data_sharing_tpv: true;
-  code: string;
 }
 
 export const consentService = {
   getStatus() {
     return apiClient.get<ConsentStatus>(CONSENT_ENDPOINTS.status);
-  },
-
-  sendCode() {
-    return apiClient.post<ConsentCodeSent>(CONSENT_ENDPOINTS.code);
   },
 
   accept(payload: ConsentAcceptPayload) {

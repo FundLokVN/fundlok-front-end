@@ -326,6 +326,7 @@
     "consent": {
       "accepted": "Đã đồng ý",
       "acceptedOn": "Đồng ý lúc {date}",
+      "accountSession": "Chấp nhận khi đã đăng nhập",
       "boxDataProcessing": "Xử lý dữ liệu cá nhân (Điều 10.1–10.2)",
       "boxDataSharing": "Chia sẻ dữ liệu định danh với TPV Datatrust để eKYC/eKYB và lưu trữ trên hạ tầng đám mây ngoài Việt Nam (Điều 10.3, 10.7)",
       "boxTerms": "Điều khoản Dịch vụ và thông tin công bố tại Điều 3",
@@ -1757,25 +1758,16 @@
       "accepted": "Cảm ơn bạn. Chấp nhận của bạn đã được ghi nhận.",
       "accepting": "Đang xác nhận…",
       "article3SeeAbove": "Điều 3 được hiển thị đầy đủ ở phía trên.",
-      "codeLabel": "Mã xác nhận",
-      "codeSent": "Chúng tôi đã gửi mã 6 chữ số đến {email}. Mã hết hạn sau 10 phút.",
       "confirmHelp": "Đánh dấu từng ô. Cần cả ba ô để sử dụng FundLok.",
       "confirmTitle": "Xác nhận của bạn",
       "disclosuresTitle": "Đọc trước khi chấp nhận: thông tin công bố (Điều 3)",
       "errorTitle": "Chưa thể tiếp tục",
       "errors": {
-        "CONSENT_CODE_EXPIRED": "Mã đã hết hạn hoặc đã được dùng. Hãy gửi mã mới.",
-        "CONSENT_CODE_INVALID": "Mã chưa đúng. Hãy kiểm tra email và thử lại.",
-        "CONSENT_CODE_RATE_LIMITED": "Bạn đã yêu cầu quá nhiều mã. Vui lòng đợi một lát rồi thử lại.",
         "CONSENT_VERSION_CHANGED": "Điều khoản vừa được cập nhật. Hãy tải lại trang để đọc phiên bản mới."
       },
       "fullTermsTitle": "Toàn văn Điều khoản Dịch vụ",
-      "resend": "Gửi mã mới",
-      "resendIn": "Gửi mã mới sau {seconds} giây",
-      "sendCode": "Gửi mã đến email của tôi",
-      "sending": "Đang gửi…",
       "signOut": "Đăng xuất",
-      "subtitle": "Trước khi dùng FundLok, hãy đọc và chấp nhận các điều khoản này. Đánh dấu ba ô, rồi nhập mã chúng tôi gửi qua email.",
+      "subtitle": "Đọc điều khoản, đánh dấu cả ba ô rồi chọn Chấp nhận và tiếp tục.",
       "title": "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu"
     },
     "footer": {
@@ -5158,8 +5150,7 @@
     "badge": "Văn bản pháp lý",
     "complianceDesc": "Dữ liệu cá nhân được bảo vệ bằng kiểm soát truy cập và xử lý theo quy định của Việt Nam về bảo vệ dữ liệu cá nhân.",
     "complianceTitle": "Bảo vệ dữ liệu cá nhân",
-    "effectiveDate": "Khóa ngày 17/11/2026",
-    "lastUpdated": "Khóa ngày 17/11/2026",
+    "lastUpdated": "Cập nhật ngày 02/12/2026",
     "noResults": "Không tìm thấy điều khoản phù hợp với từ khóa tìm kiếm.",
     "noticeBanner": "FundLok là nền tảng công nghệ và thu xếp vốn, hoạt động trong khuôn khổ pháp lý đã được rà soát. Chúng tôi không giữ tiền của khách hàng. Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư. Phí của FundLok được xuất hóa đơn riêng và không bao giờ trừ vào tiền vay. FundLok không phải ngân hàng và không cho vay bằng tiền của mình. Hợp đồng tín dụng được ký giữa nhà đầu tư và doanh nghiệp; nhà đầu tư chịu rủi ro tín dụng.",
     "noticeTitle": "Cách FundLok vận hành và cách dòng tiền di chuyển",
@@ -5177,7 +5168,7 @@
     "supportTitle": "Bạn có thắc mắc về điều khoản dịch vụ?",
     "tableOfContents": "Mục lục điều khoản",
     "title": "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu",
-    "version": "Phiên bản 1.0 – Chính thức"
+    "version": "Phiên bản {version}"
   },
   "vietqrPage": {
     "accent": "Màu khung",
