@@ -15,12 +15,14 @@ import { SITE_URL } from "@/lib/site";
 // the server's template runs nl2br over the body, which would double every
 // line break.
 
-export type EmailPresetId = "sme_onboarding" | "investor_onboarding";
+export type EmailPresetId =
+  "sme_onboarding" | "investor_onboarding" | "role_reminder";
 export type EmailPresetLanguage = "vi" | "en";
 
 export const EMAIL_PRESET_IDS: EmailPresetId[] = [
   "sme_onboarding",
   "investor_onboarding",
+  "role_reminder",
 ];
 export const EMAIL_PRESET_LANGUAGES: EmailPresetLanguage[] = ["vi", "en"];
 
@@ -145,6 +147,48 @@ const PRESETS: Record<
       ],
       buttonLabel: "Complete KYC verification",
       buttonPath: "/kyc",
+    },
+  },
+  role_reminder: {
+    vi: {
+      subject: "FundLok đang chờ bạn chọn vai trò",
+      heading: "Đến lượt bạn chọn vai rồi!",
+      paragraphs: [
+        "Chào bạn,",
+        "Tài khoản FundLok của bạn vẫn đang chờ phân vai. Tin vui là ghế đạo diễn thuộc về bạn!",
+        {
+          lead: "Doanh nghiệp (SME)",
+          text: "Chọn vai trò này nếu bạn muốn gọi vốn cho doanh nghiệp của mình.",
+        },
+        {
+          lead: "Nhà đầu tư",
+          text: "Chọn vai trò này nếu bạn muốn tìm hiểu các dự án gọi vốn.",
+        },
+        "Bấm nút bên dưới, đăng nhập nếu được yêu cầu, rồi chọn vai trò phù hợp. Nếu cần hỗ trợ, bạn cứ trả lời email này nhé.",
+        "Hẹn gặp bạn trên FundLok,",
+      ],
+      buttonLabel: "Chọn vai trò",
+      buttonPath: "/select-role",
+    },
+    en: {
+      subject: "Choose your role on FundLok",
+      heading: "Time to cast yourself!",
+      paragraphs: [
+        "Hi there,",
+        "Your FundLok account is still waiting for its casting decision. Good news: you’re the director.",
+        {
+          lead: "Business (SME)",
+          text: "Choose this role if you’re looking to raise capital for your business.",
+        },
+        {
+          lead: "Investor",
+          text: "Choose this role if you’d like to explore fundraising projects.",
+        },
+        "Click below, sign in if prompted, and pick the role that fits. If you need a hand, just reply to this email.",
+        "See you on FundLok,",
+      ],
+      buttonLabel: "Choose your role",
+      buttonPath: "/select-role",
     },
   },
 };

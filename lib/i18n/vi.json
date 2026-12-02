@@ -407,6 +407,8 @@
           "replace": "Thay thế",
           "replaceBody": "Nội dung soạn sẵn sẽ thay chủ đề, tiêu đề lớn, nội dung và nút. Danh sách người nhận giữ nguyên.",
           "replaceTitle": "Thay thế nội dung đã viết?",
+          "role_reminder": "Nhắc chọn vai trò",
+          "role_reminderHint": "Nhắc người dùng chưa chọn vai trò Doanh nghiệp hoặc Nhà đầu tư.",
           "sme_onboarding": "Chào mừng doanh nghiệp (SME)",
           "sme_onboardingHint": "Email chào mừng: xác minh doanh nghiệp (KYB) và đăng dự án gọi vốn."
         },
