@@ -500,16 +500,16 @@
       "recipients": {
         "addFundlok": "Add all FundLok emails",
         "count": "Recipients: {count} / {max}",
+        "editInvalid": "Edit {email}",
         "fundlokAdded": "FundLok addresses added: {count}",
         "fundlokNone": "There are no FundLok addresses to add.",
         "inputPlaceholder": "Type an email and press Enter, or choose from users",
+        "invalidChip": "Not a valid email address. Click to edit.",
+        "invalidHint": "{count} invalid address(es), marked in red: {list}. Click one to fix it or press × to remove it; sending is blocked until then.",
         "pickUsers": "Choose from users",
         "privateCopies": "Each recipient gets their own copy and cannot see the other addresses.",
         "remove": "Remove {email}",
-        "truncated": "One email can go to at most {max} recipients; the rest were not added.",
-        "invalidChip": "Not a valid email address. Click to edit.",
-        "editInvalid": "Edit {email}",
-        "invalidHint": "{count} invalid address(es), marked in red: {list}. Click one to fix it or press × to remove it; sending is blocked until then."
+        "truncated": "One email can go to at most {max} recipients; the rest were not added."
       },
       "sent": {
         "andMore": "+{count} more",
@@ -583,37 +583,37 @@
         "testSent": "Test email sent to {email}",
         "title": "1. Connect your Gmail account"
       },
-      "subtitle": "Send email from your own Gmail account.",
-      "title": "Email",
       "signupDate": {
-        "open": "Add by sign-up date",
-        "title": "Add users by sign-up date",
-        "description": "Adds everyone with an active, verified account who signed up between these days (your time zone). Addresses already in the list are skipped.",
-        "presetsLabel": "Quick ranges",
-        "presets": {
-          "today": "Today",
-          "last7": "Last 7 days",
-          "last30": "Last 30 days"
-        },
-        "from": "From",
-        "to": "To",
-        "role": "Role",
-        "roles": {
-          "ALL": "All users",
-          "SME": "Business (SME)",
-          "INVESTOR": "Investor",
-          "NONE": "No role yet"
-        },
-        "matches": "Matching users: {count}",
         "add": "Add {count} recipients",
         "added": "Added: {count}",
-        "skipped": "already in the list: {count}",
-        "overCap": "left out over the {max}-recipient limit: {count}",
+        "description": "Adds everyone with an active, verified account who signed up between these days (your time zone). Addresses already in the list are skipped.",
         "errors": {
           "missing": "Choose both a start and an end day.",
           "order": "The start day must be on or before the end day."
-        }
-      }
+        },
+        "from": "From",
+        "matches": "Matching users: {count}",
+        "open": "Add by sign-up date",
+        "overCap": "left out over the {max}-recipient limit: {count}",
+        "presets": {
+          "last30": "Last 30 days",
+          "last7": "Last 7 days",
+          "today": "Today"
+        },
+        "presetsLabel": "Quick ranges",
+        "role": "Role",
+        "roles": {
+          "ALL": "All users",
+          "INVESTOR": "Investor",
+          "NONE": "No role yet",
+          "SME": "Business (SME)"
+        },
+        "skipped": "already in the list: {count}",
+        "title": "Add users by sign-up date",
+        "to": "To"
+      },
+      "subtitle": "Send email from your own Gmail account.",
+      "title": "Email"
     },
     "investorLeads": {
       "acknowledged": "Acknowledged illustration",
