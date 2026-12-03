@@ -506,7 +506,10 @@
         "pickUsers": "Chọn từ danh sách người dùng",
         "privateCopies": "Mỗi người nhận một bản riêng và không thấy địa chỉ của người khác.",
         "remove": "Bỏ {email}",
-        "truncated": "Mỗi email chỉ gửi được tối đa {max} người nhận; phần còn lại chưa được thêm."
+        "truncated": "Mỗi email chỉ gửi được tối đa {max} người nhận; phần còn lại chưa được thêm.",
+        "invalidChip": "Địa chỉ email không hợp lệ. Nhấn để sửa.",
+        "editInvalid": "Sửa {email}",
+        "invalidHint": "{count} địa chỉ không hợp lệ (tô đỏ): {list}. Nhấn vào địa chỉ để sửa hoặc nhấn × để xoá; chưa thể gửi cho đến khi xử lý xong."
       },
       "sent": {
         "andMore": "+{count} người khác",
@@ -581,7 +584,36 @@
         "title": "1. Kết nối tài khoản Gmail của bạn"
       },
       "subtitle": "Gửi email từ chính tài khoản Gmail của bạn.",
-      "title": "Email"
+      "title": "Email",
+      "signupDate": {
+        "open": "Thêm theo ngày đăng ký",
+        "title": "Thêm người dùng theo ngày đăng ký",
+        "description": "Thêm mọi tài khoản đang hoạt động, đã xác minh email, đăng ký trong khoảng ngày này (theo múi giờ của bạn). Địa chỉ đã có trong danh sách sẽ được bỏ qua.",
+        "presetsLabel": "Khoảng nhanh",
+        "presets": {
+          "today": "Hôm nay",
+          "last7": "7 ngày qua",
+          "last30": "30 ngày qua"
+        },
+        "from": "Từ ngày",
+        "to": "Đến ngày",
+        "role": "Vai trò",
+        "roles": {
+          "ALL": "Tất cả người dùng",
+          "SME": "Doanh nghiệp (SME)",
+          "INVESTOR": "Nhà đầu tư",
+          "NONE": "Chưa chọn vai trò"
+        },
+        "matches": "Người dùng phù hợp: {count}",
+        "add": "Thêm {count} người nhận",
+        "added": "Đã thêm: {count}",
+        "skipped": "đã có trong danh sách: {count}",
+        "overCap": "không thêm vì vượt giới hạn {max} người nhận: {count}",
+        "errors": {
+          "missing": "Chọn cả ngày bắt đầu và ngày kết thúc.",
+          "order": "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc."
+        }
+      }
     },
     "investorLeads": {
       "acknowledged": "Đã xác nhận minh họa",

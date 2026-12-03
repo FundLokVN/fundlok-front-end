@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Building2, Loader2, Lock, Users, X } from "lucide-react";
+import {
+  AlertCircle,
+  Building2,
+  CalendarDays,
+  Loader2,
+  Lock,
+  Users,
+  X,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,28 +21,38 @@ import { useTranslations } from "@/lib/i18n";
 import { CONTROL_IDLE } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
 import { MAX_RECIPIENTS } from "@/services/admin-email.service";
-import { EMAIL_PATTERN, parseList } from "./email-errors";
+import { EMAIL_PATTERN, invalidRecipients, parseList } from "./email-errors";
 import { RecipientPickerDialog } from "./RecipientPickerDialog";
+import { SignupDateDialog } from "./SignupDateDialog";
 
 // The To list: one chip per address. Addresses can be typed or pasted
-// (Enter, comma or space ends one), picked from the system's users, or added
-// all at once with "Add all FundLok emails". The list itself is the
+// (Enter, comma or space ends one), picked from the system's users, added by
+// sign-up date, or added all at once with "Add all FundLok emails". An entry
+// that is not an email address shows as a red chip (click it to edit) and
+// blocks sending until it is fixed or removed. The list itself is the
 // composer's state; this component only edits it.
 
 /** Merge `extra` into `current`, case-insensitively, keeping the first
- * spelling and order. Returns the merged list and how many were dropped for
- * the per-email cap. */
-function merge(current: string[], extra: string[]) {
+ * spelling and order. Returns the merged list, how many of `extra` were
+ * added, how many were already there, and how many were dropped for the
+ * per-email cap. */
+export function merge(current: string[], extra: string[]) {
   const seen = new Set(current.map((email) => email.toLowerCase()));
   const merged = [...current];
+  let duplicates = 0;
   for (const email of extra) {
-    if (!seen.has(email.toLowerCase())) {
+    if (seen.has(email.toLowerCase())) {
+      duplicates += 1;
+    } else {
       seen.add(email.toLowerCase());
       merged.push(email);
     }
   }
+  const list = merged.slice(0, MAX_RECIPIENTS);
   return {
-    list: merged.slice(0, MAX_RECIPIENTS),
+    list,
+    added: Math.max(list.length - current.length, 0),
+    duplicates,
     dropped: Math.max(merged.length - MAX_RECIPIENTS, 0),
   };
 }
@@ -53,6 +71,9 @@ export function RecipientsField({
   const loadFundlok = useLoadFundlokRecipients();
   const [draft, setDraft] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
+  const [signupOpen, setSignupOpen] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const invalid = invalidRecipients(recipients);
   const [loadingFundlok, setLoadingFundlok] = useState(false);
   // The list as it is now, for merging after an await: the props captured
   // when the request started may be stale by the time it returns.
@@ -84,6 +105,45 @@ export function RecipientsField({
 
   const remove = (email: string) =>
     onChange(recipients.filter((item) => item !== email));
+
+  // A red chip goes back into the input to be corrected; whatever was being
+  // typed there is kept as a chip first.
+  const edit = (email: string) => {
+    const { list } = merge(
+      recipients.filter((item) => item !== email),
+      parseList(draft),
+    );
+    onChange(list);
+    setDraft(email);
+    inputRef.current?.focus();
+  };
+
+  const addBySignupDate = (emails: string[]) => {
+    const { list, added, duplicates, dropped } = merge(latest.current, emails);
+    onChange(list);
+    const parts = [
+      t("admin.email.signupDate.added").replace("{count}", String(added)),
+    ];
+    if (duplicates > 0) {
+      parts.push(
+        t("admin.email.signupDate.skipped").replace(
+          "{count}",
+          String(duplicates),
+        ),
+      );
+    }
+    if (dropped > 0) {
+      parts.push(
+        t("admin.email.signupDate.overCap")
+          .replace("{count}", String(dropped))
+          .replace("{max}", String(MAX_RECIPIENTS)),
+      );
+    }
+    toast({
+      variant: dropped > 0 ? "destructive" : undefined,
+      title: parts.join(" · "),
+    });
+  };
 
   const addAllFundlok = async () => {
     setLoadingFundlok(true);
@@ -140,6 +200,16 @@ export function RecipientsField({
             variant="outline"
             size="sm"
             disabled={loadingFundlok}
+            onClick={() => setSignupOpen(true)}
+          >
+            <CalendarDays className="h-4 w-4" aria-hidden />
+            {t("admin.email.signupDate.open")}
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={loadingFundlok}
             onClick={addAllFundlok}
           >
             {loadingFundlok ? (
@@ -155,7 +225,7 @@ export function RecipientsField({
       <div
         className={cn(
           "flex min-h-11 flex-wrap items-center gap-1.5 rounded-md border bg-background px-2 py-1.5",
-          error ? "border-destructive" : "border-input",
+          error || invalid.length > 0 ? "border-destructive" : "border-input",
         )}
       >
         {recipients.map((email) => {
@@ -170,7 +240,26 @@ export function RecipientsField({
                   : "border-border bg-muted/50 text-foreground",
               )}
             >
-              <span className="truncate">{email}</span>
+              {malformed ? (
+                <button
+                  type="button"
+                  // Keep focus where it is, so the input's blur does not
+                  // commit the draft a second time.
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => edit(email)}
+                  title={t("admin.email.recipients.invalidChip")}
+                  aria-label={t("admin.email.recipients.editInvalid").replace(
+                    "{email}",
+                    email,
+                  )}
+                  className="inline-flex min-w-0 items-center gap-1"
+                >
+                  <AlertCircle className="h-3 w-3 shrink-0" aria-hidden />
+                  <span className="truncate">{email}</span>
+                </button>
+              ) : (
+                <span className="truncate">{email}</span>
+              )}
               <button
                 type="button"
                 onClick={() => remove(email)}
@@ -186,6 +275,7 @@ export function RecipientsField({
           );
         })}
         <Input
+          ref={inputRef}
           id="compose-to-input"
           autoComplete="off"
           spellCheck={false}
@@ -196,7 +286,7 @@ export function RecipientsField({
               : undefined
           }
           value={draft}
-          aria-invalid={!!error}
+          aria-invalid={!!error || invalid.length > 0}
           aria-describedby="compose-to-help"
           onChange={(event) => {
             const value = event.target.value;
@@ -221,7 +311,21 @@ export function RecipientsField({
         />
       </div>
 
-      {error && <p className="text-xs text-destructive">{error}</p>}
+      {invalid.length > 0 ? (
+        <p
+          role="alert"
+          className="flex items-start gap-1.5 text-xs text-destructive"
+        >
+          <AlertCircle className="mt-px h-3.5 w-3.5 shrink-0" aria-hidden />
+          <span>
+            {t("admin.email.recipients.invalidHint")
+              .replace("{count}", String(invalid.length))
+              .replace("{list}", invalid.join(", "))}
+          </span>
+        </p>
+      ) : (
+        error && <p className="text-xs text-destructive">{error}</p>
+      )}
       <p
         id="compose-to-help"
         className="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground"
@@ -234,6 +338,12 @@ export function RecipientsField({
             .replace("{max}", String(MAX_RECIPIENTS))}
         </span>
       </p>
+
+      <SignupDateDialog
+        open={signupOpen}
+        onOpenChange={setSignupOpen}
+        onAdd={addBySignupDate}
+      />
 
       <RecipientPickerDialog
         open={pickerOpen}

@@ -55,8 +55,21 @@ beforeEach(() => {
 });
 
 // The recipients field has its own data hooks; not under test here.
+// A stand-in button sets the To list, so sending can be tested.
 vi.mock("./RecipientsField", () => ({
-  RecipientsField: () => null,
+  RecipientsField: ({ onChange }: { onChange: (next: string[]) => void }) => (
+    <>
+      <button
+        type="button"
+        onClick={() => onChange(["ok@fundlok.com", "bad@"])}
+      >
+        set-invalid-to
+      </button>
+      <button type="button" onClick={() => onChange(["ok@fundlok.com"])}>
+        set-valid-to
+      </button>
+    </>
+  ),
 }));
 
 const presetButton = (id: string) =>
@@ -325,5 +338,23 @@ describe("ComposeEmailCard Write with Claude", () => {
     expect(emailAssistantErrorKey(null)).toBe(
       "admin.email.assistant.errors.generic",
     );
+  });
+});
+
+describe("ComposeEmailCard invalid recipients", () => {
+  const sendButton = () =>
+    screen.getByRole("button", {
+      name: "admin.email.compose.send",
+    }) as HTMLButtonElement;
+
+  it("blocks sending while the To list holds an invalid address", () => {
+    render(<ComposeEmailCard />);
+    expect(sendButton().disabled).toBe(false);
+
+    fireEvent.click(screen.getByRole("button", { name: "set-invalid-to" }));
+    expect(sendButton().disabled).toBe(true);
+
+    fireEvent.click(screen.getByRole("button", { name: "set-valid-to" }));
+    expect(sendButton().disabled).toBe(false);
   });
 });
