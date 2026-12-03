@@ -58,7 +58,7 @@ import {
 } from "./email-presets";
 import { RecipientsField } from "./RecipientsField";
 import {
-  EMAIL_PATTERN,
+  invalidRecipients,
   LINE_BREAK,
   asciiDomain,
   emailErrorText,
@@ -254,6 +254,8 @@ export function ComposeEmailCard() {
     return next;
   };
 
+  const hasInvalidRecipients = invalidRecipients(recipients).length > 0;
+
   const recipientError = (): string | undefined => {
     if (recipients.length === 0) return t("admin.email.compose.toRequired");
     if (recipients.length > MAX_RECIPIENTS) {
@@ -262,9 +264,7 @@ export function ComposeEmailCard() {
         String(MAX_RECIPIENTS),
       );
     }
-    const invalid = recipients.filter(
-      (address) => !EMAIL_PATTERN.test(address),
-    );
+    const invalid = invalidRecipients(recipients);
     if (invalid.length > 0) {
       return t("admin.email.compose.toInvalid").replace(
         "{list}",
@@ -753,7 +753,9 @@ export function ComposeEmailCard() {
           </Button>
           <Button
             type="button"
-            disabled={!ready || sending}
+            // A red (malformed) address in the To list blocks sending until
+            // it is fixed or removed; the field says which and how.
+            disabled={!ready || sending || hasInvalidRecipients}
             onClick={handleReview}
           >
             {sending ? (

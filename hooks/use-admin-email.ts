@@ -13,6 +13,7 @@ import {
   type EmailPolicy,
   type EmailPreview,
   type EmailRecipient,
+  type SignupRoleFilter,
   type EmailSettings,
   type EmailSettingsPayload,
   type EmailTestResult,
@@ -39,6 +40,8 @@ export const adminEmailKeys = {
   // The user directory is the same for every admin.
   recipients: (q: string, fundlokOnly: boolean) =>
     [...adminEmailKeys.all, "recipients", q, fundlokOnly] as const,
+  signupRecipients: (from: string, to: string, role: string) =>
+    [...adminEmailKeys.all, "recipients", "signup", from, to, role] as const,
 };
 
 /** The signed-in admin's id; the per-admin queries wait for it. */
@@ -229,4 +232,28 @@ export function useLoadFundlokRecipients() {
       queryFn: () => adminEmailService.listRecipients({ fundlokOnly: true }),
       staleTime: 60 * 1000,
     });
+}
+
+/** Users who signed up between two instants (inclusive), optionally of one
+ * role: the "Add by sign-up date" dialog's live match list. */
+export function useSignupRecipients(
+  range: { from: string; to: string } | null,
+  role: SignupRoleFilter | null,
+) {
+  return useQuery<EmailRecipient[], ApiError>({
+    queryKey: adminEmailKeys.signupRecipients(
+      range?.from ?? "",
+      range?.to ?? "",
+      role ?? "",
+    ),
+    queryFn: () =>
+      adminEmailService.listRecipients({
+        createdFrom: range!.from,
+        createdTo: range!.to,
+        role: role ?? undefined,
+      }),
+    staleTime: 30 * 1000,
+    retry: false,
+    enabled: range !== null,
+  });
 }

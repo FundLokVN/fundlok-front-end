@@ -131,6 +131,9 @@ export interface EmailRecipient {
   is_fundlok: boolean;
 }
 
+// The role filter of "Add by sign-up date": NONE = has not chosen a role yet.
+export type SignupRoleFilter = "SME" | "INVESTOR" | "NONE";
+
 // Per email. Each recipient gets their own copy, so nobody sees the others.
 export const MAX_RECIPIENTS = 50;
 
@@ -257,11 +260,23 @@ export const adminEmailService = {
     });
   },
 
-  listRecipients(params: { q?: string; fundlokOnly?: boolean } = {}) {
+  listRecipients(
+    params: {
+      q?: string;
+      fundlokOnly?: boolean;
+      // Inclusive ISO timestamps: who signed up in this window, newest first.
+      createdFrom?: string;
+      createdTo?: string;
+      role?: SignupRoleFilter;
+    } = {},
+  ) {
     return apiClient.get<EmailRecipient[]>(ADMIN_EMAIL_ENDPOINTS.recipients, {
       params: {
         q: params.q?.trim() || undefined,
         fundlok_only: params.fundlokOnly || undefined,
+        created_from: params.createdFrom || undefined,
+        created_to: params.createdTo || undefined,
+        role: params.role || undefined,
         limit: 500,
       },
     });

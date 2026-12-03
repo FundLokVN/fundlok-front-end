@@ -84,6 +84,12 @@ export function emailErrorCodeText(
 // No trailing or doubled dots in the domain, as the server's validator.
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
 
+/** The To-list entries that are not email addresses (shown as red chips;
+ * sending waits until they are fixed or removed). */
+export function invalidRecipients(recipients: string[]): string[] {
+  return recipients.filter((address) => !EMAIL_PATTERN.test(address));
+}
+
 // Mirrors _DOMAIN in backend app/admin/internal_email/schemas.py: lower-case
 // ASCII host names with a dot; IDNs in their punycode (xn--) form.
 const DOMAIN_PATTERN =
