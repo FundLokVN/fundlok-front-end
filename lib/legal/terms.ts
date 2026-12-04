@@ -1,11 +1,13 @@
 // Contract 1: "Điều khoản Dịch vụ và Đồng ý xử lý dữ liệu / Terms & Services
-// and Data Consent", version 1.1. Based on the v1.0 final text locked on
+// and Data Consent", version 1.2. Based on the v1.0 final text locked on
 // 17 November 2026 in “FundLok money flow and contracts – FINAL v1.0”,
 // tab “1. Terms & Services + data consent”. Version 1.1 updates signup acceptance.
+// Version 1.2 (contracts v1.1, 4 Dec 2026) updates Art. 3.4(c), 3.8, 4.4, 7, 9 and
+// 10 (CIC reports, Zalo, requests, retention) and the third tick box.
 // The Vietnamese text prevails. The public /terms page and signup gate
 // share this text. TERMS_VERSION must match app/consent/documents.py.
 
-export const TERMS_DISPLAY_VERSION = "1.1";
+export const TERMS_DISPLAY_VERSION = "1.2";
 export const TERMS_VERSION = `tos-v${TERMS_DISPLAY_VERSION}`;
 
 export interface Bilingual {
@@ -175,8 +177,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
             en: "(b) Until the acceptance deadline, 15:00 on day 13 after the listing date, the SME may accept or decline the total pledged; if it declines, no loan contract is concluded. On accepting, the SME (digital signature) and the guarantor (OTP) at once sign each loan contract. If the SME does not respond: pledges of 50% of the target or more count as accepted; below 50% count as declined; when deemed to accept, the SME is bound by each loan contract as if it had signed it.",
           },
           {
-            vi: "(c) Nếu Doanh nghiệp chấp nhận, đăng ký của Nhà đầu tư là cuối cùng; vào ngày giải ngân mỗi Nhà đầu tư ký hợp đồng cho vay cho tổng số tiền đã đăng ký bằng mã OTP gửi qua Zalo, rồi chuyển tiền, trước 15 giờ, bằng mã VietQR do nền tảng cung cấp.",
-            en: "(c) If the SME accepts, the Investors' pledges are final; on the disbursement day each Investor signs its loan contract for its total pledged with an OTP sent by Zalo, then transfers, before 3 pm, using the VietQR the platform provides.",
+            vi: "(c) Nếu Doanh nghiệp chấp nhận hoặc được coi là chấp nhận, đăng ký của Nhà đầu tư là cuối cùng; vào ngày giải ngân mỗi Nhà đầu tư ký hợp đồng cho vay cho tổng số tiền đã đăng ký bằng mã OTP gửi qua Zalo, rồi chuyển tiền, trước 15 giờ, bằng mã VietQR do nền tảng cung cấp.",
+            en: "(c) If the SME accepts or is deemed to accept, the Investors' pledges are final; on the disbursement day each Investor signs its loan contract for its total pledged with an OTP sent by Zalo, then transfers, before 3 pm, using the VietQR the platform provides.",
           },
           {
             vi: "(d) Nếu có Nhà đầu tư không chuyển tiền, khoản vay vẫn tiếp tục và phần thiếu hụt được mở lại ngay cho Nhà đầu tư mới, họ đăng ký, ký và chuyển tiền ngay.",
@@ -231,8 +233,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
         },
         paragraphs: [
           {
-            vi: "Rủi ro tín dụng (Doanh nghiệp không trả nợ); rủi ro thanh khoản (không có thị trường thứ cấp, không rút vốn trước hạn); rủi ro tập trung; rủi ro vận hành của nền tảng; rủi ro pháp lý. Kết quả đánh giá của FundLok là thông tin tham khảo, không phải lời khuyên đầu tư.",
-            en: "Credit risk (the SME does not repay); liquidity risk (no secondary market, no early withdrawal); concentration risk; platform operational risk; legal and regulatory risk. FundLok's assessment is information for reference, not investment advice.",
+            vi: "Rủi ro tín dụng (Doanh nghiệp không trả nợ); rủi ro thanh khoản (FundLok không tổ chức thị trường thứ cấp; Nhà đầu tư có thể tự chuyển giao khoản vay theo Điều 14 của Hợp đồng cho vay nhưng có thể không tìm được bên nhận; không rút vốn trước hạn); rủi ro tập trung; rủi ro vận hành của nền tảng; rủi ro pháp lý và quy định. Kết quả đánh giá của FundLok là thông tin tham khảo, không phải lời khuyên đầu tư.",
+            en: "Credit risk (the SME does not repay); liquidity risk (FundLok runs no secondary market; an Investor may transfer its loan itself under Article 14 of the Loan Contract but may find no buyer; no early withdrawal); concentration risk; platform operational risk; legal and regulatory risk. FundLok's assessment is information for reference, not investment advice.",
           },
         ],
       },
@@ -276,8 +278,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
             en: "4.3. Once the SME accepts or is deemed to accept, an Investor who pledged but does not sign or does not transfer before 3 pm on the Disbursement Date has its account locked at once. To unlock it at the next log-on, the Investor must complete identity verification (eKYC) again and type a sentence acknowledging the consequences and undertaking not to repeat. A repeat means the account is closed permanently. These measures do not apply if the Investor proves force majeure or a banking-system outage.",
           },
           {
-            vi: "4.4. Nhà đầu tư chỉ yêu cầu thu hồi khoản nợ của mình bằng biện pháp hợp pháp: thương lượng, yêu cầu người bảo lãnh, khởi kiện tại Tòa án, hoặc chuyển giao quyền đòi nợ cho bên mua nợ được phép hoạt động. Nhà đầu tư không đe dọa, quấy rối hay thuê dịch vụ đòi nợ. Vi phạm là căn cứ để FundLok chấm dứt tài khoản theo Điều 8.",
-            en: "4.4. An Investor pursues its own claim only by lawful means: negotiation, calling on the personal guarantor, court action, or transferring the claim to a licensed debt buyer. The Investor must not threaten, harass or hire debt collectors. A breach is a ground for FundLok to close the account under Article 8.",
+            vi: "4.4. Nhà đầu tư chỉ yêu cầu thu hồi khoản nợ của mình bằng biện pháp hợp pháp: thương lượng, yêu cầu người bảo lãnh, khởi kiện tại Tòa án, hoặc chuyển giao quyền yêu cầu theo Điều 14 của Hợp đồng cho vay. Nhà đầu tư không đe dọa, quấy rối hay thuê dịch vụ đòi nợ. Vi phạm là căn cứ để FundLok chấm dứt tài khoản theo Điều 8.",
+            en: "4.4. An Investor pursues its own claim only by lawful means: negotiation, calling on the personal guarantor, court action, or transferring the claim under Article 14 of the Loan Contract. The Investor must not threaten, harass or hire debt collectors. A breach is a ground for FundLok to close the account under Article 8.",
           },
         ],
       },
@@ -343,8 +345,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
       {
         paragraphs: [
           {
-            vi: "FundLok thông báo trước ít nhất 30 ngày khi sửa đổi Điều khoản này. Người dùng không đồng ý có thể đóng tài khoản theo Điều 8 trước ngày sửa đổi có hiệu lực. Sửa đổi không làm thay đổi hợp đồng cho vay hay hợp đồng dịch vụ đã ký.",
-            en: "FundLok gives at least 30 days' notice of changes to these Terms. A user who does not agree may close their account under Article 8 before the change takes effect. Changes never alter loan contracts or service agreements already signed.",
+            vi: "FundLok thông báo trước ít nhất 30 ngày khi sửa đổi Điều khoản này. Người dùng không đồng ý có thể đóng tài khoản theo Điều 8 trước ngày sửa đổi có hiệu lực. Sửa đổi Điều 10 chỉ áp dụng khi người dùng đồng ý lại. Sửa đổi không làm thay đổi hợp đồng cho vay hay hợp đồng dịch vụ đã ký.",
+            en: "FundLok gives at least 30 days' notice of changes to these Terms. A user who does not agree may close their account under Article 8 before the change takes effect. Changes to Article 10 apply only once the user consents again. Changes never alter loan contracts or service agreements already signed.",
           },
         ],
       },
@@ -385,8 +387,8 @@ export const TERMS_ARTICLES: TermsArticle[] = [
       {
         paragraphs: [
           {
-            vi: "Điều khoản này tuân theo pháp luật Việt Nam. Tranh chấp được ưu tiên thương lượng trong 30 ngày; sau đó do Tòa án có thẩm quyền của Việt Nam giải quyết, hoặc Trung tâm Trọng tài Quốc tế Việt Nam (VIAC) nếu các bên thỏa thuận bằng văn bản.",
-            en: "These Terms are governed by Vietnamese law. Disputes are first negotiated for 30 days; then they go to the competent Vietnamese court, or to the Vietnam International Arbitration Centre (VIAC) if the parties agree in writing.",
+            vi: "Điều khoản này được điều chỉnh và giải thích theo pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam. Tranh chấp phát sinh từ hoặc liên quan đến Điều khoản này trước hết được giải quyết bằng thương lượng trong 30 ngày kể từ ngày một bên gửi yêu cầu bằng văn bản; hết thời hạn đó mà không thương lượng được, mỗi bên có quyền yêu cầu Tòa án có thẩm quyền của Việt Nam giải quyết, hoặc yêu cầu Trung tâm Trọng tài Quốc tế Việt Nam (VIAC) giải quyết theo Quy tắc tố tụng trọng tài của Trung tâm nếu các bên có thỏa thuận trọng tài bằng văn bản. Nếu một phần của Điều khoản này vô hiệu, các phần còn lại vẫn có hiệu lực (Điều 130 Bộ luật Dân sự 2015).",
+            en: "These Terms are governed by and construed under the law of the Socialist Republic of Vietnam. Any dispute arising from or relating to these Terms is first settled by negotiation for 30 days from the date one party sends a written request; if it is not settled in that time, either party may take it to the competent Vietnamese court or, if the parties have a written arbitration agreement, to the Vietnam International Arbitration Centre (VIAC) under its Rules of Arbitration. If any part of these Terms is invalid, the rest remains in force (Civil Code 2015, Art. 130).",
           },
         ],
       },
@@ -406,28 +408,28 @@ export const TERMS_ARTICLES: TermsArticle[] = [
       {
         paragraphs: [
           {
-            vi: "10.1. Bên kiểm soát dữ liệu: FundLok. Dữ liệu: thông tin định danh, giấy tờ tùy thân, ảnh khuôn mặt, thông tin liên hệ, tài khoản ngân hàng; với Doanh nghiệp, thêm hồ sơ pháp lý, báo cáo tài chính, sao kê và các giấy tờ Doanh nghiệp tự tải lên; với người bảo lãnh cá nhân của Doanh nghiệp, thông tin định danh, giấy tờ tùy thân, ảnh khuôn mặt và thông tin liên hệ. Ảnh khuôn mặt và thông tin tài khoản ngân hàng là dữ liệu cá nhân nhạy cảm.",
-            en: "10.1. Controller: FundLok. Data: identity details, ID documents, face image, contact details, bank account; for SMEs, also legal documents, financial statements, statements and other papers the SME uploads itself; for the SME's personal guarantor, identity details, ID documents, face image and contact details. Face images and bank-account details are sensitive personal data.",
+            vi: "10.1. Bên kiểm soát dữ liệu: FundLok. Dữ liệu: thông tin định danh, giấy tờ tùy thân, ảnh khuôn mặt, thông tin liên hệ, tài khoản ngân hàng; với Doanh nghiệp, thêm hồ sơ pháp lý, báo cáo tài chính, sao kê và các giấy tờ Doanh nghiệp tự tải lên; với người bảo lãnh cá nhân của Doanh nghiệp, thông tin định danh, giấy tờ tùy thân, ảnh khuôn mặt, thông tin liên hệ và báo cáo thông tin tín dụng (CIC) nếu được tải lên; với mọi người dùng, ảnh chụp và chứng từ giao dịch, nhật ký thao tác trên nền tảng. Ảnh khuôn mặt, thông tin tài khoản ngân hàng và thông tin tín dụng được xử lý như dữ liệu cá nhân nhạy cảm.",
+            en: "10.1. Controller: FundLok. Data: identity details, ID documents, face image, contact details, bank account; for SMEs, also legal documents, financial statements, statements and other papers the SME uploads itself; for the SME's personal guarantor, identity details, ID documents, face image, contact details and any credit report (CIC) uploaded; for every user, transfer screenshots and records and platform activity logs. Face images, bank-account details and credit information are treated as sensitive personal data.",
           },
           {
             vi: "10.2. Mục đích: định danh và xác thực khách hàng (eKYC), phòng chống rửa tiền, thẩm định hồ sơ vay, thực hiện hợp đồng, kể cả cung cấp cho các bên của cùng hợp đồng cho vay (Doanh nghiệp, Nhà đầu tư, người bảo lãnh) các thông tin ghi trong hợp đồng đó, báo cáo theo yêu cầu của cơ quan nhà nước có thẩm quyền, phát hiện gian lận và tố giác hành vi vi phạm pháp luật với cơ quan có thẩm quyền.",
             en: "10.2. Purposes: identifying and verifying customers (eKYC), anti-money laundering, assessing loan applications, performing contracts, including giving the parties to the same loan contract (SME, Investor, guarantor) the details written in that contract, reporting as competent authorities require, detecting fraud, and reporting suspected breaches of law to the competent authorities.",
           },
           {
-            vi: "10.3. Chia sẻ cho bên xử lý (ô đánh dấu riêng): FundLok chia sẻ dữ liệu định danh với Công ty TPV Datatrust để thực hiện eKYC và xác minh doanh nghiệp (eKYB). TPV Datatrust chỉ xử lý theo chỉ dẫn của FundLok và không lưu trữ dữ liệu. FundLok không bán dữ liệu cá nhân.",
-            en: "10.3. Sharing with a processor (separate tick box): FundLok shares identity data with TPV Datatrust to perform eKYC and business verification (eKYB). TPV Datatrust processes only on FundLok's instructions and does not store the data. FundLok does not sell personal data.",
+            vi: "10.3. Chia sẻ cho bên xử lý (ô đánh dấu riêng): FundLok chia sẻ dữ liệu định danh với Công ty TPV Datatrust để thực hiện eKYC và xác minh doanh nghiệp (eKYB). TPV Datatrust chỉ xử lý theo chỉ dẫn của FundLok và không lưu trữ dữ liệu. FundLok gửi mã OTP và thông báo qua Zalo; số điện thoại và nội dung tin nhắn được chuyển cho đơn vị vận hành Zalo chỉ để gửi tin. FundLok không bán dữ liệu cá nhân.",
+            en: "10.3. Sharing with a processor (separate tick box): FundLok shares identity data with TPV Datatrust to perform eKYC and business verification (eKYB). TPV Datatrust processes only on FundLok's instructions and does not store the data. FundLok sends OTPs and notices through Zalo; the phone number and message content go to Zalo's operator only to deliver them. FundLok does not sell personal data.",
           },
           {
-            vi: "10.4. Quyền của chủ thể dữ liệu: được biết, truy cập, chỉnh sửa, rút lại sự đồng ý và yêu cầu xóa theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15. Rút lại sự đồng ý không ảnh hưởng đến xử lý đã thực hiện trước đó và đến dữ liệu phải lưu trữ theo luật; khi rút lại, người dùng có thể không tiếp tục sử dụng được dịch vụ.",
-            en: "10.4. Data subject rights: to be informed, access, correct, withdraw consent and request deletion under the Law on Personal Data Protection No. 91/2025/QH15. Withdrawal does not affect processing already done or data the law requires to be kept; after withdrawal the user may no longer be able to use the service.",
+            vi: "10.4. Quyền của chủ thể dữ liệu: được biết, truy cập, chỉnh sửa, rút lại sự đồng ý và yêu cầu xóa theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15. Rút lại sự đồng ý không ảnh hưởng đến xử lý đã thực hiện trước đó và đến dữ liệu phải lưu trữ theo luật; khi rút lại, người dùng có thể không tiếp tục sử dụng được dịch vụ. Người dùng gửi yêu cầu qua ứng dụng hoặc tới thư điện tử support@fundlok.com.",
+            en: "10.4. Data subject rights: to be informed, access, correct, withdraw consent and request deletion under the Law on Personal Data Protection No. 91/2025/QH15. Withdrawal does not affect processing already done or data the law requires to be kept; after withdrawal the user may no longer be able to use the service. Users send requests through the app or to support@fundlok.com.",
           },
           {
-            vi: "10.5. Lưu trữ: trong thời hạn theo quy định của pháp luật.",
-            en: "10.5. Retention: for the periods the law requires.",
+            vi: "10.5. Lưu trữ: trong thời gian người dùng có tài khoản, sau đó trong thời hạn pháp luật yêu cầu (kể cả về kế toán, phòng, chống rửa tiền) hoặc đến khi hết thời hiệu khởi kiện đối với hợp đồng người dùng đã ký, tùy thời hạn nào dài hơn; hết thời hạn, dữ liệu được xóa hoặc hủy.",
+            en: "10.5. Retention: while the user has an account, then for the period the law requires (including accounting and anti-money-laundering law) or until the limitation period on the user's contracts ends, whichever is longer; after that the data is deleted or destroyed.",
           },
           {
-            vi: "10.6. Việc tra cứu thông tin tín dụng (CIC) và kết nối dữ liệu ngân hàng chưa được thực hiện; khi triển khai, FundLok sẽ xin đồng ý riêng.",
-            en: "10.6. Credit-bureau (CIC) lookups and bank-data connections are not in use; when introduced, FundLok will ask for separate consent.",
+            vi: "10.6. FundLok chưa tự tra cứu thông tin tín dụng tại CIC và chưa kết nối dữ liệu ngân hàng; khi triển khai, FundLok sẽ xin đồng ý riêng. FundLok chỉ xử lý báo cáo thông tin tín dụng do Doanh nghiệp hoặc người bảo lãnh tự tải lên, để thẩm định hồ sơ vay.",
+            en: "10.6. FundLok does not itself look up CIC credit data and has no bank-data connection; when introduced, FundLok will ask for separate consent. FundLok only processes credit reports the SME or the guarantor uploads, to assess the application.",
           },
           {
             vi: "10.7. Lưu trữ ở nước ngoài (cùng ô đánh dấu với Điều 10.3): Dữ liệu của người dùng, gồm dữ liệu cá nhân và các tài liệu tải lên, có thể được lưu trữ và xử lý trên hạ tầng điện toán đám mây của các nhà cung cấp dịch vụ do FundLok thuê, có thể có máy chủ đặt ngoài lãnh thổ Việt Nam. Khi đó, đây là việc chuyển dữ liệu cá nhân ra nước ngoài theo Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15. Mục đích: vận hành nền tảng, lưu trữ hồ sơ và sao lưu. Các nhà cung cấp chỉ lưu trữ và xử lý theo chỉ dẫn của FundLok và không được dùng dữ liệu cho mục đích riêng. FundLok áp dụng các biện pháp bảo mật và phân quyền truy cập, thực hiện các thủ tục chuyển dữ liệu ra nước ngoài theo quy định pháp luật, và có thể thay đổi nhà cung cấp hoặc nơi lưu trữ, kể cả chuyển về Việt Nam.",
@@ -455,8 +457,8 @@ export const TERMS_TICK_BOXES = {
     en: "I consent to FundLok processing my personal data under Articles 10.1–10.2.",
   },
   data_sharing_tpv: {
-    vi: "Tôi đồng ý FundLok chia sẻ dữ liệu định danh với TPV Datatrust để eKYC/eKYB theo Điều 10.3, và việc lưu trữ, xử lý dữ liệu của tôi trên hạ tầng điện toán đám mây có thể đặt ngoài Việt Nam theo Điều 10.7.",
-    en: "I consent to FundLok sharing my identity data with TPV Datatrust for eKYC and eKYB under Article 10.3, and to my data being stored and processed on cloud infrastructure that may be located outside Vietnam under Article 10.7.",
+    vi: "Tôi đồng ý FundLok chia sẻ dữ liệu định danh với TPV Datatrust để eKYC/eKYB, và số điện thoại, nội dung tin nhắn với Zalo để gửi mã OTP, thông báo, theo Điều 10.3, và việc lưu trữ, xử lý dữ liệu của tôi trên hạ tầng điện toán đám mây có thể đặt ngoài Việt Nam theo Điều 10.7.",
+    en: "I consent to FundLok sharing my identity data with TPV Datatrust for eKYC and eKYB, and my phone number and message content with Zalo to send OTPs and notices, under Article 10.3, and to my data being stored and processed on cloud infrastructure that may be located outside Vietnam under Article 10.7.",
   },
 } satisfies Record<string, Bilingual>;
 
