@@ -43,6 +43,33 @@ const columns: Column<SampleRow>[] = [
 ];
 
 describe("DataTable interactive sorting and filtering", () => {
+  it("gives nested controls their own keyboard activation", () => {
+    const openRow = vi.fn();
+    render(
+      <DataTable
+        columns={[
+          {
+            key: "actions",
+            header: "Actions",
+            render: () => <button>Review</button>,
+          },
+        ]}
+        rows={sampleRows.slice(0, 1)}
+        getRowKey={(row) => row.id}
+        onRowClick={openRow}
+        getRowLabel={(row) => row.name}
+      />,
+    );
+
+    const button = screen.getByRole("button", { name: "Review" });
+    expect(fireEvent.keyDown(button, { key: "Enter" })).toBe(true);
+    expect(openRow).not.toHaveBeenCalled();
+    fireEvent.keyDown(screen.getByRole("button", { name: "Beta Corp" }), {
+      key: "Enter",
+    });
+    expect(openRow).toHaveBeenCalledWith(sampleRows[0]);
+  });
+
   it("cycles sort order (Asc -> Desc -> Reset) when clicking a column header", () => {
     render(
       <DataTable

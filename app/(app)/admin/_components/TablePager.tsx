@@ -27,7 +27,7 @@ export function TablePager({
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
 
   return (
-    <div className="flex items-center justify-between border-t px-4 py-3">
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t px-4 py-3">
       <p className="text-sm text-muted-foreground">
         {total > 0 ? (
           <>
@@ -41,7 +41,7 @@ export function TablePager({
           "—"
         )}
       </p>
-      <div className="flex items-center gap-2">
+      <div className="ml-auto flex shrink-0 items-center gap-2">
         <Button
           type="button"
           size="sm"

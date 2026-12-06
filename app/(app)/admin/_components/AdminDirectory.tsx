@@ -7,7 +7,7 @@ import type {
   AdminProjectRow,
   AdminUserRow,
 } from "@/services/admin.service";
-import { Search, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
+import { Search, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/select";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { DataTable, type Column } from "./DataTable";
+import { TablePager } from "./TablePager";
 import { ProjectPreviewSheet } from "./ProjectPreviewSheet";
 import { UserPreviewSheet } from "./UserPreviewSheet";
 import { useTranslations } from "@/lib/i18n";
@@ -293,6 +294,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const {
     data,
     isLoading: isOverviewLoading,
+    isError,
     isFetching,
     refetch,
   } = useAdminOverview({
@@ -310,7 +312,6 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const table = data?.table;
   const rows = table?.items ?? [];
   const total = table?.total ?? rows.length;
-  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   // Filter options come from the stats maps (global counts, so they stay
   // stable while filtering) — only keys that exist in the DB are present.
@@ -334,7 +335,11 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                 setPage(1);
               }}
             >
-              <SelectTrigger size="sm" className="w-full sm:w-40">
+              <SelectTrigger
+                size="sm"
+                className="w-full sm:w-40"
+                aria-label={t("admin.table.status")}
+              >
                 <SelectValue placeholder={t("admin.table.status")} />
               </SelectTrigger>
               <SelectContent>
@@ -362,7 +367,11 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                   setPage(1);
                 }}
               >
-                <SelectTrigger size="sm" className="w-full sm:w-40">
+                <SelectTrigger
+                  size="sm"
+                  className="w-full sm:w-40"
+                  aria-label={t("admin.table.role")}
+                >
                   <SelectValue placeholder={t("admin.table.role")} />
                 </SelectTrigger>
                 <SelectContent>
@@ -383,6 +392,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
               <Input
                 value={industryInput}
                 onChange={(e) => setIndustryInput(e.target.value)}
+                aria-label={t("admin.table.industryPlaceholder")}
                 placeholder={t("admin.table.industryPlaceholder")}
                 className="w-full sm:w-40"
               />
@@ -391,7 +401,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
 
           {/* Search + Refetch */}
           <div className="flex items-center gap-2">
-            <div className="relative flex-1 sm:w-64 sm:flex-initial">
+            <div className="relative min-w-0 flex-1 sm:w-64 sm:flex-initial">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={searchInput}
@@ -401,6 +411,11 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                     ? t("admin.table.searchUsers")
                     : t("admin.table.searchProjects")
                 }
+                aria-label={t(
+                  mode === "users"
+                    ? "admin.table.searchUsers"
+                    : "admin.table.searchProjects",
+                )}
                 className="pl-9"
               />
             </div>
@@ -424,7 +439,21 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
           </div>
         </div>
 
-        {mode === "users" ? (
+        {isError && !data ? (
+          <div className="flex flex-col items-center gap-3 p-6 text-center">
+            <p role="alert" className="text-sm text-destructive">
+              {t("admin.table.loadFailed")}
+            </p>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => void refetch()}
+              disabled={isFetching}
+            >
+              {t("admin.table.refresh")}
+            </Button>
+          </div>
+        ) : mode === "users" ? (
           <DataTable<AdminUserRow>
             columns={buildUserColumns(t, locale)}
             rows={rows as AdminUserRow[]}
@@ -455,51 +484,20 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
           />
         )}
 
-        {/* Pagination */}
-        <div className="flex items-center justify-between border-t px-4 py-3">
-          <p className="text-sm text-muted-foreground">
-            {total > 0 ? (
-              <>
-                {t("admin.pagination.page")}{" "}
-                <span className="font-medium text-foreground">{page}</span>{" "}
-                {t("admin.pagination.of")}{" "}
-                <span className="font-medium text-foreground">
-                  {totalPages}
-                </span>{" "}
-                · {total}{" "}
-                {mode === "users"
-                  ? t("admin.pagination.users")
-                  : t("admin.pagination.projects")}
-              </>
-            ) : (
-              "—"
+        {(!isError || data) && (
+          <TablePager
+            page={page}
+            pageSize={PAGE_SIZE}
+            total={total}
+            unit={t(
+              mode === "users"
+                ? "admin.pagination.users"
+                : "admin.pagination.projects",
             )}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="gap-1"
-              disabled={page <= 1 || isFetching}
-              onClick={() => setPage((p) => Math.max(1, p - 1))}
-            >
-              <ChevronLeft className="h-4 w-4" />
-              {t("admin.pagination.prev")}
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              variant="outline"
-              className="gap-1"
-              disabled={page >= totalPages || isFetching}
-              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            >
-              {t("admin.pagination.next")}
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </div>
-        </div>
+            isFetching={isFetching}
+            onPageChange={setPage}
+          />
+        )}
       </div>
 
       {/* Opened by clicking a project row. Renders nothing until then — the

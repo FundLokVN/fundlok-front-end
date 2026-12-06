@@ -1,104 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import {
-  LayoutDashboard,
-  Users,
-  Briefcase,
-  Calculator,
-  ScrollText,
-  ServerCog,
-  ShieldCheck,
-  ScanFace,
-  LogOut,
-  Loader2,
-  Mail,
-  KeyRound,
-  Newspaper,
-  type LucideIcon,
-  Landmark,
-  ArrowLeftRight,
-} from "lucide-react";
+import { Loader2, LogOut, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { useCurrentUser, useLogout } from "@/hooks/use-authentication";
+import { useLogout } from "@/hooks/use-authentication";
 import { useTranslations } from "@/lib/i18n";
 import Logo from "@/components/logo";
 import { CONTROL_ICON_IDLE, CONTROL_IDLE } from "@/lib/ui-tokens";
-
-interface NavItem {
-  labelKey: string;
-  href: string;
-  icon: LucideIcon;
-  // When true, only SYSTEM_ADMIN sees this entry.
-  systemAdminOnly?: boolean;
-}
-
-export const adminNavItems: NavItem[] = [
-  { labelKey: "admin.sidebar.overview", href: "/admin", icon: LayoutDashboard },
-  { labelKey: "admin.sidebar.users", href: "/admin/users", icon: Users },
-  {
-    labelKey: "admin.sidebar.projects",
-    href: "/admin/projects",
-    icon: Briefcase,
-  },
-  {
-    labelKey: "admin.sidebar.kycReviews",
-    href: "/admin/kyc-reviews",
-    icon: ScanFace,
-  },
-  {
-    labelKey: "admin.sidebar.bankAccounts",
-    href: "/admin/bank-accounts",
-    icon: Landmark,
-  },
-  {
-    labelKey: "admin.sidebar.transactions",
-    href: "/admin/transactions",
-    icon: ArrowLeftRight,
-  },
-  {
-    labelKey: "admin.sidebar.rates",
-    href: "/admin/rates",
-    icon: Calculator,
-  },
-  {
-    labelKey: "admin.sidebar.auditLogs",
-    href: "/admin/audit-logs",
-    icon: ScrollText,
-  },
-  {
-    labelKey: "admin.sidebar.email",
-    href: "/admin/email",
-    icon: Mail,
-  },
-  { labelKey: "admin.sidebar.blog", href: "/admin/blog", icon: Newspaper },
-  {
-    labelKey: "admin.sidebar.security",
-    href: "/admin/security",
-    icon: KeyRound,
-  },
-  {
-    labelKey: "admin.sidebar.systemSettings",
-    href: "/admin/system",
-    icon: ServerCog,
-    systemAdminOnly: true,
-  },
-];
+import { AdminNavigation } from "./AdminNavigation";
 
 export function AdminSidebar() {
-  const pathname = usePathname();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
-  const { data: user } = useCurrentUser();
   const { t } = useTranslations();
 
-  const isSystemAdmin = user?.role === "SYSTEM_ADMIN";
-  const visibleNavItems = adminNavItems.filter(
-    (item) => !item.systemAdminOnly || isSystemAdmin,
-  );
-
   return (
-    <div className="hidden border-r bg-card md:flex md:w-64 md:flex-col h-screen">
+    <aside className="hidden h-full shrink-0 flex-col border-r bg-card lg:flex lg:w-56 xl:w-64">
       <div className="flex flex-col flex-1 min-h-0">
         {/* Brand */}
         <div className="flex h-16 shrink-0 items-center justify-between gap-2 px-4 border-b">
@@ -117,34 +33,7 @@ export function AdminSidebar() {
           </span>
         </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1">
-          {visibleNavItems.map((item) => {
-            const active =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
-
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "group flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200",
-                  active ? "bg-primary/10 text-primary" : CONTROL_IDLE,
-                )}
-              >
-                <item.icon
-                  className={cn(
-                    "mr-3 h-5 w-5 shrink-0",
-                    active ? "text-primary" : CONTROL_ICON_IDLE,
-                  )}
-                />
-                {t(item.labelKey)}
-              </Link>
-            );
-          })}
-        </nav>
+        <AdminNavigation />
 
         {/* Logout */}
         <div className="shrink-0 border-t p-3">
@@ -168,6 +57,6 @@ export function AdminSidebar() {
           </button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 }

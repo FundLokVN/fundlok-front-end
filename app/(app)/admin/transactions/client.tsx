@@ -119,7 +119,7 @@ export default function AdminTransactionsClient() {
         onValueChange={(value) => setTab(value as Tab)}
         className="gap-4"
       >
-        <TabsList>
+        <TabsList className="h-auto max-w-full flex-wrap justify-start">
           <TabsTrigger value="rounds">
             {t("admin.transactions.tabRounds")}
           </TabsTrigger>

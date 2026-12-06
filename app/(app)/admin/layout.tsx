@@ -13,23 +13,34 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const { t } = await getServerTranslations();
   return (
-    <div className="flex h-screen overflow-hidden">
+    <div className="relative flex h-dvh overflow-hidden">
+      <a
+        href="#admin-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:font-medium"
+      >
+        {t("admin.sidebar.skipToContent")}
+      </a>
       {/* Persistent Admin Sidebar (desktop) */}
       <AdminSidebar />
 
       {/* Main Content Area */}
-      <div className="flex-1 relative overflow-y-auto bg-background focus:outline-none">
+      <div className="relative min-w-0 flex-1 overflow-y-auto overscroll-y-contain bg-background">
         {/* Top bar: mobile navigation drawer + language and theme switchers */}
         <AdminHeader />
 
-        <div className="py-6">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8">
+        <div className="py-5 sm:py-6">
+          <div
+            id="admin-content"
+            tabIndex={-1}
+            className="mx-auto max-w-7xl scroll-mt-20 px-4 outline-none sm:px-6 md:px-8"
+          >
             {children}
           </div>
         </div>
