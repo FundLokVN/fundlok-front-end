@@ -127,10 +127,10 @@
     "deepmerge": "file:./vendor/deepmerge",
     "minimatch": "file:./vendor/minimatch",
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     },
     "@ts-morph/common": {
-      "minimatch": "11.0.8"
+      "minimatch": "11.0.10"
     }
   }
 }
