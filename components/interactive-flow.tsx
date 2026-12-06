@@ -11,12 +11,12 @@ import {
 } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
 import {
-  Building2,
-  Banknote,
+  Store,
+  BriefcaseBusiness,
+  Check,
   ChevronDown,
   ChevronLeft,
   ArrowRight,
-  Sparkles,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslations } from "@/lib/i18n";
@@ -403,6 +403,27 @@ const contentData = {
  */
 const GATE_TRACK_VH = 185;
 
+function AudienceIcon({
+  icon: Icon,
+  selected,
+}: {
+  icon: LucideIcon;
+  selected: boolean;
+}) {
+  return (
+    <Icon
+      aria-hidden="true"
+      strokeWidth={1.75}
+      className={cn(
+        "size-6 shrink-0 transition-colors",
+        selected
+          ? "text-emerald-700 dark:text-emerald-400"
+          : "text-muted-foreground group-hover:text-foreground",
+      )}
+    />
+  );
+}
+
 /**
  * One choice on the gate.
  *
@@ -413,7 +434,7 @@ const GATE_TRACK_VH = 185;
  * trails behind its neighbour instead of tracking the scrollbar.
  */
 function AudienceGateCard({
-  icon: Icon,
+  icon,
   label,
   blurb,
   cta,
@@ -444,16 +465,7 @@ function AudienceGateCard({
             : "border-border bg-card hover:border-emerald-500/50 hover:shadow-md",
         )}
       >
-        <span
-          className={cn(
-            "flex h-10 w-10 items-center justify-center rounded-full transition-colors md:h-12 md:w-12",
-            selected
-              ? "bg-emerald-600 text-white"
-              : "bg-muted text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400",
-          )}
-        >
-          <Icon className="h-5 w-5 md:h-6 md:w-6" strokeWidth={1.75} />
-        </span>
+        <AudienceIcon icon={icon} selected={selected} />
         <span className="font-sans text-xl font-extrabold tracking-tight text-foreground md:text-2xl">
           {label}
         </span>
@@ -799,7 +811,7 @@ export function InteractiveFlow() {
   const audiences = [
     {
       key: "sme" as const,
-      icon: Building2,
+      icon: Store,
       label: currentLocale === "vi" ? "Doanh nghiệp" : "SME",
       short: currentLocale === "vi" ? "Cho doanh nghiệp" : "For SMEs",
       blurb:
@@ -813,7 +825,7 @@ export function InteractiveFlow() {
     },
     {
       key: "investor" as const,
-      icon: Banknote,
+      icon: BriefcaseBusiness,
       label: currentLocale === "vi" ? "Nhà đầu tư" : "Investor",
       short: currentLocale === "vi" ? "Cho nhà đầu tư" : "For Investors",
       blurb:
@@ -914,7 +926,6 @@ export function InteractiveFlow() {
 
       <div className="grid gap-4 sm:grid-cols-2">
         {audiences.map((a) => {
-          const Icon = a.icon;
           const isChosen = role === a.key;
           return (
             <button
@@ -927,15 +938,7 @@ export function InteractiveFlow() {
                   : "border-border bg-card hover:border-emerald-500/50"
               }`}
             >
-              <span
-                className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
-                  isChosen
-                    ? "bg-emerald-600 text-white"
-                    : "bg-muted text-muted-foreground group-hover:text-emerald-600 dark:group-hover:text-emerald-400"
-                }`}
-              >
-                <Icon className="h-6 w-6" strokeWidth={1.75} />
-              </span>
+              <AudienceIcon icon={a.icon} selected={isChosen} />
               <span className="font-sans text-xl font-extrabold tracking-tight text-foreground md:text-2xl">
                 {a.label}
               </span>
@@ -1388,7 +1391,7 @@ export function InteractiveFlow() {
                   type="button"
                   className="flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3.5 py-2.5 text-xs font-semibold text-white shadow-sm hover:bg-emerald-500 transition-colors"
                 >
-                  <Sparkles className="h-4 w-4" />
+                  <Check className="h-4 w-4" aria-hidden="true" />
                   <span>
                     {currentLocale === "vi" ? "Hoàn tất" : "All done"}
                   </span>
