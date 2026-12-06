@@ -974,6 +974,10 @@
     },
     "projectFunding": {
       "closes": "Đóng ngày {date}",
+      "demoHasActivity": "Hãy kiểm tra các đợt huy động và hoạt động đầu tư trước khi bật chế độ demo.",
+      "demoUpdateFailed": "Không thể cập nhật chế độ demo.",
+      "disableDemo": "Tắt chế độ demo",
+      "enableDemo": "Bật chế độ demo",
       "errors": {
         "ACCOUNT_NOT_APPROVED": "Doanh nghiệp chưa có tài khoản ngân hàng được duyệt tại ngân hàng trong danh sách.",
         "BORROWER_CAP_EXCEEDED": "Tổng dư nợ của doanh nghiệp sẽ vượt hạn mức.",
@@ -4135,6 +4139,7 @@
       "withdrawFailed": "Chưa rút được cam kết",
       "withdrawn": "Đã rút cam kết"
     },
+    "projectUnavailable": "Dự án này tạm thời chưa nhận đầu tư.",
     "receipt": {
       "body": "Sau khi chuyển khoản, hãy tải lên biên lai mà ứng dụng ngân hàng hiển thị (ảnh chụp màn hình hoặc PDF). FundLok sẽ đối chiếu với lượt giữ chỗ này: số tiền, tài khoản của doanh nghiệp và nội dung chuyển khoản.",
       "choose": "Chọn tệp",

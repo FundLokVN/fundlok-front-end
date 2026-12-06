@@ -278,6 +278,7 @@ export default function ProjectDetailsClient({
                 score={businessScore}
                 projectId={projectId}
                 listing={listing}
+                isDemo={project?.is_demo}
               />
             </m.div>
           ) : (

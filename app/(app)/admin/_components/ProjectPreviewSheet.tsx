@@ -222,6 +222,7 @@ export function ProjectPreviewSheet({
             <ProjectFunding
               projectId={data.id}
               projectStatus={data.status}
+              isDemo={data.is_demo}
               fundingWindow={data.funding_window ?? null}
               locale={locale}
               t={t}

@@ -455,6 +455,7 @@ export interface AdminLoanApplication {
 
 export interface AdminProjectDetail {
   id: string;
+  is_demo?: boolean;
   legal_name: string;
   tax_id: string | null;
   industry: string | null;
@@ -621,6 +622,13 @@ export const adminService = {
 
   // Admin only. Opens a live project for investment; the live window when it
   // is already open. 4xx with an X-Error-Code saying why it cannot open.
+  setProjectDemo(projectId: string, isDemo: boolean) {
+    return apiClient.patch<{ is_demo: boolean }>(
+      ADMIN_ENDPOINTS.projectDemo(projectId),
+      { is_demo: isDemo },
+    );
+  },
+
   openProjectForFunding(projectId: string) {
     return apiClient.post<FundingWindow>(
       ADMIN_ENDPOINTS.projectFundingWindow(projectId),

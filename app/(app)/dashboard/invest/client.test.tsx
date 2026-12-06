@@ -47,6 +47,11 @@ vi.mock("@/hooks/use-projects", () => ({
   usePublicProjects: () => ({
     data: [
       {
+        id: "demo-1",
+        legal_name: "Example Co",
+        is_demo: true,
+      },
+      {
         id: "p-1",
         legal_name: "ABC Co",
         loan_application: { listing: { id: "lst-1" } },
@@ -131,6 +136,16 @@ describe("InvestClient — last ticket below the minimum", () => {
   beforeEach(() => {
     replaceMock.mockReset();
     fundingWindow = window_();
+  });
+
+  it("shows the unavailable message when opening an investment link for a demo", () => {
+    search = "projectId=demo-1&amount=5000000";
+    render(<InvestClient />);
+
+    expect(
+      screen.getByText("investConfirm.projectUnavailable"),
+    ).toBeInTheDocument();
+    expect(screen.queryByTestId("last-ticket-notice")).toBeNull();
   });
 
   it("explains an amount other than what is left, and offers exactly that", () => {

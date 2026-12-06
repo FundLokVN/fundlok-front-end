@@ -35,9 +35,11 @@ const K = "investment.tab";
 export function InvestmentTab({
   projectId,
   listing,
+  isDemo = false,
 }: {
   projectId: string;
   listing: MarketplaceListing | null;
+  isDemo?: boolean;
 }) {
   const router = useRouter();
   const [amount, setAmount] = useState("");
@@ -50,7 +52,7 @@ export function InvestmentTab({
   const bankAccount = useHasBankAccount();
   const needsBankAccount = bankAccount.isLoaded && !bankAccount.hasAccount;
 
-  const windowQuery = useFundingWindow(listing?.id ?? null);
+  const windowQuery = useFundingWindow(isDemo ? null : (listing?.id ?? null));
   const fundingWindow = windowQuery.data ?? null;
   const tranches = useMyTranches(Boolean(fundingWindow));
   const myTicket = fundingWindow
@@ -60,6 +62,25 @@ export function InvestmentTab({
           LIVE_TRANCHE_STATUSES.includes(tranche.status),
       )
     : undefined;
+
+  if (isDemo) {
+    return (
+      <Card className="space-y-3 rounded-2xl p-6 md:p-8">
+        <h3 className="text-xl font-bold text-foreground">
+          {t(`${K}.makeInvestment`)}
+        </h3>
+        <Button
+          type="button"
+          onClick={() =>
+            toast({ title: t("investConfirm.projectUnavailable") })
+          }
+        >
+          {t(`${K}.investNow`)}
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+      </Card>
+    );
+  }
 
   if (listing && windowQuery.isLoading) {
     return <Skeleton className="h-96 w-full rounded-2xl" />;

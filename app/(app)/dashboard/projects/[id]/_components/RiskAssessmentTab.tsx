@@ -9,10 +9,12 @@ export function RiskAssessmentTab({
   score,
   projectId,
   listing,
+  isDemo,
 }: {
   score: number | null;
   projectId: string;
   listing: MarketplaceListing | null;
+  isDemo?: boolean;
 }) {
   const { messages, t } = useTranslations();
   const strengths = messages.investment.risk.strengthItems;
@@ -79,7 +81,7 @@ export function RiskAssessmentTab({
       </Card>
 
       {/* Investment Tab content embedded directly below Risk Assessment */}
-      <InvestmentTab projectId={projectId} listing={listing} />
+      <InvestmentTab projectId={projectId} listing={listing} isDemo={isDemo} />
     </div>
   );
 }

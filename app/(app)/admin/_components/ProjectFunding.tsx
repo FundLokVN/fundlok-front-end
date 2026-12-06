@@ -3,7 +3,8 @@
 import { Landmark, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useOpenProjectForFunding } from "@/hooks/use-admin";
+import { useOpenProjectForFunding, useSetProjectDemo } from "@/hooks/use-admin";
+import { useCurrentUser } from "@/hooks/use-authentication";
 import { useToast } from "@/hooks/use-toast";
 import { enumLabel } from "@/lib/enum-labels";
 import { formatCurrency } from "@/lib/format-currency";
@@ -31,6 +32,7 @@ const LIVE = new Set(["OPEN", "FULL", "CLOSING", "REPAYING"]);
 interface ProjectFundingProps {
   projectId: string;
   projectStatus: string;
+  isDemo?: boolean;
   fundingWindow: FundingWindow | null;
   locale: string;
   t: (key: string, vars?: Record<string, string | number>) => string;
@@ -46,12 +48,15 @@ interface ProjectFundingProps {
 export function ProjectFunding({
   projectId,
   projectStatus,
+  isDemo = false,
   fundingWindow,
   locale,
   t,
 }: ProjectFundingProps) {
   const { toast } = useToast();
   const open = useOpenProjectForFunding(projectId);
+  const demo = useSetProjectDemo(projectId);
+  const { data: user } = useCurrentUser();
   const live = fundingWindow !== null && LIVE.has(fundingWindow.status);
 
   const handleOpen = () =>
@@ -69,6 +74,19 @@ export function ProjectFunding({
           ),
         });
       },
+    });
+
+  const toggleDemo = () =>
+    demo.mutate(!isDemo, {
+      onError: (error) =>
+        toast({
+          variant: "destructive",
+          title: t(
+            error.code === "PROJECT_HAS_INVESTMENT_ACTIVITY"
+              ? `${K}.demoHasActivity`
+              : `${K}.demoUpdateFailed`,
+          ),
+        }),
     });
 
   return (
@@ -97,13 +115,24 @@ export function ProjectFunding({
       ) : (
         <p className="text-sm text-muted-foreground">{t(`${K}.none`)}</p>
       )}
-      {!live && projectStatus === "ACTIVE" && (
+      {user?.role === "SYSTEM_ADMIN" && (
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={demo.isPending || open.isPending}
+          onClick={toggleDemo}
+        >
+          {t(isDemo ? `${K}.disableDemo` : `${K}.enableDemo`)}
+        </Button>
+      )}
+      {!isDemo && !live && projectStatus === "ACTIVE" && (
         <div className="space-y-1.5">
           <Button
             size="sm"
             variant="outline"
             onClick={handleOpen}
-            disabled={open.isPending}
+            disabled={open.isPending || demo.isPending}
           >
             {open.isPending ? (
               <Loader2 className="h-4 w-4 animate-spin" aria-hidden />
