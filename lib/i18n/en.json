@@ -585,6 +585,7 @@
       },
       "signupDate": {
         "add": "Add {count} recipients",
+        "addOne": "Add 1 recipient",
         "added": "Added: {count}",
         "description": "Adds everyone with an active, verified account who signed up between these days (your time zone). Addresses already in the list are skipped.",
         "errors": {
@@ -593,6 +594,8 @@
         },
         "from": "From",
         "matches": "Matching users: {count}",
+        "newInvestors": "New Investors",
+        "newSmes": "New SMEs",
         "open": "Add by sign-up date",
         "overCap": "left out over the {max}-recipient limit: {count}",
         "presets": {

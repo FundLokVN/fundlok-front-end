@@ -585,6 +585,7 @@
       },
       "signupDate": {
         "add": "Thêm {count} người nhận",
+        "addOne": "Thêm 1 người nhận",
         "added": "Đã thêm: {count}",
         "description": "Thêm mọi tài khoản đang hoạt động, đã xác minh email, đăng ký trong khoảng ngày này (theo múi giờ của bạn). Địa chỉ đã có trong danh sách sẽ được bỏ qua.",
         "errors": {
@@ -593,6 +594,8 @@
         },
         "from": "Từ ngày",
         "matches": "Người dùng phù hợp: {count}",
+        "newInvestors": "Nhà đầu tư mới",
+        "newSmes": "Doanh nghiệp mới",
         "open": "Thêm theo ngày đăng ký",
         "overCap": "không thêm vì vượt giới hạn {max} người nhận: {count}",
         "presets": {

@@ -1,9 +1,12 @@
-import { describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { useState } from "react";
 
 import { MAX_RECIPIENTS } from "@/services/admin-email.service";
 import { RecipientsField, merge } from "./RecipientsField";
+import { presetDays, signupRange } from "./signup-range";
+
+const signupRecipients = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({
@@ -16,7 +19,7 @@ vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("@/hooks/use-admin-email", () => ({
   useLoadFundlokRecipients: () => vi.fn(),
   useEmailRecipients: () => ({ data: [], isPending: false, isError: false }),
-  useSignupRecipients: () => ({ data: [], isFetching: false, isError: false }),
+  useSignupRecipients: signupRecipients,
 }));
 
 function Harness({ initial }: { initial: string[] }) {
@@ -25,6 +28,84 @@ function Harness({ initial }: { initial: string[] }) {
 }
 
 const input = () => screen.getByRole("textbox") as HTMLInputElement;
+
+describe("RecipientsField sign-up shortcuts", () => {
+  beforeEach(() => {
+    signupRecipients.mockReset().mockReturnValue({
+      data: [],
+      isFetching: false,
+      isError: false,
+    });
+  });
+
+  it.each([
+    ["newInvestors", "INVESTOR"],
+    ["newSmes", "SME"],
+  ])("opens %s with the matching role and adjustable dates", (label, role) => {
+    render(<Harness initial={[]} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: `admin.email.signupDate.${label}` }),
+    );
+    const dialog = within(screen.getByRole("dialog"));
+    const last7 = dialog.getByRole("radio", {
+      name: "admin.email.signupDate.presets.last7",
+      checked: true,
+    });
+    const week = presetDays("last7");
+    const weekRange = signupRange(week.from, week.to);
+    if (!weekRange.ok) throw new Error("Invalid week dates");
+    expect(signupRecipients).toHaveBeenLastCalledWith(
+      { from: weekRange.from, to: weekRange.to },
+      role,
+    );
+
+    for (const preset of ["today", "last30"] as const) {
+      fireEvent.click(
+        dialog.getByRole("radio", {
+          name: `admin.email.signupDate.presets.${preset}`,
+        }),
+      );
+      const days = presetDays(preset);
+      const range = signupRange(days.from, days.to);
+      if (!range.ok) throw new Error("Invalid preset dates");
+      expect(signupRecipients).toHaveBeenLastCalledWith(
+        { from: range.from, to: range.to },
+        role,
+      );
+    }
+
+    fireEvent.change(dialog.getByLabelText("admin.email.signupDate.from"), {
+      target: { value: week.from },
+    });
+    expect(last7.getAttribute("aria-checked")).toBe("false");
+    expect(signupRecipients).toHaveBeenLastCalledWith(
+      { from: weekRange.from, to: weekRange.to },
+      role,
+    );
+  });
+
+  it("shows how many new addresses fit and only adds them after confirmation", () => {
+    const current = Array.from(
+      { length: MAX_RECIPIENTS - 1 },
+      (_, index) => `u${index}@x.vn`,
+    );
+    signupRecipients.mockReturnValue({
+      data: [{ email: "U0@x.vn" }, { email: "a@x.vn" }, { email: "b@x.vn" }],
+      isFetching: false,
+      isError: false,
+    });
+    render(<Harness initial={current} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "admin.email.signupDate.newSmes" }),
+    );
+    expect(screen.queryByText("a@x.vn")).toBeNull();
+    fireEvent.click(
+      screen.getByRole("button", { name: "admin.email.signupDate.addOne" }),
+    );
+    expect(screen.getByText("a@x.vn")).toBeTruthy();
+    expect(screen.queryByText("b@x.vn")).toBeNull();
+  });
+});
 
 describe("RecipientsField invalid addresses", () => {
   it("shows a typed non-address as a red chip with a hint, and valid ones plainly", () => {

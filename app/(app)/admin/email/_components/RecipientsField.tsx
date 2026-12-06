@@ -20,7 +20,10 @@ import { apiErrorMessage } from "@/lib/api-error-message";
 import { useTranslations } from "@/lib/i18n";
 import { CONTROL_IDLE } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
-import { MAX_RECIPIENTS } from "@/services/admin-email.service";
+import {
+  MAX_RECIPIENTS,
+  type SignupRoleFilter,
+} from "@/services/admin-email.service";
 import { EMAIL_PATTERN, invalidRecipients, parseList } from "./email-errors";
 import { RecipientPickerDialog } from "./RecipientPickerDialog";
 import { SignupDateDialog } from "./SignupDateDialog";
@@ -71,7 +74,10 @@ export function RecipientsField({
   const loadFundlok = useLoadFundlokRecipients();
   const [draft, setDraft] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
-  const [signupOpen, setSignupOpen] = useState(false);
+  const [signupRole, setSignupRole] = useState<SignupRoleFilter | "ALL" | null>(
+    null,
+  );
+  const signupTrigger = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const invalid = invalidRecipients(recipients);
   const [loadingFundlok, setLoadingFundlok] = useState(false);
@@ -195,16 +201,32 @@ export function RecipientsField({
             <Users className="h-4 w-4" aria-hidden />
             {t("admin.email.recipients.pickUsers")}
           </Button>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            disabled={loadingFundlok}
-            onClick={() => setSignupOpen(true)}
-          >
-            <CalendarDays className="h-4 w-4" aria-hidden />
-            {t("admin.email.signupDate.open")}
-          </Button>
+          {(
+            [
+              ["ALL", "open"],
+              ["INVESTOR", "newInvestors"],
+              ["SME", "newSmes"],
+            ] as const
+          ).map(([role, label]) => (
+            <Button
+              key={role}
+              type="button"
+              variant="outline"
+              size="sm"
+              className={CONTROL_IDLE}
+              disabled={loadingFundlok}
+              aria-haspopup="dialog"
+              onClick={(event) => {
+                signupTrigger.current = event.currentTarget;
+                setSignupRole(role);
+              }}
+            >
+              {role === "ALL" && (
+                <CalendarDays className="h-4 w-4" aria-hidden />
+              )}
+              {t(`admin.email.signupDate.${label}`)}
+            </Button>
+          ))}
           <Button
             type="button"
             variant="outline"
@@ -340,8 +362,14 @@ export function RecipientsField({
       </p>
 
       <SignupDateDialog
-        open={signupOpen}
-        onOpenChange={setSignupOpen}
+        open={signupRole !== null}
+        initialRole={signupRole ?? "ALL"}
+        onClose={() => setSignupRole(null)}
+        onCloseAutoFocus={(event) => {
+          event.preventDefault();
+          signupTrigger.current?.focus();
+        }}
+        countToAdd={(emails) => merge(recipients, emails).added}
         onAdd={addBySignupDate}
       />
 
