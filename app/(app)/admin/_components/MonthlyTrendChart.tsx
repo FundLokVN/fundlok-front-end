@@ -53,7 +53,7 @@ export function MonthlyTrendChart({
   }));
 
   return (
-    <figure className="space-y-1.5">
+    <figure className="relative min-w-0 space-y-1.5">
       <figcaption className="text-[11px] text-muted-foreground">
         {caption}
       </figcaption>
@@ -104,23 +104,25 @@ export function MonthlyTrendChart({
           </Bar>
         </BarChart>
       </ChartContainer>
-      <table className="sr-only">
-        <caption>{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{monthHeader}</th>
-            <th scope="col">{amountHeader}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {points.map((point) => (
-            <tr key={point.month}>
-              <td>{point.month}</td>
-              <td>{formatCurrency(point.amount_vnd, locale)}</td>
+      <div className="sr-only">
+        <table>
+          <caption>{caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{monthHeader}</th>
+              <th scope="col">{amountHeader}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {points.map((point) => (
+              <tr key={point.month}>
+                <td>{point.month}</td>
+                <td>{formatCurrency(point.amount_vnd, locale)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

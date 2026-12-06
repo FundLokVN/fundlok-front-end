@@ -18,16 +18,15 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
 import Logo from "@/components/logo";
 import { useTranslations } from "@/lib/i18n";
-import { useCurrentUser, useLogout } from "@/hooks/use-authentication";
+import { useLogout } from "@/hooks/use-authentication";
 import { cn } from "@/lib/utils";
 import { CONTROL_ICON_IDLE, CONTROL_IDLE } from "@/lib/ui-tokens";
-import { adminNavItems } from "./AdminSidebar";
+import { AdminNavigation } from "./AdminNavigation";
 
 export function AdminHeader() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { t } = useTranslations();
-  const { data: user } = useCurrentUser();
   const { mutate: logout, isPending: isLoggingOut } = useLogout();
 
   // Close the mobile sheet when navigating to a new page
@@ -37,15 +36,10 @@ export function AdminHeader() {
     setOpen(false);
   }
 
-  const isSystemAdmin = user?.role === "SYSTEM_ADMIN";
-  const visibleNavItems = adminNavItems.filter(
-    (item) => !item.systemAdminOnly || isSystemAdmin,
-  );
-
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur supports-backdrop-filter:bg-background/60 sm:px-6 md:px-8">
-      {/* Mobile nav trigger & brand (visible on screens < md) */}
-      <div className="flex items-center gap-2.5 md:hidden">
+    <header className="sticky top-0 z-30 flex h-16 items-center justify-between gap-2 border-b bg-background/95 px-3 backdrop-blur supports-backdrop-filter:bg-background/60 sm:px-6 md:px-8">
+      {/* Mobile nav trigger & brand (visible below desktop) */}
+      <div className="flex min-w-0 items-center gap-1.5 sm:gap-2.5 lg:hidden">
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <Button
@@ -59,7 +53,7 @@ export function AdminHeader() {
           </SheetTrigger>
           <SheetContent
             side="left"
-            className="flex h-full w-72 flex-col p-0 bg-card text-card-foreground border-r sm:w-80"
+            className="flex h-full w-72 max-w-[calc(100vw-1rem)] flex-col border-r bg-card p-0 text-card-foreground sm:w-80"
           >
             <SheetHeader className="border-b p-4 text-left">
               <div className="flex items-center justify-between gap-2 pr-6">
@@ -86,35 +80,7 @@ export function AdminHeader() {
               </SheetDescription>
             </SheetHeader>
 
-            {/* Mobile Navigation Links */}
-            <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1">
-              {visibleNavItems.map((item) => {
-                const active =
-                  item.href === "/admin"
-                    ? pathname === "/admin"
-                    : pathname.startsWith(item.href);
-
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={cn(
-                      "group flex items-center px-3 py-2 text-sm font-medium rounded-md transition duration-200",
-                      active ? "bg-primary/10 text-primary" : CONTROL_IDLE,
-                    )}
-                  >
-                    <item.icon
-                      className={cn(
-                        "mr-3 h-5 w-5 shrink-0",
-                        active ? "text-primary" : CONTROL_ICON_IDLE,
-                      )}
-                    />
-                    {t(item.labelKey)}
-                  </Link>
-                );
-              })}
-            </nav>
+            <AdminNavigation onNavigate={() => setOpen(false)} />
 
             {/* Mobile Logout */}
             <div className="shrink-0 border-t p-3">
@@ -149,20 +115,20 @@ export function AdminHeader() {
         >
           <Logo
             alt="FundLok"
-            containerClassName="relative w-24 h-7 overflow-hidden shrink-0"
+            containerClassName="relative h-7 w-20 shrink-0 overflow-hidden sm:w-24"
           />
         </Link>
-        <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary">
+        <span className="hidden shrink-0 items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-[11px] font-semibold text-primary min-[400px]:inline-flex">
           <ShieldCheck className="h-3 w-3" />
           {t("admin.sidebar.badge")}
         </span>
       </div>
 
       {/* Desktop spacer to keep language & theme toggles aligned on the right */}
-      <div className="hidden md:block" />
+      <div className="hidden lg:block" />
 
       {/* Top bar right: language & theme switchers */}
-      <div className="flex items-center gap-2.5">
+      <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
         <LocaleSwitcher />
         <ThemeToggle />
       </div>

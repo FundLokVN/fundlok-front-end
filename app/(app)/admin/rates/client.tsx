@@ -51,7 +51,7 @@ function RatesTabs() {
     useSearchParams().get("tab") === "investor" ? "investor" : "sme";
   return (
     <Tabs defaultValue={initial} className="gap-6">
-      <TabsList>
+      <TabsList className="h-auto max-w-full flex-wrap justify-start">
         <TabsTrigger value="sme">{t("admin.ratesPage.tabSme")}</TabsTrigger>
         <TabsTrigger value="investor">
           {t("admin.ratesPage.tabInvestor")}

@@ -67,7 +67,7 @@ function Panel({
       data-testid={testId}
       className="flex flex-col rounded-lg border bg-card"
     >
-      <div className="flex items-center justify-between gap-3 border-b px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 sm:px-5 sm:py-4">
         <div className="flex items-center gap-2">
           <Icon className="h-4 w-4 text-muted-foreground" aria-hidden />
           <h2 className="text-sm font-semibold text-foreground">{title}</h2>
@@ -215,7 +215,7 @@ export function RecentTransactions({ locale, t }: { locale: string; t: T }) {
         summary={
           inv ? (
             <>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 min-[420px]:grid-cols-3">
                 <Stat
                   label={t(`${K}.invested`)}
                   value={money(inv.invested_vnd)}
@@ -306,7 +306,7 @@ export function RecentTransactions({ locale, t }: { locale: string; t: T }) {
         summary={
           rep ? (
             <>
-              <div className="grid grid-cols-3 gap-3">
+              <div className="grid grid-cols-2 gap-3 min-[420px]:grid-cols-3">
                 <Stat
                   label={t(`${K}.repaid`)}
                   value={money(rep.repaid_vnd)}
@@ -329,7 +329,7 @@ export function RecentTransactions({ locale, t }: { locale: string; t: T }) {
                   }
                   detail={
                     rep.late_tickets > 0 ? (
-                      <span className="inline-flex items-center gap-1 text-destructive">
+                      <span className="inline-flex items-start gap-1 text-destructive">
                         <AlertTriangle
                           className="h-3 w-3 shrink-0"
                           aria-hidden
