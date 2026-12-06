@@ -43,18 +43,27 @@ const ROLES: SignupRoleFilter[] = ["SME", "INVESTOR", "NONE"];
 
 export function SignupDateDialog({
   open,
-  onOpenChange,
+  initialRole,
+  onClose,
+  onCloseAutoFocus,
+  countToAdd,
   onAdd,
 }: {
   open: boolean;
-  onOpenChange: (open: boolean) => void;
+  initialRole: SignupRoleFilter | typeof ROLE_ALL;
+  onClose: () => void;
+  onCloseAutoFocus: (event: Event) => void;
+  countToAdd: (emails: string[]) => number;
   onAdd: (emails: string[]) => void;
 }) {
   const { t } = useTranslations();
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-lg">
+    <Dialog open={open} onOpenChange={onClose}>
+      <DialogContent
+        className="sm:max-w-lg"
+        onCloseAutoFocus={onCloseAutoFocus}
+      >
         <DialogHeader>
           <DialogTitle>{t("admin.email.signupDate.title")}</DialogTitle>
           <DialogDescription>
@@ -64,10 +73,12 @@ export function SignupDateDialog({
         {/* Mounted per opening, so each opening starts from "last 7 days". */}
         {open && (
           <SignupDateBody
-            onCancel={() => onOpenChange(false)}
+            initialRole={initialRole}
+            onCancel={onClose}
+            countToAdd={countToAdd}
             onAdd={(emails) => {
               onAdd(emails);
-              onOpenChange(false);
+              onClose();
             }}
           />
         )}
@@ -77,23 +88,29 @@ export function SignupDateDialog({
 }
 
 function SignupDateBody({
+  initialRole,
   onCancel,
+  countToAdd,
   onAdd,
 }: {
+  initialRole: SignupRoleFilter | typeof ROLE_ALL;
   onCancel: () => void;
+  countToAdd: (emails: string[]) => number;
   onAdd: (emails: string[]) => void;
 }) {
   const { t } = useTranslations();
   const [preset, setPreset] = useState<SignupPreset>("last7");
   const [days, setDays] = useState(() => presetDays("last7"));
-  const [role, setRole] = useState<string>(ROLE_ALL);
+  const [role, setRole] = useState<string>(initialRole);
 
   const range = signupRange(days.from, days.to);
   const { data, isFetching, isError } = useSignupRecipients(
     range.ok ? { from: range.from, to: range.to } : null,
     role === ROLE_ALL ? null : (role as SignupRoleFilter),
   );
-  const users = range.ok ? (data ?? []) : [];
+  const emails =
+    range.ok && !isError ? (data ?? []).map((user) => user.email) : [];
+  const addCount = countToAdd(emails);
   const today = isoDay(new Date());
 
   const choosePreset = (next: Exclude<SignupPreset, "custom">) => {
@@ -190,7 +207,7 @@ function SignupDateBody({
         ) : (
           t("admin.email.signupDate.matches").replace(
             "{count}",
-            String(users.length),
+            String(emails.length),
           )
         )}
       </p>
@@ -201,13 +218,15 @@ function SignupDateBody({
         </Button>
         <Button
           type="button"
-          disabled={!range.ok || isFetching || users.length === 0}
-          onClick={() => onAdd(users.map((user) => user.email))}
+          disabled={isFetching || addCount === 0}
+          onClick={() => onAdd(emails)}
         >
-          {t("admin.email.signupDate.add").replace(
-            "{count}",
-            String(users.length),
-          )}
+          {addCount === 1
+            ? t("admin.email.signupDate.addOne")
+            : t("admin.email.signupDate.add").replace(
+                "{count}",
+                String(addCount),
+              )}
         </Button>
       </DialogFooter>
     </div>
