@@ -974,6 +974,10 @@
     },
     "projectFunding": {
       "closes": "Closes {date}",
+      "demoHasActivity": "Review the funding rounds and investment activity before enabling demo mode.",
+      "demoUpdateFailed": "Couldn't update demo mode.",
+      "disableDemo": "Turn off demo mode",
+      "enableDemo": "Turn on demo mode",
       "errors": {
         "ACCOUNT_NOT_APPROVED": "The business has no approved bank account at a bank on the list.",
         "BORROWER_CAP_EXCEEDED": "The business's total borrowing would exceed the cap.",
@@ -4135,6 +4139,7 @@
       "withdrawFailed": "The pledge was not withdrawn",
       "withdrawn": "Pledge withdrawn"
     },
+    "projectUnavailable": "This project is temporarily unavailable for investment.",
     "receipt": {
       "body": "After you transfer, upload the receipt your bank app shows (a screenshot or PDF). FundLok checks it against this reservation: the amount, the business's account and the payment memo.",
       "choose": "Choose file",

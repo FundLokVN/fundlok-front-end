@@ -131,6 +131,7 @@ export interface LoanApproval {
 
 export interface Project {
   id: string;
+  is_demo?: boolean;
   legal_name: string;
   tax_id: string;
   industry: string;

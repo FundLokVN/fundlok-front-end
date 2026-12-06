@@ -80,6 +80,18 @@ describe("InvestmentTab — last ticket below the minimum", () => {
     fundingWindow = window_();
   });
 
+  it("shows the unavailable message when investing in a demo project", () => {
+    render(<InvestmentTab projectId="p-1" listing={null} isDemo />);
+    expect(
+      screen.queryByLabelText("investment.tab.investmentAmount"),
+    ).toBeNull();
+    invest();
+    expect(toastMock).toHaveBeenCalledWith({
+      title: "investConfirm.projectUnavailable",
+    });
+    expect(pushMock).not.toHaveBeenCalled();
+  });
+
   it("tells the investor only one ticket of exactly what is left can complete the round", () => {
     render(<InvestmentTab projectId="p-1" listing={listing} />);
 

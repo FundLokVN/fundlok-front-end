@@ -333,6 +333,7 @@ export const ADMIN_ENDPOINTS = {
   projectDetail: (id: string) => `/admin/projects/${id}`,
   // Opens a live project for investment by hand, for one that did not open
   // when its business's bank account was approved.
+  projectDemo: (id: string) => `/admin/projects/${id}/demo`,
   projectFundingWindow: (id: string) => `/admin/projects/${id}/funding-window`,
   // The operator's two decisions. Both are admin-only server-side and both are
   // one-way: a decided record answers 409, never a silent overwrite.

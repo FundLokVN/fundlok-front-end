@@ -1,5 +1,7 @@
 "use client";
 
+import { projectKeys } from "@/hooks/project-keys";
+
 import {
   keepPreviousData,
   useMutation,
@@ -292,6 +294,20 @@ export function useOpenProjectForFunding(projectId: string) {
       void queryClient.invalidateQueries({
         queryKey: adminKeys.projectDetail(projectId),
       });
+    },
+  });
+}
+
+export function useSetProjectDemo(projectId: string) {
+  const queryClient = useQueryClient();
+  return useMutation<{ is_demo: boolean }, ApiError, boolean>({
+    mutationFn: (isDemo) => adminService.setProjectDemo(projectId, isDemo),
+    onSuccess: (result) => {
+      queryClient.setQueryData<AdminProjectDetail>(
+        adminKeys.projectDetail(projectId),
+        (detail) => detail && { ...detail, is_demo: result.is_demo },
+      );
+      void queryClient.invalidateQueries({ queryKey: projectKeys.public() });
     },
   });
 }

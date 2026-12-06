@@ -127,7 +127,9 @@ export default function InvestClient() {
 
   const projects = usePublicProjects(!isAuthLoading);
   const project = projects.data?.find((p) => p.id === projectId);
-  const listingId = project?.loan_application?.listing?.id ?? null;
+  const listingId = project?.is_demo
+    ? null
+    : (project?.loan_application?.listing?.id ?? null);
   const windowQuery = useFundingWindow(listingId);
   const fundingWindow = windowQuery.data ?? null;
   const tranches = useMyTranches(Boolean(fundingWindow));
@@ -226,9 +228,12 @@ export default function InvestClient() {
       {
         onError: (failure) => {
           const code = failure.code ?? "";
-          const message = KNOWN_ERRORS.has(code)
-            ? t(`${K}.errors.${code}`)
-            : t(`${K}.errors.generic`);
+          const message =
+            code === "PROJECT_INVESTMENT_UNAVAILABLE"
+              ? t(`${K}.projectUnavailable`)
+              : KNOWN_ERRORS.has(code)
+                ? t(`${K}.errors.${code}`)
+                : t(`${K}.errors.generic`);
           setError(message);
           toast({
             variant: "destructive",
@@ -303,7 +308,14 @@ export default function InvestClient() {
     fundingWindow &&
     !locked &&
     (!ticket || ticket.status === "RESERVED");
-  if (commitBody) {
+  if (project?.is_demo) {
+    body = (
+      <Notice
+        title={t(`${K}.notOpenTitle`)}
+        body={t(`${K}.projectUnavailable`)}
+      />
+    );
+  } else if (commitBody) {
     body = (
       <CommitThenAccept
         fundingWindow={fundingWindow}

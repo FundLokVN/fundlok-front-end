@@ -133,7 +133,9 @@ export function CommitThenAccept({
 
   const fail = (code: string | undefined, title: string) => {
     const message = t(
-      `${K}.errors.${KNOWN_ERRORS.has(code ?? "") ? code : "generic"}`,
+      code === "PROJECT_INVESTMENT_UNAVAILABLE"
+        ? "investConfirm.projectUnavailable"
+        : `${K}.errors.${KNOWN_ERRORS.has(code ?? "") ? code : "generic"}`,
     );
     setError(message);
     toast({ variant: "destructive", title, description: message });
