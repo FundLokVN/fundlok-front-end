@@ -67,7 +67,9 @@
           "failed": "Could not create the draft post.",
           "keyword": "Focus keyword: {keyword}",
           "note": "Creates a draft only. Nothing is published.",
-          "outline": "Outline"
+          "outline": "Outline",
+          "outlineFailed": "The draft was created, but its outline was not saved.",
+          "retry": "Save the outline again"
         },
         "dismiss": "Dismiss",
         "dismissed": "Dismissed.",

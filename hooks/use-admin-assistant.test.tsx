@@ -7,15 +7,25 @@ import type {
   AssistantMessageRequest,
   ClaudeBudget,
 } from "@/services/admin-assistant.service";
+import type { BlogProposal } from "@/services/admin-assistant.service";
 import {
   adminAssistantKeys,
+  BlogOutlineNotSaved,
   useAssistantConversation,
+  useConfirmBlogProposal,
 } from "./use-admin-assistant";
 
-const mocks = vi.hoisted(() => ({ sendMessage: vi.fn() }));
+const mocks = vi.hoisted(() => ({
+  sendMessage: vi.fn(),
+  createPost: vi.fn(),
+  updatePost: vi.fn(),
+}));
 
 vi.mock("@/services/admin-assistant.service", () => ({
   adminAssistantService: { sendMessage: mocks.sendMessage },
+}));
+vi.mock("@/services/admin-blog.service", () => ({
+  adminBlogService: { create: mocks.createPost, update: mocks.updatePost },
 }));
 vi.mock("@/hooks/use-authentication", () => ({
   useCurrentUser: () => ({ data: { id: "admin-1" } }),
@@ -109,7 +119,7 @@ describe("useAssistantConversation", () => {
     expect(hook.result.current.busy).toBe(false);
   });
 
-  it("sends earlier answers back as history, never failed ones", async () => {
+  it("sends answered exchanges back as history, never a failed one", async () => {
     const { hook } = setup();
     streams(final("Một."));
     await act(() => hook.result.current.send("Câu 1", null));
@@ -122,10 +132,10 @@ describe("useAssistantConversation", () => {
     streams(final("Ba."));
     await act(() => hook.result.current.send("Câu 3", null));
 
+    // "Câu 2" failed, so it is not replayed: a refused message cannot block the chat.
     expect(mocks.sendMessage.mock.calls[2][0].history).toEqual([
       { role: "user", text: "Câu 1" },
       { role: "assistant", text: "Một." },
-      { role: "user", text: "Câu 2" },
     ]);
     expect(hook.result.current.items[3]).toMatchObject({
       state: "error",
@@ -165,6 +175,55 @@ describe("useAssistantConversation", () => {
     expect(hook.result.current.items[1]).toMatchObject({
       state: "stopped",
       error: null,
+    });
+  });
+});
+
+describe("useConfirmBlogProposal", () => {
+  const proposal = {
+    confirm: {
+      body: { title: "Vốn lưu động" },
+      follow_up: { body: { title: "Vốn lưu động", excerpt: "Ngắn." } },
+    },
+  } as unknown as BlogProposal;
+  const draft = { id: "post-1", slug: "von-luu-dong", version: 1 };
+
+  function confirmHook() {
+    const queryClient = new QueryClient();
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    );
+    return renderHook(() => useConfirmBlogProposal(), { wrapper });
+  }
+
+  it("retries only the outline save into the draft it already created", async () => {
+    mocks.createPost.mockResolvedValueOnce(draft);
+    mocks.updatePost.mockRejectedValueOnce({ message: "x", status: 500 });
+    const hook = confirmHook();
+
+    let failure: unknown;
+    await act(async () => {
+      failure = await hook.result.current
+        .mutateAsync({ proposal, created: null })
+        .catch((e: unknown) => e);
+    });
+    expect(failure).toBeInstanceOf(BlogOutlineNotSaved);
+    expect((failure as BlogOutlineNotSaved).post).toEqual(draft);
+
+    mocks.updatePost.mockResolvedValueOnce({ ...draft, version: 2 });
+    await act(async () => {
+      await hook.result.current.mutateAsync({
+        proposal,
+        created: (failure as BlogOutlineNotSaved).post as never,
+      });
+    });
+    expect(mocks.createPost).toHaveBeenCalledTimes(1);
+    expect(mocks.updatePost).toHaveBeenCalledTimes(2);
+    expect(mocks.updatePost).toHaveBeenLastCalledWith("post-1", {
+      title: "Vốn lưu động",
+      excerpt: "Ngắn.",
+      slug: "von-luu-dong",
+      version: 1,
     });
   });
 });
