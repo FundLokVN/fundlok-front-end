@@ -6,6 +6,114 @@
     "previous": "Thành tựu trước"
   },
   "admin": {
+    "assistant": {
+      "answer": {
+        "asOf": "tính đến {time}",
+        "meta": "{model} · US${cost}",
+        "partial": "Câu trả lời có thể chưa đầy đủ: trợ lý đã hết số bước hoặc thời gian trước khi kiểm tra hết.",
+        "sources": "Nguồn ({count})",
+        "stopped": "Đã dừng.",
+        "unverified": "Không công cụ nào trả về các số liệu này. Hãy kiểm tra trước khi dùng: {list}"
+      },
+      "audience": {
+        "INVESTOR": "nhà đầu tư",
+        "NONE": "người chưa chọn vai trò",
+        "SME": "doanh nghiệp",
+        "between": "đăng ký từ {from} đến {to}",
+        "everyone": "mọi người dùng",
+        "from": "đăng ký từ {date}",
+        "fundlokOnly": "(chỉ địa chỉ FundLok)",
+        "to": "đăng ký đến {date}"
+      },
+      "budget": {
+        "exhausted": "Ngân sách Claude tháng này đã hết. Mọi trợ lý Claude tạm dừng đến {date} (giờ Việt Nam).",
+        "left": "Còn {remaining}",
+        "off": "Ngân sách Claude hằng tháng đang là 0, nên mọi trợ lý Claude đều tắt.",
+        "resets": "Đặt lại lúc {date} (giờ Việt Nam).",
+        "title": "Ngân sách Claude tháng này",
+        "used": "Đã dùng {spent} / {budget}",
+        "warning": "Đã dùng {percent}% ngân sách Claude tháng này. Ngân sách đặt lại lúc {date} (giờ Việt Nam)."
+      },
+      "description": "Trả lời từ dữ liệu của FundLok. Trợ lý chỉ đọc: email hay bài viết nó soạn đều chờ bạn xem lại.",
+      "disclaimer": "Hãy đối chiếu số liệu quan trọng trên màn hình tương ứng trước khi xử lý.",
+      "errors": {
+        "BUSY": "Claude đang bận. Vui lòng thử lại sau giây lát.",
+        "FAILED": "Trợ lý chưa trả lời được. Hãy thử lại hoặc diễn đạt lại câu hỏi.",
+        "NETWORK": "Mất kết nối trước khi có câu trả lời. Vui lòng thử lại.",
+        "NO_CREDIT": "Ngân sách Claude tháng này đã hết. Trợ lý tạm dừng cho đến khi ngân sách được đặt lại.",
+        "PERSONAL_DATA": "Hãy bỏ số CCCD, số điện thoại, số tài khoản và địa chỉ email bên ngoài rồi gửi lại.",
+        "RATE_LIMITED": "Bạn đã gửi 40 tin nhắn trong một giờ qua. Vui lòng thử lại sau ít phút.",
+        "UNAVAILABLE": "Hỏi FundLok chưa được bật cho tài khoản của bạn."
+      },
+      "loading": "Đang tải…",
+      "model": {
+        "label": "Mô hình Claude",
+        "price": "US${input} vào · US${output} ra mỗi triệu token"
+      },
+      "newChat": "Cuộc trò chuyện mới",
+      "open": "Hỏi FundLok",
+      "phase": {
+        "thinking": "Đang suy nghĩ…",
+        "tool": "Đang xem: {tool}…",
+        "writing": "Đang viết câu trả lời…"
+      },
+      "placeholder": "Hỏi về đăng ký, khoản vay, trả nợ, phí, blog…",
+      "proposal": {
+        "blog": {
+          "badge": "Bản nháp bài viết",
+          "competing": "Đã có bài nhắm tới từ khoá này ({count}): {titles}",
+          "confirm": "Tạo bài nháp",
+          "creating": "Đang tạo…",
+          "failed": "Không tạo được bài nháp.",
+          "keyword": "Từ khoá chính: {keyword}",
+          "note": "Chỉ tạo bản nháp. Chưa có gì được đăng.",
+          "outline": "Dàn ý"
+        },
+        "dismiss": "Bỏ qua",
+        "dismissed": "Đã bỏ qua.",
+        "email": {
+          "audience": "Gửi đến: {audience} (hiện có {count})",
+          "badge": "Bản nháp email",
+          "confirm": "Mở trong trình soạn email",
+          "note": "Chưa có gì được gửi. Bạn xem lại trong trình soạn và tự bấm Gửi.",
+          "overLimit": "Mỗi email gửi tối đa {limit} người, nên trình soạn chỉ thêm {limit} người đầu tiên.",
+          "placeholders": "Điền trước khi gửi: {list}"
+        },
+        "expired": "Bản nháp này đã hết hạn. Hãy hỏi lại để có bản mới.",
+        "used": "Đã xong.",
+        "validUntil": "Hiệu lực đến {time}"
+      },
+      "send": "Gửi",
+      "stop": "Dừng",
+      "title": "Hỏi FundLok",
+      "tools": {
+        "check_keyword_usage": "Từ khoá trong các bài viết",
+        "count_email_audience": "Số người nhận email",
+        "get_blog_performance": "Hiệu quả blog",
+        "get_email_history": "Lịch sử email",
+        "get_funding_analytics": "Số liệu gọi vốn",
+        "get_loan_pipeline": "Hồ sơ vay",
+        "get_overdue_repayments": "Khoản trả chậm",
+        "get_platform_snapshot": "Tổng quan nền tảng",
+        "get_project_summary": "Tóm tắt dự án",
+        "get_rate_inquiry_stats": "Khách tiềm năng từ trang lãi suất",
+        "get_repayment_trend": "Xu hướng trả nợ",
+        "get_review_queues": "Hàng chờ nhân viên xử lý",
+        "get_signup_trend": "Lượt đăng ký",
+        "get_system_status": "Cài đặt hệ thống",
+        "list_fee_invoices": "Hoá đơn phí dịch vụ",
+        "list_funding_rounds": "Các vòng gọi vốn",
+        "open_screen": "Liên kết màn hình",
+        "propose_blog_post": "Dàn ý bài viết",
+        "propose_email": "Bản nháp email",
+        "report": "Số liệu chính"
+      },
+      "tryAsking": "Thử hỏi",
+      "units": {
+        "days": "{value} ngày"
+      },
+      "you": "Bạn"
+    },
     "auditLogs": {
       "action": "Hành động",
       "actor": "Người thực hiện",
@@ -374,6 +482,13 @@
         "use": "Dùng bản nháp này",
         "working": "Claude đang soạn…",
         "workingHint": "Bạn vẫn có thể tiếp tục chỉnh sửa trong lúc chờ."
+      },
+      "assistantHandoff": {
+        "added": "Đã thêm {count} người nhận: {audience}.",
+        "applied": "Đã điền bản nháp từ Hỏi FundLok. Hãy xem lại rồi bấm Gửi.",
+        "everyone": "Bản nháp dành cho mọi người dùng, mà mỗi email chỉ gửi tối đa {max} người, nên hãy tự thêm người nhận.",
+        "failed": "Đã điền bản nháp nhưng không tải được người nhận. Hãy tự thêm người nhận.",
+        "none": "Hiện không có ai thuộc nhóm {audience}; hãy tự thêm người nhận."
       },
       "compose": {
         "allowedDomains": "Tên miền được phép: {list}.",
@@ -1129,6 +1244,24 @@
       "users": "Người dùng"
     },
     "system": {
+      "claudeUsage": {
+        "byAdmin": "Theo quản trị viên",
+        "byDay": "Chi phí theo ngày",
+        "byFeature": "Theo tính năng",
+        "byModel": "Theo mô hình",
+        "consoleNote": "Hãy đặt cùng hạn mức chi tiêu {budget} mỗi tháng cho workspace trong Claude Console, để Anthropic chặn lệnh gọi kể cả khi đồng hồ này sai.",
+        "description": "Chi phí của từng tính năng dùng Claude trong tháng này (Hỏi FundLok, gợi ý SEO cho blog, soạn email), tính từ từng phản hồi. Tháng tính theo giờ UTC và đặt lại lúc 07:00 (giờ Việt Nam) ngày 1.",
+        "empty": "Tháng này chưa có lượt gọi Claude nào.",
+        "features": {
+          "admin_assistant": "Hỏi FundLok",
+          "blog_seo": "Gợi ý SEO cho blog",
+          "email_draft": "Soạn email"
+        },
+        "loadError": "Không tải được mức dùng Claude.",
+        "requests": "{count} lượt gọi",
+        "title": "Mức dùng Claude",
+        "tokens": "{input} token vào · {output} token ra"
+      },
       "maintenance": {
         "description": "Khi bật, mọi người chỉ vào được trang chủ, trừ quản trị viên hệ thống.",
         "enabledLabel": "Bật chế độ bảo trì",

@@ -42,6 +42,21 @@ export const adminEmailKeys = {
     [...adminEmailKeys.all, "recipients", q, fundlokOnly] as const,
   signupRecipients: (from: string, to: string, role: string) =>
     [...adminEmailKeys.all, "recipients", "signup", from, to, role] as const,
+  audienceRecipients: (
+    from: string,
+    to: string,
+    role: string,
+    fundlokOnly: boolean,
+  ) =>
+    [
+      ...adminEmailKeys.all,
+      "recipients",
+      "audience",
+      from,
+      to,
+      role,
+      fundlokOnly,
+    ] as const,
 };
 
 /** The signed-in admin's id; the per-admin queries wait for it. */
@@ -231,6 +246,34 @@ export function useLoadFundlokRecipients() {
       queryKey: adminEmailKeys.recipients("", true),
       queryFn: () => adminEmailService.listRecipients({ fundlokOnly: true }),
       staleTime: 60 * 1000,
+    });
+}
+
+/** For an email draft from "Ask FundLok": the users its audience names, by
+ * the composer's own filters (sign-up window, role, FundLok addresses). */
+export function useLoadAudienceRecipients() {
+  const queryClient = useQueryClient();
+  return (audience: {
+    role: SignupRoleFilter | null;
+    fundlok_only: boolean;
+    created_from: string | null;
+    created_to: string | null;
+  }) =>
+    queryClient.fetchQuery<EmailRecipient[], ApiError>({
+      queryKey: adminEmailKeys.audienceRecipients(
+        audience.created_from ?? "",
+        audience.created_to ?? "",
+        audience.role ?? "",
+        audience.fundlok_only,
+      ),
+      queryFn: () =>
+        adminEmailService.listRecipients({
+          createdFrom: audience.created_from ?? undefined,
+          createdTo: audience.created_to ?? undefined,
+          role: audience.role ?? undefined,
+          fundlokOnly: audience.fundlok_only,
+        }),
+      staleTime: 30 * 1000,
     });
 }
 

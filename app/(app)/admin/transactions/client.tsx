@@ -45,8 +45,15 @@ import { RepaymentQueue } from "./_components/RepaymentQueue";
 import { TransferQueue } from "./_components/TransferQueue";
 
 type Tab = "rounds" | "transfers" | "repayments" | "fees" | "activity";
-// The tabs `?tab=` can open: the overview's "View all" links land on these.
-const LINKABLE_TABS: readonly Tab[] = ["transfers", "repayments"];
+// The tabs `?tab=` can open: the overview's "View all" links and the
+// assistant's "open this screen" links land on these.
+const LINKABLE_TABS: readonly Tab[] = [
+  "rounds",
+  "transfers",
+  "repayments",
+  "fees",
+  "activity",
+];
 
 // The admin Transactions tab. "Open rounds" is every funding round taking
 // investment, with what it has raised and how many of its tickets wait on

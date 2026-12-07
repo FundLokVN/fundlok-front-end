@@ -1,0 +1,297 @@
+import { apiClient, retryAfterSeconds } from "@/lib/api-client";
+import { ADMIN_ASSISTANT_ENDPOINTS, API_URL } from "@/lib/endpoints";
+import { createSseParser } from "@/lib/admin-assistant";
+import type { ApiError } from "@/lib/types";
+import type { BlogPostUpdatePayload } from "@/services/admin-blog.service";
+import type {
+  EmailAssistantDraft,
+  EmailTemplate,
+  SignupRoleFilter,
+} from "@/services/admin-email.service";
+
+// "Ask FundLok" (backend docs/specs/admin/admin-assistant.md §4).
+
+/** The admin screen a question is asked from; it steers the starter questions. */
+export type AssistantPage =
+  | "overview"
+  | "projects"
+  | "users"
+  | "kyc"
+  | "bank-accounts"
+  | "transactions"
+  | "rates"
+  | "blog"
+  | "email"
+  | "system"
+  | "audit-logs";
+
+export type AssistantLanguage = "vi" | "en";
+
+export interface AssistantModel {
+  id: string;
+  label: string;
+  default: boolean;
+  input_usd_per_mtok: number;
+  output_usd_per_mtok: number;
+}
+
+export type ClaudeBudgetState = "ok" | "warning" | "exhausted" | "off";
+
+/** The month's Claude spend, every assistant together, in US dollars. */
+export interface ClaudeBudget {
+  month: string;
+  budget_usd: number;
+  spent_usd: number;
+  remaining_usd: number;
+  percent_used: number;
+  state: ClaudeBudgetState;
+  resets_at: string;
+  as_of: string;
+}
+
+export interface AssistantStatus {
+  enabled: boolean;
+  suggestions: string[];
+  models: AssistantModel[];
+  budget: ClaudeBudget | null;
+}
+
+export interface ClaudeUsageBreakdown {
+  budget: ClaudeBudget;
+  by_feature: { feature: string; spent_usd: number; requests: number }[];
+  by_model: {
+    model: string;
+    spent_usd: number;
+    input_tokens: number;
+    output_tokens: number;
+  }[];
+  by_day: { date: string; spent_usd: number }[];
+  top_admins: { actor_id: string; name: string; spent_usd: number }[];
+}
+
+export type HighlightUnit = "VND" | "count" | "percent" | "days" | "USD";
+
+export interface AssistantHighlight {
+  label: string;
+  value: number;
+  unit: HighlightUnit;
+}
+
+export interface AssistantChart {
+  kind: "line" | "bar";
+  title: string;
+  x: string[];
+  series: {
+    name: string;
+    unit: Exclude<HighlightUnit, "USD">;
+    values: (number | null)[];
+  }[];
+}
+
+export interface AssistantLink {
+  label: string;
+  href: string;
+}
+
+export interface AssistantSource {
+  tool: string;
+  args: Record<string, unknown>;
+  as_of: string | null;
+}
+
+/** Who an email proposal is for: the composer's own "Add by sign-up date". */
+export interface EmailProposalAudience {
+  role: SignupRoleFilter | null;
+  fundlok_only: boolean;
+  created_from: string | null;
+  created_to: string | null;
+}
+
+export interface EmailProposalBody {
+  template: EmailTemplate;
+  draft: EmailAssistantDraft;
+  button_label: string | null;
+  audience: EmailProposalAudience;
+}
+
+interface ProposalBase {
+  id: string;
+  title: string;
+  summary: string;
+  expires_at: string;
+}
+
+export interface EmailProposal extends ProposalBase {
+  kind: "email_draft";
+  preview: {
+    audience: string;
+    audience_count: number;
+    audience_over_limit: boolean;
+    composer_limit: number;
+    language: AssistantLanguage;
+    template: EmailTemplate;
+    subject: string;
+    heading: string;
+    body_text: string;
+    button_label: string | null;
+    placeholders: string[];
+    unverified_numbers: string[];
+  };
+  confirm: { method: "NAVIGATE"; path: string; body: EmailProposalBody };
+}
+
+export interface BlogProposal extends ProposalBase {
+  kind: "blog_post_draft";
+  preview: {
+    locale: AssistantLanguage;
+    title: string;
+    seo_title: string | null;
+    excerpt: string;
+    focus_keyword: string;
+    secondary_keywords: string[];
+    angle: string;
+    sections: { heading: string; notes: string }[];
+    posts_already_targeting_keyword: { post_id: string; title: string }[];
+  };
+  confirm: {
+    method: "POST";
+    path: string;
+    body: { title: string };
+    follow_up: {
+      method: "PUT";
+      path: string;
+      body: Omit<BlogPostUpdatePayload, "slug" | "version">;
+    };
+    open: string;
+  };
+}
+
+export type AssistantProposal = EmailProposal | BlogProposal;
+
+export interface AssistantFinal {
+  answer_markdown: string;
+  highlights: AssistantHighlight[];
+  chart: AssistantChart | null;
+  proposals: AssistantProposal[];
+  links: AssistantLink[];
+  sources: AssistantSource[];
+  unverified_numbers: string[];
+  partial: boolean;
+  model: string;
+  cost_usd: number;
+  budget: ClaudeBudget;
+}
+
+export type AssistantPhase = "thinking" | "tool" | "writing";
+
+export type AssistantEvent =
+  | {
+      event: "status";
+      data: { phase: AssistantPhase; tool: string | null; text: string };
+    }
+  | { event: "text"; data: { delta: string } }
+  | { event: "final"; data: AssistantFinal }
+  | { event: "error"; data: { code: string; detail: string } };
+
+export interface AssistantTurn {
+  role: "user" | "assistant";
+  text: string;
+}
+
+export interface AssistantMessageRequest {
+  message: string;
+  model: string | null;
+  language: AssistantLanguage;
+  page: AssistantPage;
+  history: AssistantTurn[];
+}
+
+export const ASSISTANT_MESSAGE_MAX = 2000;
+
+// The backend gives up at 90 s; past this the connection itself is stuck.
+const STREAM_TIMEOUT_MS = 120_000;
+
+async function refusal(response: Response): Promise<ApiError> {
+  let message = response.statusText || "Request failed";
+  try {
+    const body = (await response.json()) as { detail?: unknown };
+    if (typeof body.detail === "string") message = body.detail;
+  } catch {
+    // Not JSON: keep the status text.
+  }
+  const code = response.headers.get("x-error-code") ?? undefined;
+  const retryAfter = retryAfterSeconds(response.headers.get("retry-after"));
+  return {
+    message,
+    status: response.status,
+    ...(code ? { code } : {}),
+    ...(retryAfter === undefined ? {} : { retryAfterSeconds: retryAfter }),
+  };
+}
+
+export const adminAssistantService = {
+  status(page: AssistantPage, language: AssistantLanguage) {
+    return apiClient.get<AssistantStatus>(ADMIN_ASSISTANT_ENDPOINTS.status, {
+      params: { page, language },
+    });
+  },
+
+  usage() {
+    return apiClient.get<ClaudeBudget>(ADMIN_ASSISTANT_ENDPOINTS.usage);
+  },
+
+  usageBreakdown() {
+    return apiClient.get<ClaudeUsageBreakdown>(
+      ADMIN_ASSISTANT_ENDPOINTS.usageBreakdown,
+    );
+  },
+
+  /**
+   * One message, answered as server-sent events. Through fetch, not axios:
+   * axios cannot hand over a response body while it is still arriving.
+   * Refusals before the stream opens (access, model, personal data, rate
+   * limit, budget) reject with an ApiError carrying the X-Error-Code; Claude's
+   * own failures arrive as an `error` event.
+   */
+  async sendMessage(
+    payload: AssistantMessageRequest,
+    onEvent: (event: AssistantEvent) => void,
+    signal?: AbortSignal,
+  ): Promise<void> {
+    const timeout = AbortSignal.timeout(STREAM_TIMEOUT_MS);
+    const combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
+    const send = () =>
+      fetch(`${API_URL}${ADMIN_ASSISTANT_ENDPOINTS.messages}`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "text/event-stream",
+        },
+        body: JSON.stringify(payload),
+        signal: combined,
+      });
+
+    let response = await send();
+    if (response.status === 401) {
+      // An expired access token. Refresh through the shared client, so this
+      // waits on any refresh already in flight instead of starting a second
+      // one (refresh tokens are single-use), then try once more.
+      await apiClient.get(ADMIN_ASSISTANT_ENDPOINTS.usage);
+      response = await send();
+    }
+    if (!response.ok) throw await refusal(response);
+    if (!response.body) throw { message: "No response body", status: 0 };
+
+    const parser = createSseParser(onEvent);
+    const reader = response.body
+      .pipeThrough(new TextDecoderStream())
+      .getReader();
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      parser.push(value);
+    }
+    parser.flush();
+  },
+};

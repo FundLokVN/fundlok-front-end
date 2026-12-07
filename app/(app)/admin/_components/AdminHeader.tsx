@@ -22,6 +22,7 @@ import { useLogout } from "@/hooks/use-authentication";
 import { cn } from "@/lib/utils";
 import { CONTROL_ICON_IDLE, CONTROL_IDLE } from "@/lib/ui-tokens";
 import { AdminNavigation } from "./AdminNavigation";
+import { AdminAssistant } from "./assistant/AdminAssistant";
 
 export function AdminHeader() {
   const [open, setOpen] = useState(false);
@@ -127,8 +128,9 @@ export function AdminHeader() {
       {/* Desktop spacer to keep language & theme toggles aligned on the right */}
       <div className="hidden lg:block" />
 
-      {/* Top bar right: language & theme switchers */}
+      {/* Top bar right: Ask FundLok, language & theme switchers */}
       <div className="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <AdminAssistant />
         <LocaleSwitcher />
         <ThemeToggle />
       </div>

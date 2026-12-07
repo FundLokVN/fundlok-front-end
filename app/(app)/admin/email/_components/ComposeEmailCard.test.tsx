@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 
 import type { EmailAssistantDraft } from "@/services/admin-email.service";
 import { ComposeEmailCard } from "./ComposeEmailCard";
@@ -7,6 +7,8 @@ import { emailAssistantErrorKey } from "./EmailAssistant";
 
 const mocks = vi.hoisted(() => ({
   send: vi.fn(),
+  loadAudience: vi.fn(),
+  toast: vi.fn(),
   assistantStatus: {
     data: { enabled: true } as { enabled: boolean } | undefined,
   },
@@ -28,7 +30,7 @@ vi.mock("@/lib/i18n", () => ({
 }));
 
 vi.mock("@/hooks/use-toast", () => ({
-  useToast: () => ({ toast: vi.fn() }),
+  useToast: () => ({ toast: mocks.toast }),
 }));
 
 vi.mock("@/hooks/use-authentication", () => ({
@@ -46,6 +48,7 @@ vi.mock("@/hooks/use-admin-email", () => ({
   useSendEmail: () => ({ mutateAsync: mocks.send, isPending: false }),
   useEmailAssistant: () => mocks.assistantStatus,
   useDraftEmail: () => mocks.draft,
+  useLoadAudienceRecipients: () => mocks.loadAudience,
 }));
 
 beforeEach(() => {
@@ -56,9 +59,17 @@ beforeEach(() => {
 
 // The recipients field has its own data hooks; not under test here.
 // A stand-in button sets the To list, so sending can be tested.
-vi.mock("./RecipientsField", () => ({
-  RecipientsField: ({ onChange }: { onChange: (next: string[]) => void }) => (
+vi.mock("./RecipientsField", async (importOriginal) => ({
+  merge: (await importOriginal<typeof import("./RecipientsField")>()).merge,
+  RecipientsField: ({
+    recipients,
+    onChange,
+  }: {
+    recipients: string[];
+    onChange: (next: string[]) => void;
+  }) => (
     <>
+      <output data-testid="to-list">{recipients.join(",")}</output>
       <button
         type="button"
         onClick={() => onChange(["ok@fundlok.com", "bad@"])}
@@ -356,5 +367,108 @@ describe("ComposeEmailCard invalid recipients", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "set-valid-to" }));
     expect(sendButton().disabled).toBe(false);
+  });
+});
+
+describe("ComposeEmailCard with a draft from Ask FundLok", () => {
+  const handoff = {
+    template: "action_required",
+    button_label: "Hoàn tất xác minh",
+    draft: {
+      subject: "Chào mừng bạn đến với FundLok",
+      heading: "",
+      body_html: "<div>Kính gửi Quý khách,</div>",
+      body_text: "Kính gửi Quý khách,",
+      placeholders: ["[hạn chót]"],
+      unverified_numbers: [],
+    },
+    audience: {
+      role: "INVESTOR",
+      fundlok_only: false,
+      created_from: "2026-12-01T00:00:00+07:00",
+      created_to: "2026-12-07T23:59:59.999999+07:00",
+    },
+  };
+
+  const park = (body: unknown = handoff) =>
+    window.sessionStorage.setItem(
+      "fundlok.assistant.email-draft",
+      JSON.stringify({ stored_at: Date.now(), body }),
+    );
+
+  const settle = () => act(() => new Promise((r) => setTimeout(r, 0)));
+
+  beforeEach(() => window.sessionStorage.clear());
+
+  it("fills the draft and adds the audience, and sends nothing", async () => {
+    mocks.loadAudience.mockResolvedValue([
+      {
+        id: "1",
+        email: "an@example.com",
+        full_name: null,
+        role: "INVESTOR",
+        is_fundlok: false,
+      },
+      {
+        id: "2",
+        email: "binh@example.com",
+        full_name: null,
+        role: "INVESTOR",
+        is_fundlok: false,
+      },
+    ]);
+    park();
+    render(<ComposeEmailCard />);
+    await settle();
+    await settle();
+
+    expect(subject().value).toBe("Chào mừng bạn đến với FundLok");
+    expect(bodyEditor().innerHTML).toBe("<div>Kính gửi Quý khách,</div>");
+    expect(mocks.loadAudience).toHaveBeenCalledWith(handoff.audience);
+    expect(screen.getByTestId("to-list").textContent).toBe(
+      "an@example.com,binh@example.com",
+    );
+    expect(mocks.send).not.toHaveBeenCalled();
+    // Read once: a reload does not fill it again.
+    expect(
+      window.sessionStorage.getItem("fundlok.assistant.email-draft"),
+    ).toBeNull();
+  });
+
+  it("leaves the To list to the admin when the draft was for everyone", async () => {
+    park({
+      ...handoff,
+      audience: {
+        role: null,
+        fundlok_only: false,
+        created_from: null,
+        created_to: null,
+      },
+    });
+    render(<ComposeEmailCard />);
+    await settle();
+
+    expect(subject().value).toBe("Chào mừng bạn đến với FundLok");
+    expect(mocks.loadAudience).not.toHaveBeenCalled();
+    expect(screen.getByTestId("to-list").textContent).toBe("");
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        description: "admin.email.assistantHandoff.everyone",
+      }),
+    );
+  });
+
+  it("picks up a draft confirmed while the composer is open", async () => {
+    mocks.loadAudience.mockResolvedValue([]);
+    render(<ComposeEmailCard />);
+    await settle();
+    expect(subject().value).toBe("");
+
+    park();
+    await act(async () => {
+      window.dispatchEvent(new Event("fundlok:assistant-email-draft"));
+    });
+    await settle();
+    expect(subject().value).toBe("Chào mừng bạn đến với FundLok");
   });
 });
