@@ -92,26 +92,53 @@ function useApplyBudget() {
 }
 
 /**
+ * The draft post was created but saving its outline failed. `post` is the
+ * draft, so a retry saves the outline into it instead of creating another.
+ */
+export class BlogOutlineNotSaved extends Error {
+  constructor(
+    readonly post: BlogPostDetail,
+    readonly cause: unknown,
+  ) {
+    super("The draft was created but its outline was not saved.");
+    this.name = "BlogOutlineNotSaved";
+  }
+}
+
+/**
  * Confirms a blog proposal the way the editor would: create the draft, then
  * save the outline into it with the slug and version the create returned.
+ * Pass `created` (from a BlogOutlineNotSaved) to retry only the save.
  * Nothing is published.
  */
 export function useConfirmBlogProposal() {
   const queryClient = useQueryClient();
-  return useMutation<BlogPostDetail, ApiError, BlogProposal>({
-    mutationFn: async (proposal) => {
-      const created = await adminBlogService.create(
-        proposal.confirm.body.title,
-      );
-      return adminBlogService.update(created.id, {
-        ...proposal.confirm.follow_up.body,
-        slug: created.slug,
-        version: created.version,
-      });
+  return useMutation<
+    BlogPostDetail,
+    ApiError | BlogOutlineNotSaved,
+    { proposal: BlogProposal; created: BlogPostDetail | null }
+  >({
+    mutationFn: async ({ proposal, created }) => {
+      const post =
+        created ?? (await adminBlogService.create(proposal.confirm.body.title));
+      try {
+        return await adminBlogService.update(post.id, {
+          ...proposal.confirm.follow_up.body,
+          slug: post.slug,
+          version: post.version,
+        });
+      } catch (error) {
+        throw new BlogOutlineNotSaved(post, error);
+      }
     },
     onSuccess: (post) => {
       queryClient.setQueryData(adminBlogKeys.detail(post.id), post);
       void queryClient.invalidateQueries({ queryKey: adminBlogKeys.lists() });
+    },
+    onError: (error) => {
+      // A draft may exist even though the save failed.
+      if (error instanceof BlogOutlineNotSaved)
+        void queryClient.invalidateQueries({ queryKey: adminBlogKeys.lists() });
     },
   });
 }
@@ -141,12 +168,25 @@ export type ChatItem = UserItem | AssistantItem;
 let nextId = 0;
 const newId = () => `chat-${Date.now()}-${nextId++}`;
 
+/**
+ * The history sent with the next message: each question with its answer, and
+ * only the exchanges that were answered. A question that was refused, failed or
+ * stopped is left out, so one refusal cannot block the rest of the chat.
+ */
 function turnsOf(items: ChatItem[]): AssistantTurn[] {
-  return items.flatMap<AssistantTurn>((item) => {
-    if (item.role === "user") return [{ role: "user", text: item.text }];
-    if (item.state === "done" && item.final)
-      return [{ role: "assistant", text: item.final.answer_markdown }];
-    return [];
+  return items.flatMap<AssistantTurn>((item, i) => {
+    const answer = items[i + 1];
+    if (
+      item.role !== "user" ||
+      answer?.role !== "assistant" ||
+      answer.state !== "done" ||
+      !answer.final
+    )
+      return [];
+    return [
+      { role: "user", text: item.text },
+      { role: "assistant", text: answer.final.answer_markdown },
+    ];
   });
 }
 

@@ -67,7 +67,9 @@
           "failed": "Không tạo được bài nháp.",
           "keyword": "Từ khoá chính: {keyword}",
           "note": "Chỉ tạo bản nháp. Chưa có gì được đăng.",
-          "outline": "Dàn ý"
+          "outline": "Dàn ý",
+          "outlineFailed": "Đã tạo bài nháp nhưng chưa lưu được dàn ý.",
+          "retry": "Lưu lại dàn ý"
         },
         "dismiss": "Bỏ qua",
         "dismissed": "Đã bỏ qua.",

@@ -35,6 +35,14 @@ vi.mock("@/hooks/use-toast", () => ({
   useToast: () => ({ toast: mocks.toast }),
 }));
 vi.mock("@/hooks/use-admin-assistant", () => ({
+  BlogOutlineNotSaved: class BlogOutlineNotSaved extends Error {
+    constructor(
+      readonly post: { id: string },
+      readonly cause: unknown,
+    ) {
+      super("outline not saved");
+    }
+  },
   useConfirmBlogProposal: () => ({
     mutateAsync: mocks.confirmBlog,
     isPending: false,
@@ -331,8 +339,46 @@ describe("ProposalCard", () => {
     await vi.waitFor(() =>
       expect(mocks.push).toHaveBeenCalledWith("/admin/blog/post-9"),
     );
-    expect(mocks.confirmBlog).toHaveBeenCalledWith(blogProposal);
+    expect(mocks.confirmBlog).toHaveBeenCalledWith({
+      proposal: blogProposal,
+      created: null,
+    });
     expect(mocks.markProposal).toHaveBeenCalledWith("p-blog", "used");
+  });
+
+  it("after a failed outline save, retries into the same draft", async () => {
+    const { BlogOutlineNotSaved } = await import("@/hooks/use-admin-assistant");
+    const draft = { id: "post-9" };
+    mocks.confirmBlog
+      .mockRejectedValueOnce(
+        new BlogOutlineNotSaved(draft as never, { message: "x", status: 500 }),
+      )
+      .mockResolvedValueOnce({ id: "post-9" });
+    render(<AssistantMessage item={answer({ proposals: [blogProposal] })} />);
+
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: t("admin.assistant.proposal.blog.confirm"),
+      }),
+    );
+    const retry = await screen.findByRole("button", {
+      name: t("admin.assistant.proposal.blog.retry"),
+    });
+    expect(mocks.toast).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: t("admin.assistant.proposal.blog.outlineFailed"),
+      }),
+    );
+    expect(mocks.markProposal).not.toHaveBeenCalled();
+
+    fireEvent.click(retry);
+    await vi.waitFor(() =>
+      expect(mocks.push).toHaveBeenCalledWith("/admin/blog/post-9"),
+    );
+    expect(mocks.confirmBlog).toHaveBeenLastCalledWith({
+      proposal: blogProposal,
+      created: draft,
+    });
   });
 
   it("shows a used card as done, without its buttons", () => {

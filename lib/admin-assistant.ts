@@ -45,9 +45,16 @@ export function createSseParser(onEvent: (event: AssistantEvent) => void) {
     }
   };
 
+  // A CR at the end of a chunk may be the first half of a CRLF split across
+  // two chunks: it is held until the next chunk says which.
+  let pendingCr = false;
+
   return {
     push(chunk: string) {
-      buffer += chunk.replace(/\r\n?/g, "\n");
+      let text = (pendingCr ? "\r" : "") + chunk;
+      pendingCr = text.endsWith("\r");
+      if (pendingCr) text = text.slice(0, -1);
+      buffer += text.replace(/\r\n?/g, "\n");
       let end = buffer.indexOf("\n\n");
       while (end !== -1) {
         emit(buffer.slice(0, end));
@@ -56,6 +63,8 @@ export function createSseParser(onEvent: (event: AssistantEvent) => void) {
       }
     },
     flush() {
+      if (pendingCr) buffer += "\n";
+      pendingCr = false;
       if (buffer.trim()) emit(buffer);
       buffer = "";
     },

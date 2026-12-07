@@ -45,6 +45,19 @@ describe("createSseParser", () => {
       { event: "error", data: { code: "ADMIN_ASSIST_BUSY", detail: "x" } },
     ]);
   });
+
+  it("keeps an event whole when a CRLF is split across two chunks", () => {
+    const events: AssistantEvent[] = [];
+    const parser = createSseParser((e) => events.push(e));
+    parser.push('event: text\r\ndata: {"delta":"Một"}\r');
+    parser.push('\n\r');
+    parser.push('\nevent: text\r\ndata: {"delta":"Hai"}\r');
+    parser.flush();
+    expect(events).toEqual([
+      { event: "text", data: { delta: "Một" } },
+      { event: "text", data: { delta: "Hai" } },
+    ]);
+  });
 });
 
 describe("assistantPageFor", () => {

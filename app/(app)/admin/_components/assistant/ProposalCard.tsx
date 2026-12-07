@@ -4,7 +4,10 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, FileText, Loader2, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useConfirmBlogProposal } from "@/hooks/use-admin-assistant";
+import {
+  BlogOutlineNotSaved,
+  useConfirmBlogProposal,
+} from "@/hooks/use-admin-assistant";
 import { useToast } from "@/hooks/use-toast";
 import {
   EMAIL_HANDOFF_EVENT,
@@ -21,6 +24,7 @@ import type {
   BlogProposal,
   EmailProposal,
 } from "@/services/admin-assistant.service";
+import type { BlogPostDetail } from "@/services/admin-blog.service";
 import { useAssistantContext } from "./AssistantContext";
 import { describeAudience } from "./assistant-format";
 
@@ -243,6 +247,9 @@ function ConfirmBlog({
   const { toast } = useToast();
   const { markProposal, setOpen } = useAssistantContext();
   const { mutateAsync, isPending } = useConfirmBlogProposal();
+  // Set once the draft exists but its outline was not saved: a retry saves
+  // into this draft instead of creating another one.
+  const [created, setCreated] = useState<BlogPostDetail | null>(null);
 
   return (
     <Button
@@ -251,19 +258,26 @@ function ConfirmBlog({
       className="h-8"
       disabled={isPending}
       onClick={async () => {
-        if (!stillValid()) return;
+        // The draft already exists on a retry, so the card's expiry no longer applies.
+        if (!created && !stillValid()) return;
         try {
-          const post = await mutateAsync(proposal);
+          const post = await mutateAsync({ proposal, created });
           markProposal(proposal.id, "used");
           const href = proposal.confirm.open.replace("{id}", post.id);
           setOpen(false);
           router.push(isAdminHref(href) ? href : `/admin/blog/${post.id}`);
         } catch (error) {
+          const outlineLost = error instanceof BlogOutlineNotSaved;
+          if (outlineLost) setCreated(error.post);
           toast({
             variant: "destructive",
-            title: t("admin.assistant.proposal.blog.failed"),
+            title: t(
+              outlineLost
+                ? "admin.assistant.proposal.blog.outlineFailed"
+                : "admin.assistant.proposal.blog.failed",
+            ),
             description: apiErrorMessage(
-              error,
+              outlineLost ? error.cause : error,
               locale,
               t("admin.assistant.errors.FAILED"),
             ),
@@ -275,7 +289,9 @@ function ConfirmBlog({
       {t(
         isPending
           ? "admin.assistant.proposal.blog.creating"
-          : "admin.assistant.proposal.blog.confirm",
+          : created
+            ? "admin.assistant.proposal.blog.retry"
+            : "admin.assistant.proposal.blog.confirm",
       )}
     </Button>
   );
