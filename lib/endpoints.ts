@@ -490,6 +490,21 @@ export const ADMIN_BLOG_ENDPOINTS = {
   submitSitemap: "/admin/blog/sitemap/submit",
 } as const;
 
+// "Ask FundLok", the admin assistant (backend docs/specs/admin/admin-assistant.md).
+// It reads only: drafts come back as proposals the admin confirms through the
+// screens' own endpoints. The Claude budget meter is the same for every
+// assistant (blog SEO, email drafts, this one).
+export const ADMIN_ASSISTANT_ENDPOINTS = {
+  // GET ?page=&language=: { enabled, suggestions, models, budget }.
+  status: "/admin/assistant",
+  // POST, answered as server-sent events: status, text, final or error.
+  messages: "/admin/assistant/messages",
+  // GET: the month's Claude spend against the budget (any admin).
+  usage: "/admin/claude/usage",
+  // GET: spend by feature, model, day and admin (SYSTEM_ADMIN, audited).
+  usageBreakdown: "/admin/claude/usage/breakdown",
+} as const;
+
 // Underwriting. Admin-only server-side (require_roles(Role.ADMIN) — note that
 // is ADMIN specifically, not SYSTEM_ADMIN). A score run is a dated, audited
 // artefact: it writes an append-only score_run_inputs row for exact replay and

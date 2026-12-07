@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback, useEffect } from "react";
 import {
   Eye,
   Loader2,
@@ -31,11 +31,17 @@ import { Label } from "@/components/ui/label";
 import {
   useEmailPolicy,
   useEmailSettings,
+  useLoadAudienceRecipients,
   usePreviewEmail,
   useSendEmail,
 } from "@/hooks/use-admin-email";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import { useToast } from "@/hooks/use-toast";
+import {
+  audienceIsFiltered,
+  EMAIL_HANDOFF_EVENT,
+  takeEmailHandoff,
+} from "@/lib/admin-assistant";
 import { useTranslations } from "@/lib/i18n";
 import { CONTROL_IDLE } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
@@ -56,7 +62,8 @@ import {
   type EmailPresetId,
   type EmailPresetLanguage,
 } from "./email-presets";
-import { RecipientsField } from "./RecipientsField";
+import { merge, RecipientsField } from "./RecipientsField";
+import { describeAudience } from "../../_components/assistant/assistant-format";
 import {
   invalidRecipients,
   LINE_BREAK,
@@ -102,6 +109,7 @@ export function ComposeEmailCard() {
   const { mutateAsync: renderPreview, isPending: previewing } =
     usePreviewEmail();
   const { mutateAsync: send, isPending: sending } = useSendEmail();
+  const loadAudience = useLoadAudienceRecipients();
 
   const [recipients, setRecipients] = useState<string[]>([]);
   const [template, setTemplate] = useState<EmailTemplate>("general");
@@ -229,6 +237,78 @@ export function ComposeEmailCard() {
     if (writtenContent()) setPendingDraft(draft);
     else applyDraft(draft);
   };
+
+  // A draft confirmed in "Ask FundLok": the content goes through the same
+  // replace check as "Write with Claude", the template and button label are
+  // set, and the audience is added to the To list (capped like any other
+  // add). Nothing is sent: the admin previews and presses Send as usual.
+  const latestRecipients = useRef(recipients);
+  useEffect(() => {
+    latestRecipients.current = recipients;
+  }, [recipients]);
+  const takeAssistantDraft = async () => {
+    const handoff = takeEmailHandoff();
+    if (!handoff) return;
+    handleDraft(handoff.draft);
+    setTemplate(handoff.template);
+    if (handoff.button_label) setButtonLabel(handoff.button_label);
+    const audience = describeAudience(handoff.audience, locale, t);
+    if (!audienceIsFiltered(handoff.audience)) {
+      toast({
+        title: t("admin.email.assistantHandoff.applied"),
+        description: t("admin.email.assistantHandoff.everyone", {
+          max: MAX_RECIPIENTS,
+        }),
+      });
+      return;
+    }
+    try {
+      const users = await loadAudience(handoff.audience);
+      const { list, added, dropped } = merge(
+        latestRecipients.current,
+        users.map((user) => user.email),
+      );
+      setRecipients(list);
+      latestRecipients.current = list;
+      const parts = [
+        added > 0
+          ? t("admin.email.assistantHandoff.added", { count: added, audience })
+          : t("admin.email.assistantHandoff.none", { audience }),
+      ];
+      if (dropped > 0) {
+        parts.push(
+          t("admin.email.recipients.truncated").replace(
+            "{max}",
+            String(MAX_RECIPIENTS),
+          ),
+        );
+      }
+      toast({
+        title: t("admin.email.assistantHandoff.applied"),
+        description: parts.join(" "),
+      });
+    } catch {
+      toast({
+        variant: "destructive",
+        title: t("admin.email.assistantHandoff.failed"),
+      });
+    }
+  };
+  const takeAssistantDraftRef = useRef(takeAssistantDraft);
+  useEffect(() => {
+    takeAssistantDraftRef.current = takeAssistantDraft;
+  });
+  useEffect(() => {
+    const take = () => void takeAssistantDraftRef.current();
+    // After mount, when the draft was parked before navigating here; on the
+    // event, when the composer was already open.
+    const timer = window.setTimeout(take, 0);
+    window.addEventListener(EMAIL_HANDOFF_EVENT, take);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener(EMAIL_HANDOFF_EVENT, take);
+    };
+  }, []);
 
   // Content checks shared by Preview and Send; Send also checks recipients.
   const contentErrors = (): FieldErrors => {

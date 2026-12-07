@@ -1,0 +1,125 @@
+"use client";
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import { usePathname } from "next/navigation";
+import {
+  useAssistantConversation,
+  useAssistantStatus,
+} from "@/hooks/use-admin-assistant";
+import {
+  assistantPageFor,
+  MODEL_STORAGE_KEY,
+  pickModel,
+} from "@/lib/admin-assistant";
+import { useTranslations } from "@/lib/i18n";
+import type {
+  AssistantLanguage,
+  AssistantPage,
+  AssistantStatus,
+} from "@/services/admin-assistant.service";
+
+type ProposalState = "used" | "dismissed";
+
+interface AssistantContextValue {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  page: AssistantPage;
+  language: AssistantLanguage;
+  status: AssistantStatus | undefined;
+  statusLoading: boolean;
+  model: string | null;
+  setModel: (model: string) => void;
+  conversation: ReturnType<typeof useAssistantConversation>;
+  proposalState: Record<string, ProposalState>;
+  markProposal: (id: string, state: ProposalState) => void;
+}
+
+const AssistantContext = createContext<AssistantContextValue | null>(null);
+
+export function useAssistantContext() {
+  const value = useContext(AssistantContext);
+  if (!value) {
+    throw new Error(
+      "useAssistantContext must be used within AssistantProvider",
+    );
+  }
+  return value;
+}
+
+// The chosen model lives in localStorage, read through an external store so
+// the server render and the first client render agree (no model) and the
+// browser's value follows without a set-state-in-effect.
+const modelListeners = new Set<() => void>();
+function subscribeModel(listener: () => void) {
+  modelListeners.add(listener);
+  return () => modelListeners.delete(listener);
+}
+function readModel(): string | null {
+  try {
+    return window.localStorage.getItem(MODEL_STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+function writeModel(model: string) {
+  try {
+    window.localStorage.setItem(MODEL_STORAGE_KEY, model);
+  } catch {
+    // Private mode: the choice lasts until the page reloads.
+  }
+  modelListeners.forEach((listener) => listener());
+}
+
+export function AssistantProvider({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const { locale } = useTranslations();
+  const page = assistantPageFor(pathname);
+  const language: AssistantLanguage = locale === "en" ? "en" : "vi";
+  const [open, setOpen] = useState(false);
+  const { data: status, isLoading: statusLoading } = useAssistantStatus(
+    page,
+    language,
+  );
+  const remembered = useSyncExternalStore(
+    subscribeModel,
+    readModel,
+    () => null,
+  );
+  const model = pickModel(status?.models ?? [], remembered);
+  const conversation = useAssistantConversation({ page, language });
+  const [proposalState, setProposalState] = useState<
+    Record<string, ProposalState>
+  >({});
+
+  const markProposal = useCallback(
+    (id: string, state: ProposalState) =>
+      setProposalState((all) => ({ ...all, [id]: state })),
+    [],
+  );
+
+  return (
+    <AssistantContext.Provider
+      value={{
+        open,
+        setOpen,
+        page,
+        language,
+        status,
+        statusLoading,
+        model,
+        setModel: writeModel,
+        conversation,
+        proposalState,
+        markProposal,
+      }}
+    >
+      {children}
+    </AssistantContext.Provider>
+  );
+}

@@ -1,0 +1,271 @@
+"use client";
+
+import { useCallback, useRef, useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { ApiError } from "@/lib/types";
+import { useCurrentUser } from "@/hooks/use-authentication";
+import { adminBlogKeys } from "@/hooks/use-admin-blog";
+import { historyFor } from "@/lib/admin-assistant";
+import {
+  adminAssistantService,
+  type AssistantFinal,
+  type AssistantLanguage,
+  type AssistantPage,
+  type AssistantPhase,
+  type AssistantStatus,
+  type AssistantTurn,
+  type BlogProposal,
+  type ClaudeBudget,
+  type ClaudeUsageBreakdown,
+} from "@/services/admin-assistant.service";
+import {
+  adminBlogService,
+  type BlogPostDetail,
+} from "@/services/admin-blog.service";
+
+// "Ask FundLok" (backend docs/specs/admin/admin-assistant.md). Whether it is
+// on depends on the signed-in admin, so the status key carries their id; the
+// budget is the organisation's and shared.
+export const adminAssistantKeys = {
+  all: ["admin-assistant"] as const,
+  status: (userId: string, page: AssistantPage, language: AssistantLanguage) =>
+    [...adminAssistantKeys.all, "status", userId, page, language] as const,
+  statuses: () => [...adminAssistantKeys.all, "status"] as const,
+  usage: () => [...adminAssistantKeys.all, "usage"] as const,
+  breakdown: () => [...adminAssistantKeys.all, "usage", "breakdown"] as const,
+};
+
+export function useAssistantStatus(
+  page: AssistantPage,
+  language: AssistantLanguage,
+) {
+  const userId = useCurrentUser().data?.id;
+  return useQuery<AssistantStatus, ApiError>({
+    queryKey: adminAssistantKeys.status(userId ?? "", page, language),
+    queryFn: () => adminAssistantService.status(page, language),
+    staleTime: 60 * 1000,
+    retry: false,
+    enabled: !!userId,
+    // The suggestions change with the page; keep the panel steady meanwhile.
+    placeholderData: (previous) => previous,
+  });
+}
+
+/** The month's Claude spend, for the meters beside each assistant. */
+export function useClaudeUsage(enabled = true) {
+  return useQuery<ClaudeBudget, ApiError>({
+    queryKey: adminAssistantKeys.usage(),
+    queryFn: () => adminAssistantService.usage(),
+    staleTime: 30 * 1000,
+    retry: false,
+    enabled,
+  });
+}
+
+/** Spend by feature, model, day and admin: the System page (SYSTEM_ADMIN). */
+export function useClaudeUsageBreakdown(enabled = true) {
+  return useQuery<ClaudeUsageBreakdown, ApiError>({
+    queryKey: adminAssistantKeys.breakdown(),
+    queryFn: () => adminAssistantService.usageBreakdown(),
+    staleTime: 30 * 1000,
+    retry: false,
+    enabled,
+  });
+}
+
+/** Seeds every cached meter with the budget an answer came back with. */
+function useApplyBudget() {
+  const queryClient = useQueryClient();
+  return useCallback(
+    (budget: ClaudeBudget) => {
+      queryClient.setQueryData(adminAssistantKeys.usage(), budget);
+      queryClient.setQueriesData<AssistantStatus>(
+        { queryKey: adminAssistantKeys.statuses() },
+        (status) => (status ? { ...status, budget } : status),
+      );
+      void queryClient.invalidateQueries({
+        queryKey: adminAssistantKeys.breakdown(),
+      });
+    },
+    [queryClient],
+  );
+}
+
+/**
+ * Confirms a blog proposal the way the editor would: create the draft, then
+ * save the outline into it with the slug and version the create returned.
+ * Nothing is published.
+ */
+export function useConfirmBlogProposal() {
+  const queryClient = useQueryClient();
+  return useMutation<BlogPostDetail, ApiError, BlogProposal>({
+    mutationFn: async (proposal) => {
+      const created = await adminBlogService.create(
+        proposal.confirm.body.title,
+      );
+      return adminBlogService.update(created.id, {
+        ...proposal.confirm.follow_up.body,
+        slug: created.slug,
+        version: created.version,
+      });
+    },
+    onSuccess: (post) => {
+      queryClient.setQueryData(adminBlogKeys.detail(post.id), post);
+      void queryClient.invalidateQueries({ queryKey: adminBlogKeys.lists() });
+    },
+  });
+}
+
+// --------------------------------------------------------------------------
+// The conversation: local UI state, never cached
+// --------------------------------------------------------------------------
+
+export interface UserItem {
+  id: string;
+  role: "user";
+  text: string;
+}
+
+export interface AssistantItem {
+  id: string;
+  role: "assistant";
+  state: "streaming" | "done" | "error" | "stopped";
+  phase: { phase: AssistantPhase; tool: string | null; text: string } | null;
+  text: string;
+  final: AssistantFinal | null;
+  error: { code?: string; message: string; status?: number } | null;
+}
+
+export type ChatItem = UserItem | AssistantItem;
+
+let nextId = 0;
+const newId = () => `chat-${Date.now()}-${nextId++}`;
+
+function turnsOf(items: ChatItem[]): AssistantTurn[] {
+  return items.flatMap<AssistantTurn>((item) => {
+    if (item.role === "user") return [{ role: "user", text: item.text }];
+    if (item.state === "done" && item.final)
+      return [{ role: "assistant", text: item.final.answer_markdown }];
+    return [];
+  });
+}
+
+export function useAssistantConversation({
+  page,
+  language,
+}: {
+  page: AssistantPage;
+  language: AssistantLanguage;
+}) {
+  const applyBudget = useApplyBudget();
+  const [items, setItems] = useState<ChatItem[]>([]);
+  const [busy, setBusy] = useState(false);
+  const controller = useRef<AbortController | null>(null);
+
+  const update = useCallback(
+    (id: string, change: (item: AssistantItem) => AssistantItem) =>
+      setItems((all) =>
+        all.map((item) =>
+          item.id === id && item.role === "assistant" ? change(item) : item,
+        ),
+      ),
+    [],
+  );
+
+  const send = useCallback(
+    async (message: string, model: string | null) => {
+      const text = message.trim();
+      if (!text || busy) return;
+      const history = historyFor(turnsOf(items));
+      const answerId = newId();
+      setItems((all) => [
+        ...all,
+        { id: newId(), role: "user", text },
+        {
+          id: answerId,
+          role: "assistant",
+          state: "streaming",
+          phase: null,
+          text: "",
+          final: null,
+          error: null,
+        },
+      ]);
+      setBusy(true);
+      const abort = new AbortController();
+      controller.current = abort;
+      let settled = false;
+      try {
+        await adminAssistantService.sendMessage(
+          { message: text, model, language, page, history },
+          (event) => {
+            if (event.event === "status") {
+              update(answerId, (item) => ({ ...item, phase: event.data }));
+            } else if (event.event === "text") {
+              update(answerId, (item) => ({
+                ...item,
+                text: item.text + event.data.delta,
+              }));
+            } else if (event.event === "final") {
+              settled = true;
+              applyBudget(event.data.budget);
+              update(answerId, (item) => ({
+                ...item,
+                state: "done",
+                phase: null,
+                text: event.data.answer_markdown,
+                final: event.data,
+              }));
+            } else {
+              settled = true;
+              update(answerId, (item) => ({
+                ...item,
+                state: "error",
+                phase: null,
+                error: { code: event.data.code, message: event.data.detail },
+              }));
+            }
+          },
+          abort.signal,
+        );
+        if (!settled) {
+          update(answerId, (item) => ({
+            ...item,
+            state: "error",
+            phase: null,
+            error: { code: "NETWORK", message: "The stream ended early." },
+          }));
+        }
+      } catch (err) {
+        const stopped = abort.signal.aborted;
+        const apiError = err as Partial<ApiError> | undefined;
+        update(answerId, (item) => ({
+          ...item,
+          state: stopped ? "stopped" : "error",
+          phase: null,
+          error: stopped
+            ? null
+            : {
+                code:
+                  apiError?.code ?? (apiError?.status ? undefined : "NETWORK"),
+                message: apiError?.message ?? "Request failed",
+                status: apiError?.status,
+              },
+        }));
+      } finally {
+        controller.current = null;
+        setBusy(false);
+      }
+    },
+    [applyBudget, busy, items, language, page, update],
+  );
+
+  const stop = useCallback(() => controller.current?.abort(), []);
+
+  const reset = useCallback(() => {
+    controller.current?.abort();
+    setItems([]);
+  }, []);
+
+  return { items, busy, send, stop, reset };
+}

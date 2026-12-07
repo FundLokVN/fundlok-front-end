@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "@/lib/i18n";
 import { AdminPageLoader } from "../_components/AdminPageLoader";
+import { ClaudeUsageCard } from "./_components/ClaudeUsageCard";
 import { ReminderSenderCard } from "./_components/ReminderSenderCard";
 import { VerificationModeCard } from "./_components/VerificationModeCard";
 
@@ -65,6 +66,8 @@ export default function AdminSystemClient() {
       <VerificationModeCard />
 
       <ReminderSenderCard />
+
+      <ClaudeUsageCard />
 
       {/* Maintenance mode */}
       <div className="rounded-lg border bg-card p-6">
