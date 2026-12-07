@@ -50,7 +50,7 @@ describe("createSseParser", () => {
     const events: AssistantEvent[] = [];
     const parser = createSseParser((e) => events.push(e));
     parser.push('event: text\r\ndata: {"delta":"Một"}\r');
-    parser.push('\n\r');
+    parser.push("\n\r");
     parser.push('\nevent: text\r\ndata: {"delta":"Hai"}\r');
     parser.flush();
     expect(events).toEqual([
