@@ -1,15 +1,13 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import { LoaderCircle, MessageCircle, Send } from "lucide-react";
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { LoaderCircle, MessageCircle, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import {
@@ -38,6 +36,8 @@ function ClientChat({
 }) {
   const { t, locale } = useTranslations();
   const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const descriptionId = useId();
   const [draft, setDraft] = useState("");
   const [includeDashboard, setIncludeDashboard] = useState(false);
   const [turns, setTurns] = useState<
@@ -107,27 +107,47 @@ function ClientChat({
   }
 
   return (
-    <Dialog
+    <Popover
+      modal={false}
       open={open}
       onOpenChange={(next) => {
         setOpen(next);
         if (next) void status.refetch();
       }}
     >
-      <DialogTrigger asChild>
-        <Button className="fixed right-4 bottom-4 z-40 rounded-full px-4 shadow-lg sm:right-6 sm:bottom-6">
+      <PopoverTrigger asChild>
+        <Button className="fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 rounded-full px-4 shadow-lg sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))]">
           <MessageCircle aria-hidden="true" />
           {t("clientAssistant.title")}
         </Button>
-      </DialogTrigger>
-      <DialogContent className="flex h-[min(42rem,calc(100dvh-2rem))] flex-col gap-0 overflow-hidden p-0">
-        <header className="border-b px-5 py-4 pr-12">
-          <DialogTitle className="text-lg">
+      </PopoverTrigger>
+      <PopoverContent
+        side="top"
+        align="end"
+        sideOffset={8}
+        collisionPadding={12}
+        aria-labelledby={titleId}
+        aria-describedby={descriptionId}
+        onInteractOutside={(event) => event.preventDefault()}
+        className="flex h-[min(34rem,calc(100dvh-5rem),var(--radix-popover-content-available-height))] w-[min(26rem,calc(100vw-2rem))] flex-col gap-0 overflow-y-auto rounded-xl p-0 shadow-xl"
+      >
+        <header className="relative shrink-0 border-b px-4 py-3 pr-12 sm:px-5 sm:pr-12">
+          <h2 id={titleId} className="text-lg font-semibold">
             {t("clientAssistant.title")}
-          </DialogTitle>
-          <DialogDescription className="mt-1 text-xs">
+          </h2>
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className="absolute top-2 right-2"
+            aria-label={t("common.close")}
+            onClick={() => setOpen(false)}
+          >
+            <X aria-hidden="true" />
+          </Button>
+          <p id={descriptionId} className="mt-1 text-xs text-muted-foreground">
             {t("clientAssistant.description")}
-          </DialogDescription>
+          </p>
         </header>
 
         <div
@@ -174,7 +194,7 @@ function ClientChat({
 
         <form
           onSubmit={onSubmit}
-          className="flex flex-col gap-2 border-t px-5 py-4"
+          className="flex shrink-0 flex-col gap-2 border-t px-4 py-3 sm:px-5"
         >
           <label className="flex items-center gap-2 text-sm">
             <input
@@ -229,7 +249,7 @@ function ClientChat({
             </p>
           )}
         </form>
-      </DialogContent>
-    </Dialog>
+      </PopoverContent>
+    </Popover>
   );
 }
