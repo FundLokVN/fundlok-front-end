@@ -1,4 +1,21 @@
 {
+  "clientAssistant": {
+    "title": "Ask FundLok",
+    "description": "Ask Claude about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
+    "includeDashboard": "Share dashboard data with Claude",
+    "consentRequired": "Accept FundLok’s current terms and data consent to use the assistant.",
+    "conversation": "Conversation",
+    "smeQuestion": "What repayments are due for my business?",
+    "investorQuestion": "What repayments have I received?",
+    "fundlokQuestion": "How does FundLok work?",
+    "you": "You",
+    "waiting": "Finding an answer…",
+    "question": "Ask a question",
+    "send": "Send message",
+    "remaining": "{count} messages left today · Resets at midnight Vietnam time",
+    "limit": "You’ve reached 100 messages today. You can send more after midnight Vietnam time.",
+    "failed": "FundLok couldn’t answer just now. Try again in a moment."
+  },
   "achievements": {
     "closePhoto": "Close enlarged photo",
     "next": "Next achievement",
@@ -1252,11 +1269,12 @@
         "byFeature": "By feature",
         "byModel": "By model",
         "consoleNote": "Set the same {budget} monthly spend limit on the workspace in the Claude Console, so Anthropic stops calls even if this meter is wrong.",
-        "description": "What every Claude feature cost this month (Ask FundLok, blog SEO suggestions, email drafts), measured from each response. The month runs on UTC and resets at 07:00 ICT on the 1st.",
+        "description": "Monthly Claude spend by feature, measured from each response. The month runs on UTC and resets at 07:00 ICT on the 1st.",
         "empty": "No Claude calls yet this month.",
         "features": {
           "admin_assistant": "Ask FundLok",
           "blog_seo": "Blog SEO suggestions",
+          "client_assistant": "Client assistant",
           "email_draft": "Email drafts"
         },
         "loadError": "Could not load Claude usage.",

@@ -548,3 +548,8 @@ export const NOTIFICATION_ENDPOINTS = {
   markAllRead: "/notifications/read-all",
   realtimeToken: "/notifications/realtime-token",
 } as const;
+
+export const CLIENT_ASSISTANT_ENDPOINTS = {
+  status: "/client/assistant",
+  messages: "/client/assistant/messages",
+} as const;
