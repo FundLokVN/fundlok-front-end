@@ -1,21 +1,4 @@
 {
-  "clientAssistant": {
-    "title": "Ask FundLok",
-    "description": "Ask Claude about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
-    "includeDashboard": "Share dashboard data with Claude",
-    "consentRequired": "Accept FundLok’s current terms and data consent to use the assistant.",
-    "conversation": "Conversation",
-    "smeQuestion": "What repayments are due for my business?",
-    "investorQuestion": "What repayments have I received?",
-    "fundlokQuestion": "How does FundLok work?",
-    "you": "You",
-    "waiting": "Finding an answer…",
-    "question": "Ask a question",
-    "send": "Send message",
-    "remaining": "{count} messages left today · Resets at midnight Vietnam time",
-    "limit": "You’ve reached 100 messages today. You can send more after midnight Vietnam time.",
-    "failed": "FundLok couldn’t answer just now. Try again in a moment."
-  },
   "achievements": {
     "closePhoto": "Close enlarged photo",
     "next": "Next achievement",
@@ -2225,6 +2208,23 @@
     "result": "Your break-even target",
     "rounding": "Order targets round up to whole orders. This estimate assumes your average order value and cost per order stay constant.",
     "title": "Break-even calculator for cafés and small shops"
+  },
+  "clientAssistant": {
+    "consentRequired": "Accept FundLok’s current terms and data consent to use the assistant.",
+    "conversation": "Conversation",
+    "description": "Ask Claude about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
+    "failed": "FundLok couldn’t answer just now. Try again in a moment.",
+    "fundlokQuestion": "How does FundLok work?",
+    "includeDashboard": "Share dashboard data with Claude",
+    "investorQuestion": "What repayments have I received?",
+    "limit": "You’ve reached 100 messages today. You can send more after midnight Vietnam time.",
+    "question": "Ask a question",
+    "remaining": "{count} messages left today · Resets at midnight Vietnam time",
+    "send": "Send message",
+    "smeQuestion": "What repayments are due for my business?",
+    "title": "Ask FundLok",
+    "waiting": "Finding an answer…",
+    "you": "You"
   },
   "common": {
     "all": "All",
