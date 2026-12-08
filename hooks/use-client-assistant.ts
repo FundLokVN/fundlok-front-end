@@ -29,28 +29,42 @@ export function useSendClientAssistantMessage(userId: string) {
   const key = clientAssistantKeys.status(userId);
 
   return useMutation<ClientAssistantReply, ApiError, ClientAssistantMessage>({
-    mutationFn: (message: ClientAssistantMessage) => clientAssistantService.send(message),
+    mutationFn: (message: ClientAssistantMessage) =>
+      clientAssistantService.send(message),
     retry: false,
     onSuccess: (reply) => {
-      queryClient.setQueryData<ClientAssistantStatus>(key, (status) => status && {
-        ...status,
-        remaining_messages: status.resets_at === reply.resets_at
-          ? Math.min(status.remaining_messages, reply.remaining_messages)
-          : reply.remaining_messages,
-        resets_at: reply.resets_at,
-      });
+      queryClient.setQueryData<ClientAssistantStatus>(
+        key,
+        (status) =>
+          status && {
+            ...status,
+            remaining_messages:
+              status.resets_at === reply.resets_at
+                ? Math.min(status.remaining_messages, reply.remaining_messages)
+                : reply.remaining_messages,
+            resets_at: reply.resets_at,
+          },
+      );
     },
     onError: (error) => {
       if (error.code === "CLIENT_ASSISTANT_SESSION_CHANGED") {
-        void queryClient.invalidateQueries({ queryKey: authKeys.currentUser() });
-      }
-      if (error.code === "CLIENT_ASSISTANT_RATE_LIMITED") {
-        queryClient.setQueryData<ClientAssistantStatus>(key, (status) => status && {
-          ...status,
-          remaining_messages: 0,
+        void queryClient.invalidateQueries({
+          queryKey: authKeys.currentUser(),
         });
       }
+      if (error.code === "CLIENT_ASSISTANT_RATE_LIMITED") {
+        queryClient.setQueryData<ClientAssistantStatus>(
+          key,
+          (status) =>
+            status && {
+              ...status,
+              remaining_messages: 0,
+            },
+        );
+      }
     },
-    onSettled: () => { void queryClient.invalidateQueries({ queryKey: key }); },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: key });
+    },
   });
 }

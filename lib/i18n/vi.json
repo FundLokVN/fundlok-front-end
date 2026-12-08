@@ -1,21 +1,4 @@
 {
-  "clientAssistant": {
-    "title": "Hỏi FundLok",
-    "description": "Hỏi Claude về FundLok. Để hỏi về tài khoản của bạn, bạn có thể chia sẻ một số dữ liệu về dự án, khoản trả nợ và số liệu phân tích. Vui lòng tránh gửi thông tin ngân hàng hoặc giấy tờ tùy thân.",
-    "includeDashboard": "Chia sẻ dữ liệu trên bảng điều khiển với Claude",
-    "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng trợ lý.",
-    "conversation": "Cuộc trò chuyện",
-    "smeQuestion": "Doanh nghiệp của tôi có những khoản trả nợ nào đến hạn?",
-    "investorQuestion": "Tôi đã nhận được những khoản trả nợ nào?",
-    "fundlokQuestion": "FundLok hoạt động như thế nào?",
-    "you": "Bạn",
-    "waiting": "Đang tìm câu trả lời…",
-    "question": "Nhập câu hỏi",
-    "send": "Gửi tin nhắn",
-    "remaining": "Còn {count} tin nhắn hôm nay · Làm mới lúc 0 giờ Việt Nam",
-    "limit": "Bạn đã dùng hết 100 tin nhắn hôm nay. Bạn có thể gửi tiếp sau 0 giờ Việt Nam.",
-    "failed": "FundLok chưa thể trả lời lúc này. Vui lòng thử lại sau ít phút."
-  },
   "achievements": {
     "closePhoto": "Đóng ảnh phóng to",
     "next": "Thành tựu tiếp theo",
@@ -2225,6 +2208,23 @@
     "result": "Mục tiêu hòa vốn",
     "rounding": "Số đơn được làm tròn lên. Kết quả ước tính dựa trên giá trị đơn hàng và chi phí mỗi đơn không đổi.",
     "title": "Tính điểm hòa vốn quán cà phê"
+  },
+  "clientAssistant": {
+    "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng trợ lý.",
+    "conversation": "Cuộc trò chuyện",
+    "description": "Hỏi Claude về FundLok. Để hỏi về tài khoản của bạn, bạn có thể chia sẻ một số dữ liệu về dự án, khoản trả nợ và số liệu phân tích. Vui lòng tránh gửi thông tin ngân hàng hoặc giấy tờ tùy thân.",
+    "failed": "FundLok chưa thể trả lời lúc này. Vui lòng thử lại sau ít phút.",
+    "fundlokQuestion": "FundLok hoạt động như thế nào?",
+    "includeDashboard": "Chia sẻ dữ liệu trên bảng điều khiển với Claude",
+    "investorQuestion": "Tôi đã nhận được những khoản trả nợ nào?",
+    "limit": "Bạn đã dùng hết 100 tin nhắn hôm nay. Bạn có thể gửi tiếp sau 0 giờ Việt Nam.",
+    "question": "Nhập câu hỏi",
+    "remaining": "Còn {count} tin nhắn hôm nay · Làm mới lúc 0 giờ Việt Nam",
+    "send": "Gửi tin nhắn",
+    "smeQuestion": "Doanh nghiệp của tôi có những khoản trả nợ nào đến hạn?",
+    "title": "Hỏi FundLok",
+    "waiting": "Đang tìm câu trả lời…",
+    "you": "Bạn"
   },
   "common": {
     "all": "Tất cả",

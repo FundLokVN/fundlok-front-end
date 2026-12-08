@@ -29,7 +29,9 @@ export interface ClientAssistantReply extends AssistantAllowance {
 
 export const clientAssistantService = {
   getStatus() {
-    return apiClient.get<ClientAssistantStatus>(CLIENT_ASSISTANT_ENDPOINTS.status);
+    return apiClient.get<ClientAssistantStatus>(
+      CLIENT_ASSISTANT_ENDPOINTS.status,
+    );
   },
   send(payload: ClientAssistantMessage) {
     return apiClient.post<ClientAssistantReply>(
