@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Sidebar } from "@/components/sidebar";
 import { DashboardHeader } from "./_components/DashboardHeader";
+import { ClientAssistant } from "@/components/client-assistant";
 import { getServerTranslations } from "@/lib/i18n/server";
 import { ProductTour, ProductTourProvider } from "@/components/product-tour";
 import { NewNotificationsAlert } from "@/components/new-notifications-alert";
@@ -44,6 +45,7 @@ export default function DashboardLayout({
         <ProductTour />
 
         <NewNotificationsAlert />
+        <ClientAssistant />
       </div>
     </ProductTourProvider>
   );
