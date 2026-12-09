@@ -56,6 +56,15 @@ export interface AssistantStatus {
   budget: ClaudeBudget | null;
 }
 
+/** The model Lok Bot answers SMEs and investors with (System settings). */
+export interface LokBotModelSetting {
+  model: string;
+  /** Cheapest first; `default` marks the one used until a change. */
+  options: AssistantModel[];
+  updated_at: string | null;
+  updated_by: string | null;
+}
+
 export interface ClaudeUsageBreakdown {
   budget: ClaudeBudget;
   by_feature: { feature: string; spent_usd: number; requests: number }[];
@@ -243,6 +252,19 @@ export const adminAssistantService = {
   usageBreakdown() {
     return apiClient.get<ClaudeUsageBreakdown>(
       ADMIN_ASSISTANT_ENDPOINTS.usageBreakdown,
+    );
+  },
+
+  lokBotModel() {
+    return apiClient.get<LokBotModelSetting>(
+      ADMIN_ASSISTANT_ENDPOINTS.lokBotModel,
+    );
+  },
+
+  setLokBotModel(model: string) {
+    return apiClient.put<LokBotModelSetting>(
+      ADMIN_ASSISTANT_ENDPOINTS.lokBotModel,
+      { model },
     );
   },
 

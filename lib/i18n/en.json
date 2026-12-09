@@ -1257,13 +1257,23 @@
         "features": {
           "admin_assistant": "Ask FundLok",
           "blog_seo": "Blog SEO suggestions",
-          "client_assistant": "Client assistant",
+          "client_assistant": "Lok Bot",
           "email_draft": "Email drafts"
         },
         "loadError": "Could not load Claude usage.",
         "requests": "{count} requests",
         "title": "Claude usage",
         "tokens": "{input} in · {output} out tokens"
+      },
+      "lokBot": {
+        "default": "Default",
+        "description": "Choose the Claude model Lok Bot answers SMEs and investors with. A change applies from the next message. Larger models give better answers but use more of the monthly Claude budget.",
+        "error": "Couldn't change Lok Bot's model",
+        "lastChanged": "Last changed {date}",
+        "loadFailed": "Couldn't load Lok Bot's model. Please try again.",
+        "neverChanged": "Never changed: {model} is the default.",
+        "saved": "Lok Bot now answers with {model}",
+        "title": "Lok Bot model"
       },
       "maintenance": {
         "description": "When on, everyone except system admins can reach only the landing page.",
@@ -2213,7 +2223,7 @@
     "consentRequired": "Accept FundLok’s current terms and data consent to use the assistant.",
     "conversation": "Conversation",
     "description": "Ask Claude about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
-    "failed": "FundLok couldn’t answer just now. Try again in a moment.",
+    "failed": "Lok Bot couldn’t answer just now. Try again in a moment.",
     "fundlokQuestion": "How does FundLok work?",
     "includeDashboard": "Share dashboard data with Claude",
     "investorQuestion": "What repayments have I received?",
@@ -2222,7 +2232,7 @@
     "remaining": "{count} messages left today · Resets at midnight Vietnam time",
     "send": "Send message",
     "smeQuestion": "What repayments are due for my business?",
-    "title": "Ask FundLok",
+    "title": "Lok Bot",
     "waiting": "Finding an answer…",
     "you": "You"
   },

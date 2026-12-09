@@ -13,6 +13,7 @@ import { cn } from "@/lib/utils";
 import { useTranslations } from "@/lib/i18n";
 import { AdminPageLoader } from "../_components/AdminPageLoader";
 import { ClaudeUsageCard } from "./_components/ClaudeUsageCard";
+import { LokBotModelCard } from "./_components/LokBotModelCard";
 import { ReminderSenderCard } from "./_components/ReminderSenderCard";
 import { VerificationModeCard } from "./_components/VerificationModeCard";
 
@@ -66,6 +67,8 @@ export default function AdminSystemClient() {
       <VerificationModeCard />
 
       <ReminderSenderCard />
+
+      <LokBotModelCard />
 
       <ClaudeUsageCard />
 
