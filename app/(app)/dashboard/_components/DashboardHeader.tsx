@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLogout, useRequireAuth } from "@/hooks/use-authentication";
 import {
   LogOut,
@@ -24,6 +24,7 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { NotificationsPopover } from "@/components/notifications-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TourReplayButton } from "@/components/tour-replay-button";
+import { useWelcomeControls } from "@/components/product-tour";
 import {
   WelcomeReplayButton,
   WelcomeReplayMenuItem,
@@ -79,6 +80,11 @@ export function DashboardHeader() {
   const pathname = usePathname();
   const { t } = useTranslations();
   const [open, setOpen] = useState(false);
+  // Always rendered inside ProductTourProvider (dashboard/layout.tsx).
+  const { replay: replayWelcome } = useWelcomeControls();
+  // Set by the menu's welcome row: replay once the sheet has closed. See
+  // WelcomeReplayMenuItem for why it waits.
+  const replayWelcomeOnClose = useRef(false);
 
   // Close mobile menu on page navigation
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -183,6 +189,14 @@ export function DashboardHeader() {
             <SheetContent
               side="right"
               className="flex h-full w-72 sm:w-80 flex-col p-0 bg-card text-card-foreground border-l"
+              onCloseAutoFocus={(event) => {
+                if (!replayWelcomeOnClose.current) return;
+                replayWelcomeOnClose.current = false;
+                // The cutscreen takes focus; don't hand it back to the menu
+                // button behind it.
+                event.preventDefault();
+                replayWelcome();
+              }}
             >
               <SheetHeader className="border-b p-4 text-left">
                 <div className="flex items-center gap-2.5 pr-6">
@@ -244,7 +258,10 @@ export function DashboardHeader() {
 
                 {hasWelcome && (
                   <WelcomeReplayMenuItem
-                    onSelect={() => setOpen(false)}
+                    onSelect={() => {
+                      replayWelcomeOnClose.current = true;
+                      setOpen(false);
+                    }}
                     className={CONTROL_IDLE}
                   />
                 )}

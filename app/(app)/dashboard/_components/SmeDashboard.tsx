@@ -43,6 +43,10 @@ type ProjectAddress = {
 /**
  * One line from whichever address parts are filled in. Joining them blindly
  * printed "undefined" for a missing postal code and ", ," for a missing city.
+ *
+ * Each part goes through String(): the address is free-form JSON
+ * (dict[str, Any] on the backend), so a postal code can arrive as a number,
+ * and calling .trim() on one would take the whole dashboard down.
  */
 function formatAddress(address: unknown): string {
   const parts = address as ProjectAddress | null | undefined;
@@ -53,7 +57,7 @@ function formatAddress(address: unknown): string {
     parts?.postal_code,
     parts?.country,
   ]
-    .map((part) => part?.trim())
+    .map((part) => (part == null ? "" : String(part)).trim())
     .filter(Boolean)
     .join(", ");
 }
@@ -127,6 +131,10 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
   const chrome = getIndustryChrome(project.industry, "hero");
 
   const address = formatAddress(project.address);
+  // Same fallback as the project card: words, not an icon beside nothing.
+  const industry =
+    industryLabel(project.industry, t).trim() ||
+    t("dashboard.projectCard.noIndustry");
   const createdDate = project.created_at
     ? new Date(project.created_at)
     : new Date();
@@ -228,7 +236,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                   )}
                 >
                   <theme.icon className="h-4 w-4 shrink-0" />
-                  {industryLabel(project.industry, t)}
+                  {industry}
                 </p>
               </div>
 
@@ -333,7 +341,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-foreground">
-                      {industryLabel(project.industry, t)}
+                      {industry}
                     </p>
                     <p className="text-[11px] text-muted-foreground">
                       {t("dashboard.sme.businessSector")}
@@ -405,7 +413,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                 className="w-full gap-1.5 text-xs font-semibold"
               >
                 <Link href={`/dashboard/projects/${project.id}`}>
-                  <span>{t("dashboard.sme.viewProjectDetails")}</span>
+                  <span>{t("dashboard.projectCard.viewDetails")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>

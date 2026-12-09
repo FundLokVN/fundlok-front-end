@@ -208,12 +208,15 @@ describe("ProjectCard — investor view (FE-008)", () => {
     ).toBeInTheDocument();
   });
 
-  it("says the industry is not specified instead of an empty pill", () => {
-    const blank = withLoan();
-    blank.industry = "";
-    render(<ProjectCard project={blank} role="INVESTOR" />);
-    expect(
-      screen.getByText("dashboard.projectCard.noIndustry"),
-    ).toBeInTheDocument();
-  });
+  it.each(["", "   "])(
+    "says the industry is not specified instead of an empty pill (%j)",
+    (value) => {
+      const blank = withLoan();
+      blank.industry = value;
+      render(<ProjectCard project={blank} role="INVESTOR" />);
+      expect(
+        screen.getByText("dashboard.projectCard.noIndustry"),
+      ).toBeInTheDocument();
+    },
+  );
 });
