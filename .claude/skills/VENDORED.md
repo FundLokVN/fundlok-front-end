@@ -39,3 +39,11 @@ security, etc.) — process guidance that applies to any project.
 
 To update the vendored set later, re-clone the source repo at a newer commit
 and re-copy. To remove any skill, delete its folder.
+
+## Vendored from tutur3u/platform
+
+- **`frontend-design/`, `web-design-guidelines/`, `vercel-composition-patterns/`,
+  `shadcn/`, `systematic-debugging/`, `improve-codebase-architecture/`**: from
+  [`tutur3u/platform`](https://github.com/tutur3u/platform) (`.agents/skills/`,
+  commit `0c5c876`). Copied as-is on 2026-12-09. Note: `web-design-guidelines`
+  fetches its rule list from vercel-labs/web-interface-guidelines at run time.
