@@ -1266,13 +1266,17 @@
         "tokens": "{input} token vào · {output} token ra"
       },
       "lokBot": {
+        "confirmAction": "Chuyển sang {model}",
+        "confirmBody": "Mỗi tin nhắn của Lok Bot sẽ tốn khoảng gấp {times} lần so với {current}, trừ vào ngân sách Claude hằng tháng mà mọi tính năng dùng chung. Thay đổi có hiệu lực từ tin nhắn tiếp theo.",
+        "confirmTitle": "Chuyển Lok Bot sang {model}?",
         "default": "Mặc định",
-        "description": "Chọn mô hình Claude mà Lok Bot dùng để trả lời doanh nghiệp và nhà đầu tư. Thay đổi áp dụng từ tin nhắn tiếp theo. Mô hình lớn hơn trả lời tốt hơn nhưng dùng nhiều hơn ngân sách Claude hằng tháng.",
+        "description": "Chọn mô hình Claude mà Lok Bot dùng để trả lời doanh nghiệp và nhà đầu tư. Thay đổi có hiệu lực từ tin nhắn tiếp theo. Mô hình lớn hơn thường trả lời tốt hơn nhưng tiêu tốn ngân sách Claude hằng tháng nhanh hơn.",
         "error": "Không thể đổi mô hình của Lok Bot",
         "lastChanged": "Thay đổi lần cuối {date}",
-        "loadFailed": "Không thể tải mô hình của Lok Bot. Vui lòng thử lại.",
+        "loadFailed": "Không tải được mô hình của Lok Bot.",
         "neverChanged": "Chưa từng thay đổi: mặc định là {model}.",
-        "saved": "Lok Bot hiện trả lời bằng {model}",
+        "retry": "Thử lại",
+        "saved": "Đã chuyển Lok Bot sang {model}",
         "title": "Mô hình của Lok Bot"
       },
       "maintenance": {
@@ -2220,9 +2224,9 @@
     "title": "Tính điểm hòa vốn quán cà phê"
   },
   "clientAssistant": {
-    "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng trợ lý.",
+    "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng Lok Bot.",
     "conversation": "Cuộc trò chuyện",
-    "description": "Hỏi Claude về FundLok. Để hỏi về tài khoản của bạn, bạn có thể chia sẻ một số dữ liệu về dự án, khoản trả nợ và số liệu phân tích. Vui lòng tránh gửi thông tin ngân hàng hoặc giấy tờ tùy thân.",
+    "description": "Lok Bot dùng Claude, AI của Anthropic, để trả lời câu hỏi về FundLok. Để hỏi về tài khoản của bạn, bạn có thể chia sẻ một số dữ liệu về dự án, khoản trả nợ và số liệu phân tích. Vui lòng tránh gửi thông tin ngân hàng hoặc giấy tờ tùy thân.",
     "failed": "Lok Bot chưa thể trả lời lúc này. Vui lòng thử lại sau ít phút.",
     "fundlokQuestion": "FundLok hoạt động như thế nào?",
     "includeDashboard": "Chia sẻ dữ liệu trên bảng điều khiển với Claude",
