@@ -13,16 +13,21 @@ import {
   BlogOutlineNotSaved,
   useAssistantConversation,
   useConfirmBlogProposal,
+  useSetLokBotModel,
 } from "./use-admin-assistant";
 
 const mocks = vi.hoisted(() => ({
   sendMessage: vi.fn(),
+  setLokBotModel: vi.fn(),
   createPost: vi.fn(),
   updatePost: vi.fn(),
 }));
 
 vi.mock("@/services/admin-assistant.service", () => ({
-  adminAssistantService: { sendMessage: mocks.sendMessage },
+  adminAssistantService: {
+    sendMessage: mocks.sendMessage,
+    setLokBotModel: mocks.setLokBotModel,
+  },
 }));
 vi.mock("@/services/admin-blog.service", () => ({
   adminBlogService: { create: mocks.createPost, update: mocks.updatePost },
@@ -225,5 +230,31 @@ describe("useConfirmBlogProposal", () => {
       slug: "von-luu-dong",
       version: 1,
     });
+  });
+});
+
+describe("useSetLokBotModel", () => {
+  it("seeds the Lok Bot model the server saved", async () => {
+    const saved = {
+      model: "claude-sonnet-5-5",
+      options: [],
+      updated_at: "2026-12-09T08:30:00Z",
+      updated_by: "admin-1",
+    };
+    mocks.setLokBotModel.mockResolvedValueOnce(saved);
+    const queryClient = new QueryClient();
+    const wrapper = ({ children }: { children: React.ReactNode }) => (
+      <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+    );
+    const hook = renderHook(() => useSetLokBotModel(), { wrapper });
+
+    await act(async () => {
+      await hook.result.current.mutateAsync("claude-sonnet-5-5");
+    });
+
+    expect(mocks.setLokBotModel).toHaveBeenCalledWith("claude-sonnet-5-5");
+    expect(queryClient.getQueryData(adminAssistantKeys.lokBotModel())).toEqual(
+      saved,
+    );
   });
 });

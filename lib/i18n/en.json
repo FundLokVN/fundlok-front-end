@@ -1266,12 +1266,16 @@
         "tokens": "{input} in · {output} out tokens"
       },
       "lokBot": {
+        "confirmAction": "Switch to {model}",
+        "confirmBody": "Each Lok Bot message will cost about {times} times as much as on {current}, from the monthly Claude budget every feature shares. The change applies from the next message.",
+        "confirmTitle": "Switch Lok Bot to {model}?",
         "default": "Default",
-        "description": "Choose the Claude model Lok Bot answers SMEs and investors with. A change applies from the next message. Larger models give better answers but use more of the monthly Claude budget.",
+        "description": "Choose the Claude model Lok Bot answers SMEs and investors with. A change applies from the next message. Larger models usually give better answers but use more of the monthly Claude budget.",
         "error": "Couldn't change Lok Bot's model",
         "lastChanged": "Last changed {date}",
-        "loadFailed": "Couldn't load Lok Bot's model. Please try again.",
+        "loadFailed": "Couldn't load Lok Bot's model.",
         "neverChanged": "Never changed: {model} is the default.",
+        "retry": "Try again",
         "saved": "Lok Bot now answers with {model}",
         "title": "Lok Bot model"
       },
@@ -2220,9 +2224,9 @@
     "title": "Break-even calculator for cafés and small shops"
   },
   "clientAssistant": {
-    "consentRequired": "Accept FundLok’s current terms and data consent to use the assistant.",
+    "consentRequired": "Accept FundLok’s current terms and data consent to use Lok Bot.",
     "conversation": "Conversation",
-    "description": "Ask Claude about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
+    "description": "Lok Bot uses Claude, Anthropic’s AI, to answer questions about FundLok. For questions about your account, you can share selected project, repayment, and analytics data. Keep bank and ID details out of your messages.",
     "failed": "Lok Bot couldn’t answer just now. Try again in a moment.",
     "fundlokQuestion": "How does FundLok work?",
     "includeDashboard": "Share dashboard data with Claude",
