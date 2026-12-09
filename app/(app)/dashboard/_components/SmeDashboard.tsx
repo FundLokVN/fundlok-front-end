@@ -40,6 +40,24 @@ type ProjectAddress = {
   country?: string;
 };
 
+/**
+ * One line from whichever address parts are filled in. Joining them blindly
+ * printed "undefined" for a missing postal code and ", ," for a missing city.
+ */
+function formatAddress(address: unknown): string {
+  const parts = address as ProjectAddress | null | undefined;
+  return [
+    parts?.street,
+    parts?.city,
+    parts?.state,
+    parts?.postal_code,
+    parts?.country,
+  ]
+    .map((part) => part?.trim())
+    .filter(Boolean)
+    .join(", ");
+}
+
 interface SmeDashboardProps {
   projects: Project[];
 }
@@ -108,6 +126,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
   const theme = getIndustryTheme(project.industry);
   const chrome = getIndustryChrome(project.industry, "hero");
 
+  const address = formatAddress(project.address);
   const createdDate = project.created_at
     ? new Date(project.created_at)
     : new Date();
@@ -168,11 +187,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                   <span
                     className={cn("h-1.5 w-1.5 rounded-full", theme.pulseColor)}
                   />
-                  <span>
-                    {locale === "vi"
-                      ? "Tổng quan dự án SME"
-                      : "SME Project Profile"}
-                  </span>
+                  <span>{t("dashboard.sme.profileEyebrow")}</span>
                 </span>
               </div>
 
@@ -199,8 +214,11 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
               </p>
             </div>
 
-            {/* Structured Key Values Metrics Grid */}
-            <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-4 pt-2">
+            {/* Structured Key Values Metrics Grid. Four across only from xl:
+                the breakpoints follow the viewport, but this column sits beside
+                the sidebar (and, from lg, the snapshot card), so at md/lg four
+                tiles ran into each other ("Agriculture0100000003"). */}
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4 pt-2">
               <div className="rounded-xl border border-border/60 bg-muted/30 p-3 space-y-1">
                 <p className="stat-label">{t("dashboard.sme.industry")}</p>
                 <p
@@ -242,43 +260,21 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
               </div>
             </div>
 
-            {/* Address & Record Info in an elegant layout */}
-            <div className="grid gap-4 md:grid-cols-2 pt-4 border-t border-border/40 text-sm">
+            {/* Address & Record Info. On lg the record details sit in the
+                snapshot card beside the reference ID instead, so the ID is
+                not printed twice on one screen. */}
+            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1 pt-4 border-t border-border/40 text-sm">
               <div className="space-y-2">
                 <h4 className="font-semibold text-foreground flex items-center gap-2 text-xs">
                   <MapPin className={cn("h-3.5 w-3.5", theme.accentColor)} />
                   {t("dashboard.sme.registeredAddress")}
                 </h4>
-                {project.address ? (
-                  <p className="text-muted-foreground text-xs leading-relaxed max-w-sm">
-                    {
-                      (project.address as ProjectAddress | null | undefined)
-                        ?.street
-                    }
-                    ,{" "}
-                    {
-                      (project.address as ProjectAddress | null | undefined)
-                        ?.city
-                    }
-                    {(project.address as ProjectAddress | null | undefined)
-                      ?.state
-                      ? `, ${(project.address as ProjectAddress | null | undefined)?.state}`
-                      : ""}
-                    {`, ${(project.address as ProjectAddress | null | undefined)?.postal_code}`}
-                    ,{" "}
-                    {
-                      (project.address as ProjectAddress | null | undefined)
-                        ?.country
-                    }
-                  </p>
-                ) : (
-                  <p className="text-muted-foreground text-xs">
-                    {t("dashboard.sme.noAddress")}
-                  </p>
-                )}
+                <p className="text-muted-foreground text-xs leading-relaxed max-w-sm">
+                  {address || t("dashboard.sme.noAddress")}
+                </p>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 lg:hidden">
                 <h4 className="font-semibold text-foreground flex items-center gap-2 text-xs">
                   <CheckCircle2
                     className={cn("h-3.5 w-3.5", theme.accentColor)}
@@ -340,9 +336,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                       {industryLabel(project.industry, t)}
                     </p>
                     <p className="text-[11px] text-muted-foreground">
-                      {locale === "vi"
-                        ? "Ngành nghề kinh doanh"
-                        : "Business Sector"}
+                      {t("dashboard.sme.businessSector")}
                     </p>
                   </div>
                 </div>
@@ -363,9 +357,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
               <div className="rounded-xl border border-border/50 bg-background/80 p-3 space-y-1.5 shadow-2xs">
                 <div className="flex items-center justify-between">
                   <span className="text-[11px] font-medium text-muted-foreground">
-                    {locale === "vi"
-                      ? "Mã định danh dự án"
-                      : "Project Reference ID"}
+                    {t("dashboard.sme.referenceId")}
                   </span>
                   <button
                     type="button"
@@ -375,19 +367,19 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                       setTimeout(() => setCopied(false), 2000);
                     }}
                     className="flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline cursor-pointer"
-                    title={locale === "vi" ? "Sao chép mã" : "Copy ID"}
+                    title={t("dashboard.sme.copyReferenceId")}
                   >
                     {copied ? (
                       <>
                         <Check className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                         <span className="text-emerald-600 dark:text-emerald-400">
-                          {locale === "vi" ? "Đã chép" : "Copied"}
+                          {t("dashboard.sme.copied")}
                         </span>
                       </>
                     ) : (
                       <>
                         <Copy className="h-3 w-3" />
-                        <span>{locale === "vi" ? "Sao chép" : "Copy"}</span>
+                        <span>{t("dashboard.sme.copy")}</span>
                       </>
                     )}
                   </button>
@@ -396,6 +388,13 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                   {project.id}
                 </p>
               </div>
+
+              <p className="px-1 text-[11px] text-muted-foreground">
+                {t("dashboard.sme.createdAt")}:{" "}
+                {project.created_at
+                  ? formatDateTime(project.created_at, locale)
+                  : t("common.na")}
+              </p>
             </div>
 
             <div className="pt-3 border-t border-border/40">
@@ -406,11 +405,7 @@ export function SmeDashboard({ projects }: SmeDashboardProps) {
                 className="w-full gap-1.5 text-xs font-semibold"
               >
                 <Link href={`/dashboard/projects/${project.id}`}>
-                  <span>
-                    {locale === "vi"
-                      ? "Xem chi tiết dự án"
-                      : "View Project Details"}
-                  </span>
+                  <span>{t("dashboard.sme.viewProjectDetails")}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
               </Button>

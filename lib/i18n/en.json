@@ -2611,6 +2611,7 @@
       "location": "Location",
       "minTicket": "Min: {amount}",
       "months": "{count} months",
+      "noIndustry": "Not specified",
       "noLoanPurpose": "Not specified",
       "notGuaranteed": "Target, not guaranteed",
       "notOpenYet": "Not open for investment yet.",
@@ -3088,6 +3089,7 @@
         "pendingTitle": "Your bank account is waiting for approval",
         "title": "Add your bank account so investors can see your project"
       },
+      "businessSector": "Business sector",
       "chooseFile": "Choose file",
       "cicCreditReport": "Customer CIC credit report",
       "cicError": {
@@ -3129,6 +3131,9 @@
       "clickToUpload": "Click to upload file",
       "companyCharter": "Company charter",
       "companyRegistration": "Company registration paper",
+      "copied": "Copied",
+      "copy": "Copy",
+      "copyReferenceId": "Copy reference ID",
       "country": "Country",
       "createdAt": "Created at",
       "dayCount": "{count} days",
@@ -3482,9 +3487,11 @@
         "noRevenue": "The VAT declarations show no revenue for {from}–{to}, so that year can't be worked out. Check that the declarations are complete and upload the folder again.",
         "notCovered": "The VAT declarations don't include every month from {from} to {to} (missing: {missing}). Add them to the folder and upload it again."
       },
+      "profileEyebrow": "SME project profile",
       "projectId": "Project ID (UUID)",
       "projectTitle": "Project: {name}",
       "readyToSend": "Ready to send",
+      "referenceId": "Project reference ID",
       "registeredAddress": "Registered address",
       "repayments": {
         "days": "{count} working days: {dates}",
@@ -3712,6 +3719,7 @@
       "vatDeclarationsHelpTitle": "48 files required:",
       "vatZipLabel": "Upload .zip containing all 48 VAT files (24 declarations + 24 confirmations)",
       "viewDocument": "View",
+      "viewProjectDetails": "View project details",
       "whereToFindThese": "Where to find these numbers",
       "whyWeNeedThis": "Why we need this"
     },

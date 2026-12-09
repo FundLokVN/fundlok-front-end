@@ -40,3 +40,37 @@ export function WelcomeReplayButton() {
     </Tooltip>
   );
 }
+
+/**
+ * The same replay as a labelled row for the mobile menu sheet. On a phone the
+ * header has no room for a fifth icon (it pushed the portal badge under the
+ * language switch), and a tooltip never shows on touch, so the label is the
+ * only way to know what the icon does.
+ */
+export function WelcomeReplayMenuItem({
+  onSelect,
+  className,
+}: {
+  onSelect?: () => void;
+  className?: string;
+}) {
+  const { t } = useTranslations();
+  const { replay } = useWelcomeControls();
+
+  return (
+    <button
+      type="button"
+      onClick={() => {
+        onSelect?.();
+        replay();
+      }}
+      className={cn(
+        "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition duration-200",
+        className,
+      )}
+    >
+      <PlayCircle className="h-[18px] w-[18px] shrink-0 text-muted-foreground" />
+      {t("welcome.common.replay")}
+    </button>
+  );
+}
