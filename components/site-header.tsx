@@ -52,7 +52,10 @@ export default function SiteHeader() {
         <Logo />
       </Link>
 
-      <nav className="hidden lg:flex items-center gap-5 xl:gap-8">
+      {/* The full row from xl, like the SectionLocator: at 1024px the
+          Vietnamese labels made the header 51px wider than the screen and cut
+          "VÀO ỨNG DỤNG" off. Below xl the compact pill + menu takes over. */}
+      <nav className="hidden xl:flex items-center gap-8">
         {NAV_LINKS.map(({ href, labelKey }) => (
           <Link
             key={href}
@@ -65,19 +68,19 @@ export default function SiteHeader() {
       </nav>
 
       {/* Desktop Header Navigation Actions */}
-      <div className="hidden lg:flex items-center gap-4 relative z-30">
+      <div className="hidden xl:flex items-center gap-4 relative z-30">
         <LocaleSwitcher />
         <ThemeToggle />
         <a
           href={localize("/login")}
-          className="whitespace-nowrap rounded-full bg-emerald-500 hover:bg-emerald-600 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 px-5 xl:px-6 py-2.5 text-sm font-semibold transition duration-150 shadow-md hover:shadow-emerald-500/10 active:scale-95"
+          className="whitespace-nowrap rounded-full bg-emerald-500 hover:bg-emerald-600 text-white dark:bg-emerald-400 dark:hover:bg-emerald-300 dark:text-slate-950 px-6 py-2.5 text-sm font-semibold transition duration-150 shadow-md hover:shadow-emerald-500/10 active:scale-95"
         >
           {t("header.enterApp")}
         </a>
       </div>
 
       {/* Mobile Navigation Drawer (Burger Menu) */}
-      <div className="flex lg:hidden items-center gap-2 relative z-30">
+      <div className="flex xl:hidden items-center gap-2 relative z-30">
         <a
           href={localize("/login")}
           // A compact pill on one line: at w-full/py-3.5 the Vietnamese

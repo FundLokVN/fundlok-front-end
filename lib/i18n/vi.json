@@ -2611,6 +2611,7 @@
       "location": "Vị trí",
       "minTicket": "Tối thiểu: {amount}",
       "months": "{count} tháng",
+      "noIndustry": "Chưa cung cấp",
       "noLoanPurpose": "Chưa cung cấp",
       "notGuaranteed": "Mục tiêu, không phải cam kết",
       "notOpenYet": "Chưa mở nhận đầu tư.",
@@ -3088,6 +3089,7 @@
         "pendingTitle": "Tài khoản ngân hàng của bạn đang chờ duyệt",
         "title": "Thêm tài khoản ngân hàng để dự án của bạn hiển thị với nhà đầu tư"
       },
+      "businessSector": "Ngành nghề kinh doanh",
       "chooseFile": "Chọn tệp",
       "cicCreditReport": "Báo cáo tín dụng CIC khách hàng",
       "cicError": {
@@ -3129,6 +3131,9 @@
       "clickToUpload": "Nhấp để tải tệp lên",
       "companyCharter": "Điều lệ công ty",
       "companyRegistration": "Giấy đăng ký kinh doanh",
+      "copied": "Đã chép",
+      "copy": "Sao chép",
+      "copyReferenceId": "Sao chép mã",
       "country": "Quốc gia",
       "createdAt": "Ngày tạo",
       "dayCount": "{count} ngày",
@@ -3482,9 +3487,11 @@
         "noRevenue": "Các tờ khai thuế GTGT cho thấy không có doanh thu trong {from}–{to} nên chưa tính được năm đó. Hãy kiểm tra các tờ khai đã đầy đủ chưa và tải thư mục lên lại.",
         "notCovered": "Các tờ khai thuế GTGT chưa đủ các tháng từ {from} đến {to} (thiếu: {missing}). Hãy thêm vào thư mục rồi tải lên lại."
       },
+      "profileEyebrow": "Tổng quan dự án SME",
       "projectId": "Mã dự án (UUID)",
       "projectTitle": "Dự án: {name}",
       "readyToSend": "Sẵn sàng gửi",
+      "referenceId": "Mã định danh dự án",
       "registeredAddress": "Địa chỉ đăng ký",
       "repayments": {
         "days": "{count} ngày làm việc: {dates}",
@@ -3712,6 +3719,7 @@
       "vatDeclarationsHelpTitle": "Yêu cầu 48 tệp:",
       "vatZipLabel": "Tải lên tệp .zip chứa tất cả 48 tệp thuế GTGT (24 tờ khai + 24 xác nhận)",
       "viewDocument": "Xem",
+      "viewProjectDetails": "Xem chi tiết dự án",
       "whereToFindThese": "Tìm các số liệu này ở đâu",
       "whyWeNeedThis": "Lý do cần hồ sơ"
     },

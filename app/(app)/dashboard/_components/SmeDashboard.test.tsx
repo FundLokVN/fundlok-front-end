@@ -104,4 +104,27 @@ describe("SmeDashboard", () => {
     expect(earlier).toHaveTextContent("Requested ₫80,000,000");
     expect(earlier).toHaveTextContent("Ended");
   });
+
+  it("joins only the address parts that are filled in", () => {
+    const filed = project("new", "DRAFT");
+    filed.address = {
+      street: "12 Trần Phú",
+      city: "Đà Lạt",
+      country: "Vietnam",
+    };
+    render(<SmeDashboard projects={[filed]} />);
+
+    expect(
+      screen.getByText("12 Trần Phú, Đà Lạt, Vietnam"),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/undefined/)).toBeNull();
+  });
+
+  it("says there is no address when none of its parts are filled in", () => {
+    render(<SmeDashboard projects={[project("new", "DRAFT")]} />);
+
+    expect(
+      screen.getByText(enDictionary.dashboard.sme.noAddress),
+    ).toBeInTheDocument();
+  });
 });

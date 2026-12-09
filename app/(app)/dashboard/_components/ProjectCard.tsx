@@ -192,18 +192,26 @@ export function ProjectCard({ project, role = "SME" }: ProjectCardProps) {
             <span className="stat-label">
               {t("dashboard.projectCard.industry")}
             </span>
-            <Badge
-              variant="outline"
-              className={cn(
-                "w-fit max-w-full gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold",
-                chrome.badge,
-              )}
-            >
-              <IndustryIcon className="shrink-0" />
-              <span className="truncate">
-                {industryLabel(project.industry, t)}
+            {/* A project filed without an industry would otherwise render an
+                empty, icon-only pill. Say so in words, like the purpose below. */}
+            {industryLabel(project.industry, t) ? (
+              <Badge
+                variant="outline"
+                className={cn(
+                  "w-fit max-w-full gap-1.5 rounded-full px-2.5 py-1 text-sm font-semibold",
+                  chrome.badge,
+                )}
+              >
+                <IndustryIcon className="shrink-0" />
+                <span className="truncate">
+                  {industryLabel(project.industry, t)}
+                </span>
+              </Badge>
+            ) : (
+              <span className="text-sm italic text-muted-foreground">
+                {t("dashboard.projectCard.noIndustry")}
               </span>
-            </Badge>
+            )}
           </div>
 
           {role === "INVESTOR" ? (

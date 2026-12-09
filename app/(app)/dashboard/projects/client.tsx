@@ -550,32 +550,18 @@ export default function ProjectsClient() {
             </div>
           </div>
 
-          {/* Count display label below search/filters */}
-          <div className="flex items-center justify-between gap-2">
-            <div className="text-xs font-semibold text-muted-foreground tracking-wide">
-              {isInitialLoading ? (
-                <Skeleton className="h-4 w-40 rounded-sm" />
-              ) : (
-                t("dashboard.projects.showingListings", {
-                  shown: filteredItems.length,
-                  total: activeDataSource.length,
-                })
-              )}
-            </div>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={() => void refetchProjects?.()}
-              disabled={Boolean(isProjectsFetching)}
-              className="h-7 gap-1 px-2.5 text-xs font-medium cursor-pointer"
-              aria-label={t("common.refresh")}
-            >
-              <RefreshCw
-                className={`h-3 w-3 ${isProjectsFetching ? "animate-spin" : ""}`}
-              />
-              <span>{t("common.refresh")}</span>
-            </Button>
+          {/* Count display label below search/filters. Refreshing lives in
+              the page header only: a second identical button here read as two
+              different actions. */}
+          <div className="text-xs font-semibold text-muted-foreground tracking-wide">
+            {isInitialLoading ? (
+              <Skeleton className="h-4 w-40 rounded-sm" />
+            ) : (
+              t("dashboard.projects.showingListings", {
+                shown: filteredItems.length,
+                total: activeDataSource.length,
+              })
+            )}
           </div>
 
           {/* Market Listing Section with Loading & Open Up Animation.

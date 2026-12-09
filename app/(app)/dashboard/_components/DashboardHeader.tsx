@@ -24,7 +24,10 @@ import { LocaleSwitcher } from "@/components/locale-switcher";
 import { NotificationsPopover } from "@/components/notifications-panel";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { TourReplayButton } from "@/components/tour-replay-button";
-import { WelcomeReplayButton } from "@/components/welcome-replay-button";
+import {
+  WelcomeReplayButton,
+  WelcomeReplayMenuItem,
+} from "@/components/welcome-replay-button";
 import {
   Sheet,
   SheetContent,
@@ -116,9 +119,12 @@ export function DashboardHeader() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-backdrop-filter:bg-background/60">
       <div className="flex h-14 md:h-16 items-center justify-between px-4 md:px-8">
-        {/* Left: Role badge */}
-        <div className="flex items-center gap-2 min-w-0">
-          <span className="inline-flex text-xs font-semibold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full border border-border/50 whitespace-nowrap truncate max-w-[130px] sm:max-w-none">
+        {/* Left: Role badge. `block` rather than `inline-flex`: text-overflow
+            does not apply inside a flex container, so the old badge was
+            clipped mid-word under the language switch instead of ending in
+            an ellipsis. */}
+        <div className="flex min-w-0 flex-1 items-center gap-2 pr-2">
+          <span className="block min-w-0 truncate text-xs font-semibold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full border border-border/50">
             {portalLabel}
           </span>
         </div>
@@ -160,8 +166,8 @@ export function DashboardHeader() {
         <div className="flex md:hidden items-center gap-1 shrink-0">
           <LocaleSwitcher />
           <ThemeToggle />
-          {hasWelcome && <WelcomeReplayButton />}
-          {/* The sidebar, and the bell on its user row, are hidden here. */}
+          {/* The sidebar, and the bell on its user row, are hidden here. The
+              welcome replay is a labelled row in the menu sheet instead. */}
           <NotificationsPopover />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
@@ -235,6 +241,13 @@ export function DashboardHeader() {
                     </Link>
                   );
                 })}
+
+                {hasWelcome && (
+                  <WelcomeReplayMenuItem
+                    onSelect={() => setOpen(false)}
+                    className={CONTROL_IDLE}
+                  />
+                )}
 
                 <div className="border-t border-border/40 my-3" />
 
