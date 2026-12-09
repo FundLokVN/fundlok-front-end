@@ -3133,7 +3133,7 @@
       "companyRegistration": "Giấy đăng ký kinh doanh",
       "copied": "Đã chép",
       "copy": "Sao chép",
-      "copyReferenceId": "Sao chép mã",
+      "copyReferenceId": "Sao chép mã định danh",
       "country": "Quốc gia",
       "createdAt": "Ngày tạo",
       "dayCount": "{count} ngày",
@@ -3719,7 +3719,6 @@
       "vatDeclarationsHelpTitle": "Yêu cầu 48 tệp:",
       "vatZipLabel": "Tải lên tệp .zip chứa tất cả 48 tệp thuế GTGT (24 tờ khai + 24 xác nhận)",
       "viewDocument": "Xem",
-      "viewProjectDetails": "Xem chi tiết dự án",
       "whereToFindThese": "Tìm các số liệu này ở đâu",
       "whyWeNeedThis": "Lý do cần hồ sơ"
     },

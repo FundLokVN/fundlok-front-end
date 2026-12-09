@@ -46,24 +46,25 @@ export function WelcomeReplayButton() {
  * header has no room for a fifth icon (it pushed the portal badge under the
  * language switch), and a tooltip never shows on touch, so the label is the
  * only way to know what the icon does.
+ *
+ * It does not start the replay itself. The owner closes its sheet first and
+ * replays from the sheet's onCloseAutoFocus: started in the same tick, the
+ * sheet's focus return to the menu button would land after the cutscreen took
+ * focus, leaving keyboard focus behind the full-screen dialog.
  */
 export function WelcomeReplayMenuItem({
   onSelect,
   className,
 }: {
-  onSelect?: () => void;
+  onSelect: () => void;
   className?: string;
 }) {
   const { t } = useTranslations();
-  const { replay } = useWelcomeControls();
 
   return (
     <button
       type="button"
-      onClick={() => {
-        onSelect?.();
-        replay();
-      }}
+      onClick={onSelect}
       className={cn(
         "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition duration-200",
         className,

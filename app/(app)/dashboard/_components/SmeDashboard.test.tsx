@@ -120,6 +120,25 @@ describe("SmeDashboard", () => {
     expect(screen.queryByText(/undefined/)).toBeNull();
   });
 
+  it("prints a numeric address part instead of crashing on it", () => {
+    const filed = project("new", "DRAFT");
+    // Free-form JSON on the backend: nothing stops a number here.
+    filed.address = { city: "Đà Lạt", postal_code: 66000 };
+    render(<SmeDashboard projects={[filed]} />);
+
+    expect(screen.getByText("Đà Lạt, 66000")).toBeInTheDocument();
+  });
+
+  it("says the industry is not specified instead of leaving it blank", () => {
+    const filed = project("new", "DRAFT");
+    filed.industry = "";
+    render(<SmeDashboard projects={[filed]} />);
+
+    expect(
+      screen.getAllByText(enDictionary.dashboard.projectCard.noIndustry).length,
+    ).toBeGreaterThan(0);
+  });
+
   it("says there is no address when none of its parts are filled in", () => {
     render(<SmeDashboard projects={[project("new", "DRAFT")]} />);
 

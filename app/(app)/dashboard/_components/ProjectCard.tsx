@@ -52,6 +52,9 @@ export function ProjectCard({ project, role = "SME" }: ProjectCardProps) {
   // List tier: neutral surface, industry identity limited to the rail + pill.
   // See IndustryTier in ./sme-dashboard-config.
   const chrome = getIndustryChrome(project.industry, "list");
+  // Unknown values pass through industryLabel as-is, so a whitespace-only
+  // industry is still "filled" unless trimmed here.
+  const industry = industryLabel(project.industry, t).trim();
   const IndustryIcon = chrome.icon;
 
   const isActive = project.status === "ACTIVE";
@@ -194,7 +197,7 @@ export function ProjectCard({ project, role = "SME" }: ProjectCardProps) {
             </span>
             {/* A project filed without an industry would otherwise render an
                 empty, icon-only pill. Say so in words, like the purpose below. */}
-            {industryLabel(project.industry, t) ? (
+            {industry ? (
               <Badge
                 variant="outline"
                 className={cn(
@@ -203,9 +206,7 @@ export function ProjectCard({ project, role = "SME" }: ProjectCardProps) {
                 )}
               >
                 <IndustryIcon className="shrink-0" />
-                <span className="truncate">
-                  {industryLabel(project.industry, t)}
-                </span>
+                <span className="truncate">{industry}</span>
               </Badge>
             ) : (
               <span className="text-sm italic text-muted-foreground">
