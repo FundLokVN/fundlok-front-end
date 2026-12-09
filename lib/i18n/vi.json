@@ -1257,13 +1257,23 @@
         "features": {
           "admin_assistant": "Hỏi FundLok",
           "blog_seo": "Gợi ý SEO cho blog",
-          "client_assistant": "Trợ lý khách hàng",
+          "client_assistant": "Lok Bot",
           "email_draft": "Soạn email"
         },
         "loadError": "Không tải được mức dùng Claude.",
         "requests": "{count} lượt gọi",
         "title": "Mức dùng Claude",
         "tokens": "{input} token vào · {output} token ra"
+      },
+      "lokBot": {
+        "default": "Mặc định",
+        "description": "Chọn mô hình Claude mà Lok Bot dùng để trả lời doanh nghiệp và nhà đầu tư. Thay đổi áp dụng từ tin nhắn tiếp theo. Mô hình lớn hơn trả lời tốt hơn nhưng dùng nhiều hơn ngân sách Claude hằng tháng.",
+        "error": "Không thể đổi mô hình của Lok Bot",
+        "lastChanged": "Thay đổi lần cuối {date}",
+        "loadFailed": "Không thể tải mô hình của Lok Bot. Vui lòng thử lại.",
+        "neverChanged": "Chưa từng thay đổi: mặc định là {model}.",
+        "saved": "Lok Bot hiện trả lời bằng {model}",
+        "title": "Mô hình của Lok Bot"
       },
       "maintenance": {
         "description": "Khi bật, mọi người chỉ vào được trang chủ, trừ quản trị viên hệ thống.",
@@ -2213,7 +2223,7 @@
     "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng trợ lý.",
     "conversation": "Cuộc trò chuyện",
     "description": "Hỏi Claude về FundLok. Để hỏi về tài khoản của bạn, bạn có thể chia sẻ một số dữ liệu về dự án, khoản trả nợ và số liệu phân tích. Vui lòng tránh gửi thông tin ngân hàng hoặc giấy tờ tùy thân.",
-    "failed": "FundLok chưa thể trả lời lúc này. Vui lòng thử lại sau ít phút.",
+    "failed": "Lok Bot chưa thể trả lời lúc này. Vui lòng thử lại sau ít phút.",
     "fundlokQuestion": "FundLok hoạt động như thế nào?",
     "includeDashboard": "Chia sẻ dữ liệu trên bảng điều khiển với Claude",
     "investorQuestion": "Tôi đã nhận được những khoản trả nợ nào?",
@@ -2222,7 +2232,7 @@
     "remaining": "Còn {count} tin nhắn hôm nay · Làm mới lúc 0 giờ Việt Nam",
     "send": "Gửi tin nhắn",
     "smeQuestion": "Doanh nghiệp của tôi có những khoản trả nợ nào đến hạn?",
-    "title": "Hỏi FundLok",
+    "title": "Lok Bot",
     "waiting": "Đang tìm câu trả lời…",
     "you": "Bạn"
   },

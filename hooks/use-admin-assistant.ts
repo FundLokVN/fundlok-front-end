@@ -17,6 +17,7 @@ import {
   type BlogProposal,
   type ClaudeBudget,
   type ClaudeUsageBreakdown,
+  type LokBotModelSetting,
 } from "@/services/admin-assistant.service";
 import {
   adminBlogService,
@@ -33,6 +34,7 @@ export const adminAssistantKeys = {
   statuses: () => [...adminAssistantKeys.all, "status"] as const,
   usage: () => [...adminAssistantKeys.all, "usage"] as const,
   breakdown: () => [...adminAssistantKeys.all, "usage", "breakdown"] as const,
+  lokBotModel: () => [...adminAssistantKeys.all, "lok-bot-model"] as const,
 };
 
 export function useAssistantStatus(
@@ -70,6 +72,27 @@ export function useClaudeUsageBreakdown(enabled = true) {
     staleTime: 30 * 1000,
     retry: false,
     enabled,
+  });
+}
+
+/** The model Lok Bot answers SMEs and investors with (SYSTEM_ADMIN). */
+export function useLokBotModel(enabled = true) {
+  return useQuery<LokBotModelSetting, ApiError>({
+    queryKey: adminAssistantKeys.lokBotModel(),
+    queryFn: () => adminAssistantService.lokBotModel(),
+    staleTime: 0,
+    retry: false,
+    enabled,
+  });
+}
+
+export function useSetLokBotModel() {
+  const queryClient = useQueryClient();
+  return useMutation<LokBotModelSetting, ApiError, string>({
+    mutationFn: (model) => adminAssistantService.setLokBotModel(model),
+    onSuccess: (setting) => {
+      queryClient.setQueryData(adminAssistantKeys.lokBotModel(), setting);
+    },
   });
 }
 

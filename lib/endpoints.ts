@@ -503,6 +503,9 @@ export const ADMIN_ASSISTANT_ENDPOINTS = {
   usage: "/admin/claude/usage",
   // GET: spend by feature, model, day and admin (SYSTEM_ADMIN, audited).
   usageBreakdown: "/admin/claude/usage/breakdown",
+  // GET / PUT { model }: the model Lok Bot, the SME and investor chat, answers
+  // with (SYSTEM_ADMIN; the change is audited).
+  lokBotModel: "/admin/client-assistant/model",
 } as const;
 
 // Underwriting. Admin-only server-side (require_roles(Role.ADMIN) — note that

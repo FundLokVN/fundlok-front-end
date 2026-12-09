@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 import { signInAs } from "../support/auth";
 import { t } from "../support/i18n";
 
-test("Ask FundLok stays above its launcher and leaves the dashboard usable", async ({
+test("Lok Bot stays above its launcher and leaves the dashboard usable", async ({
   context,
   page,
 }) => {

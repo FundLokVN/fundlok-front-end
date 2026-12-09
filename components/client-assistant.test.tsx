@@ -42,7 +42,7 @@ function renderChat() {
 
 async function openChat() {
   renderChat();
-  fireEvent.click(await screen.findByRole("button", { name: "Ask FundLok" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Lok Bot" }));
   return within(screen.getByRole("dialog"));
 }
 
