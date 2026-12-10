@@ -946,6 +946,26 @@
       "whyNoConflict": "The account that held this ID number is no longer approved, so nothing conflicts now. Decide on the evidence below."
     },
     "loading": "Loading admin…",
+    "lokBotChats": {
+      "conversationStarted": "Chat started {time}",
+      "conversations": "Conversations",
+      "conversationsUnit": "chats",
+      "counts": "{chats} chats · {questions} questions",
+      "dashboardShared": "Dashboard data shared",
+      "empty": "No one has chatted with Lok Bot yet.",
+      "loadFailed": "Couldn’t load chats. Try again.",
+      "noAnswer": "No answer was delivered.",
+      "noMatches": "No users match this search.",
+      "pickUser": "Pick a user to read their chats.",
+      "redactedNote": "Emails and long numbers in questions are shown as [redacted], as Claude saw them.",
+      "search": "Search by name or email",
+      "searchButton": "Search",
+      "subtitle": "What SMEs and investors asked Lok Bot and what it answered. Read-only; every view is recorded in the audit log.",
+      "title": "Lok Bot chats",
+      "user": "User",
+      "users": "Users who have chatted",
+      "usersUnit": "users"
+    },
     "pagination": {
       "emails": "emails",
       "entries": "entries",
@@ -1947,27 +1967,7 @@
       "subtitle": "Manage platform users from here.",
       "title": "Users"
     },
-    "welcome": "Welcome back, {name}.",
-    "lokBotChats": {
-      "title": "Lok Bot chats",
-      "subtitle": "What SMEs and investors asked Lok Bot and what it answered. Read-only; every view is recorded in the audit log.",
-      "users": "Users who have chatted",
-      "search": "Search by name or email",
-      "searchButton": "Search",
-      "loadFailed": "Couldn’t load chats. Try again.",
-      "empty": "No one has chatted with Lok Bot yet.",
-      "noMatches": "No users match this search.",
-      "usersUnit": "users",
-      "conversations": "Conversations",
-      "conversationsUnit": "chats",
-      "pickUser": "Pick a user to read their chats.",
-      "redactedNote": "Emails and long numbers in questions are shown as [redacted], as Claude saw them.",
-      "counts": "{chats} chats · {questions} questions",
-      "conversationStarted": "Chat started {time}",
-      "user": "User",
-      "dashboardShared": "Dashboard data shared",
-      "noAnswer": "No answer was delivered."
-    }
+    "welcome": "Welcome back, {name}."
   },
   "auth": {
     "consent": {
