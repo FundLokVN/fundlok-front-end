@@ -40,8 +40,8 @@ function ClientChat({
   const descriptionId = useId();
   const [draft, setDraft] = useState("");
   const [includeDashboard, setIncludeDashboard] = useState(false);
-  // The chat is kept server-side under this id for staff review; a new panel
-  // (page load) starts a new one.
+  // The chat is kept server-side under this id for staff review. Closing the
+  // panel keeps it; a page load or account change starts a new one.
   const [conversationId, setConversationId] = useState<string>();
   const [turns, setTurns] = useState<
     (ClientAssistantTurn & { includeDashboard: boolean })[]
@@ -91,10 +91,15 @@ function ClientChat({
           setDraft("");
         },
         onError: (failure) => {
-          // The saved chat is gone (or belongs to another account): the next
-          // message starts a new one.
-          if (failure.code === "CLIENT_ASSISTANT_CONVERSATION_NOT_FOUND")
+          // The question was kept even though the answer failed: a retry
+          // joins the same chat rather than starting a second one.
+          if (failure.conversationId) setConversationId(failure.conversationId);
+          // The saved chat is gone (or belongs to another account): start a
+          // new one, without the old turns as context.
+          if (failure.code === "CLIENT_ASSISTANT_CONVERSATION_NOT_FOUND") {
             setConversationId(undefined);
+            setTurns([]);
+          }
         },
       },
     );

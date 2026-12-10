@@ -22,6 +22,8 @@ export interface ChatUser {
 
 export interface ChatMessage {
   id: string;
+  /** On an answer, the id of the question it answers. */
+  reply_to: string | null;
   role: "user" | "assistant";
   /** A user's question is stored as Claude saw it: emails and long numbers read "[redacted]". */
   content: string;

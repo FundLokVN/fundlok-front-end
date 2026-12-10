@@ -249,6 +249,8 @@ function UserRow({
 function Conversation({ conversation }: { conversation: ChatConversation }) {
   const { t, locale } = useTranslations();
   const messages = conversation.messages;
+  // Answers name their question; anything not named got no answer.
+  const answered = new Set(messages.map((message) => message.reply_to));
   return (
     <article
       aria-label={t("admin.lokBotChats.conversationStarted").replace(
@@ -260,10 +262,9 @@ function Conversation({ conversation }: { conversation: ChatConversation }) {
       <p className="text-center text-xs font-medium text-muted-foreground">
         {formatDateTime(conversation.created_at, locale)}
       </p>
-      {messages.map((message, index) => {
+      {messages.map((message) => {
         const fromUser = message.role === "user";
-        const unanswered =
-          fromUser && messages[index + 1]?.role !== "assistant";
+        const unanswered = fromUser && !answered.has(message.id);
         return (
           <div
             key={message.id}

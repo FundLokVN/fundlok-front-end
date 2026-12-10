@@ -64,6 +64,7 @@ beforeEach(() => {
         messages: [
           {
             id: "m-1",
+            reply_to: null,
             role: "user",
             content: "What is due today?",
             include_dashboard: true,
@@ -73,6 +74,7 @@ beforeEach(() => {
           },
           {
             id: "m-2",
+            reply_to: "m-1",
             role: "assistant",
             content: "Open your repayment details.",
             include_dashboard: true,
@@ -82,6 +84,7 @@ beforeEach(() => {
           },
           {
             id: "m-3",
+            reply_to: null,
             role: "user",
             content: "And tomorrow?",
             include_dashboard: false,
