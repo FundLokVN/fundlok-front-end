@@ -31,4 +31,9 @@ export interface ApiError {
    * header (a 429, e.g. QR_TOO_SOON). Absent when the response has none.
    */
   retryAfterSeconds?: number;
+  /**
+   * Lok Bot only: the chat a failed message was still kept in, from the
+   * response's `X-Conversation-Id` header, so a retry joins the same chat.
+   */
+  conversationId?: string;
 }

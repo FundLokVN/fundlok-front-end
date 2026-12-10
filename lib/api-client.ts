@@ -197,6 +197,8 @@ class ApiClient {
         // existing caller already reads. See ApiError.code.
         const rawCode = error.response?.headers?.["x-error-code"];
         const code = typeof rawCode === "string" ? rawCode : undefined;
+        const rawConversationId =
+          error.response?.headers?.["x-conversation-id"];
         // A 429 says how long to wait in the standard header, not the body.
         const retryAfter = retryAfterSeconds(
           error.response?.headers?.["retry-after"],
@@ -225,6 +227,9 @@ class ApiClient {
           details,
           status,
           code,
+          ...(typeof rawConversationId === "string"
+            ? { conversationId: rawConversationId }
+            : {}),
           ...(error.code === "ECONNABORTED" || error.code === "ETIMEDOUT"
             ? { timedOut: true }
             : {}),

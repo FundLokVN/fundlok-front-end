@@ -133,6 +133,36 @@ it("keeps the chat under the conversation id the first reply issues", async () =
   });
 });
 
+it("retries a failed first message in the same conversation", async () => {
+  mocks.send
+    .mockRejectedValueOnce({
+      message: "The answer could not be used.",
+      code: "CLIENT_ASSISTANT_FAILED",
+      conversationId: "conversation-1",
+    })
+    .mockResolvedValueOnce({
+      ...status,
+      answer: "Answered.",
+      conversation_id: "conversation-1",
+    });
+  const dialog = await openChat();
+
+  for (const message of ["First try", "Second try"]) {
+    fireEvent.change(dialog.getByRole("textbox", { name: "Ask a question" }), {
+      target: { value: message },
+    });
+    await act(async () => {
+      fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+    });
+  }
+
+  await dialog.findByText("Answered.");
+  expect(mocks.send.mock.calls[0][0]).not.toHaveProperty("conversation_id");
+  expect(mocks.send.mock.calls[1][0]).toMatchObject({
+    conversation_id: "conversation-1",
+  });
+});
+
 it("starts a new conversation when the saved one is not found", async () => {
   mocks.send
     .mockResolvedValueOnce({
@@ -165,4 +195,7 @@ it("starts a new conversation when the saved one is not found", async () => {
     conversation_id: "conversation-1",
   });
   expect(mocks.send.mock.calls[2][0]).not.toHaveProperty("conversation_id");
+  // The lost chat's turns are not sent as context for the new one.
+  expect(mocks.send.mock.calls[2][0].history).toEqual([]);
+  expect(dialog.queryByText("First answer.")).not.toBeInTheDocument();
 });

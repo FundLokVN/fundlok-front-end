@@ -124,3 +124,40 @@ describe("filenameFromDisposition", () => {
     expect(filenameFromDisposition("inline")).toBeNull();
   });
 });
+
+describe("ApiClient, Lok Bot conversation id", () => {
+  it("carries X-Conversation-Id from a failed message onto the error", async () => {
+    visit("/dashboard");
+    const client = new ApiClient();
+    const call = client.post(
+      "/client/assistant/messages",
+      {},
+      {
+        adapter: async (config: InternalAxiosRequestConfig) => {
+          throw new AxiosError(
+            "Request failed",
+            AxiosError.ERR_BAD_RESPONSE,
+            config,
+            null,
+            {
+              data: { detail: "The answer could not be used. Try again." },
+              status: 502,
+              statusText: "Bad Gateway",
+              headers: {
+                "x-error-code": "CLIENT_ASSISTANT_FAILED",
+                "x-conversation-id": "conversation-1",
+              },
+              config,
+            },
+          );
+        },
+      },
+    );
+    await expect(call).rejects.toMatchObject({
+      status: 502,
+      code: "CLIENT_ASSISTANT_FAILED",
+      conversationId: "conversation-1",
+    });
+    vi.unstubAllGlobals();
+  });
+});
