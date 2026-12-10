@@ -58,6 +58,8 @@ const KYC_ROUTE = "/kyc";
 const KYC_MOBILE_ROUTE = "/kyc/mobile";
 // Frontend system-settings page (distinct from the backend /system API prefix).
 const SYSTEM_SETTINGS_ROUTE = "/admin/system";
+// Users' Lok Bot chats: SYSTEM_ADMIN only, like system settings.
+const LOK_BOT_CHATS_ROUTE = "/admin/lok-bot-chats";
 const MAINTENANCE_ROUTE = "/maintenance";
 // Where a suspended account lands. Reachable ONLY while suspended — see the
 // gate below.
@@ -703,11 +705,13 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
     return NextResponse.redirect(new URL(authRedirectTarget, request.url));
   }
 
-  // Restrict /admin/system to SYSTEM_ADMIN — regular admins go back to /admin.
+  // Restrict /admin/system and /admin/lok-bot-chats to SYSTEM_ADMIN — regular
+  // admins go back to /admin.
   if (
     isAuthenticated &&
     !isSystemAdmin &&
-    pathname.startsWith(SYSTEM_SETTINGS_ROUTE)
+    (pathname.startsWith(SYSTEM_SETTINGS_ROUTE) ||
+      pathname.startsWith(LOK_BOT_CHATS_ROUTE))
   ) {
     return NextResponse.redirect(new URL(ADMIN_ROUTE, request.url));
   }
