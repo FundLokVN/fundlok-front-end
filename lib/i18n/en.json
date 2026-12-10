@@ -1230,6 +1230,7 @@
       "email": "Email",
       "kycReviews": "KYC / KYB reviews",
       "logout": "Log out",
+      "lokBotChats": "Lok Bot chats",
       "operations": "Operations",
       "overview": "Overview",
       "projects": "Projects",
@@ -1946,7 +1947,27 @@
       "subtitle": "Manage platform users from here.",
       "title": "Users"
     },
-    "welcome": "Welcome back, {name}."
+    "welcome": "Welcome back, {name}.",
+    "lokBotChats": {
+      "title": "Lok Bot chats",
+      "subtitle": "What SMEs and investors asked Lok Bot and what it answered. Read-only; every view is recorded in the audit log.",
+      "users": "Users who have chatted",
+      "search": "Search by name or email",
+      "searchButton": "Search",
+      "loadFailed": "Couldn’t load chats. Try again.",
+      "empty": "No one has chatted with Lok Bot yet.",
+      "noMatches": "No users match this search.",
+      "usersUnit": "users",
+      "conversations": "Conversations",
+      "conversationsUnit": "chats",
+      "pickUser": "Pick a user to read their chats.",
+      "redactedNote": "Emails and long numbers in questions are shown as [redacted], as Claude saw them.",
+      "counts": "{chats} chats · {questions} questions",
+      "conversationStarted": "Chat started {time}",
+      "user": "User",
+      "dashboardShared": "Dashboard data shared",
+      "noAnswer": "No answer was delivered."
+    }
   },
   "auth": {
     "consent": {
@@ -2234,6 +2255,7 @@
     "limit": "You’ve reached 100 messages today. You can send more after midnight Vietnam time.",
     "question": "Ask a question",
     "remaining": "{count} messages left today · Resets at midnight Vietnam time",
+    "saved": "Chats are saved and may be reviewed by FundLok staff.",
     "send": "Send message",
     "smeQuestion": "What repayments are due for my business?",
     "title": "Lok Bot",

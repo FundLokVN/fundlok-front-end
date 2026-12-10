@@ -40,6 +40,9 @@ function ClientChat({
   const descriptionId = useId();
   const [draft, setDraft] = useState("");
   const [includeDashboard, setIncludeDashboard] = useState(false);
+  // The chat is kept server-side under this id for staff review; a new panel
+  // (page load) starts a new one.
+  const [conversationId, setConversationId] = useState<string>();
   const [turns, setTurns] = useState<
     (ClientAssistantTurn & { includeDashboard: boolean })[]
   >([]);
@@ -70,6 +73,7 @@ function ClientChat({
     send.mutate(
       {
         account_id: userId,
+        ...(conversationId && { conversation_id: conversationId }),
         message: question,
         language: locale,
         include_dashboard: includeDashboard,
@@ -78,12 +82,19 @@ function ClientChat({
           .map(({ question, answer }) => ({ question, answer })),
       },
       {
-        onSuccess: ({ answer }) => {
+        onSuccess: ({ answer, conversation_id }) => {
+          setConversationId(conversation_id);
           setTurns((previous) => [
             ...previous,
             { question, answer, includeDashboard },
           ]);
           setDraft("");
+        },
+        onError: (failure) => {
+          // The saved chat is gone (or belongs to another account): the next
+          // message starts a new one.
+          if (failure.code === "CLIENT_ASSISTANT_CONVERSATION_NOT_FOUND")
+            setConversationId(undefined);
         },
       },
     );
@@ -146,7 +157,7 @@ function ClientChat({
             <X aria-hidden="true" />
           </Button>
           <p id={descriptionId} className="mt-1 text-xs text-muted-foreground">
-            {t("clientAssistant.description")}
+            {t("clientAssistant.description")} {t("clientAssistant.saved")}
           </p>
         </header>
 

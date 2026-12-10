@@ -17,6 +17,8 @@ export interface ClientAssistantTurn {
 
 export interface ClientAssistantMessage {
   account_id: string;
+  // From the chat's first reply; left out to start a new chat.
+  conversation_id?: string;
   message: string;
   language: "en" | "vi";
   include_dashboard: boolean;
@@ -25,6 +27,7 @@ export interface ClientAssistantMessage {
 
 export interface ClientAssistantReply extends AssistantAllowance {
   answer: string;
+  conversation_id: string;
 }
 
 export const clientAssistantService = {

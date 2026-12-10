@@ -98,3 +98,71 @@ it("blocks the composer when the account has used its allowance", async () => {
   expect(dialog.getByRole("alert")).toHaveTextContent(/reached 100 messages/);
   expect(mocks.send).not.toHaveBeenCalled();
 });
+
+it("keeps the chat under the conversation id the first reply issues", async () => {
+  mocks.send
+    .mockResolvedValueOnce({
+      ...status,
+      answer: "First answer.",
+      conversation_id: "conversation-1",
+    })
+    .mockResolvedValueOnce({
+      ...status,
+      answer: "Second answer.",
+      conversation_id: "conversation-1",
+    });
+  const dialog = await openChat();
+  expect(
+    dialog.getByText(/Chats are saved and may be reviewed by FundLok staff/),
+  ).toBeInTheDocument();
+
+  for (const message of ["First question", "Second question"]) {
+    fireEvent.change(dialog.getByRole("textbox", { name: "Ask a question" }), {
+      target: { value: message },
+    });
+    await act(async () => {
+      fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+    });
+  }
+
+  await dialog.findByText("Second answer.");
+  expect(mocks.send.mock.calls[0][0]).not.toHaveProperty("conversation_id");
+  expect(mocks.send.mock.calls[1][0]).toMatchObject({
+    conversation_id: "conversation-1",
+    message: "Second question",
+  });
+});
+
+it("starts a new conversation when the saved one is not found", async () => {
+  mocks.send
+    .mockResolvedValueOnce({
+      ...status,
+      answer: "First answer.",
+      conversation_id: "conversation-1",
+    })
+    .mockRejectedValueOnce({
+      message: "This chat was not found.",
+      code: "CLIENT_ASSISTANT_CONVERSATION_NOT_FOUND",
+    })
+    .mockResolvedValueOnce({
+      ...status,
+      answer: "Fresh answer.",
+      conversation_id: "conversation-2",
+    });
+  const dialog = await openChat();
+
+  for (const message of ["One", "Two", "Three"]) {
+    fireEvent.change(dialog.getByRole("textbox", { name: "Ask a question" }), {
+      target: { value: message },
+    });
+    await act(async () => {
+      fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+    });
+  }
+
+  await dialog.findByText("Fresh answer.");
+  expect(mocks.send.mock.calls[1][0]).toMatchObject({
+    conversation_id: "conversation-1",
+  });
+  expect(mocks.send.mock.calls[2][0]).not.toHaveProperty("conversation_id");
+});

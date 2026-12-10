@@ -1230,6 +1230,7 @@
       "email": "Email",
       "kycReviews": "Xét duyệt KYC / KYB",
       "logout": "Đăng xuất",
+      "lokBotChats": "Trò chuyện Lok Bot",
       "operations": "Vận hành",
       "overview": "Tổng quan",
       "projects": "Dự án",
@@ -1946,7 +1947,27 @@
       "subtitle": "Quản lý người dùng nền tảng tại đây.",
       "title": "Người dùng"
     },
-    "welcome": "Chào mừng trở lại, {name}."
+    "welcome": "Chào mừng trở lại, {name}.",
+    "lokBotChats": {
+      "title": "Trò chuyện Lok Bot",
+      "subtitle": "Những gì doanh nghiệp và nhà đầu tư đã hỏi Lok Bot và câu trả lời của Lok Bot. Chỉ xem; mỗi lần xem đều được ghi vào nhật ký kiểm toán.",
+      "users": "Người dùng đã trò chuyện",
+      "search": "Tìm theo tên hoặc email",
+      "searchButton": "Tìm",
+      "loadFailed": "Không tải được cuộc trò chuyện. Vui lòng thử lại.",
+      "empty": "Chưa có ai trò chuyện với Lok Bot.",
+      "noMatches": "Không có người dùng nào khớp với tìm kiếm.",
+      "usersUnit": "người dùng",
+      "conversations": "Cuộc trò chuyện",
+      "conversationsUnit": "cuộc trò chuyện",
+      "pickUser": "Chọn một người dùng để xem cuộc trò chuyện.",
+      "redactedNote": "Email và dãy số dài trong câu hỏi hiển thị là [redacted], đúng như Claude đã nhận.",
+      "counts": "{chats} cuộc trò chuyện · {questions} câu hỏi",
+      "conversationStarted": "Bắt đầu lúc {time}",
+      "user": "Người dùng",
+      "dashboardShared": "Đã chia sẻ dữ liệu bảng điều khiển",
+      "noAnswer": "Không có câu trả lời nào được gửi."
+    }
   },
   "auth": {
     "consent": {
@@ -2234,6 +2255,7 @@
     "limit": "Bạn đã dùng hết 100 tin nhắn hôm nay. Bạn có thể gửi tiếp sau 0 giờ Việt Nam.",
     "question": "Nhập câu hỏi",
     "remaining": "Còn {count} tin nhắn hôm nay · Làm mới lúc 0 giờ Việt Nam",
+    "saved": "Cuộc trò chuyện được lưu lại và nhân viên FundLok có thể xem lại.",
     "send": "Gửi tin nhắn",
     "smeQuestion": "Doanh nghiệp của tôi có những khoản trả nợ nào đến hạn?",
     "title": "Lok Bot",

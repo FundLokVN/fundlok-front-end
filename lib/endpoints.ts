@@ -552,6 +552,16 @@ export const NOTIFICATION_ENDPOINTS = {
   realtimeToken: "/notifications/realtime-token",
 } as const;
 
+// Admin > Lok Bot chats (SYSTEM_ADMIN only; every read is audited). Backend
+// docs/specs/assistants/lok-bot-chat-history.md.
+export const ADMIN_CLIENT_CHATS_ENDPOINTS = {
+  // GET ?page&page_size&search: users who have chatted, newest first.
+  users: "/admin/client-assistant/chats",
+  // GET ?page&page_size: one user's chats, newest first, with their messages.
+  user: (userId: string) =>
+    `/admin/client-assistant/chats/${encodeURIComponent(userId)}`,
+} as const;
+
 export const CLIENT_ASSISTANT_ENDPOINTS = {
   status: "/client/assistant",
   messages: "/client/assistant/messages",

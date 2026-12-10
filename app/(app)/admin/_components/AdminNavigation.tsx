@@ -12,6 +12,7 @@ import {
   ScanFace,
   Mail,
   KeyRound,
+  MessagesSquare,
   Newspaper,
   type LucideIcon,
   Landmark,
@@ -91,6 +92,12 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
         labelKey: "admin.sidebar.security",
         href: "/admin/security",
         icon: KeyRound,
+      },
+      {
+        labelKey: "admin.sidebar.lokBotChats",
+        href: "/admin/lok-bot-chats",
+        icon: MessagesSquare,
+        systemAdminOnly: true,
       },
       {
         labelKey: "admin.sidebar.systemSettings",
