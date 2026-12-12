@@ -27,6 +27,8 @@ export interface ClientAssistantMessage {
 
 export interface ClientAssistantReply extends AssistantAllowance {
   answer: string;
+  // Investors only: show a button to Projects under the answer.
+  show_projects: boolean;
   conversation_id: string;
 }
 

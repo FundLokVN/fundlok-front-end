@@ -199,3 +199,53 @@ it("starts a new conversation when the saved one is not found", async () => {
   expect(mocks.send.mock.calls[2][0].history).toEqual([]);
   expect(dialog.queryByText("First answer.")).not.toBeInTheDocument();
 });
+
+it("shows listed projects as a list with a button to Projects", async () => {
+  mocks.role = "INVESTOR";
+  const answer =
+    "The dashboard shows 2 open listings:\n- Test Coffee Co, target 80,000,000 VND\n- Test Ceramics Co, target 40,000,000 VND\nReview each listing before deciding.";
+  mocks.send.mockResolvedValue({
+    ...status,
+    answer,
+    show_projects: true,
+    conversation_id: "chat-1",
+  });
+  const dialog = await openChat();
+  fireEvent.change(dialog.getByRole("textbox", { name: "Ask a question" }), {
+    target: { value: "Any new projects?" },
+  });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+
+  const items = await dialog.findAllByRole("listitem");
+  expect(items.map((item) => item.textContent)).toEqual([
+    "Test Coffee Co, target 80,000,000 VND",
+    "Test Ceramics Co, target 40,000,000 VND",
+  ]);
+  expect(
+    dialog.getByText("Review each listing before deciding."),
+  ).toBeInTheDocument();
+  const link = dialog.getByRole("link", { name: "View investment projects" });
+  expect(link).toHaveAttribute("href", "/dashboard/projects");
+  fireEvent.click(link);
+  expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+});
+
+it("shows no Projects button when the answer is not about listings", async () => {
+  mocks.send.mockResolvedValue({
+    ...status,
+    answer: "Your project is under review.",
+    show_projects: false,
+    conversation_id: "chat-1",
+  });
+  const dialog = await openChat();
+  fireEvent.change(dialog.getByRole("textbox", { name: "Ask a question" }), {
+    target: { value: "Status?" },
+  });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  await dialog.findByText("Your project is under review.");
+  expect(dialog.queryByRole("link")).not.toBeInTheDocument();
+});

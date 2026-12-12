@@ -2253,6 +2253,7 @@
     "includeDashboard": "Share dashboard data with Claude",
     "investorQuestion": "What repayments have I received?",
     "limit": "You’ve reached 100 messages today. You can send more after midnight Vietnam time.",
+    "projects": "View investment projects",
     "question": "Ask a question",
     "remaining": "{count} messages left today · Resets at midnight Vietnam time",
     "saved": "Chats are saved and may be reviewed by FundLok staff.",
