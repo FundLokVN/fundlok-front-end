@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, MessagesSquare, Search } from "lucide-react";
+import { AssistantAnswer } from "@/components/assistant-answer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -273,11 +274,11 @@ function Conversation({ conversation }: { conversation: ChatConversation }) {
               fromUser ? "self-end items-end" : "self-start items-start",
             )}
           >
-            <p
+            <div
               className={cn(
-                "whitespace-pre-wrap break-words rounded-2xl px-3 py-2 text-sm",
+                "break-words rounded-2xl px-3 py-2 text-sm",
                 fromUser
-                  ? "bg-primary text-primary-foreground"
+                  ? "whitespace-pre-wrap bg-primary text-primary-foreground"
                   : "bg-muted text-foreground",
               )}
             >
@@ -286,8 +287,12 @@ function Conversation({ conversation }: { conversation: ChatConversation }) {
                   ? t("admin.lokBotChats.user")
                   : t("clientAssistant.title")}{" "}
               </span>
-              {message.content}
-            </p>
+              {fromUser ? (
+                message.content
+              ) : (
+                <AssistantAnswer text={message.content} />
+              )}
+            </div>
             <p className="text-xs text-muted-foreground">
               {formatDateTime(message.created_at, locale)}
               {fromUser &&

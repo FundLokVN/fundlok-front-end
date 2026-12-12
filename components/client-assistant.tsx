@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { LoaderCircle, MessageCircle, Send, X } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, LoaderCircle, MessageCircle, Send, X } from "lucide-react";
+import { AssistantAnswer } from "@/components/assistant-answer";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -44,7 +46,10 @@ function ClientChat({
   // panel keeps it; a page load or account change starts a new one.
   const [conversationId, setConversationId] = useState<string>();
   const [turns, setTurns] = useState<
-    (ClientAssistantTurn & { includeDashboard: boolean })[]
+    (ClientAssistantTurn & {
+      includeDashboard: boolean;
+      showProjects: boolean;
+    })[]
   >([]);
   const logRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
@@ -82,11 +87,16 @@ function ClientChat({
           .map(({ question, answer }) => ({ question, answer })),
       },
       {
-        onSuccess: ({ answer, conversation_id }) => {
+        onSuccess: ({ answer, show_projects, conversation_id }) => {
           setConversationId(conversation_id);
           setTurns((previous) => [
             ...previous,
-            { question, answer, includeDashboard },
+            {
+              question,
+              answer,
+              includeDashboard,
+              showProjects: show_projects,
+            },
           ]);
           setDraft("");
         },
@@ -185,16 +195,32 @@ function ClientChat({
               {starter}
             </Button>
           )}
-          {visibleTurns.map(({ question, answer }, index) => (
+          {visibleTurns.map(({ question, answer, showProjects }, index) => (
             <div key={index} className="flex flex-col gap-2">
               <p className="max-w-[90%] self-end whitespace-pre-wrap break-words rounded-2xl bg-primary px-3 py-2 text-primary-foreground">
                 <span className="sr-only">{t("clientAssistant.you")} </span>
                 {question}
               </p>
-              <p className="max-w-[95%] self-start whitespace-pre-wrap break-words rounded-2xl bg-muted px-3 py-2">
+              <div className="max-w-[95%] self-start break-words rounded-2xl bg-muted px-3 py-2">
                 <span className="sr-only">{t("clientAssistant.title")} </span>
-                {answer}
-              </p>
+                <AssistantAnswer text={answer} />
+              </div>
+              {showProjects && (
+                <Button
+                  asChild
+                  variant="outline"
+                  size="sm"
+                  className="self-start"
+                >
+                  <Link
+                    href="/dashboard/projects"
+                    onClick={() => setOpen(false)}
+                  >
+                    {t("clientAssistant.projects")}
+                    <ArrowRight aria-hidden="true" />
+                  </Link>
+                </Button>
+              )}
             </div>
           ))}
           {send.isPending && (
