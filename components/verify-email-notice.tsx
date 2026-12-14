@@ -5,10 +5,10 @@ import { m } from "framer-motion";
 import { Mail, Loader2, ArrowLeft } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { useResendVerification } from "@/hooks/use-authentication";
 import { useToast } from "@/hooks/use-toast";
 import { useTurnstile } from "@/hooks/use-turnstile";
 import { useTranslations } from "@/lib/i18n";
-import { authenticationService } from "@/services/authentication.service";
 import { apiErrorMessage } from "@/lib/api-error-message";
 
 interface VerifyEmailNoticeProps {
@@ -29,6 +29,7 @@ export function VerifyEmailNotice({
 }: VerifyEmailNoticeProps) {
   const { toast } = useToast();
   const { t, locale } = useTranslations();
+  const { mutateAsync: resendVerification } = useResendVerification();
   const [isResending, setIsResending] = useState(false);
   const {
     turnstileToken,
@@ -49,10 +50,7 @@ export function VerifyEmailNotice({
 
     setIsResending(true);
     try {
-      const res = await authenticationService.resendVerification(
-        email,
-        turnstileToken,
-      );
+      const res = await resendVerification({ email, turnstileToken });
       toast({
         title: t("auth.verifyEmail.resendSuccess"),
         description: res.message,

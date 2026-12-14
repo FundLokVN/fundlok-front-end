@@ -73,6 +73,33 @@ export function useRegister() {
   });
 }
 
+type VerificationResult = { status: string; message: string };
+
+/**
+ * Confirm an email address with the token from the verification link. Works
+ * without a session: the link is usually opened from a mail client.
+ */
+export function useVerifyEmail() {
+  return useMutation<VerificationResult, ApiError, string>({
+    mutationFn: (token) => authenticationService.verifyEmail(token),
+  });
+}
+
+/**
+ * Send the verification email again. Public and it sends mail, so the backend
+ * requires a Turnstile token (null when Turnstile is disabled).
+ */
+export function useResendVerification() {
+  return useMutation<
+    VerificationResult,
+    ApiError,
+    { email: string; turnstileToken: string | null }
+  >({
+    mutationFn: ({ email, turnstileToken }) =>
+      authenticationService.resendVerification(email, turnstileToken),
+  });
+}
+
 /**
  * Select role. For users who registered/logged in without one. Persists the
  * choice via PATCH /users/me/role and seeds the cache with the refreshed user
