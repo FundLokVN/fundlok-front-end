@@ -231,6 +231,7 @@ export function monthTickLabel(month: string, locale: string): string {
 
   if (locale === "vi") return `T${monthNumber}`;
 
+  // eslint-disable-next-line no-restricted-syntax -- a bare month tick label, not a date (see above)
   return new Date(Number(year), monthNumber - 1, 1).toLocaleDateString(
     "en-US",
     {

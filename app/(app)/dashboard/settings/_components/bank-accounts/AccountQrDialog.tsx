@@ -52,6 +52,7 @@ export function AccountQrDialog({
             <div
               data-testid="account-qr-code"
               data-qr-value={qr.data.payload}
+              // eslint-disable-next-line no-restricted-syntax -- a QR code needs a light quiet zone to scan in dark mode
               className="rounded-2xl border border-border/40 bg-white p-4 shadow-sm"
             >
               <QRCode value={qr.data.payload} size={200} />

@@ -16,6 +16,7 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export function GET() {
+  /* eslint-disable no-restricted-syntax -- lists the handbook's banned phrases as instructions to AI crawlers */
   const body = `# FundLok
 
 > FundLok arranges funding for small and medium businesses in Vietnam.
@@ -78,6 +79,7 @@ export function GET() {
   as working through a custodial bank. Money moves only between the
   investor's and the business's own bank accounts.
 `;
+  /* eslint-enable no-restricted-syntax */
 
   return new Response(body, {
     headers: {

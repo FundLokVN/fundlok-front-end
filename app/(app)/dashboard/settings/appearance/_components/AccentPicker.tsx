@@ -36,6 +36,7 @@ export function AccentPicker({
           `dashboard.settings.appearance.accent.colors.${accent.labelKey}`,
         );
         // amber is the one light enough to need dark ink on top.
+        // eslint-disable-next-line no-restricted-syntax -- ink on a fixed accent swatch, not a themed surface
         const checkTone = accent.id === "amber" ? "text-black" : "text-white";
 
         return (

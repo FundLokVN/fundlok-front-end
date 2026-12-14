@@ -52,7 +52,8 @@ export function LocaleSwitcher({
           "inline-flex h-7 min-w-9 items-center justify-center rounded-full px-2.5 text-xs font-semibold tracking-wide transition-colors",
           active
             ? inverted
-              ? "bg-white text-slate-900"
+              ? // eslint-disable-next-line no-restricted-syntax -- the inverted variant sits on a dark hero image in both themes
+                "bg-white text-slate-900"
               : "bg-primary text-primary-foreground shadow-sm"
             : inverted
               ? "text-white/70 hover:bg-white/15 hover:text-white"

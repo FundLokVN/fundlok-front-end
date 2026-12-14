@@ -126,6 +126,7 @@ export function LoginForm() {
             type="button"
             onClick={() => googleLogin()}
             disabled={isGooglePending}
+            // eslint-disable-next-line no-restricted-syntax -- Google sign-in button keeps Google's light branding
             className="w-full h-11 bg-white text-black flex items-center justify-center hover:bg-slate-900 hover:text-white transition-colors"
           >
             <svg

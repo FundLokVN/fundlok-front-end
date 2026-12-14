@@ -16,6 +16,7 @@ export function ThemePreview({ tone }: { tone: "light" | "dark" | "system" }) {
     <div
       className={cn(
         "flex h-full flex-1 flex-col gap-1.5 p-2",
+        // eslint-disable-next-line no-restricted-syntax -- this swatch draws the light theme itself
         side === "light" ? "bg-white" : "bg-slate-900",
       )}
     >

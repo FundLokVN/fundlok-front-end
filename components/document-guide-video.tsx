@@ -53,6 +53,7 @@ export function DocumentGuideVideo() {
             </DialogDescription>
           </DialogHeader>
 
+          {/* eslint-disable-next-line no-restricted-syntax -- video letterbox */}
           <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black">
             <iframe
               src={GUIDE_YOUTUBE_EMBED_URL}

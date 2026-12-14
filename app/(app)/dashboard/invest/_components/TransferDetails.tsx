@@ -321,6 +321,7 @@ export function TransferDetails({
               An expired QR is blurred so it can no longer be scanned. */}
           <div
             className={cn(
+              // eslint-disable-next-line no-restricted-syntax -- a QR code needs a light quiet zone to scan in dark mode
               "rounded-2xl border border-border/40 bg-white p-4 shadow-sm",
               expired && "opacity-40",
               qrExpired && "opacity-40 blur-sm",

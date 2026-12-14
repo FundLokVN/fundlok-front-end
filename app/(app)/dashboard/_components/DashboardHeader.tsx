@@ -39,7 +39,7 @@ import {
 } from "@/components/ui/sheet";
 import { useTranslations } from "@/lib/i18n";
 import { cn, getInitials } from "@/lib/utils";
-import { CONTROL_IDLE } from "@/lib/ui-tokens";
+import { CONTROL_HOVER, CONTROL_IDLE } from "@/lib/ui-tokens";
 
 const navItems = [
   {
@@ -281,7 +281,10 @@ export function DashboardHeader() {
                   <div className="grid grid-cols-1 gap-1 text-xs">
                     <a
                       href="tel:0943711382"
-                      className="flex items-center gap-2 rounded-md px-2 py-1 font-medium text-foreground hover:bg-card transition-colors"
+                      className={cn(
+                        "flex items-center gap-2 rounded-md px-2 py-1 font-medium text-foreground transition-colors",
+                        CONTROL_HOVER,
+                      )}
                     >
                       <Phone className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span className="tabular-nums font-semibold">
@@ -290,7 +293,10 @@ export function DashboardHeader() {
                     </a>
                     <a
                       href="mailto:support@fundlok.com"
-                      className="flex items-center gap-2 rounded-md px-2 py-1 font-medium text-foreground hover:bg-card transition-colors"
+                      className={cn(
+                        "flex items-center gap-2 rounded-md px-2 py-1 font-medium text-foreground transition-colors",
+                        CONTROL_HOVER,
+                      )}
                     >
                       <Mail className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
                       <span className="truncate">support@fundlok.com</span>

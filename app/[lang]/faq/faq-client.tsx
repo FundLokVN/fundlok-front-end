@@ -97,7 +97,7 @@ export default function FaqClient({ footer }: { footer: React.ReactNode }) {
                 "rounded-full px-6 py-2.5 text-xs tracking-wider font-bold uppercase transition duration-150 cursor-pointer shadow-sm active:scale-95",
                 activeCategory === key
                   ? "bg-emerald-500 text-white dark:bg-emerald-400 dark:text-slate-950 shadow-emerald-500/25 shadow-md"
-                  : "bg-white dark:bg-slate-900 border border-border/60 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/40 hover:shadow-md",
+                  : "bg-card border border-border/60 text-emerald-700 dark:text-emerald-400 hover:border-emerald-500/40 hover:shadow-md",
               )}
             >
               {t(`faqPage.${key}.title`)}
