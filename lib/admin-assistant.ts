@@ -20,7 +20,9 @@ const EVENTS = new Set(["status", "text", "final", "error"]);
  * Feeds `onEvent` one parsed event per `event:`/`data:` block. Chunks may split
  * a block anywhere; `: keep-alive` comments and unknown events are skipped.
  */
-export function createSseParser(onEvent: (event: AssistantEvent) => void) {
+export function createSseParser<
+  Event extends { event: string; data: unknown } = AssistantEvent,
+>(onEvent: (event: Event) => void, events: ReadonlySet<string> = EVENTS) {
   let buffer = "";
 
   const emit = (block: string) => {
@@ -34,12 +36,12 @@ export function createSseParser(onEvent: (event: AssistantEvent) => void) {
       if (field === "event") name = value;
       else if (field === "data") data.push(value);
     }
-    if (!EVENTS.has(name) || data.length === 0) return;
+    if (!events.has(name) || data.length === 0) return;
     try {
       onEvent({
         event: name,
         data: JSON.parse(data.join("\n")),
-      } as AssistantEvent);
+      } as Event);
     } catch {
       // A malformed block is dropped; the stream's `final` or `error` decides.
     }
