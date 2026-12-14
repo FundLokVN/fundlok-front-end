@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import AdminLokBotChatsClient from "./client";
 
 const mocks = vi.hoisted(() => ({
@@ -50,6 +50,46 @@ const page = <T,>(items: T[]) => ({
   total_pages: 1,
 });
 
+const investor = {
+  ...sme,
+  user_id: "user-2",
+  full_name: "Minh Nguyen",
+  email: "minh@example.com",
+  role: "INVESTOR",
+};
+
+function conversation(id: string, content: string) {
+  return {
+    id,
+    created_at: sme.last_message_at,
+    last_message_at: sme.last_message_at,
+    messages: [
+      {
+        id: `message-${id}`,
+        reply_to: null,
+        role: "user",
+        content,
+        include_dashboard: false,
+        language: "en",
+        model: null,
+        created_at: sme.last_message_at,
+      },
+    ],
+  };
+}
+
+function history(
+  user: typeof sme,
+  items: ReturnType<typeof conversation>[],
+  current = 1,
+  total = 1,
+) {
+  return {
+    user,
+    conversations: { ...page(items), page: current, total_pages: total },
+  };
+}
+
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.role = "SYSTEM_ADMIN";
@@ -98,6 +138,8 @@ beforeEach(() => {
   });
 });
 
+afterEach(() => vi.unstubAllGlobals());
+
 function renderPage() {
   render(
     <QueryClientProvider client={new QueryClient()}>
@@ -126,8 +168,116 @@ it("lists users and shows a picked user's chat as bubbles with times", async () 
   expect(within(chats).getAllByText("No answer was delivered.")).toHaveLength(
     1,
   );
-  expect(mocks.userChats).toHaveBeenCalledWith("user-1", 1);
+  expect(mocks.userChats).toHaveBeenCalledWith(
+    "user-1",
+    1,
+    expect.any(AbortSignal),
+  );
   expect(row).toHaveAttribute("aria-pressed", "true");
+});
+
+it("loads and appends older conversations once when the history reaches its end", async () => {
+  let onIntersection!: IntersectionObserverCallback;
+  const observer = { observe: vi.fn(), disconnect: vi.fn() };
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(callback: IntersectionObserverCallback) {
+        onIntersection = callback;
+        return observer;
+      }
+    },
+  );
+  const recent = conversation("recent", "Newest conversation");
+  const older = Promise.withResolvers<ReturnType<typeof history>>();
+  mocks.userChats
+    .mockResolvedValueOnce(history(sme, [recent], 1, 2))
+    .mockReturnValueOnce(older.promise);
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: /Lan Tran/ }));
+  await screen.findByText("Newest conversation");
+  expect(mocks.userChats).toHaveBeenCalledTimes(1);
+
+  const button = screen.getByRole("button", { name: "Load older chats" });
+  expect(observer.observe).toHaveBeenCalledWith(button);
+  const intersection = { isIntersecting: true } as IntersectionObserverEntry;
+  await act(async () => {
+    onIntersection([intersection], observer as unknown as IntersectionObserver);
+    onIntersection([intersection], observer as unknown as IntersectionObserver);
+  });
+  expect(mocks.userChats).toHaveBeenCalledTimes(2);
+  expect(mocks.userChats).toHaveBeenLastCalledWith(
+    "user-1",
+    2,
+    expect.any(AbortSignal),
+  );
+  expect(screen.getByText("Newest conversation")).toBeVisible();
+
+  older.resolve(
+    history(sme, [recent, conversation("older", "Older conversation")], 2, 2),
+  );
+  expect(await screen.findByText("Older conversation")).toBeVisible();
+  expect(screen.getAllByText("Newest conversation")).toHaveLength(1);
+  expect(
+    screen.queryByRole("button", { name: "Load older chats" }),
+  ).not.toBeInTheDocument();
+});
+
+it("keeps loaded chats and retries manually when loading an older page fails", async () => {
+  vi.stubGlobal("IntersectionObserver", undefined);
+  mocks.userChats
+    .mockResolvedValueOnce(
+      history(sme, [conversation("recent", "Newest conversation")], 1, 2),
+    )
+    .mockRejectedValueOnce(new Error("Network error"))
+    .mockResolvedValueOnce(
+      history(sme, [conversation("older", "Older conversation")], 2, 2),
+    );
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: /Lan Tran/ }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Load older chats" }),
+  );
+  expect(await screen.findByRole("alert")).toHaveTextContent(
+    "Couldn’t load older chats",
+  );
+  expect(screen.getByText("Newest conversation")).toBeVisible();
+  expect(mocks.userChats).toHaveBeenCalledTimes(2);
+
+  fireEvent.click(screen.getByRole("button", { name: "Load older chats" }));
+  expect(await screen.findByText("Older conversation")).toBeVisible();
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+});
+
+it("cancels an older-page request when switching to another user", async () => {
+  vi.stubGlobal("IntersectionObserver", undefined);
+  mocks.listUsers.mockResolvedValue(page([sme, investor]));
+  const older = Promise.withResolvers<ReturnType<typeof history>>();
+  mocks.userChats
+    .mockResolvedValueOnce(
+      history(sme, [conversation("recent", "Newest conversation")], 1, 2),
+    )
+    .mockReturnValueOnce(older.promise)
+    .mockResolvedValueOnce(
+      history(investor, [conversation("other", "Other user’s conversation")]),
+    );
+  renderPage();
+  fireEvent.click(await screen.findByRole("button", { name: /Lan Tran/ }));
+  fireEvent.click(
+    await screen.findByRole("button", { name: "Load older chats" }),
+  );
+  const signal = mocks.userChats.mock.calls[1][2] as AbortSignal;
+
+  fireEvent.click(screen.getByRole("button", { name: /Minh Nguyen/ }));
+  expect(await screen.findByText("Other user’s conversation")).toBeVisible();
+  expect(signal.aborted).toBe(true);
+  await act(async () => {
+    older.resolve(
+      history(sme, [conversation("older", "Older conversation")], 2, 2),
+    );
+  });
+  expect(screen.queryByText("Newest conversation")).not.toBeInTheDocument();
+  expect(screen.queryByText("Older conversation")).not.toBeInTheDocument();
 });
 
 it("searches only when submitted", async () => {
