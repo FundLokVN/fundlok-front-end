@@ -46,7 +46,7 @@ export interface UserChats {
 }
 
 export const CHAT_USERS_PAGE_SIZE = 20;
-export const CONVERSATIONS_PAGE_SIZE = 10;
+const CONVERSATIONS_PAGE_SIZE = 5;
 
 export const adminClientChatsService = {
   listUsers(params: { page: number; search?: string }) {
@@ -61,9 +61,10 @@ export const adminClientChatsService = {
       },
     );
   },
-  userChats(userId: string, page: number) {
+  userChats(userId: string, page: number, signal: AbortSignal) {
     return apiClient.get<UserChats>(ADMIN_CLIENT_CHATS_ENDPOINTS.user(userId), {
       params: { page, page_size: CONVERSATIONS_PAGE_SIZE },
+      signal,
     });
   },
 };

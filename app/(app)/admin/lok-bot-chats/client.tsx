@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { LoaderCircle, MessagesSquare, Search } from "lucide-react";
 import { AssistantAnswer } from "@/components/assistant-answer";
@@ -15,7 +15,6 @@ import { useTranslations } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import {
   CHAT_USERS_PAGE_SIZE,
-  CONVERSATIONS_PAGE_SIZE,
   type ChatConversation,
   type ChatUser,
 } from "@/services/admin-client-chats.service";
@@ -35,10 +34,8 @@ export default function AdminLokBotChatsClient() {
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [chatPage, setChatPage] = useState(1);
 
   const users = useChatUsers(page, search, isSystemAdmin);
-  const chats = useUserChats(selectedId, chatPage);
 
   useEffect(() => {
     if (!isLoading && user && user.role !== "SYSTEM_ADMIN") {
@@ -46,17 +43,12 @@ export default function AdminLokBotChatsClient() {
     }
   }, [isLoading, user, router]);
 
-  if (!isSystemAdmin) return <AdminPageLoader />;
+  if (!isSystemAdmin || !user) return <AdminPageLoader />;
 
   function onSearch(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSearch(searchInput.trim());
     setPage(1);
-  }
-
-  function select(id: string) {
-    setSelectedId(id);
-    setChatPage(1);
   }
 
   return (
@@ -73,7 +65,7 @@ export default function AdminLokBotChatsClient() {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
+      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
         <section
           aria-label={t("admin.lokBotChats.users")}
           className="flex min-w-0 flex-col rounded-lg border bg-card"
@@ -115,7 +107,7 @@ export default function AdminLokBotChatsClient() {
                   <UserRow
                     row={row}
                     selected={row.user_id === selectedId}
-                    onSelect={() => select(row.user_id)}
+                    onSelect={() => setSelectedId(row.user_id)}
                   />
                 </li>
               ))}
@@ -138,56 +130,139 @@ export default function AdminLokBotChatsClient() {
           />
         </section>
 
-        <section
-          aria-label={t("admin.lokBotChats.conversations")}
-          className="flex min-w-0 flex-col rounded-lg border bg-card"
-        >
-          {!selectedId ? (
+        {selectedId ? (
+          <ChatHistory
+            key={`${user.id}:${selectedId}`}
+            reviewerId={user.id}
+            userId={selectedId}
+          />
+        ) : (
+          <section
+            aria-label={t("admin.lokBotChats.conversations")}
+            className="min-w-0 rounded-lg border bg-card"
+          >
             <p className="p-6 text-sm text-muted-foreground">
               {t("admin.lokBotChats.pickUser")}
             </p>
-          ) : chats.isLoading ? (
-            <Loading />
-          ) : chats.isError || !chats.data ? (
-            <p role="alert" className="p-6 text-sm text-destructive">
-              {t("admin.lokBotChats.loadFailed")}
-            </p>
-          ) : (
-            <>
-              <header className="border-b px-5 py-4">
-                <h2 className="text-lg font-semibold">
-                  {chats.data.user.full_name || chats.data.user.email}
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  {chats.data.user.email}
-                  {chats.data.user.role &&
-                    ` · ${enumLabel(t, "role", chats.data.user.role)}`}
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  {t("admin.lokBotChats.redactedNote")}
-                </p>
-              </header>
-              <div className="flex flex-col gap-6 px-5 py-4">
-                {chats.data.conversations.items.map((conversation) => (
-                  <Conversation
-                    key={conversation.id}
-                    conversation={conversation}
-                  />
-                ))}
-              </div>
-              <TablePager
-                page={chatPage}
-                pageSize={CONVERSATIONS_PAGE_SIZE}
-                total={chats.data.conversations.total}
-                unit={t("admin.lokBotChats.conversationsUnit")}
-                isFetching={chats.isFetching}
-                onPageChange={setChatPage}
-              />
-            </>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </div>
+  );
+}
+
+function ChatHistory({
+  reviewerId,
+  userId,
+}: {
+  reviewerId: string;
+  userId: string;
+}) {
+  const { t } = useTranslations();
+  const chats = useUserChats(reviewerId, userId);
+  const scrollRef = useRef<HTMLElement>(null);
+  const moreRef = useRef<HTMLButtonElement>(null);
+  const { fetchNextPage, hasNextPage, isFetching, isFetchNextPageError } =
+    chats;
+
+  useEffect(() => {
+    const root = scrollRef.current;
+    const button = moreRef.current;
+    if (
+      !root ||
+      !button ||
+      !hasNextPage ||
+      isFetching ||
+      isFetchNextPageError ||
+      typeof IntersectionObserver === "undefined"
+    )
+      return;
+
+    let active = true;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (active && entries.some((entry) => entry.isIntersecting)) {
+          void fetchNextPage({ cancelRefetch: false });
+        }
+      },
+      { root, rootMargin: "0px 0px 96px 0px" },
+    );
+    observer.observe(button);
+    return () => {
+      active = false;
+      observer.disconnect();
+    };
+  }, [fetchNextPage, hasNextPage, isFetching, isFetchNextPageError]);
+
+  const account = chats.data?.pages[0]?.user;
+  const conversations = new Map<string, ChatConversation>();
+  // Activity can move a conversation between pages while an admin is reading.
+  for (const { conversations: page } of chats.data?.pages ?? []) {
+    for (const conversation of page.items) {
+      conversations.set(conversation.id, conversation);
+    }
+  }
+
+  return (
+    <section
+      ref={scrollRef}
+      aria-label={t("admin.lokBotChats.conversations")}
+      tabIndex={account ? 0 : undefined}
+      className="max-h-[75dvh] min-w-0 overflow-y-auto overscroll-contain rounded-lg border bg-card"
+    >
+      {chats.isPending ? (
+        <Loading />
+      ) : !account ? (
+        <p role="alert" className="p-6 text-sm text-destructive">
+          {t("admin.lokBotChats.loadFailed")}
+        </p>
+      ) : (
+        <>
+          <header className="border-b px-5 py-4">
+            <h2 className="text-lg font-semibold">
+              {account.full_name || account.email}
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              {account.email}
+              {account.role && ` · ${enumLabel(t, "role", account.role)}`}
+            </p>
+            <p className="mt-1 text-xs text-muted-foreground">
+              {t("admin.lokBotChats.redactedNote")}
+            </p>
+          </header>
+          <div className="flex flex-col gap-6 px-5 py-4">
+            {Array.from(conversations.values(), (conversation) => (
+              <Conversation key={conversation.id} conversation={conversation} />
+            ))}
+          </div>
+          {hasNextPage && (
+            <div className="flex flex-col items-center gap-2 border-t p-4 [overflow-anchor:none]">
+              {isFetchNextPageError && (
+                <p role="alert" className="text-sm text-destructive">
+                  {t("admin.lokBotChats.loadOlderFailed")}
+                </p>
+              )}
+              <Button
+                ref={moreRef}
+                type="button"
+                variant="outline"
+                disabled={isFetching}
+                onClick={() => void fetchNextPage({ cancelRefetch: false })}
+              >
+                {chats.isFetchingNextPage && (
+                  <LoaderCircle aria-hidden className="size-4 animate-spin" />
+                )}
+                {t(
+                  chats.isFetchingNextPage
+                    ? "admin.lokBotChats.loadingOlder"
+                    : "admin.lokBotChats.loadOlder",
+                )}
+              </Button>
+            </div>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 
