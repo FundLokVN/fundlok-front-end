@@ -5,11 +5,16 @@ import { ClientAssistant } from "./client-assistant";
 
 const mocks = vi.hoisted(() => ({
   role: "SME",
+  pathname: "/dashboard",
   reduceMotion: true,
   getStatus: vi.fn(),
   send: vi.fn(),
 }));
 
+vi.mock("next/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/navigation")>()),
+  usePathname: () => mocks.pathname,
+}));
 vi.mock("@/hooks/use-authentication", () => ({
   useCurrentUser: () => ({ data: { id: "client-1", role: mocks.role } }),
 }));
@@ -33,6 +38,7 @@ const status = {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.role = "SME";
+  mocks.pathname = "/dashboard";
   mocks.reduceMotion = true;
   mocks.getStatus.mockResolvedValue(status);
 });
@@ -52,6 +58,56 @@ async function openChat() {
   fireEvent.click(await screen.findByRole("button", { name: "Lok Bot" }));
   return within(screen.getByRole("dialog"));
 }
+
+it.each([
+  ["/dashboard/security", "security"],
+  ["/dashboard/projects/private-project-id", "project_details"],
+])(
+  "offers a walkthrough and sends only the page identifier for %s",
+  async (path, page) => {
+    mocks.pathname = path;
+    mocks.getStatus.mockResolvedValue({ ...status, app_guidance: true });
+    mocks.send.mockResolvedValue({
+      ...status,
+      answer: "1. Open the dashboard menu.",
+      conversation_id: "conversation-1",
+    });
+    const dialog = await openChat();
+    fireEvent.click(
+      dialog.getByRole("button", { name: "Walk me through this page" }),
+    );
+    await act(async () => {
+      fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+    });
+    expect(mocks.send).toHaveBeenLastCalledWith({
+      account_id: "client-1",
+      history: [],
+      include_dashboard: false,
+      language: "en",
+      message: "Walk me through this page",
+      page,
+    });
+  },
+);
+
+it("keeps the general prompt and omits page context on an older API", async () => {
+  mocks.pathname = "/dashboard/security";
+  mocks.send.mockResolvedValue({
+    ...status,
+    answer: "FundLok connects businesses and investors.",
+  });
+  const dialog = await openChat();
+  expect(
+    dialog.queryByRole("button", { name: "Walk me through this page" }),
+  ).not.toBeInTheDocument();
+  fireEvent.click(
+    dialog.getByRole("button", { name: "How does FundLok work?" }),
+  );
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  expect(mocks.send.mock.calls[0][0]).not.toHaveProperty("page");
+});
 
 it("shows the sent question immediately and gradually reveals even a short final reply", async () => {
   mocks.reduceMotion = false;

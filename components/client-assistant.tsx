@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ArrowRight, LoaderCircle, MessageCircle, Send, X } from "lucide-react";
 import { useAppearance } from "@/components/appearance-provider";
 import { AssistantAnswer } from "@/components/assistant-answer";
@@ -19,13 +20,35 @@ import {
 } from "@/hooks/use-client-assistant";
 import { useTranslations } from "@/lib/i18n";
 import type { SelectableRole } from "@/services/authentication.service";
-import type { ClientAssistantTurn } from "@/services/client-assistant.service";
+import type {
+  ClientAssistantPage,
+  ClientAssistantTurn,
+} from "@/services/client-assistant.service";
 
 const MAX_MESSAGE_LENGTH = 2_000;
 const NEAR_BOTTOM_PX = 24;
 const REVEAL_FRAME_MS = 32;
 const MIN_REVEAL_MS = 240;
 const MAX_REVEAL_MS = 900;
+
+const GUIDE_PAGES = new Map<string, ClientAssistantPage>([
+  ["/dashboard", "overview"],
+  ["/dashboard/security", "security"],
+  ["/dashboard/transactions", "transactions"],
+  ["/dashboard/analytics", "analytics"],
+  ["/dashboard/settings/profile", "profile"],
+  ["/dashboard/settings/appearance", "appearance"],
+  ["/project-application", "funding_application"],
+  ["/dashboard/projects", "projects"],
+  ["/dashboard/invest", "investment"],
+]);
+
+function guidePage(pathname: string): ClientAssistantPage | undefined {
+  if (/^\/dashboard\/projects\/[^/]+$/.test(pathname)) return "project_details";
+  if (/^\/dashboard\/repayments\/[^/]+$/.test(pathname))
+    return "repayment_details";
+  return GUIDE_PAGES.get(pathname);
+}
 
 type ChatTurn = ClientAssistantTurn & {
   includeDashboard: boolean;
@@ -47,6 +70,7 @@ function ClientChat({
   role: SelectableRole;
 }) {
   const { t, locale } = useTranslations();
+  const pathname = usePathname();
   const { reduceMotion } = useAppearance();
   const [open, setOpen] = useState(false);
   const titleId = useId();
@@ -65,6 +89,8 @@ function ClientChat({
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const status = useClientAssistantStatus(userId, open);
   const send = useSendClientAssistantMessage(userId);
+  const appGuidance = status.data?.app_guidance;
+  const page = appGuidance && pathname ? guidePage(pathname) : undefined;
   const exhausted = status.data?.remaining_messages === 0;
   const error = send.error;
   const visibleTurns = turns.filter(
@@ -149,6 +175,7 @@ function ClientChat({
         ...(conversationId && { conversation_id: conversationId }),
         message: question,
         language: locale,
+        ...(page && { page }),
         include_dashboard: includeDashboard,
         history: visibleTurns
           .slice(-4)
@@ -197,6 +224,11 @@ function ClientChat({
   const starter = includeDashboard
     ? accountQuestion
     : t("clientAssistant.fundlokQuestion");
+  const walkthrough = t(
+    page
+      ? "clientAssistant.walkthroughPage"
+      : "clientAssistant.walkthroughStart",
+  );
   let errorText = null;
   if (exhausted) {
     errorText = t("clientAssistant.limit");
@@ -263,17 +295,24 @@ function ClientChat({
           className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-4 text-sm"
         >
           {conversation.length === 0 && !send.isPending && (
-            <Button
-              type="button"
-              variant="outline"
-              className="h-auto max-w-full self-start whitespace-normal text-left"
-              onClick={() => {
-                setDraft(starter);
-                composerRef.current?.focus();
-              }}
-            >
-              {starter}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {(appGuidance ? [walkthrough, starter] : [starter]).map(
+                (prompt) => (
+                  <Button
+                    key={prompt}
+                    type="button"
+                    variant="outline"
+                    className="h-auto max-w-full whitespace-normal text-left"
+                    onClick={() => {
+                      setDraft(prompt);
+                      composerRef.current?.focus();
+                    }}
+                  >
+                    {prompt}
+                  </Button>
+                ),
+              )}
+            </div>
           )}
           {conversation.map((turn, index) => {
             const revealing = !reduceMotion && turn === revealTurn;

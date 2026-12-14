@@ -2262,6 +2262,8 @@
     "smeQuestion": "What repayments are due for my business?",
     "title": "Lok Bot",
     "waiting": "Finding an answer…",
+    "walkthroughPage": "Walk me through this page",
+    "walkthroughStart": "How do I get started in FundLok?",
     "you": "You"
   },
   "common": {
