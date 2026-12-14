@@ -4,12 +4,16 @@ import React, { useState, useEffect, useRef } from "react";
 import { m } from "framer-motion";
 import { Mail, RefreshCw, LogOut, Loader2, XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useCurrentUser, useLogout } from "@/hooks/use-authentication";
+import {
+  useCurrentUser,
+  useLogout,
+  useResendVerification,
+  useVerifyEmail,
+} from "@/hooks/use-authentication";
 import { useToast } from "@/hooks/use-toast";
 import { useTurnstile } from "@/hooks/use-turnstile";
 import { useTranslations } from "@/lib/i18n";
 import { useRouter, useSearchParams } from "next/navigation";
-import { authenticationService } from "@/services/authentication.service";
 import type { ApiError } from "@/lib/types";
 
 export function VerifyEmailClient() {
@@ -20,6 +24,7 @@ export function VerifyEmailClient() {
   // does not fire a 401 + /auth/refresh 401 before the token is verified.
   const { data: user, refetch } = useCurrentUser(!token);
   const { mutate: logout } = useLogout();
+  const { mutateAsync: verifyEmail } = useVerifyEmail();
   const { toast } = useToast();
   const { t } = useTranslations();
   const router = useRouter();
@@ -44,7 +49,7 @@ export function VerifyEmailClient() {
         setIsVerifyingToken(true);
         setVerificationError(null);
         try {
-          await authenticationService.verifyEmail(token);
+          await verifyEmail(token);
           toast({
             title: tRef.current("common.success"),
             description: tRef.current("auth.verifyEmail.verifiedToast"),
@@ -79,7 +84,7 @@ export function VerifyEmailClient() {
       };
       verifyToken();
     }
-  }, [token, router, refetch, toast]);
+  }, [token, router, refetch, toast, verifyEmail]);
 
   const handleCheckStatus = async () => {
     setIsRefreshing(true);
@@ -243,6 +248,7 @@ function ResendVerificationButton({
 }) {
   const { toast } = useToast();
   const { t } = useTranslations();
+  const { mutateAsync: resendVerification } = useResendVerification();
   const [isResending, setIsResending] = useState(false);
   const {
     turnstileToken,
@@ -271,7 +277,7 @@ function ResendVerificationButton({
 
     setIsResending(true);
     try {
-      await authenticationService.resendVerification(email, turnstileToken);
+      await resendVerification({ email, turnstileToken });
       toast({
         title: t("auth.verifyEmail.resendSuccess"),
         description: t("auth.verifyEmail.resendSuccessDescription"),
