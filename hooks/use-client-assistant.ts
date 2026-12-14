@@ -28,9 +28,13 @@ export function useSendClientAssistantMessage(userId: string) {
   const queryClient = useQueryClient();
   const key = clientAssistantKeys.status(userId);
 
-  return useMutation<ClientAssistantReply, ApiError, ClientAssistantMessage>({
-    mutationFn: (message: ClientAssistantMessage) =>
-      clientAssistantService.send(message),
+  return useMutation<
+    ClientAssistantReply,
+    ApiError,
+    { message: ClientAssistantMessage; onText: (delta: string) => void }
+  >({
+    mutationFn: ({ message, onText }) =>
+      clientAssistantService.send(message, onText),
     retry: false,
     onSuccess: (reply) => {
       queryClient.setQueryData<ClientAssistantStatus>(

@@ -46,6 +46,50 @@ async function openChat() {
   return within(screen.getByRole("dialog"));
 }
 
+it("shows the sent question immediately and updates one reply as text arrives", async () => {
+  let onText!: (text: string) => void;
+  let finish!: (reply: object) => void;
+  mocks.send.mockImplementation((_message, receiveText) => {
+    onText = receiveText;
+    return new Promise((resolve) => {
+      finish = resolve;
+    });
+  });
+  const dialog = await openChat();
+  const composer = dialog.getByRole("textbox", { name: "Ask a question" });
+  fireEvent.change(composer, { target: { value: "Where do I start?" } });
+  fireEvent.keyDown(composer, { key: "Enter", shiftKey: true });
+  expect(mocks.send).not.toHaveBeenCalled();
+
+  await act(async () => {
+    fireEvent.keyDown(composer, { key: "Enter" });
+  });
+  expect(composer).toHaveValue("");
+  expect(dialog.getByText("Where do I start?")).toBeInTheDocument();
+  await act(async () => {
+    onText("Open your dashboard.");
+  });
+  expect(dialog.getByText("Open your dashboard.")).toBeInTheDocument();
+  await act(async () => {
+    onText(" Then select Projects.");
+  });
+  expect(
+    dialog.getByText("Open your dashboard. Then select Projects."),
+  ).toBeInTheDocument();
+  await act(async () => {
+    finish({
+      ...status,
+      answer: "Open your dashboard. Then select Projects.",
+      show_projects: false,
+      conversation_id: "conversation-1",
+    });
+  });
+  expect(dialog.getAllByText("Where do I start?")).toHaveLength(1);
+  expect(
+    dialog.getAllByText("Open your dashboard. Then select Projects."),
+  ).toHaveLength(1);
+});
+
 it.each([
   ["SME", "What repayments are due for my business?"],
   ["INVESTOR", "What repayments have I received?"],
@@ -78,13 +122,16 @@ it.each([
     await act(async () => {
       fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
     });
-    expect(mocks.send).toHaveBeenLastCalledWith({
-      account_id: "client-1",
-      include_dashboard: true,
-      message: followUp,
-      language: "en",
-      history: [{ question, answer }],
-    });
+    expect(mocks.send).toHaveBeenLastCalledWith(
+      {
+        account_id: "client-1",
+        include_dashboard: true,
+        message: followUp,
+        language: "en",
+        history: [{ question, answer }],
+      },
+      expect.any(Function),
+    );
   },
 );
 

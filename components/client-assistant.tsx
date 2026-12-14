@@ -22,6 +22,11 @@ import type { ClientAssistantTurn } from "@/services/client-assistant.service";
 
 const MAX_MESSAGE_LENGTH = 2_000;
 
+type ChatTurn = ClientAssistantTurn & {
+  includeDashboard: boolean;
+  showProjects: boolean;
+};
+
 export function ClientAssistant() {
   const { data: user, isError } = useCurrentUser();
   if (isError || !user || (user.role !== "SME" && user.role !== "INVESTOR"))
@@ -45,12 +50,8 @@ function ClientChat({
   // The chat is kept server-side under this id for staff review. Closing the
   // panel keeps it; a page load or account change starts a new one.
   const [conversationId, setConversationId] = useState<string>();
-  const [turns, setTurns] = useState<
-    (ClientAssistantTurn & {
-      includeDashboard: boolean;
-      showProjects: boolean;
-    })[]
-  >([]);
+  const [turns, setTurns] = useState<ChatTurn[]>([]);
+  const [pendingTurn, setPendingTurn] = useState<ChatTurn>();
   const logRef = useRef<HTMLDivElement>(null);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const status = useClientAssistantStatus(userId, open);
@@ -60,11 +61,20 @@ function ClientChat({
   const visibleTurns = turns.filter(
     (turn) => turn.includeDashboard === includeDashboard,
   );
+  const conversation = pendingTurn
+    ? [...visibleTurns, pendingTurn]
+    : visibleTurns;
 
   useEffect(() => {
     if (open && logRef.current)
       logRef.current.scrollTop = logRef.current.scrollHeight;
-  }, [open, includeDashboard, visibleTurns.length, send.isPending]);
+  }, [
+    open,
+    includeDashboard,
+    conversation.length,
+    pendingTurn?.answer,
+    send.isPending,
+  ]);
 
   if (error?.code === "CLIENT_ASSISTANT_SESSION_CHANGED") return null;
   if (!status.data?.enabled && !open) return null;
@@ -72,19 +82,39 @@ function ClientChat({
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const question = draft.trim();
-    if (!question || send.isPending || exhausted || !status.data?.enabled)
+    if (
+      !question ||
+      pendingTurn ||
+      send.isPending ||
+      exhausted ||
+      !status.data?.enabled
+    )
       return;
 
+    setPendingTurn({
+      question,
+      answer: "",
+      includeDashboard,
+      showProjects: false,
+    });
+    setDraft("");
     send.mutate(
       {
-        account_id: userId,
-        ...(conversationId && { conversation_id: conversationId }),
-        message: question,
-        language: locale,
-        include_dashboard: includeDashboard,
-        history: visibleTurns
-          .slice(-4)
-          .map(({ question, answer }) => ({ question, answer })),
+        message: {
+          account_id: userId,
+          ...(conversationId && { conversation_id: conversationId }),
+          message: question,
+          language: locale,
+          include_dashboard: includeDashboard,
+          history: visibleTurns
+            .slice(-4)
+            .map(({ question, answer }) => ({ question, answer })),
+        },
+        onText: (delta) => {
+          setPendingTurn(
+            (turn) => turn && { ...turn, answer: turn.answer + delta },
+          );
+        },
       },
       {
         onSuccess: ({ answer, show_projects, conversation_id }) => {
@@ -98,9 +128,9 @@ function ClientChat({
               showProjects: show_projects,
             },
           ]);
-          setDraft("");
         },
         onError: (failure) => {
+          setDraft(draft);
           // The question was kept even though the answer failed: a retry
           // joins the same chat rather than starting a second one.
           if (failure.conversationId) setConversationId(failure.conversationId);
@@ -111,6 +141,7 @@ function ClientChat({
             setTurns([]);
           }
         },
+        onSettled: () => setPendingTurn(undefined),
       },
     );
   }
@@ -182,7 +213,7 @@ function ClientChat({
           aria-label={t("clientAssistant.conversation")}
           className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-4 text-sm"
         >
-          {visibleTurns.length === 0 && !send.isPending && (
+          {conversation.length === 0 && !send.isPending && (
             <Button
               type="button"
               variant="outline"
@@ -195,16 +226,23 @@ function ClientChat({
               {starter}
             </Button>
           )}
-          {visibleTurns.map(({ question, answer, showProjects }, index) => (
+          {conversation.map(({ question, answer, showProjects }, index) => (
             <div key={index} className="flex flex-col gap-2">
               <p className="max-w-[90%] self-end whitespace-pre-wrap break-words rounded-2xl bg-primary px-3 py-2 text-primary-foreground">
                 <span className="sr-only">{t("clientAssistant.you")} </span>
                 {question}
               </p>
-              <div className="max-w-[95%] self-start break-words rounded-2xl bg-muted px-3 py-2">
-                <span className="sr-only">{t("clientAssistant.title")} </span>
-                <AssistantAnswer text={answer} />
-              </div>
+              {answer && (
+                <div
+                  aria-busy={
+                    pendingTurn !== undefined && index === visibleTurns.length
+                  }
+                  className="max-w-[95%] self-start break-words rounded-2xl bg-muted px-3 py-2"
+                >
+                  <span className="sr-only">{t("clientAssistant.title")} </span>
+                  <AssistantAnswer text={answer} />
+                </div>
+              )}
               {showProjects && (
                 <Button
                   asChild
@@ -223,7 +261,7 @@ function ClientChat({
               )}
             </div>
           ))}
-          {send.isPending && (
+          {pendingTurn && !pendingTurn.answer && (
             <p className="flex items-center gap-2 text-muted-foreground">
               <LoaderCircle
                 aria-hidden="true"
@@ -261,6 +299,17 @@ function ClientChat({
               onChange={(event) => {
                 if (error && !send.isPending) send.reset();
                 setDraft(event.target.value);
+              }}
+              onKeyDown={(event) => {
+                if (
+                  event.key === "Enter" &&
+                  !event.shiftKey &&
+                  !event.nativeEvent.isComposing &&
+                  event.keyCode !== 229
+                ) {
+                  event.preventDefault();
+                  event.currentTarget.form?.requestSubmit();
+                }
               }}
               readOnly={send.isPending}
               aria-label={t("clientAssistant.question")}
