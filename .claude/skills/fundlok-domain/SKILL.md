@@ -98,37 +98,33 @@ Two presentation rules:
 
 ## 4. The four mandatory phrasings
 
-These are required in every screen, message, document and conversation. Each
-one protects us from being read as performing a licensed activity, or from
-committing to something unsigned.
+Required in every screen, message, document and conversation. `bun run
+i18n:check` (and ESLint, for inline strings) rejects the "never say" side in
+both languages: rating language, custody words, fees taken from the loan. It
+cannot write the right sentence, so use these:
 
-| Never say | Always say | Because |
+| Topic | Always say | Because |
 | --- | --- | --- |
-| "chấm điểm doanh nghiệp / dòng tiền / tín dụng", "credit scoring", "credit rating" | **"Điểm doanh nghiệp và lãi suất tham khảo"** (business score and reference rate). Where a "we do not do this" list exists, add **"Không phải công ty xếp hạng tín nhiệm."** | We are not a credit rating company — a licensed activity. "Chấm điểm" reads as issuing a rating; "điểm tham khảo" reads as an input to the investor's own decision. |
-| Any custody model: "custodial bank partners", "instruction rights", escrow, a wallet or platform balance, "deposit", "withdraw" | **"FundLok never holds customer money. Investors transfer straight to the business's own bank account, and the business repays each investor directly."** / **"FundLok không giữ tiền của khách hàng. Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư."** | Since ADR-009 (28 Oct 2026) no money ever passes through FundLok, so "never holds" is now a verifiable fact, not a promise. The custodial-bank wording (Handbook v3 §5.12/§7.4) describes a model that was dropped. |
-| Saying fees are taken from the loan | **"Invoiced separately, never deducted from loan money."** | Fees go to FundLok's own account on their own invoice; netting them would mean FundLok touching customer money. |
-| Naming or debating the regulatory framework we build to | **"We operate as a technology and arranger platform within reviewed legal boundaries."** | Raising it invites a question we do not need to open. Route specifics to the CEO. |
+| The score | **"Điểm doanh nghiệp và lãi suất tham khảo"** (business score and reference rate). Where a "we do not do this" list exists, add **"Không phải công ty xếp hạng tín nhiệm."** | Credit rating is a licensed activity. "Chấm điểm" reads as issuing a rating; "điểm tham khảo" reads as an input to the investor's own decision. |
+| Money flow | **"FundLok never holds customer money. Investors transfer straight to the business's own bank account, and the business repays each investor directly."** / **"FundLok không giữ tiền của khách hàng. Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư."** | Since ADR-009 (28 Oct 2026) no money ever passes through FundLok, so "never holds" is a verifiable fact, not a promise. The custodial-bank wording (Handbook v3 §5.12/§7.4) describes a model that was dropped. |
+| Fees | **"Invoiced separately, never deducted from loan money."** | Fees go to FundLok's own account on their own invoice; netting them would mean FundLok touching customer money. |
+| Legal structure | **"We operate as a technology and arranger platform within reviewed legal boundaries."** | Naming or debating the regulatory framework invites a question we do not need to open. Route specifics to the CEO. |
 
 ---
 
 ## 5. Never, on any surface
 
-Stop and ask if a string is about to do any of these.
+`bun run i18n:check` already rejects the keyword forms: "guaranteed",
+"risk-free", rating language, custody words, deducted fees, early repayment
+sold as a discount, and a total that "never rises". Stop and ask if a string is
+about to do any of these, however it is phrased:
 
-- **Promise a return.** No guaranteed yield, no "risk-free", no "protected
-  capital". Targets, ranges and scenarios only.
-- **Imply principal protection** — a reserve, a guarantee, an insurance-like
-  safety net. We do not offer one.
+- **Promise a return**, or **imply principal protection** — a reserve, a
+  guarantee, an insurance-like safety net. Targets, ranges and scenarios only.
 - **Claim licensed status.** Not a bank, not a licensed lender. Watch for
   sentences that drift there, including reassurance copy.
-- **Describe a custody model** — a custodial bank, escrow, pooled account,
-  wallet, platform balance, deposits or withdrawals. Money moves only between
-  the investor's and the SME's own bank accounts.
-- **Use rating language** in any form (see §4).
 - **Say approval is certain**, that no documents are needed, that there is no
   risk, or that everyone qualifies.
-- **Say the total never rises, stays the same or is unchanged when the term
-  stretches.** It goes up by the interest on the extra time.
 - **Use pressure in collections copy.** The first question on a missed payment
   is *what happened*, not *when will you pay*. Diagnose before escalating.
 - **Show an internal figure** — costs, margins, pricing inputs, projections —
@@ -162,26 +158,20 @@ Specific, evidenced and modest. **Describe mechanisms, not miracles.**
 
 ## 7. Bilingual & i18n
 
-Per `fundlok-frontend`: every key goes into **both** `lib/i18n/en.json` and
-`lib/i18n/vi.json`, and `{placeholder}` values are filled with `.replace()`.
-
-On top of that, from the handbook:
+Key and placeholder parity between `en.json` and `vi.json`, and the wording
+rules in both languages, are checked by `bun run i18n:check`. Everything in
+this skill applies to the Vietnamese string as much as the English one. From
+the handbook:
 
 - Bilingual when the audience is public and both sides matter — **one language
   leads, the other supports.** Never side by side competing for attention.
 - **Vietnamese only** for local partners, SME communities, institutional
   audiences. **English only** for international investors and startup
   programmes.
-- **§4 and §5 apply to the Vietnamese string as much as the English one.** A
-  clean English key with "chấm điểm" in its Vietnamese twin is a violation.
-  When adding or editing a score/rate/return/custody string, check both files.
 - Keys carrying risk: anything under `dashboard.smeAnalytics.*`,
   `dashboard.analytics.*`, `dashboard.projectCard.*`,
   `dashboard.projectDetails.*`, `investment.*`, `faqPage.*`, and auth/marketing
   hero copy.
-
-> Known outstanding issue: `dashboard.smeAnalytics.mockNotice` in `vi.json`
-> contains "chấm điểm" (`lib/i18n/vi.json:903`). It needs the §4 phrasing.
 
 ---
 
@@ -232,13 +222,9 @@ settled at backstop | written down`. States are not skipped and not reversed.
 
 Before a string, label or screen ships:
 
-- [ ] No promised/guaranteed return, no principal protection, no "risk-free".
+- [ ] `bun run i18n:check` is clean.
+- [ ] No promised return or principal protection, however it is phrased.
 - [ ] Returns shown as ranges or scenarios, never a bare point figure.
-- [ ] No rating/"chấm điểm" language — **in both `en.json` and `vi.json`**.
-- [ ] No custody model (custodial bank, escrow, balance, deposit, withdraw);
-      money moves directly between the investor's and the SME's own banks.
-- [ ] Fees described as invoiced separately, never deducted; "all-in" means
-      interest plus the one-time activation fee.
 - [ ] No claim or implication of licensed/bank status.
 - [ ] No regulatory-framework discussion.
 - [ ] Investor-facing? All of §3 is present, backstop included.

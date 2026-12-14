@@ -8,70 +8,46 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# Follow this repo's conventions
+# Follow this repo's conventions and the handbook
 
-Before writing or editing **any** frontend code in this repo — adding a
-feature, calling an API, creating a component, wiring state, adding i18n
-strings, styling, or touching auth/routing — consult the **`fundlok-frontend`**
-skill (`.claude/skills/fundlok-frontend/SKILL.md`). It documents the project's
-data flow and patterns so new code matches what's already here instead of
-reinventing conventions.
+Before writing or editing frontend code (a feature, an API call, a component,
+state, i18n strings, styling, auth/routing) consult **`fundlok-frontend`**
+(`.claude/skills/fundlok-frontend/SKILL.md`). Before writing user-facing copy,
+or any screen that shows a rate, score, return, risk level, fee, repayment
+schedule or fund custody, consult **`fundlok-domain`**
+(`.claude/skills/fundlok-domain/SKILL.md`), the FundLok Handbook v3.
+`fundlok-frontend` governs **how** the code is written; `fundlok-domain`
+governs **what it may say**. Both apply.
 
-The load-bearing rules, in one breath (the skill has the detail and the why):
+**Checks enforce the mechanical rules, and each error says how to fix it.** All
+three must be clean before you finish:
 
-- **Data flow is one direction:** `lib/endpoints.ts` → `services/*.service.ts`
-  → `hooks/use-*.ts` (React Query) → components. Components never call
-  `apiClient`/`fetch` directly.
-- **Server state → React Query** (keyed by a `*Keys` factory). **Local UI state
-  → `useState` + React Context** — never put server data in `useState`, and
-  don't use React Query for ephemeral UI state.
-- **Share local state with a Context provider**, not prop-drilling, once a
-  feature splits into many sub-components (see
+- `npx eslint <changed files>`: the endpoints → services → hooks → components
+  data flow, `*Keys` query keys, theme tokens instead of hardcoded colours,
+  dashboard hover tokens, `formatDate`, `getIndustryChrome`, Handbook-banned
+  phrases in inline strings, no `setState` in effects.
+- `bun run i18n:check`: `en.json`/`vi.json` key and placeholder parity, and
+  Handbook wording in both languages.
+- `npx tsc --noEmit`.
+
+A deliberate exception gets an inline `eslint-disable-next-line <rule> --
+<reason>`, or an entry with its reason in `scripts/i18n-copy-allowlist.json`.
+
+No check catches these:
+
+- **Server data lives in React Query**, never copied into `useState`. Local UI
+  state (wizard step, staged file, dialog) is `useState`, shared through a
+  Context provider once several sub-components need it (see
   `app/dashboard/_components/loan-application/`).
-- **i18n:** add every key to **both** `lib/i18n/en.json` and `vi.json`; fill
-  `{placeholder}` via `.replace()`.
-- **Styling:** use semantic theme tokens (`bg-card`, `text-foreground`,
-  `bg-primary`…). **Never hardcode `bg-white`/`text-black` for surfaces** — it
-  breaks dark mode.
 - **Auth:** httpOnly cookies via the `/api` proxy (no frontend tokens); users
   pick a role at `/select-role` after login (`role` is optional on `User`).
-- **Verify before done:** `npx tsc --noEmit` and `npx eslint <changed files>`
-  must both be clean.
-
-# Follow the handbook
-
-Before writing or editing **any user-facing copy** — an i18n string, label,
-tooltip, badge, chart caption, FAQ answer, marketing page, error message — or
-any screen that presents a **rate, score, return, risk level, fee, repayment
-schedule or fund custody**, consult the **`fundlok-domain`** skill
-(`.claude/skills/fundlok-domain/SKILL.md`). It encodes the FundLok Handbook v3:
-what the product actually is and what the UI is permitted to say about it.
-
-The rules that get people in trouble:
-
-- **Never promise a return.** Targets, ranges and scenarios only — never a bare
-  point figure, never "guaranteed", "risk-free" or "protected capital".
-- **Never use rating language** ("chấm điểm", "credit score") — in **either**
-  `en.json` **or** `vi.json`. Say "điểm doanh nghiệp và lãi suất tham khảo".
-- **FundLok never holds customer money** (ADR-009). Investors pay the SME's
-  own bank account directly and the SME repays each investor directly. Never
-  describe a custodial bank, escrow, wallet, platform balance, deposits or
-  withdrawals. Fees are invoiced separately, never deducted; "all-in" means
-  interest plus the one-time activation fee.
+- **Returns are targets, ranges and scenarios**, never a bare point figure, and
+  the investor bears the loss.
 - **Never imply we are a bank or a licensed lender**, and never discuss our
   regulatory framework externally.
 - **Investor listings must show** the score, the verified revenue behind it, how
   fresh that data is, the fees, concentration risks, the data gaps, the
   **backstop date**, and that the investor bears the loss.
-- **Early repayment is "no prepayment penalty", never a discount** — settling
-  early clears the total, it does not reduce it.
-- **When the term stretches, the total goes up.** If revenue drops, the term
-  can stretch out and the daily repayment gets smaller; interest on the extra
-  time raises the total. Never say the total "never rises" or "is unchanged".
-- **Terms are 1 to 6 months.** Six is the maximum.
-
-`fundlok-frontend` governs **how** the code is written; `fundlok-domain` governs
-**what it may say**. Both apply.
 
 ## Workflow skills available
 
@@ -91,6 +67,14 @@ notably:
 - Planning a larger change → `spec-driven-development`,
   `planning-and-task-breakdown`
 
-`fundlok-frontend` always wins on **how this repo is built**, `fundlok-domain`
-on **what we are allowed to say**; these cover **how to work**. See
+`fundlok-frontend` and `fundlok-domain` always win; these cover **how to
+work**. See
 `.claude/skills/VENDORED.md` for the full list and provenance.
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
