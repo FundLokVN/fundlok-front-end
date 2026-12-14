@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowRight, LoaderCircle, MessageCircle, Send, X } from "lucide-react";
+import { useAppearance } from "@/components/appearance-provider";
 import { AssistantAnswer } from "@/components/assistant-answer";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,6 +23,9 @@ import type { ClientAssistantTurn } from "@/services/client-assistant.service";
 
 const MAX_MESSAGE_LENGTH = 2_000;
 const NEAR_BOTTOM_PX = 24;
+const REVEAL_FRAME_MS = 32;
+const MIN_REVEAL_MS = 240;
+const MAX_REVEAL_MS = 900;
 
 type ChatTurn = ClientAssistantTurn & {
   includeDashboard: boolean;
@@ -43,6 +47,7 @@ function ClientChat({
   role: SelectableRole;
 }) {
   const { t, locale } = useTranslations();
+  const { reduceMotion } = useAppearance();
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const descriptionId = useId();
@@ -53,6 +58,8 @@ function ClientChat({
   const [conversationId, setConversationId] = useState<string>();
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [pendingTurn, setPendingTurn] = useState<ChatTurn>();
+  const [reveal, setReveal] = useState<{ turn: ChatTurn; text: string }>();
+  const revealTurn = reveal?.turn;
   const logRef = useRef<HTMLDivElement>(null);
   const followReply = useRef(true);
   const composerRef = useRef<HTMLTextAreaElement>(null);
@@ -68,13 +75,47 @@ function ClientChat({
     : visibleTurns;
 
   useEffect(() => {
+    if (!revealTurn) return;
+    const { answer } = revealTurn;
+    const characters =
+      typeof Intl.Segmenter === "function"
+        ? Array.from(
+            new Intl.Segmenter().segment(answer),
+            ({ segment }) => segment,
+          )
+        : Array.from(answer);
+    const duration = Math.min(
+      MAX_REVEAL_MS,
+      Math.max(MIN_REVEAL_MS, characters.length * 14),
+    );
+    const start = performance.now();
+    const timer = window.setInterval(() => {
+      const elapsed = performance.now() - start;
+      const count = Math.ceil((elapsed / duration) * characters.length);
+      const finished = count >= characters.length;
+      if (finished) window.clearInterval(timer);
+      setReveal((current) => {
+        if (current?.turn !== revealTurn) return current;
+        if (finished) return undefined;
+        return {
+          turn: revealTurn,
+          text: characters.slice(0, count).join(""),
+        };
+      });
+    }, REVEAL_FRAME_MS);
+    return () => window.clearInterval(timer);
+  }, [revealTurn]);
+
+  useEffect(() => {
     if (open && followReply.current && logRef.current)
       logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [
     open,
     includeDashboard,
     conversation.length,
-    pendingTurn?.answer,
+    reveal?.text,
+    revealTurn,
+    reduceMotion,
     send.isPending,
   ]);
 
@@ -94,6 +135,7 @@ function ClientChat({
       return;
 
     followReply.current = true;
+    setReveal(undefined);
     setPendingTurn({
       question,
       answer: "",
@@ -103,34 +145,32 @@ function ClientChat({
     setDraft("");
     send.mutate(
       {
-        message: {
-          account_id: userId,
-          ...(conversationId && { conversation_id: conversationId }),
-          message: question,
-          language: locale,
-          include_dashboard: includeDashboard,
-          history: visibleTurns
-            .slice(-4)
-            .map(({ question, answer }) => ({ question, answer })),
-        },
-        onText: (delta) => {
-          setPendingTurn(
-            (turn) => turn && { ...turn, answer: turn.answer + delta },
-          );
-        },
+        account_id: userId,
+        ...(conversationId && { conversation_id: conversationId }),
+        message: question,
+        language: locale,
+        include_dashboard: includeDashboard,
+        history: visibleTurns
+          .slice(-4)
+          .map(({ question, answer }) => ({ question, answer })),
       },
       {
         onSuccess: ({ answer, show_projects, conversation_id }) => {
+          const turn = {
+            question,
+            answer,
+            includeDashboard,
+            showProjects: show_projects,
+          };
+          if (
+            answer &&
+            !reduceMotion &&
+            !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+          ) {
+            setReveal({ turn, text: "" });
+          }
           setConversationId(conversation_id);
-          setTurns((previous) => [
-            ...previous,
-            {
-              question,
-              answer,
-              includeDashboard,
-              showProjects: show_projects,
-            },
-          ]);
+          setTurns((previous) => [...previous, turn]);
         },
         onError: (failure) => {
           setDraft(draft);
@@ -235,42 +275,46 @@ function ClientChat({
               {starter}
             </Button>
           )}
-          {conversation.map(({ question, answer, showProjects }, index) => (
-            <div key={index} className="flex flex-col gap-2">
-              <p className="max-w-[90%] self-end whitespace-pre-wrap break-words rounded-2xl bg-primary px-3 py-2 text-primary-foreground">
-                <span className="sr-only">{t("clientAssistant.you")} </span>
-                {question}
-              </p>
-              {answer && (
-                <div
-                  aria-busy={
-                    pendingTurn !== undefined && index === visibleTurns.length
-                  }
-                  className="max-w-[95%] self-start break-words rounded-2xl bg-muted px-3 py-2"
-                >
-                  <span className="sr-only">{t("clientAssistant.title")} </span>
-                  <AssistantAnswer text={answer} />
-                </div>
-              )}
-              {showProjects && (
-                <Button
-                  asChild
-                  variant="outline"
-                  size="sm"
-                  className="self-start"
-                >
-                  <Link
-                    href="/dashboard/projects"
-                    onClick={() => setOpen(false)}
+          {conversation.map((turn, index) => {
+            const revealing = !reduceMotion && turn === revealTurn;
+            const answer = revealing ? reveal?.text : turn.answer;
+            return (
+              <div key={index} className="flex flex-col gap-2">
+                <p className="max-w-[90%] self-end whitespace-pre-wrap break-words rounded-2xl bg-primary px-3 py-2 text-primary-foreground">
+                  <span className="sr-only">{t("clientAssistant.you")} </span>
+                  {turn.question}
+                </p>
+                {answer && (
+                  <div
+                    aria-busy={revealing}
+                    className="max-w-[95%] self-start break-words rounded-2xl bg-muted px-3 py-2"
                   >
-                    {t("clientAssistant.projects")}
-                    <ArrowRight aria-hidden="true" />
-                  </Link>
-                </Button>
-              )}
-            </div>
-          ))}
-          {pendingTurn && !pendingTurn.answer && (
+                    <span className="sr-only">
+                      {t("clientAssistant.title")}{" "}
+                    </span>
+                    <AssistantAnswer text={answer} />
+                  </div>
+                )}
+                {turn.showProjects && !revealing && (
+                  <Button
+                    asChild
+                    variant="outline"
+                    size="sm"
+                    className="self-start"
+                  >
+                    <Link
+                      href="/dashboard/projects"
+                      onClick={() => setOpen(false)}
+                    >
+                      {t("clientAssistant.projects")}
+                      <ArrowRight aria-hidden="true" />
+                    </Link>
+                  </Button>
+                )}
+              </div>
+            );
+          })}
+          {pendingTurn && (
             <p className="flex items-center gap-2 text-muted-foreground">
               <LoaderCircle
                 aria-hidden="true"

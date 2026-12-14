@@ -30,17 +30,9 @@ function mockStream() {
 
 afterEach(() => vi.unstubAllGlobals());
 
-it("delivers split SSE text while the response is still open", async () => {
+it("uses the final reply even when text and final frames arrive together", async () => {
   const stream = mockStream();
-  const firstText = Promise.withResolvers<string>();
-  const reply = clientAssistantService.send(
-    { ...message, history: [] },
-    firstText.resolve,
-  );
-  await stream.write('event: text\r\ndata: {"del');
-  await stream.write('ta":"Mở bảng điều khiển."}\r\n\r\n');
-  await expect(firstText.promise).resolves.toBe("Mở bảng điều khiển.");
-
+  const reply = clientAssistantService.send({ ...message, history: [] });
   const final = {
     answer: "Mở bảng điều khiển.",
     conversation_id: "chat-1",
@@ -48,21 +40,22 @@ it("delivers split SSE text while the response is still open", async () => {
     resets_at: "2026-12-15T00:00:00+07:00",
     show_projects: false,
   };
-  await stream.write(`event: final\ndata: ${JSON.stringify(final)}\n\n`);
+  await stream.write(
+    'event: text\r\ndata: {"delta":"Earlier text."}\r\n\r\nevent: fi',
+  );
+  await stream.write(`nal\r\ndata: ${JSON.stringify(final)}\r\n\r\n`);
   await stream.close();
   await expect(reply).resolves.toEqual(final);
 });
 
 it("preserves the accepted conversation if the stream ends early", async () => {
   const stream = mockStream();
-  const reply = clientAssistantService.send(
-    { ...message, history: [] },
-    vi.fn(),
-  );
+  const reply = clientAssistantService.send({ ...message, history: [] });
   const assertion = expect(reply).rejects.toMatchObject({
     conversationId: "chat-1",
   });
   await stream.write('event: accepted\ndata: {"conversation_id":"chat-1"}\n\n');
+  await stream.write('event: text\ndata: {"delta":"No final reply"}\n\n');
   await stream.close();
   await assertion;
 });
