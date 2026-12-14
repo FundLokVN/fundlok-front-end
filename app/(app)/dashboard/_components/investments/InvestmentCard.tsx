@@ -20,7 +20,7 @@ import type {
 } from "@/services/funding.service";
 import type { RepaymentRow } from "@/services/repayment.service";
 import { InvestmentSchedule } from "./InvestmentSchedule";
-import { ProjectedRepayments } from "./ProjectedRepayments";
+import { ProjectedRepayments, projectionSummary } from "./ProjectedRepayments";
 import { SignedContracts } from "./SignedContracts";
 
 const K = "dashboard.investor.investments";
@@ -53,9 +53,10 @@ function listSummary(repayment: TrancheRepaymentSummary) {
 // once repaying, what has been paid, the next payment and the real schedule.
 //
 // The figures come with the list itself, so a list of N investments makes no
-// schedule request per card (an N+1); the whole schedule is fetched only when
-// the investor opens it. A backend that does not send `repayment` yet falls
-// back to working it out from the schedule.
+// schedule or projection request per card (an N+1); the whole schedule, or
+// the projected days, are fetched only when the investor opens them. A
+// backend that does not send `repayment` or `projection` yet falls back to
+// working them out from the schedule or the projection.
 export function InvestmentCard({ tranche }: { tranche: Tranche }) {
   const { t, locale } = useTranslations();
   const repaying = tranche.status === "ACTIVE";
@@ -66,7 +67,17 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
     repaying && (open || fromList === undefined),
   );
   const received = tranche.status === "CONFIRMED";
-  const projection = useRepaymentProjection(tranche.id, received);
+  const projectionFromList = tranche.projection;
+  const projection = useRepaymentProjection(
+    tranche.id,
+    received && projectionFromList === undefined,
+  );
+  const projected =
+    projectionFromList !== undefined
+      ? projectionFromList
+      : projection.data
+        ? projectionSummary(projection.data)
+        : null;
   const money = (vnd: number) => formatCurrency(vnd, locale);
   const awaitingTransfer =
     tranche.status === "RESERVED" || tranche.status === "SIGNED";
@@ -124,8 +135,8 @@ export function InvestmentCard({ tranche }: { tranche: Tranche }) {
         </Button>
       )}
       {received &&
-        (projection.data ? (
-          <ProjectedRepayments projection={projection.data} />
+        (projected ? (
+          <ProjectedRepayments trancheId={tranche.id} summary={projected} />
         ) : (
           <p className="text-xs leading-relaxed text-muted-foreground">
             {t(`${K}.waitingClose`)}
