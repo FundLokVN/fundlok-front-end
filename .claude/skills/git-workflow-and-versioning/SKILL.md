@@ -4,7 +4,7 @@ description: >-
   FundLok frontend git and PR workflow: `production` and `preview` are Vercel
   deploy branches you never commit to directly, `TYPE/AREA/DESC` branch
   names, `type(scope): …` commit messages, the CI gates every PR must pass
-  (i18n sort, Prettier, ESLint, build, Vitest, Playwright e2e; run locally
+  (i18n sort/parity/wording, Prettier, ESLint, build, Vitest, Playwright e2e; run locally
   with `bun run ci`), the automated `chore/trigger-vercel-deploy-*` PRs to
   leave alone, and linking the backend spec when a change consumes a new API.
   Use this whenever you are about to create a branch, stage or commit, write
@@ -26,7 +26,7 @@ small, reviewable and reversible before it gets there.
 
 | Job | Command (local equivalent) |
 |---|---|
-| i18n Check | `bun run i18n:check` (fix: `bun run i18n:sort`) |
+| i18n Check | `bun run i18n:check` (sorting fix: `bun run i18n:sort`; parity and wording errors say what to change) |
 | Lint Styling | `bun run lint:style` (fix: `bun run format`) |
 | Lint | `bun run lint` (fix: `bun run lint:fix`) |
 | Build | `bun run build` |
