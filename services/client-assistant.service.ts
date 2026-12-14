@@ -10,7 +10,21 @@ interface AssistantAllowance {
 
 export interface ClientAssistantStatus extends AssistantAllowance {
   enabled: boolean;
+  app_guidance?: boolean;
 }
+
+export type ClientAssistantPage =
+  | "overview"
+  | "security"
+  | "transactions"
+  | "analytics"
+  | "profile"
+  | "appearance"
+  | "funding_application"
+  | "projects"
+  | "project_details"
+  | "investment"
+  | "repayment_details";
 
 export interface ClientAssistantTurn {
   question: string;
@@ -23,6 +37,7 @@ export interface ClientAssistantMessage {
   conversation_id?: string;
   message: string;
   language: "en" | "vi";
+  page?: ClientAssistantPage;
   include_dashboard: boolean;
   history: ClientAssistantTurn[];
 }
