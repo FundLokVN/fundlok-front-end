@@ -339,6 +339,7 @@ export function KycCapturePanel({
         <div
           data-testid="kyc-qr-code"
           data-qr-value={qrUrl}
+          // eslint-disable-next-line no-restricted-syntax -- a QR code needs a light quiet zone to scan in dark mode
           className="mx-auto w-fit rounded-2xl bg-white p-4 shadow-sm border border-border/40"
         >
           <QRCode value={qrUrl} size={200} />

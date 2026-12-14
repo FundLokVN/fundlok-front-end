@@ -24,6 +24,7 @@ import {
 import { useTranslations } from "@/lib/i18n";
 import { industryLabel } from "@/lib/industry-label";
 import { cn } from "@/lib/utils";
+// eslint-disable-next-line no-restricted-imports -- hero tier; also reads the theme's tagline and icon, which getIndustryChrome does not return
 import { getIndustryChrome, getIndustryTheme } from "./sme-dashboard-config";
 import { formatDate, formatDateTime } from "@/lib/format-date";
 import { enumLabel } from "@/lib/enum-labels";

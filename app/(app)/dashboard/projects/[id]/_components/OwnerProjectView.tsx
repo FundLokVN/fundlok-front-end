@@ -12,6 +12,7 @@ import { enumLabel } from "@/lib/enum-labels";
 import { pageTransitionProps, fadeInUpProps } from "@/lib/animations";
 import { CONTROL_IDLE } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
+// eslint-disable-next-line no-restricted-imports -- LoanApplicationSection takes the full IndustryTheme (icon, tagline)
 import { getIndustryTheme } from "@/app/(app)/dashboard/_components/sme-dashboard-config";
 import { LoanApplicationSection } from "@/app/(app)/dashboard/_components/loan-application/LoanApplicationSection";
 

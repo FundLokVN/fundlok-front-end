@@ -287,6 +287,7 @@ function PayPanel({
           <div className="mx-auto space-y-2 text-center">
             {/* A QR needs a light background to stay scannable in dark mode. */}
             <div
+              // eslint-disable-next-line no-restricted-syntax -- a QR code needs a light quiet zone to scan in dark mode
               className="rounded-2xl border border-border/40 bg-white p-4 shadow-sm"
               data-testid="pay-qr"
               data-qr-value={due.vietqr_payload}

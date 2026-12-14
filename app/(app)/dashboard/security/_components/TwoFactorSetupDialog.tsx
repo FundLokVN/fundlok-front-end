@@ -326,6 +326,7 @@ export function TwoFactorSetupDialog({
         {/* --- Step 1: scan --- */}
         {step === "scan" && !setupError && (
           <div className="space-y-4">
+            {/* eslint-disable-next-line no-restricted-syntax -- a QR code needs a light quiet zone to scan in dark mode */}
             <div className="flex justify-center rounded-xl border border-border bg-white p-4">
               {/* bg-white, not a token: a QR needs a light quiet zone to scan,
                   in dark mode too. */}

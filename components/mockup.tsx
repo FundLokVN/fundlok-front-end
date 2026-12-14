@@ -244,12 +244,15 @@ export default function Mockup(props: MockupProps) {
           }}
         >
           {/* Web Browser Header */}
+          {/* eslint-disable-next-line no-restricted-syntax -- decorative browser mockup: fixed window-chrome colour */}
           <div className="bg-[#141517] border-b border-zinc-950 px-4 py-2 flex items-center justify-between shrink-0 select-none">
             {/* macOS Dot Window Controls */}
             <div className="flex items-center gap-1.5 w-1/4">
+              {/* eslint-disable no-restricted-syntax -- macOS window controls in a decorative mockup */}
               <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56] border border-[#e0443e] opacity-80" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e] border border-[#dea123] opacity-80" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f] border border-[#1aab29] opacity-80" />
+              {/* eslint-enable no-restricted-syntax */}
             </div>
 
             {/* URL Search bar */}
@@ -647,6 +650,7 @@ export default function Mockup(props: MockupProps) {
         className="w-full h-full rounded-[2.8rem] border-8 border-zinc-800 dark:border-zinc-800 bg-zinc-950 p-2 relative flex flex-col justify-between overflow-hidden shadow-2xl ring-1 ring-zinc-700/50"
       >
         {/* Phone Notch */}
+        {/* eslint-disable-next-line no-restricted-syntax -- phone notch in a decorative device mockup */}
         <div className="absolute top-3.5 left-1/2 -translate-x-1/2 w-40 h-6 bg-black rounded-full z-30 flex items-center justify-between px-3">
           <div className="w-1.5 h-1.5 rounded-full bg-zinc-900 border border-zinc-800 flex items-center justify-center">
             <span className="w-0.5 h-0.5 rounded-full bg-blue-500" />

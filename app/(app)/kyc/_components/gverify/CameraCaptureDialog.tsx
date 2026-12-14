@@ -165,6 +165,7 @@ export function CameraCaptureDialog({
     <m.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
+      // eslint-disable-next-line no-restricted-syntax -- a camera viewfinder stays black in both themes
       className="fixed inset-0 z-50 flex flex-col bg-black"
       role="dialog"
       aria-label={title}
@@ -234,6 +235,7 @@ export function CameraCaptureDialog({
       </div>
 
       {/* Controls */}
+      {/* eslint-disable-next-line no-restricted-syntax -- camera controls sit on the black viewfinder */}
       <div className="flex items-center justify-center bg-black px-8 py-5">
         <button
           type="button"

@@ -95,6 +95,7 @@ export default function SiteFooter({ locale }: { locale: SeoLocale }) {
   const localize = (href: string) => localizedHref(href, locale);
 
   return (
+    // eslint-disable-next-line no-restricted-syntax -- brand dark ground: the handbook puts the brand on dark in both themes
     <footer className="w-full border-t border-white/10 bg-[#0b1217] text-zinc-100">
       <div className="mx-auto max-w-6xl px-6 py-14 md:py-16">
         <div className="grid gap-12 md:grid-cols-[1.05fr_1.05fr_1.3fr]">

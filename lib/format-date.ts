@@ -79,6 +79,7 @@ export function dateIct(value: DateInput): string {
 
 // Today in Vietnam as YYYY-MM-DD, the form the API's due dates take.
 export function todayIct(): string {
+  // eslint-disable-next-line no-restricted-syntax -- the sanctioned helper itself: a fixed ISO date in ICT
   return new Date().toLocaleDateString("en-CA", {
     timeZone: "Asia/Ho_Chi_Minh",
   });
