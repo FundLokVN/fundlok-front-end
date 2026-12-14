@@ -90,6 +90,57 @@ it("shows the sent question immediately and updates one reply as text arrives", 
   ).toHaveLength(1);
 });
 
+it("follows streamed text only while the reader is near the bottom", async () => {
+  let onText!: (text: string) => void;
+  const reply = Promise.withResolvers<object>();
+  mocks.send.mockImplementation((_message, receiveText) => {
+    onText = receiveText;
+    return reply.promise;
+  });
+  const dialog = await openChat();
+  const log = dialog.getByRole("log");
+  let height = 800;
+  Object.defineProperties(log, {
+    clientHeight: { value: 200 },
+    scrollHeight: { get: () => height },
+  });
+  fireEvent.change(dialog.getByRole("textbox"), {
+    target: { value: "Where do I start?" },
+  });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  expect(log.scrollTop).toBe(800);
+
+  log.scrollTop = 150;
+  fireEvent.scroll(log);
+  height = 900;
+  await act(async () => {
+    onText("Open your dashboard.");
+  });
+  expect(log.scrollTop).toBe(150);
+
+  log.scrollTop = 695;
+  fireEvent.scroll(log);
+  height = 1_000;
+  await act(async () => {
+    onText(" Then select Projects.");
+  });
+  expect(log.scrollTop).toBe(1_000);
+
+  log.scrollTop = 180;
+  fireEvent.scroll(log);
+  await act(async () => {
+    reply.resolve({
+      ...status,
+      answer: "Open your dashboard. Then select Projects.",
+      show_projects: false,
+      conversation_id: "conversation-1",
+    });
+  });
+  expect(log.scrollTop).toBe(180);
+});
+
 it.each([
   ["SME", "What repayments are due for my business?"],
   ["INVESTOR", "What repayments have I received?"],
