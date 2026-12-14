@@ -21,6 +21,7 @@ import type { SelectableRole } from "@/services/authentication.service";
 import type { ClientAssistantTurn } from "@/services/client-assistant.service";
 
 const MAX_MESSAGE_LENGTH = 2_000;
+const NEAR_BOTTOM_PX = 24;
 
 type ChatTurn = ClientAssistantTurn & {
   includeDashboard: boolean;
@@ -53,6 +54,7 @@ function ClientChat({
   const [turns, setTurns] = useState<ChatTurn[]>([]);
   const [pendingTurn, setPendingTurn] = useState<ChatTurn>();
   const logRef = useRef<HTMLDivElement>(null);
+  const followReply = useRef(true);
   const composerRef = useRef<HTMLTextAreaElement>(null);
   const status = useClientAssistantStatus(userId, open);
   const send = useSendClientAssistantMessage(userId);
@@ -66,7 +68,7 @@ function ClientChat({
     : visibleTurns;
 
   useEffect(() => {
-    if (open && logRef.current)
+    if (open && followReply.current && logRef.current)
       logRef.current.scrollTop = logRef.current.scrollHeight;
   }, [
     open,
@@ -91,6 +93,7 @@ function ClientChat({
     )
       return;
 
+    followReply.current = true;
     setPendingTurn({
       question,
       answer: "",
@@ -168,6 +171,7 @@ function ClientChat({
       modal={false}
       open={open}
       onOpenChange={(next) => {
+        if (next) followReply.current = true;
         setOpen(next);
         if (next) void status.refetch();
       }}
@@ -209,6 +213,11 @@ function ClientChat({
 
         <div
           ref={logRef}
+          onScroll={({ currentTarget: log }) => {
+            followReply.current =
+              log.scrollHeight - log.scrollTop - log.clientHeight <=
+              NEAR_BOTTOM_PX;
+          }}
           role="log"
           aria-label={t("clientAssistant.conversation")}
           className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-5 py-4 text-sm"
@@ -281,7 +290,10 @@ function ClientChat({
               type="checkbox"
               checked={includeDashboard}
               disabled={send.isPending}
-              onChange={(event) => setIncludeDashboard(event.target.checked)}
+              onChange={(event) => {
+                followReply.current = true;
+                setIncludeDashboard(event.target.checked);
+              }}
               className="size-4 accent-primary"
             />
             {t("clientAssistant.includeDashboard")}
