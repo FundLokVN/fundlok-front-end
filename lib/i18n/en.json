@@ -2545,6 +2545,7 @@
           "firstValue": "{amount} on {date}",
           "heading": "Projected repayment",
           "hide": "Hide projected payments",
+          "loadFailed": "Could not load the projected payments.",
           "note": "Projected, not guaranteed. It assumes the round closes on {date}, the latest it can. The real schedule is set when the loan forms; if the round closes earlier, every date moves earlier. If the business's revenue drops, the term can stretch out and the daily repayment gets smaller. Repayment depends on the business, and you bear the credit risk.",
           "perDay": "You receive each working day, after tax",
           "perDayGross": "Each working day, tax included",

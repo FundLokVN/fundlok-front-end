@@ -2545,6 +2545,7 @@
           "firstValue": "{amount} ngày {date}",
           "heading": "Lịch trả nợ dự kiến",
           "hide": "Ẩn các kỳ dự kiến",
+          "loadFailed": "Không tải được các kỳ dự kiến.",
           "note": "Số dự kiến, không được bảo đảm. Giả định đợt gọi vốn đóng vào {date}, ngày muộn nhất có thể. Lịch thật được lập khi khoản vay hình thành; nếu đợt đóng sớm hơn, mọi ngày sẽ sớm hơn. Nếu doanh thu của doanh nghiệp giảm, thời hạn có thể kéo dài và khoản trả mỗi ngày nhỏ hơn. Việc trả nợ phụ thuộc vào doanh nghiệp và bạn chịu rủi ro tín dụng.",
           "perDay": "Bạn nhận mỗi ngày làm việc (đã trừ thuế)",
           "perDayGross": "Mỗi ngày làm việc (đã gồm thuế)",

@@ -192,6 +192,37 @@ export interface Tranche {
    * ticket has repayment days; absent from an older backend.
    */
   repayment?: TrancheRepaymentSummary | null;
+  /**
+   * In the investor's own list, once the money is received and until the loan
+   * forms: the projected repayment at a glance, so the list needs no
+   * projection request per ticket. Null for any other ticket; absent from an
+   * older backend.
+   */
+  projection?: TrancheProjectionSummary | null;
+}
+
+// Mirrors backend TrancheProjectionSummaryOut: GET
+// /repayment/tranches/{id}/projection without its days. Projected, not
+// guaranteed; it assumes the round closes on `assumed_close_date`.
+export interface TrancheProjectionSummary {
+  assumed_close_date: string;
+  start_date: string;
+  /** The last instalment's due date. */
+  end_date: string;
+  business_day_count: number;
+  /** The range one working day's instalment spans (the last carries the leftover). */
+  daily_net_low_vnd: number;
+  daily_net_high_vnd: number;
+  daily_gross_low_vnd: number;
+  daily_gross_high_vnd: number;
+  /** Everything due on the start date: the first instalment and the first-period interest. */
+  first_net_vnd: number;
+  first_gross_vnd: number;
+  /** The first-period interest alone; null when there is none. */
+  stub_net_vnd: number | null;
+  total_gross_vnd: number;
+  total_tax_withheld_vnd: number;
+  total_net_vnd: number;
 }
 
 // Mirrors backend TrancheRepaymentSummaryOut. Amounts are net of withheld tax.
