@@ -36,11 +36,12 @@ export interface ClientAssistantReply extends AssistantAllowance {
 
 type ReplyEvent =
   | { event: "accepted"; data: { conversation_id: string } }
-  | { event: "text"; data: { delta: string } }
   | { event: "final"; data: ClientAssistantReply }
   | { event: "error"; data: { code: string; detail: string } };
 
-const REPLY_EVENTS = new Set(["accepted", "text", "final", "error"]);
+// The chat reveals the authoritative final reply, even when SSE text frames
+// arrive together or an older API uses the JSON response.
+const REPLY_EVENTS = new Set(["accepted", "final", "error"]);
 
 export const clientAssistantService = {
   getStatus() {
@@ -48,10 +49,7 @@ export const clientAssistantService = {
       CLIENT_ASSISTANT_ENDPOINTS.status,
     );
   },
-  async send(
-    payload: ClientAssistantMessage,
-    onText: (delta: string) => void,
-  ): Promise<ClientAssistantReply> {
+  async send(payload: ClientAssistantMessage): Promise<ClientAssistantReply> {
     const signal = AbortSignal.timeout(30_000);
     const post = () =>
       fetch(`${API_URL}${CLIENT_ASSISTANT_ENDPOINTS.messages}`, {
@@ -94,9 +92,6 @@ export const clientAssistantService = {
       switch (event.event) {
         case "accepted":
           conversationId = event.data.conversation_id;
-          break;
-        case "text":
-          onText(event.data.delta);
           break;
         case "final":
           reply = event.data;

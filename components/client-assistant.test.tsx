@@ -1,16 +1,20 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { ClientAssistant } from "./client-assistant";
 
 const mocks = vi.hoisted(() => ({
   role: "SME",
+  reduceMotion: true,
   getStatus: vi.fn(),
   send: vi.fn(),
 }));
 
 vi.mock("@/hooks/use-authentication", () => ({
   useCurrentUser: () => ({ data: { id: "client-1", role: mocks.role } }),
+}));
+vi.mock("@/components/appearance-provider", () => ({
+  useAppearance: () => ({ reduceMotion: mocks.reduceMotion }),
 }));
 vi.mock("@/services/client-assistant.service", () => ({
   clientAssistantService: { getStatus: mocks.getStatus, send: mocks.send },
@@ -29,8 +33,11 @@ const status = {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.role = "SME";
+  mocks.reduceMotion = true;
   mocks.getStatus.mockResolvedValue(status);
 });
+
+afterEach(() => vi.useRealTimers());
 
 function renderChat() {
   render(
@@ -46,16 +53,12 @@ async function openChat() {
   return within(screen.getByRole("dialog"));
 }
 
-it("shows the sent question immediately and updates one reply as text arrives", async () => {
-  let onText!: (text: string) => void;
-  let finish!: (reply: object) => void;
-  mocks.send.mockImplementation((_message, receiveText) => {
-    onText = receiveText;
-    return new Promise((resolve) => {
-      finish = resolve;
-    });
-  });
+it("shows the sent question immediately and gradually reveals even a short final reply", async () => {
+  mocks.reduceMotion = false;
+  const reply = Promise.withResolvers<object>();
+  mocks.send.mockReturnValue(reply.promise);
   const dialog = await openChat();
+  vi.useFakeTimers();
   const composer = dialog.getByRole("textbox", { name: "Ask a question" });
   fireEvent.change(composer, { target: { value: "Where do I start?" } });
   fireEvent.keyDown(composer, { key: "Enter", shiftKey: true });
@@ -66,38 +69,33 @@ it("shows the sent question immediately and updates one reply as text arrives", 
   });
   expect(composer).toHaveValue("");
   expect(dialog.getByText("Where do I start?")).toBeInTheDocument();
+  expect(dialog.queryByText("Mở nhé.")).not.toBeInTheDocument();
   await act(async () => {
-    onText("Open your dashboard.");
-  });
-  expect(dialog.getByText("Open your dashboard.")).toBeInTheDocument();
-  await act(async () => {
-    onText(" Then select Projects.");
-  });
-  expect(
-    dialog.getByText("Open your dashboard. Then select Projects."),
-  ).toBeInTheDocument();
-  await act(async () => {
-    finish({
+    reply.resolve({
       ...status,
-      answer: "Open your dashboard. Then select Projects.",
+      answer: "Mở nhé.",
       show_projects: false,
       conversation_id: "conversation-1",
     });
   });
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(32);
+  });
+  expect(dialog.getByText("M")).toBeInTheDocument();
+  expect(dialog.queryByText("Mở nhé.")).not.toBeInTheDocument();
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(1_000);
+  });
   expect(dialog.getAllByText("Where do I start?")).toHaveLength(1);
-  expect(
-    dialog.getAllByText("Open your dashboard. Then select Projects."),
-  ).toHaveLength(1);
+  expect(dialog.getAllByText("Mở nhé.")).toHaveLength(1);
 });
 
-it("follows streamed text only while the reader is near the bottom", async () => {
-  let onText!: (text: string) => void;
+it("follows the gradual reveal only while the reader is near the bottom", async () => {
+  mocks.reduceMotion = false;
   const reply = Promise.withResolvers<object>();
-  mocks.send.mockImplementation((_message, receiveText) => {
-    onText = receiveText;
-    return reply.promise;
-  });
+  mocks.send.mockReturnValue(reply.promise);
   const dialog = await openChat();
+  vi.useFakeTimers();
   const log = dialog.getByRole("log");
   let height = 800;
   Object.defineProperties(log, {
@@ -116,7 +114,13 @@ it("follows streamed text only while the reader is near the bottom", async () =>
   fireEvent.scroll(log);
   height = 900;
   await act(async () => {
-    onText("Open your dashboard.");
+    reply.resolve({
+      ...status,
+      answer: "Open your dashboard. Then select Projects.",
+      show_projects: false,
+      conversation_id: "conversation-1",
+    });
+    await vi.advanceTimersByTimeAsync(32);
   });
   expect(log.scrollTop).toBe(150);
 
@@ -124,21 +128,79 @@ it("follows streamed text only while the reader is near the bottom", async () =>
   fireEvent.scroll(log);
   height = 1_000;
   await act(async () => {
-    onText(" Then select Projects.");
+    await vi.advanceTimersByTimeAsync(64);
   });
   expect(log.scrollTop).toBe(1_000);
 
   log.scrollTop = 180;
   fireEvent.scroll(log);
   await act(async () => {
+    await vi.advanceTimersByTimeAsync(1_000);
+  });
+  expect(log.scrollTop).toBe(180);
+});
+
+it("shows the validated reply immediately when reduced motion is enabled", async () => {
+  const reply = Promise.withResolvers<object>();
+  mocks.send.mockReturnValue(reply.promise);
+  const dialog = await openChat();
+  vi.useFakeTimers();
+  fireEvent.change(dialog.getByRole("textbox"), {
+    target: { value: "Where do I start?" },
+  });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  await act(async () => {
     reply.resolve({
       ...status,
-      answer: "Open your dashboard. Then select Projects.",
+      answer: "Open your dashboard.",
       show_projects: false,
       conversation_id: "conversation-1",
     });
   });
-  expect(log.scrollTop).toBe(180);
+  expect(dialog.getByText("Open your dashboard.")).toBeInTheDocument();
+});
+
+it("sends the complete validated history when a follow-up interrupts the reveal", async () => {
+  mocks.reduceMotion = false;
+  const answer = "Open your dashboard. Then select Projects.";
+  const firstReply = Promise.withResolvers<object>();
+  mocks.send
+    .mockReturnValueOnce(firstReply.promise)
+    .mockResolvedValueOnce({ ...status, answer: "Select Projects." });
+  const dialog = await openChat();
+  vi.useFakeTimers();
+  const composer = dialog.getByRole("textbox");
+  fireEvent.change(composer, { target: { value: "Where do I start?" } });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  await act(async () => {
+    firstReply.resolve({
+      ...status,
+      answer,
+      show_projects: false,
+      conversation_id: "conversation-1",
+    });
+  });
+  await act(async () => {
+    await vi.advanceTimersByTimeAsync(32);
+  });
+  expect(dialog.queryByText(answer)).not.toBeInTheDocument();
+
+  fireEvent.change(composer, { target: { value: "What next?" } });
+  await act(async () => {
+    fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
+  });
+  expect(mocks.send).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      message: "What next?",
+      history: [{ question: "Where do I start?", answer }],
+      conversation_id: "conversation-1",
+    }),
+  );
+  expect(dialog.getByText(answer)).toBeInTheDocument();
 });
 
 it.each([
@@ -173,16 +235,13 @@ it.each([
     await act(async () => {
       fireEvent.click(dialog.getByRole("button", { name: "Send message" }));
     });
-    expect(mocks.send).toHaveBeenLastCalledWith(
-      {
-        account_id: "client-1",
-        include_dashboard: true,
-        message: followUp,
-        language: "en",
-        history: [{ question, answer }],
-      },
-      expect.any(Function),
-    );
+    expect(mocks.send).toHaveBeenLastCalledWith({
+      account_id: "client-1",
+      include_dashboard: true,
+      message: followUp,
+      language: "en",
+      history: [{ question, answer }],
+    });
   },
 );
 
