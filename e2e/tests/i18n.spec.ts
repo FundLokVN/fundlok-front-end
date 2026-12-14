@@ -7,7 +7,8 @@ import { settle } from "../support/ui";
 /**
  * Vietnamese is the production market, so a screen that only works in English
  * is a broken screen. Two failure modes are worth catching here and cannot be
- * caught by the i18n sort check (which only compares key SHAPES):
+ * caught by `bun run i18n:check` (which compares keys, placeholders and
+ * wording, never what renders):
  *
  *   1. a key that exists in both files but is never wired up, so the raw
  *      dot-path renders on screen;

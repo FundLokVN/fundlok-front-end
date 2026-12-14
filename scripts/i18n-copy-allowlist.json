@@ -1,0 +1,42 @@
+[
+  {
+    "rule": "rating",
+    "locale": "en",
+    "key": "dashboard.smeAnalytics.factorHints.behavioral",
+    "reason": "The CIC's own bureau score for the business, an input we read, not a rating FundLok issues."
+  },
+  {
+    "rule": "promised-return",
+    "locale": "en",
+    "key": "faqPage.general.q6",
+    "reason": "A FAQ question; the answer (faqPage.general.a6) says FundLok guarantees neither."
+  },
+  {
+    "rule": "custody",
+    "locale": "en",
+    "key": "dashboard.transactions.types.deposit",
+    "reason": "Labels for the backend's DEPOSIT transaction type. Contradicts ADR-009; needs a decision on whether the type still exists and what to call it.",
+    "knownIssue": true
+  },
+  {
+    "rule": "custody",
+    "locale": "en",
+    "key": "dashboard.transactions.types.withdrawal",
+    "reason": "Labels for the backend's WITHDRAWAL transaction type. Contradicts ADR-009; needs a decision on whether the type still exists and what to call it.",
+    "knownIssue": true
+  },
+  {
+    "rule": "custody",
+    "locale": "vi",
+    "key": "dashboard.transactions.types.deposit",
+    "reason": "Nạp tiền, the vi label for the DEPOSIT transaction type. Contradicts ADR-009; same decision as the en label.",
+    "knownIssue": true
+  },
+  {
+    "rule": "custody",
+    "locale": "vi",
+    "key": "dashboard.transactions.types.withdrawal",
+    "reason": "Rút tiền, the vi label for the WITHDRAWAL transaction type. Contradicts ADR-009; same decision as the en label.",
+    "knownIssue": true
+  }
+]

@@ -17,7 +17,7 @@ const fixSteps: { name: string; cmd: string; args: string[] }[] = [
 
 const checkSteps: Step[] = [
   {
-    name: "i18n Sorting Check",
+    name: "i18n Check (sorting, en/vi parity, Handbook wording)",
     cmd: "bun",
     args: ["run", "i18n:check"],
   },

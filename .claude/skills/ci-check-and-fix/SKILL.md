@@ -1,6 +1,6 @@
 ---
 name: ci-check-and-fix
-description: Automatically run all CI pipeline checks (i18n sorting, styling/Prettier, ESLint, TypeScript type checking, unit tests, build) and auto-fix any issues found using the CLI tool.
+description: Automatically run all CI pipeline checks (i18n sorting/parity/Handbook wording, styling/Prettier, ESLint, TypeScript type checking, unit tests, build) and auto-fix any issues found using the CLI tool.
 ---
 
 # CI Check and Auto-Fix Skill
@@ -37,7 +37,7 @@ This command automatically:
 2. Formats all files with Prettier code styling.
 3. Applies ESLint auto-fixes.
 4. Executes all 6 CI pipeline checks:
-   - i18n Sorting Check
+   - i18n Check (sorting, en/vi parity, Handbook wording)
    - Code Styling Check (Prettier)
    - ESLint Linting Check
    - TypeScript Type Check

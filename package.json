@@ -10,7 +10,7 @@
     "lint": "eslint",
     "lint:fix": "eslint . --fix && prettier --write .",
     "i18n:sort": "bun scripts/sort-i18n.ts",
-    "i18n:check": "bun scripts/sort-i18n.ts --check",
+    "i18n:check": "bun scripts/sort-i18n.ts --check && bun scripts/check-i18n.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint:style": "prettier --check .",
