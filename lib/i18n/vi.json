@@ -2200,6 +2200,7 @@
       "twoFactorDisabled": "Chưa bật",
       "twoFactorEnabled": "Đang bật",
       "unknown": "Không rõ",
+      "userUuid": "UUID người dùng",
       "verificationAndBanking": "Xác minh & Ngân hàng"
     },
     "userRole": {

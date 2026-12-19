@@ -2200,6 +2200,7 @@
       "twoFactorDisabled": "Disabled",
       "twoFactorEnabled": "Enabled",
       "unknown": "Unknown",
+      "userUuid": "User UUID",
       "verificationAndBanking": "Verification & Banking"
     },
     "userRole": {

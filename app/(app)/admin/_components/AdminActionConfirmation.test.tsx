@@ -106,6 +106,15 @@ describe("Admin preview confirmations", () => {
     });
   });
 
+  it("shows the selected account's full UUID before details load", () => {
+    const id = "6d348015-7d50-419b-9fd3-1dea72b65f37";
+    render(
+      <UserPreviewSheet user={{ ...account, id }} onOpenChange={vi.fn()} />,
+    );
+    expect(screen.getByText("User UUID")).toBeVisible();
+    expect(screen.getByText(id)).toBeVisible();
+  });
+
   it("suspends the named user only after confirmation", async () => {
     const user = userEvent.setup();
     render(<UserPreviewSheet user={account} onOpenChange={vi.fn()} />);
