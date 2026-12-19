@@ -4401,14 +4401,16 @@
       "title": "For investors"
     },
     "msme": {
+      "a0": "Your business signs the loan agreement directly with the investor. The investor transfers the funds to your business bank account. FundLok connects the two parties and is not the lender.",
       "a1": "SMEs in Vietnam that pass verification and whose revenue can support a daily repayment. Funding typically ranges from 20,000,000 to 100,000,000 VND.",
       "a2": "Your business registration certificate, your VAT declarations and e-invoices (the signed electronic originals), your cost figures, and your CIC report.",
       "a3": "We read your tax records and financial figures, compare them with sector data, and a reviewer checks the result.",
       "a4": "Yes. You see the full offer, including the rate, the daily amount, the fees and the backstop date, before you confirm. Nothing is owed until you sign.",
       "a5": "You repay a fixed amount each business day until the total is cleared. The total is set at signing. If verified revenue drops, the term can stretch out and the daily repayment gets smaller; interest on the extra time raises the total. There is no prepayment penalty, and you know the backstop date from the day you sign.",
       "a6": "Because every business earns differently. A daily repayment suits businesses that take money in every day, and if verified revenue drops the term can stretch so the daily amount gets smaller.",
-      "q1": "Which businesses can apply for a loan through FundLok?",
-      "q2": "What documents do I need to apply for a business loan?",
+      "q0": "Who do I sign the loan agreement with when borrowing for my business through FundLok?",
+      "q1": "Who can apply for funding on FundLok?",
+      "q2": "What information do SMEs need to provide?",
       "q3": "How are SMEs assessed?",
       "q4": "Can SMEs review the offer before moving forward?",
       "q5": "How does repayment work?",
