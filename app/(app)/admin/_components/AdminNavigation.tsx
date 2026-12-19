@@ -17,6 +17,7 @@ import {
   type LucideIcon,
   Landmark,
   ArrowLeftRight,
+  Gift,
 } from "lucide-react";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import { useTranslations } from "@/lib/i18n";
@@ -66,6 +67,11 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
         labelKey: "admin.sidebar.rates",
         href: "/admin/rates",
         icon: Calculator,
+      },
+      {
+        labelKey: "admin.sidebar.referrals",
+        href: "/admin/referrals",
+        icon: Gift,
       },
     ],
   },

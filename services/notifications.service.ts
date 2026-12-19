@@ -82,7 +82,25 @@ export type NotificationEvent =
   | "LOAN_FORMED"
   | "TRANCHE_CONFIRMED"
   | "WINDOW_ACCEPTED"
-  | "WINDOW_DECLINED";
+  | "WINDOW_DECLINED"
+  // Referral programme (docs/specs/referrals/). None carries a per-customer
+  // amount or a customer's name (commission.md rule 15).
+  /** To the referrer: a customer they referred had a first disbursement. */
+  | "REFERRAL_REFERRER_LOCKED"
+  /** To the referrer: commission was earned. No amount (rule 15). */
+  | "REFERRAL_COMMISSION_EARNED"
+  /** To every SYSTEM_ADMIN: a self-referral was found at the lock. `data` has `customer_user_id`. */
+  | "REFERRAL_SELF_REFERRAL_AT_LOCK"
+  /** To the referrer: a deduction. `data.reason` is NOT_RECEIVED, CORRECTION or CLAWBACK; no amount. */
+  | "REFERRAL_DEDUCTION"
+  /** To the referrer who lost a customer to another code, never naming the new one. */
+  | "REFERRAL_CUSTOMER_SWITCHED_AWAY"
+  /** To the customer and both referrers. `data.role` is CUSTOMER, OLD_REFERRER or NEW_REFERRER. */
+  | "REFERRAL_CORRECTED"
+  /** To every user with a code. `data.paused_from` is a date, or null when a pause was lifted. */
+  | "REFERRAL_PAUSE_SCHEDULED"
+  /** To the referrer: their statement was paid. `data` has `period_month` and `net_vnd` (their own total). */
+  | "REFERRAL_STATEMENT_PAID";
 
 export interface AppNotification {
   id: string;

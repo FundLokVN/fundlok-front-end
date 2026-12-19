@@ -566,3 +566,42 @@ export const CLIENT_ASSISTANT_ENDPOINTS = {
   status: "/client/assistant",
   messages: "/client/assistant/messages",
 } as const;
+
+// Referral programme (backend app/referrals/, docs/specs/referrals/). Any
+// signed-in user: their own code, agreement, referrer and statement totals.
+export const REFERRAL_ENDPOINTS = {
+  me: "/referrals/me",
+  // GET: the signed-in user's monthly statements, newest first; totals only.
+  myStatements: "/referrals/me/statements",
+  // GET ?language=vi|en: the exact text and hash the acceptance must send back.
+  agreement: "/referrals/agreement",
+  acceptAgreement: "/referrals/me/agreement",
+  // GET: who referred me (masked); PUT: add or change it until the lock.
+  myReferrer: "/referrals/me/referrer",
+} as const;
+
+// Admin > Referrals. Reads are ADMIN or SYSTEM_ADMIN (and audited); every
+// write is SYSTEM_ADMIN only.
+export const ADMIN_REFERRAL_ENDPOINTS = {
+  attribution: (userId: string) =>
+    `/admin/referrals/attributions/${encodeURIComponent(userId)}`,
+  staff: "/admin/referrals/staff",
+  staffEntry: (staffId: string) =>
+    `/admin/referrals/staff/${encodeURIComponent(staffId)}`,
+  settings: "/admin/referrals/settings",
+  rateVersions: "/admin/referrals/rate-versions",
+  // GET ?period=YYYY-MM&status&include=lines
+  statements: "/admin/referrals/statements",
+  approve: (statementId: string) =>
+    `/admin/referrals/statements/${encodeURIComponent(statementId)}/approve`,
+  carry: (statementId: string) =>
+    `/admin/referrals/statements/${encodeURIComponent(statementId)}/carry`,
+  // POST multipart {purpose, file}: the payroll slip or bank receipt.
+  evidence: "/admin/referrals/evidence",
+  payout: (statementId: string) =>
+    `/admin/referrals/statements/${encodeURIComponent(statementId)}/payout`,
+  // GET ?period=YYYY-MM (SYSTEM_ADMIN): the BD payroll lines.
+  payrollExport: "/admin/referrals/payroll-export",
+  // GET ?period=YYYY-MM: commission against disbursed loans.
+  report: "/admin/referrals/report",
+} as const;

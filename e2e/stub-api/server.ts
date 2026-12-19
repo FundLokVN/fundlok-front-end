@@ -47,6 +47,7 @@ import {
   type StubUserKey,
 } from "./fixtures";
 import { slugify } from "../../lib/blog/slug";
+import { handleReferrals } from "./referrals";
 
 const PORT = Number(process.env.PORT ?? 8100);
 
@@ -1886,6 +1887,25 @@ const server = createServer(async (req, res) => {
       ...certificate,
       ...person,
     });
+  }
+
+  // --- Referrals (customer and admin) -----------------------------------------
+  // Its own module (referrals.ts): the cookies that pick a referral state are
+  // documented there.
+  if (path.startsWith("/referrals/") || path.startsWith("/admin/referrals/")) {
+    const handled = await handleReferrals({
+      req,
+      res,
+      url,
+      path,
+      method,
+      user,
+      scope: (id) => verificationScope(req, id),
+      readCookie,
+      readBody,
+      json,
+    });
+    if (handled) return;
   }
 
   // --- Notifications --------------------------------------------------------

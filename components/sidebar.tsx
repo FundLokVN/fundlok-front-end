@@ -11,6 +11,7 @@ import {
   Settings,
   ShieldCheck,
   PieChart,
+  Gift,
   ChevronLeft,
   ChevronRight,
   UserRound,
@@ -64,6 +65,11 @@ const navItems: NavItem[] = [
     href: "/dashboard/analytics",
     icon: PieChart,
     tourId: "nav-analytics",
+  },
+  {
+    labelKey: "dashboard.sidebar.referrals",
+    href: "/dashboard/referrals",
+    icon: Gift,
   },
   {
     labelKey: "dashboard.sidebar.security",

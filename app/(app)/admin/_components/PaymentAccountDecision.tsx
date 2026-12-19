@@ -12,6 +12,15 @@ import { cn } from "@/lib/utils";
 
 import { AdminActionConfirmation } from "./AdminActionConfirmation";
 
+// Refusals staff can act on, by X-Error-Code: their own account (or the
+// personal account linked to their admin login, which their commission is paid
+// into), and a race with another approval for the same user.
+const DECISION_ERRORS = new Set([
+  "OWN_ACCOUNT",
+  "ANOTHER_ACCOUNT_APPROVED",
+  "ALREADY_DECIDED",
+]);
+
 const K = "admin.bankAccounts";
 
 interface PaymentAccountDecisionProps {
@@ -61,11 +70,14 @@ export function PaymentAccountDecision({
           toast({
             variant: "destructive",
             title: t(`${K}.decisionFailed`),
-            description: apiErrorMessage(
-              error,
-              locale,
-              t(`${K}.decisionFailedDescription`),
-            ),
+            description:
+              error.code && DECISION_ERRORS.has(error.code)
+                ? t(`${K}.errors.${error.code}`)
+                : apiErrorMessage(
+                    error,
+                    locale,
+                    t(`${K}.decisionFailedDescription`),
+                  ),
           });
         },
       },
