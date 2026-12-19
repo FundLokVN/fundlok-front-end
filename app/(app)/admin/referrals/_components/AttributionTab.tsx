@@ -154,9 +154,7 @@ function AttributionDetails({
           {t(`${K}.changesTitle`)}
         </h3>
         {view.changes.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t(`${K}.noChanges`)}
-          </p>
+          <p className="text-sm text-muted-foreground">{t(`${K}.noChanges`)}</p>
         ) : (
           <ol className="divide-y rounded-lg border bg-card text-sm">
             {view.changes.map((change) => (
@@ -188,9 +186,7 @@ function AttributionDetails({
           {t(`${K}.entriesTitle`)}
         </h3>
         {view.entries.length === 0 ? (
-          <p className="text-sm text-muted-foreground">
-            {t(`${K}.noEntries`)}
-          </p>
+          <p className="text-sm text-muted-foreground">{t(`${K}.noEntries`)}</p>
         ) : (
           <ul className="divide-y rounded-lg border bg-card text-sm">
             {view.entries.map((entry) => (

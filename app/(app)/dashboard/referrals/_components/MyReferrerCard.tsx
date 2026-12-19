@@ -174,13 +174,12 @@ export function MyReferrerCard() {
         </Button>
       )}
 
-      <AlertDialog
-        open={confirmOpen}
-        onOpenChange={setConfirmOpen}
-      >
+      <AlertDialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <AlertDialogContent className="sm:max-w-md">
           <AlertDialogHeader>
-            <AlertDialogTitle>{t("referrals.capture.switchTitle")}</AlertDialogTitle>
+            <AlertDialogTitle>
+              {t("referrals.capture.switchTitle")}
+            </AlertDialogTitle>
             <AlertDialogDescription className="[overflow-wrap:anywhere]">
               {confirm?.name
                 ? t("referrals.capture.switchDescriptionNamed", {

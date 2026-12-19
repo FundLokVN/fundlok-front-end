@@ -117,66 +117,66 @@ function StatementRow({
   locale: string;
 }) {
   return (
-      <TableRow className="align-top">
-        <TableCell className="font-medium">
-          {periodLabel(row.period_month)}
-        </TableCell>
-        <TableCell className="text-right">
-          <Money value={row.opening_balance_vnd} locale={locale} />
-        </TableCell>
-        <TableCell className="text-right">
-          <Money value={row.earned_vnd} locale={locale} />
-        </TableCell>
-        <TableCell className="text-right">
-          {/* Stored as zero or below: REVERSAL and CLAWBACK lines. */}
-          <Money value={row.deducted_vnd} locale={locale} />
-        </TableCell>
-        <TableCell className="text-right text-muted-foreground">
-          <Money value={row.held_vnd} locale={locale} />
-        </TableCell>
-        <TableCell className="text-right font-semibold">
-          <Money value={row.closing_balance_vnd} locale={locale} />
-        </TableCell>
-        <TableCell className="min-w-48 space-y-1">
-          <Badge
-            className={cn(
-              "rounded-full border",
-              STATEMENT_STATUS_CLASSES[row.status],
+    <TableRow className="align-top">
+      <TableCell className="font-medium">
+        {periodLabel(row.period_month)}
+      </TableCell>
+      <TableCell className="text-right">
+        <Money value={row.opening_balance_vnd} locale={locale} />
+      </TableCell>
+      <TableCell className="text-right">
+        <Money value={row.earned_vnd} locale={locale} />
+      </TableCell>
+      <TableCell className="text-right">
+        {/* Stored as zero or below: REVERSAL and CLAWBACK lines. */}
+        <Money value={row.deducted_vnd} locale={locale} />
+      </TableCell>
+      <TableCell className="text-right text-muted-foreground">
+        <Money value={row.held_vnd} locale={locale} />
+      </TableCell>
+      <TableCell className="text-right font-semibold">
+        <Money value={row.closing_balance_vnd} locale={locale} />
+      </TableCell>
+      <TableCell className="min-w-48 space-y-1">
+        <Badge
+          className={cn(
+            "rounded-full border",
+            STATEMENT_STATUS_CLASSES[row.status],
+          )}
+        >
+          {t(`${K}.status.${row.status}`)}
+        </Badge>
+        {row.status === "CARRIED" && row.carry_reason && (
+          <p className="text-xs text-muted-foreground">
+            {t(`${K}.carryReason.${row.carry_reason}`)}
+          </p>
+        )}
+        {row.status === "PAID" && (
+          <div className="space-y-0.5 text-xs text-muted-foreground">
+            {row.paid_at && (
+              <p>
+                {t(`${K}.paidOn`, {
+                  date: formatDate(row.paid_at, locale),
+                })}
+              </p>
             )}
-          >
-            {t(`${K}.status.${row.status}`)}
-          </Badge>
-          {row.status === "CARRIED" && row.carry_reason && (
-            <p className="text-xs text-muted-foreground">
-              {t(`${K}.carryReason.${row.carry_reason}`)}
-            </p>
-          )}
-          {row.status === "PAID" && (
-            <div className="space-y-0.5 text-xs text-muted-foreground">
-              {row.paid_at && (
-                <p>
-                  {t(`${K}.paidOn`, {
-                    date: formatDate(row.paid_at, locale),
-                  })}
-                </p>
-              )}
-              {row.pit_withheld_vnd !== null && (
-                <p>
-                  {t(`${K}.taxWithheld`, {
-                    amount: formatCurrency(row.pit_withheld_vnd, locale),
-                  })}
-                </p>
-              )}
-              {row.net_vnd !== null && (
-                <p className="font-medium text-foreground">
-                  {t(`${K}.netReceived`, {
-                    amount: formatCurrency(row.net_vnd, locale),
-                  })}
-                </p>
-              )}
-            </div>
-          )}
-        </TableCell>
-      </TableRow>
+            {row.pit_withheld_vnd !== null && (
+              <p>
+                {t(`${K}.taxWithheld`, {
+                  amount: formatCurrency(row.pit_withheld_vnd, locale),
+                })}
+              </p>
+            )}
+            {row.net_vnd !== null && (
+              <p className="font-medium text-foreground">
+                {t(`${K}.netReceived`, {
+                  amount: formatCurrency(row.net_vnd, locale),
+                })}
+              </p>
+            )}
+          </div>
+        )}
+      </TableCell>
+    </TableRow>
   );
 }

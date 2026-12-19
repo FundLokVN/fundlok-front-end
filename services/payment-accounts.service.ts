@@ -18,10 +18,7 @@ export interface Bank {
 // RETIRED: an approved account replaced by a newer one once that was approved
 // (one-linked-bank-account.md). Still listed, for history; never paid into.
 export type PaymentAccountStatus =
-  | "PENDING"
-  | "APPROVED"
-  | "REJECTED"
-  | "RETIRED";
+  "PENDING" | "APPROVED" | "REJECTED" | "RETIRED";
 export type HolderType = "INDIVIDUAL" | "ENTITY";
 
 // Mirrors backend PaymentAccountOut.

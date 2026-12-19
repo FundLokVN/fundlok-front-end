@@ -356,7 +356,9 @@ function NewRateForm({ current }: { current: RateVersion | undefined }) {
 
   return (
     <div className="space-y-3 border-t pt-4">
-      <p className="text-sm font-medium text-foreground">{t(`${R}.newTitle`)}</p>
+      <p className="text-sm font-medium text-foreground">
+        {t(`${R}.newTitle`)}
+      </p>
       <div className="grid gap-3 sm:grid-cols-3">
         <div className="space-y-1">
           <Label htmlFor="rate-effective-from" className="text-xs">

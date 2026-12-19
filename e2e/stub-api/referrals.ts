@@ -268,7 +268,8 @@ function adminStatements(ctx: ReferralStubContext) {
         status === "DRAFT" || carried ? null : "2027-01-02T03:00:00Z",
       created_at: "2027-01-01T18:00:00Z",
       updated_at: "2027-01-01T18:00:00Z",
-      payable: status === "DRAFT" || status === "APPROVED" ? row.payable : false,
+      payable:
+        status === "DRAFT" || status === "APPROVED" ? row.payable : false,
       blocker: status === "DRAFT" || status === "APPROVED" ? row.blocker : null,
     };
   });
@@ -352,7 +353,8 @@ export async function handleReferrals(
     return true;
   }
   if (path === "/referrals/agreement" && method === "GET") {
-    const language = ctx.url.searchParams.get("language") === "vi" ? "vi" : "en";
+    const language =
+      ctx.url.searchParams.get("language") === "vi" ? "vi" : "en";
     const version =
       referralMode(ctx) === "placeholder" ? PLACEHOLDER_VERSION : FINAL_VERSION;
     json(res, 200, {
@@ -368,7 +370,12 @@ export async function handleReferrals(
     const version =
       referralMode(ctx) === "placeholder" ? PLACEHOLDER_VERSION : FINAL_VERSION;
     if (body.agreement_version !== version) {
-      return errorCode(ctx, 409, "AGREEMENT_VERSION_NOT_CURRENT", "Not current");
+      return errorCode(
+        ctx,
+        409,
+        "AGREEMENT_VERSION_NOT_CURRENT",
+        "Not current",
+      );
     }
     if (body.text_sha256 !== `stub-sha-${version}-${body.language}`) {
       return errorCode(ctx, 409, "AGREEMENT_TEXT_MISMATCH", "Text changed");
@@ -387,9 +394,7 @@ export async function handleReferrals(
       const current = referrers.get(key);
       json(res, 200, {
         status: locked ? "LOCKED" : current ? "OPEN" : "NONE",
-        referrer_masked_name: locked
-          ? "Lê *** C"
-          : (current?.masked ?? null),
+        referrer_masked_name: locked ? "Lê *** C" : (current?.masked ?? null),
         source: locked ? "LINK" : (current?.source ?? null),
         locked_at: locked ? "2026-12-10T03:00:00Z" : null,
       });
@@ -397,7 +402,9 @@ export async function handleReferrals(
     }
     if (method === "PUT") {
       const body = await ctx.readBody(ctx.req);
-      const code = String(body.code ?? "").trim().toUpperCase();
+      const code = String(body.code ?? "")
+        .trim()
+        .toUpperCase();
       if (locked) {
         return errorCode(ctx, 409, "ATTRIBUTION_LOCKED", "Locked");
       }
@@ -448,7 +455,9 @@ export async function handleReferrals(
     json(res, 200, rows);
     return true;
   }
-  const approve = path.match(/^\/admin\/referrals\/statements\/([^/]+)\/approve$/);
+  const approve = path.match(
+    /^\/admin\/referrals\/statements\/([^/]+)\/approve$/,
+  );
   if (approve && method === "POST") {
     if (writeGuard()) return true;
     const row = adminStatements(ctx).find((s) => s.id === approve[1]);
@@ -458,7 +467,11 @@ export async function handleReferrals(
     }
     if (!row.payable) return errorCode(ctx, 409, "NOT_PAYABLE", "Blocked");
     decide(ctx, row.id, "APPROVED");
-    json(res, 200, adminStatements(ctx).find((s) => s.id === row.id));
+    json(
+      res,
+      200,
+      adminStatements(ctx).find((s) => s.id === row.id),
+    );
     return true;
   }
   const carry = path.match(/^\/admin\/referrals\/statements\/([^/]+)\/carry$/);
@@ -466,7 +479,11 @@ export async function handleReferrals(
     if (writeGuard()) return true;
     const body = await ctx.readBody(ctx.req);
     decide(ctx, carry[1], `CARRIED:${String(body.reason)}`);
-    json(res, 200, adminStatements(ctx).find((s) => s.id === carry[1]));
+    json(
+      res,
+      200,
+      adminStatements(ctx).find((s) => s.id === carry[1]),
+    );
     return true;
   }
   if (path === "/admin/referrals/evidence" && method === "POST") {
@@ -483,7 +500,9 @@ export async function handleReferrals(
     });
     return true;
   }
-  const payout = path.match(/^\/admin\/referrals\/statements\/([^/]+)\/payout$/);
+  const payout = path.match(
+    /^\/admin\/referrals\/statements\/([^/]+)\/payout$/,
+  );
   if (payout && method === "POST") {
     if (writeGuard()) return true;
     const body = await ctx.readBody(ctx.req);
@@ -496,7 +515,8 @@ export async function handleReferrals(
       return true;
     }
     decide(ctx, row.id, "PAID");
-    const pit = row.channel === "PAYROLL" ? 0 : Math.floor(row.closing_balance_vnd / 10);
+    const pit =
+      row.channel === "PAYROLL" ? 0 : Math.floor(row.closing_balance_vnd / 10);
     json(res, 201, {
       id: "payout-1",
       statement_id: row.id,
@@ -527,7 +547,11 @@ export async function handleReferrals(
       source: "ACCOUNT",
       locked_at: "2026-12-03T03:00:00Z",
       locked_by_tranche_id: "00000000-0000-0000-0000-0000000000d1",
-      referrer: { user_id: REFERRER_A, full_name: "Nguyễn Văn An", is_staff: false },
+      referrer: {
+        user_id: REFERRER_A,
+        full_name: "Nguyễn Văn An",
+        is_staff: false,
+      },
       changes: [
         {
           id: "ch-2",
@@ -556,7 +580,10 @@ export async function handleReferrals(
           created_at: "2026-11-02T03:00:00Z",
         },
       ],
-      entries: [entry("e1", "EARN", 1_400_000), entry("e2", "REVERSAL", -150_000)],
+      entries: [
+        entry("e1", "EARN", 1_400_000),
+        entry("e2", "REVERSAL", -150_000),
+      ],
     });
     return true;
   }
@@ -639,7 +666,9 @@ export async function handleReferrals(
       if (writeGuard()) return true;
       const body = await ctx.readBody(ctx.req);
       const list = ratesFor(ctx);
-      if (String(body.effective_from) <= new Date().toISOString().slice(0, 10)) {
+      if (
+        String(body.effective_from) <= new Date().toISOString().slice(0, 10)
+      ) {
         return errorCode(ctx, 422, "EFFECTIVE_FROM_NOT_FUTURE", "Past");
       }
       const row = {
