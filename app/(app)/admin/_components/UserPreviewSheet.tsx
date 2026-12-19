@@ -208,6 +208,14 @@ export function UserPreviewSheet({
                   </span>
                 </div>
               </div>
+              <dl className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t pt-3 text-xs">
+                <dt className="text-muted-foreground">
+                  {t("admin.userPreview.userUuid")}
+                </dt>
+                <dd className="min-w-0 select-all break-all font-mono text-foreground">
+                  {user.id}
+                </dd>
+              </dl>
             </div>
 
             {isLoading ? (
