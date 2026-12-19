@@ -26,7 +26,7 @@ const K = "referrals";
  * code is shown; staff never do (Q-034).
  *
  * What the page shows depends on GET /referrals/me:
- *   code set                     → code, link, QR, payout, statements
+ *   code set                     → code, link, QR
  *   customer, agreement to sign  → the agreement (unless it is the
  *                                  placeholder text, which is not offered)
  *   otherwise                    → customer codes are not open yet
@@ -70,15 +70,11 @@ export function ReferralsClient() {
             </p>
           )}
           <ProgrammeSection me={me.data} />
-          {me.data.code && (
-            <>
-              <PayoutCard me={me.data} />
-              <StatementsCard />
-            </>
-          )}
+          <PayoutCard me={me.data} />
         </>
       )}
 
+      <StatementsCard />
       <MyReferrerCard />
     </m.div>
   );

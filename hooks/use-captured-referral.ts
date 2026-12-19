@@ -13,7 +13,10 @@ function subscribe(onChange: () => void) {
 export function useCapturedReferralCode(): string | null {
   return useSyncExternalStore(
     subscribe,
-    () => readReferralCode()?.code ?? null,
+    () => {
+      const capture = readReferralCode();
+      return capture?.source === "LINK" && !capture.owner ? capture.code : null;
+    },
     () => null,
   );
 }

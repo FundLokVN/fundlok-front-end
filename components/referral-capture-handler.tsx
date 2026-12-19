@@ -18,6 +18,7 @@ import { useTranslations } from "@/lib/i18n";
 import {
   clearReferralCode,
   readReferralCode,
+  referralOwner,
   type CapturedReferral,
 } from "@/lib/referral-capture";
 import { referralErrorMessage } from "@/lib/referral-errors";
@@ -31,86 +32,43 @@ const K = "referrals.capture";
 // new customer lands on. If a different code is already on the account, the
 // customer is asked before it is switched (409 CODE_ALREADY_SET).
 export function ReferralCaptureHandler() {
+  const user = useCurrentUser();
+  if (!user.isSuccess || !user.data || isAdminRole(user.data.role)) return null;
+  return <CustomerCapture key={user.data.id} email={user.data.email} />;
+}
+
+function CustomerCapture({ email }: { email: string }) {
   const { t, locale } = useTranslations();
   const { toast } = useToast();
-  const user = useCurrentUser();
   const setReferrer = useSetMyReferrer();
-  const sent = useRef(false);
-  // The code the switch question is about. Kept after the answer, with the
-  // name shown, so the dialog does not change text while it closes.
-  const [pending, setPending] = useState<CapturedReferral | null>(null);
-  const [open, setOpen] = useState(false);
-  const [answeredName, setAnsweredName] = useState<string | null>(null);
-  // The button's click and the dialog's close both fire on an answer: the ref
-  // makes the first one count.
-  const pendingRef = useRef<CapturedReferral | null>(null);
-  const current = useMyReferrer(pending !== null);
+  const [captured] = useState(() => readReferralCode());
+  const [switching, setSwitching] = useState(false);
+  const [open, setOpen] = useState(!!captured && !captured.owner);
+  const current = useMyReferrer(switching);
+  const currentName = current.data?.referrer_masked_name;
 
-  const signedInCustomer =
-    user.isSuccess && !!user.data && !isAdminRole(user.data.role);
-
-  useEffect(() => {
-    if (!signedInCustomer || sent.current) return;
-    const captured = readReferralCode();
-    if (!captured) return;
-    sent.current = true;
+  const send = (capture: CapturedReferral, confirmSwitch: boolean) => {
     setReferrer.mutate(
-      { code: captured.code, source: captured.source },
+      {
+        code: capture.code,
+        source: capture.source,
+        confirm_switch: confirmSwitch,
+      },
       {
         onSuccess: () => {
-          clearReferralCode();
+          clearReferralCode(capture);
           toast({
-            title: t(`${K}.addedTitle`),
-            description: t(`${K}.addedDescription`, { code: captured.code }),
+            title: t(confirmSwitch ? `${K}.switchedTitle` : `${K}.addedTitle`),
+            description: t(`${K}.addedDescription`, { code: capture.code }),
           });
         },
         onError: (error) => {
-          if (error.code === "CODE_ALREADY_SET") {
-            pendingRef.current = captured;
-            setPending(captured);
+          if (!confirmSwitch && error.code === "CODE_ALREADY_SET") {
+            setSwitching(true);
             setOpen(true);
             return;
           }
-          // A refusal the customer cannot fix by trying again: drop the code.
-          // A network failure keeps it for the next page load.
-          if (error.status && error.status < 500) clearReferralCode();
-          toast({
-            variant: "destructive",
-            title: t(`${K}.failedTitle`),
-            description: referralErrorMessage(error, t, locale),
-          });
-        },
-      },
-    );
-    // setReferrer, t and toast change identity on re-render; the ref keeps
-    // this to one attempt per page load.
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when signed in
-  }, [signedInCustomer]);
-
-  const liveName = current.data?.referrer_masked_name ?? null;
-
-  const answer = (switchCode: boolean) => {
-    const captured = pendingRef.current;
-    pendingRef.current = null;
-    if (!captured) return;
-    setAnsweredName(liveName);
-    setOpen(false);
-    if (!switchCode) {
-      clearReferralCode();
-      return;
-    }
-    setReferrer.mutate(
-      { code: captured.code, source: captured.source, confirm_switch: true },
-      {
-        onSuccess: () => {
-          clearReferralCode();
-          toast({
-            title: t(`${K}.switchedTitle`),
-            description: t(`${K}.addedDescription`, { code: captured.code }),
-          });
-        },
-        onError: (error) => {
-          if (error.status && error.status < 500) clearReferralCode();
+          if (error.status && error.status < 500) clearReferralCode(capture);
           toast({
             variant: "destructive",
             title: t(`${K}.failedTitle`),
@@ -121,33 +79,58 @@ export function ReferralCaptureHandler() {
     );
   };
 
-  const currentName = open ? liveName : answeredName;
+  useEffect(() => {
+    if (!captured?.owner) return;
+    let cancelled = false;
+    void referralOwner(email).then((owner) => {
+      if (!cancelled && owner === captured.owner) send(captured, false);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // Only attempt the saved code once for this account.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [captured, email]);
 
+  const accepting = useRef(false);
+  if (!captured) return null;
   return (
     <AlertDialog
       open={open}
-      onOpenChange={(open) => {
-        if (!open) answer(false);
+      onOpenChange={(next) => {
+        if (!next && !accepting.current) clearReferralCode(captured);
+        accepting.current = false;
+        setOpen(next);
       }}
     >
       <AlertDialogContent className="sm:max-w-md">
         <AlertDialogHeader>
-          <AlertDialogTitle>{t(`${K}.switchTitle`)}</AlertDialogTitle>
+          <AlertDialogTitle>
+            {t(switching ? `${K}.switchTitle` : `${K}.applyTitle`)}
+          </AlertDialogTitle>
           <AlertDialogDescription className="[overflow-wrap:anywhere]">
-            {currentName
-              ? t(`${K}.switchDescriptionNamed`, {
-                  name: currentName,
-                  code: pending?.code ?? "",
-                })
-              : t(`${K}.switchDescription`, { code: pending?.code ?? "" })}
+            {!switching
+              ? t(`${K}.applyDescription`, { code: captured.code, email })
+              : currentName
+                ? t(`${K}.switchDescriptionNamed`, {
+                    name: currentName,
+                    code: captured.code,
+                  })
+                : t(`${K}.switchDescription`, { code: captured.code })}
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={() => answer(false)}>
-            {t(`${K}.keepCurrent`)}
+          <AlertDialogCancel>
+            {t(switching ? `${K}.keepCurrent` : "common.cancel")}
           </AlertDialogCancel>
-          <AlertDialogAction type="button" onClick={() => answer(true)}>
-            {t(`${K}.switchConfirm`)}
+          <AlertDialogAction
+            type="button"
+            onClick={() => {
+              accepting.current = true;
+              send(captured, switching);
+            }}
+          >
+            {t(switching ? `${K}.switchConfirm` : `${K}.applyConfirm`)}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

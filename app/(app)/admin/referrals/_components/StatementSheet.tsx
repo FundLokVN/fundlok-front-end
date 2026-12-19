@@ -265,7 +265,9 @@ function Actions({ statement }: { statement: AdminStatement }) {
         </p>
       )}
 
-      {statement.status === "APPROVED" && <PayoutForm statement={statement} />}
+      {statement.status === "APPROVED" && statement.payable && (
+        <PayoutForm statement={statement} />
+      )}
 
       <div className="flex flex-col gap-2 border-t pt-4 sm:flex-row sm:items-end">
         <div className="flex-1 space-y-1">
@@ -331,6 +333,7 @@ function PayoutForm({ statement }: { statement: AdminStatement }) {
   );
 
   const onFile = (file: File | undefined) => {
+    setEvidence(null);
     if (!file) return;
     upload.mutate(
       { file, purpose: "REFERRAL_PAYOUT" },
@@ -347,7 +350,7 @@ function PayoutForm({ statement }: { statement: AdminStatement }) {
   };
 
   const submit = () => {
-    if (!evidence || !date || !time) return;
+    if (upload.isPending || !evidence || !date || !time) return;
     record.mutate(
       {
         statementId: statement.id,
@@ -399,7 +402,10 @@ function PayoutForm({ statement }: { statement: AdminStatement }) {
             id="referral-payout-evidence"
             type="file"
             accept="image/jpeg,image/png,application/pdf"
-            onChange={(event) => onFile(event.target.files?.[0])}
+            onChange={(event) => {
+              onFile(event.target.files?.[0]);
+              event.target.value = "";
+            }}
             disabled={upload.isPending || record.isPending}
             className="max-w-xs"
           />
@@ -443,7 +449,13 @@ function PayoutForm({ statement }: { statement: AdminStatement }) {
           <Button
             type="button"
             size="sm"
-            disabled={!evidence || !date || !time || record.isPending}
+            disabled={
+              !evidence ||
+              !date ||
+              !time ||
+              upload.isPending ||
+              record.isPending
+            }
           >
             {record.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
             {t(`${K}.payout.submit`)}

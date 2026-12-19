@@ -5513,6 +5513,9 @@
     "capture": {
       "addedDescription": "Mã {code} đã được thêm vào tài khoản. Bạn có thể thay đổi cho đến lần giải ngân đầu tiên.",
       "addedTitle": "Đã thêm mã giới thiệu",
+      "applyConfirm": "Thêm mã",
+      "applyDescription": "Thêm mã giới thiệu {code} vào tài khoản đang đăng nhập bằng {email}?",
+      "applyTitle": "Dùng mã giới thiệu này?",
       "failedTitle": "Chưa thêm được mã giới thiệu",
       "keepCurrent": "Giữ nguyên",
       "switchConfirm": "Đổi mã",
