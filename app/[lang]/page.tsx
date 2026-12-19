@@ -47,7 +47,7 @@ const dict = {
     heroTitle: "Flexible capital for MSMEs in Vietnam",
     heroSubtitle:
       "SMEs borrow directly from investors. They repay a fixed amount each working day, and the term can be extended if revenue dips.",
-    processTitle: "A clearer, technology-enabled way to get funded",
+    processTitle: "How business borrowing works",
     processSubtitle:
       "Investors transfer directly to the business's own bank account, and the business repays each investor directly. FundLok never holds customer money. We assess each business from its data and track every repayment.",
     heroCtaPrimary: "Get started",
@@ -71,7 +71,7 @@ const dict = {
     heroTitle: "Sàn vốn linh hoạt cho SME tại Việt Nam",
     heroSubtitle:
       "Doanh nghiệp SME vay trực tiếp từ nhà đầu tư, trả một khoản cố định mỗi ngày làm việc và có thể gia hạn khi doanh thu giảm.",
-    processTitle: "Vay vốn minh bạch hơn nhờ công nghệ",
+    processTitle: "Quy trình vay vốn cho doanh nghiệp",
     processSubtitle:
       "Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư. FundLok không giữ tiền của khách hàng. Chúng tôi thẩm định doanh nghiệp dựa trên dữ liệu và theo dõi từng khoản hoàn trả.",
     heroCtaPrimary: "Bắt đầu ngay",
@@ -139,6 +139,8 @@ export async function generateMetadata({
       "sàn vốn linh hoạt cho SME",
       "vốn linh hoạt cho SME",
       "sàn huy động vốn SME",
+      "vay vốn",
+      "vay vốn cho doanh nghiệp",
       "nền tảng huy động vốn",
       "kết nối vốn doanh nghiệp SME",
       // The investor side of the same marketplace. "đầu tư SME" also leads

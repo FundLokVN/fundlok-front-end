@@ -148,7 +148,11 @@ test.describe("switching language on the marketing site", () => {
     // the same dictionary and could regress independently.
     expect(vietnamese, "hero").toContain("Sàn vốn linh hoạt");
     expect(vietnamese, "process section").toContain(
-      "Vay vốn minh bạch hơn nhờ công nghệ",
+      "Quy trình vay vốn cho doanh nghiệp",
+    );
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      /vay vốn cho doanh nghiệp/,
     );
     expect(vietnamese, "partners section").toContain("Đối tác & chương trình");
     expect(vietnamese, "team section").toContain("Đội ngũ sáng lập");
