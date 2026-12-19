@@ -93,6 +93,34 @@ test.describe("customer", () => {
     await expect(draft).toContainText(t("referrals.statements.status.DRAFT"));
   });
 
+  test("past statements and balance remain visible when codes are off", async ({
+    context,
+    page,
+  }) => {
+    await signInAs(context, "investor");
+    await referralState(context, "code");
+    await page.route("**/api/referrals/me", async (route) => {
+      const response = await route.fetch();
+      await route.fulfill({
+        response,
+        json: {
+          ...(await response.json()),
+          eligible: false,
+          code: null,
+          link_path: null,
+        },
+      });
+    });
+    await openReferrals(page);
+    await expect(page.getByText(t("referrals.notOpen.title"))).toBeVisible();
+    await expect(
+      page.getByText(t("referrals.payout.channelBank")),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("row").filter({ hasText: "11/2026" }),
+    ).toContainText(/1[.,]800[.,]000/);
+  });
+
   test("a customer adds who referred them, and confirms before switching", async ({
     context,
     page,
@@ -178,6 +206,66 @@ test.describe("invitation link", () => {
     ).toBeVisible();
   });
 
+  test("a signed-out invitation needs confirmation before attribution", async ({
+    context,
+    page,
+  }) => {
+    await page.goto("/r/NA7Q2K9P");
+    await expect(page).toHaveURL(/login[?]mode=register/);
+    await signInAs(context, "investor");
+    await page.goto("/dashboard/referrals");
+    const dialog = page.getByRole("alertdialog");
+    await expect(dialog).toContainText("investor@e2e.test");
+    await dialog
+      .getByRole("button", { name: t("referrals.capture.applyConfirm") })
+      .click();
+    await expect(
+      page.getByText(t("referrals.capture.addedTitle")).first(),
+    ).toBeVisible();
+  });
+
+  test("a sign-up code waits for its owner on a shared browser", async ({
+    context,
+    page,
+  }) => {
+    await page.route("**/api/auth/register", (route) =>
+      route.fulfill({ status: 201, json: { message: "OK" } }),
+    );
+    await page.goto("/login?mode=register");
+    await page.locator("#fullName").fill("Investor Test");
+    await page.locator("#email").fill("Investor@e2e.test");
+    await page.locator("#phone").fill("0912345678");
+    await page.locator("#password").fill("Test-Registration-87!");
+    await page.locator("#confirmPassword").fill("Test-Registration-87!");
+    await page.locator("#referralCode").fill("NA7Q2K9P");
+    await page
+      .getByRole("button", { name: t("auth.register.submit"), exact: true })
+      .click();
+    await page.waitForFunction(() =>
+      localStorage.getItem("fundlok_referral_code")?.includes("owner"),
+    );
+    const writes: string[] = [];
+    page.on("request", (req) => {
+      if (
+        req.method() === "PUT" &&
+        req.url().endsWith("/referrals/me/referrer")
+      )
+        writes.push(req.postDataJSON().code);
+    });
+    await signInAs(context, "sme");
+    await openReferrals(page);
+    await expect(
+      page.getByLabel(t("referrals.referrer.codeLabel")),
+    ).toBeVisible();
+    expect(writes).toEqual([]);
+    await signInAs(context, "investor");
+    await openReferrals(page);
+    await expect(
+      page.getByText(t("referrals.capture.addedTitle")).first(),
+    ).toBeVisible();
+    expect(writes).toEqual(["NA7Q2K9P"]);
+  });
+
   test("a signed-in customer who opens a link gets the code on their account", async ({
     context,
     page,
@@ -198,6 +286,41 @@ test.describe("invitation link", () => {
 
 test.describe("admin", () => {
   const S = "admin.referrals.statements";
+
+  test("a changed account allows carry but hides payment instructions", async ({
+    context,
+    page,
+  }) => {
+    await signInAs(context, "systemAdmin");
+    await page.route("**/api/admin/referrals/statements?*", async (route) => {
+      const response = await route.fetch();
+      const [row] = await response.json();
+      await route.fulfill({
+        response,
+        json: [
+          {
+            ...row,
+            status: "APPROVED",
+            payable: false,
+            blocker: "ACCOUNT_CHANGED",
+          },
+        ],
+      });
+    });
+    await page.goto("/admin/referrals");
+    await page
+      .getByRole("button", {
+        name: t(`${S}.openRow`, { name: "Nguyễn Văn An" }),
+      })
+      .click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet).toContainText(t(`${S}.blocker.ACCOUNT_CHANGED`));
+    await expect(
+      sheet.getByRole("button", { name: t(`${S}.actions.carry`) }),
+    ).toBeEnabled();
+    await expect(sheet.getByLabel(t(`${S}.payout.evidence`))).toHaveCount(0);
+    await expect(sheet.getByText(t(`${S}.payout.hintBank`))).toHaveCount(0);
+  });
 
   test("a system admin approves a statement and records the payment", async ({
     context,
@@ -232,6 +355,30 @@ test.describe("admin", () => {
     });
     await expect(
       sheet.getByText(t(`${S}.payout.uploaded`, { name: "transfer.png" })),
+    ).toBeVisible();
+    const submit = sheet.getByRole("button", { name: t(`${S}.payout.submit`) });
+    await page.route(
+      "**/api/admin/referrals/evidence",
+      async (route) => {
+        await expect(submit).toBeDisabled();
+        await route.fulfill({ status: 422, json: { detail: "Invalid proof" } });
+      },
+      { times: 1 },
+    );
+    const input = sheet.getByLabel(t(`${S}.payout.evidence`));
+    const proof = {
+      name: "replacement.png",
+      mimeType: "image/png",
+      buffer: Buffer.from("stub"),
+    };
+    await input.setInputFiles(proof);
+    await expect(
+      page.getByText(t(`${S}.payout.uploadFailed`)).first(),
+    ).toBeVisible();
+    await expect(submit).toBeDisabled();
+    await input.setInputFiles(proof);
+    await expect(
+      sheet.getByText(t(`${S}.payout.uploaded`, { name: proof.name })),
     ).toBeVisible();
     await sheet.getByRole("button", { name: t(`${S}.payout.submit`) }).click();
     await page
@@ -300,6 +447,34 @@ test.describe("admin", () => {
     await expect(
       page.getByText(t("admin.referrals.errors.AGREEMENT_NOT_FINAL")).first(),
     ).toBeVisible();
+  });
+
+  test("failed payroll revalidation prevents downloading the old preview", async ({
+    context,
+    page,
+  }) => {
+    await signInAs(context, "systemAdmin");
+    await page.goto("/admin/referrals?tab=reports");
+    await page
+      .getByRole("button", { name: t("admin.referrals.reports.loadPayroll") })
+      .click();
+    await expect(page.getByText("079200001234")).toBeVisible();
+    const download = page.getByRole("button", {
+      name: t("admin.referrals.reports.downloadCsv"),
+    });
+    await page.route(
+      "**/api/admin/referrals/payroll-export?*",
+      async (route) => {
+        await expect(download).toBeDisabled();
+        await route.fulfill({ status: 503, json: { detail: "Unavailable" } });
+      },
+    );
+    const files: string[] = [];
+    page.on("download", (file) => files.push(file.suggestedFilename()));
+    await download.click();
+    await expect(download).toHaveCount(0);
+    await expect(page.getByText("079200001234")).toHaveCount(0);
+    expect(files).toEqual([]);
   });
 
   test("the guardrail report warns, and the payroll export downloads", async ({

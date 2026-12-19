@@ -78,6 +78,15 @@ export function ReportsTab({ canEdit }: { canEdit: boolean }) {
   const [exportPeriod, setExportPeriod] = useState<string | null>(null);
   const payroll = useReferralPayrollExport(exportPeriod);
 
+  // A replaced bank account or a paid statement can disappear between
+  // preview and export. Use only the response to this download request.
+  const downloadPayroll = async () => {
+    const result = await payroll.refetch();
+    if (result.isSuccess && result.data.lines.length > 0) {
+      downloadCsv(result.data.period, result.data.lines);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-1 rounded-lg border bg-card p-4">
@@ -87,6 +96,7 @@ export function ReportsTab({ canEdit }: { canEdit: boolean }) {
         <Input
           id="referral-report-period"
           type="month"
+          disabled={payroll.isFetching}
           value={period}
           onChange={(event) => {
             setPeriod(event.target.value);
@@ -183,14 +193,13 @@ export function ReportsTab({ canEdit }: { canEdit: boolean }) {
                 )}
                 {t(`${K}.loadPayroll`)}
               </Button>
-              {payroll.data && payroll.data.lines.length > 0 && (
+              {payroll.isSuccess && payroll.data.lines.length > 0 && (
                 <Button
                   type="button"
                   size="sm"
                   className="gap-1.5"
-                  onClick={() =>
-                    downloadCsv(payroll.data.period, payroll.data.lines)
-                  }
+                  disabled={payroll.isFetching}
+                  onClick={downloadPayroll}
                 >
                   <Download className="h-4 w-4" />
                   {t(`${K}.downloadCsv`)}
@@ -203,12 +212,12 @@ export function ReportsTab({ canEdit }: { canEdit: boolean }) {
               {adminReferralErrorMessage(payroll.error, t, locale)}
             </p>
           )}
-          {payroll.data && payroll.data.lines.length === 0 && (
+          {payroll.isSuccess && payroll.data.lines.length === 0 && (
             <p className="text-sm text-muted-foreground">
               {t(`${K}.payrollEmpty`)}
             </p>
           )}
-          {payroll.data && payroll.data.lines.length > 0 && (
+          {payroll.isSuccess && payroll.data.lines.length > 0 && (
             <div className="overflow-x-auto">
               <Table>
                 <TableHeader>

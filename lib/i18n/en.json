@@ -5513,6 +5513,9 @@
     "capture": {
       "addedDescription": "Code {code} is on your account. You can change it until your first disbursement.",
       "addedTitle": "Referral code added",
+      "applyConfirm": "Add code",
+      "applyDescription": "Add referral code {code} to the account signed in as {email}?",
+      "applyTitle": "Use this referral code?",
       "failedTitle": "Referral code not added",
       "keepCurrent": "Keep current",
       "switchConfirm": "Switch",

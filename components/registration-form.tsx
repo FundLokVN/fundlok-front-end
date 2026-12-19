@@ -21,7 +21,7 @@ import {
   Gift,
 } from "lucide-react";
 import { useCapturedReferralCode } from "@/hooks/use-captured-referral";
-import { saveReferralCode } from "@/lib/referral-capture";
+import { referralOwner, saveReferralCode } from "@/lib/referral-capture";
 import { useTranslations } from "@/lib/i18n";
 import { apiErrorMessage } from "@/lib/api-error-message";
 import { isPasswordBreached, passwordProblem } from "@/lib/password-policy";
@@ -133,8 +133,14 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
         turnstile_token: turnstileToken,
       },
       {
-        onSuccess: () => {
-          if (referralCode.trim()) saveReferralCode(referralCode, "SIGNUP");
+        onSuccess: async () => {
+          const code = referralCode.trim() || linkCode;
+          if (code)
+            saveReferralCode(
+              code,
+              referralCode.trim() ? "SIGNUP" : "LINK",
+              await referralOwner(email),
+            );
           toast({
             title: t("auth.register.successTitle"),
             description: t("auth.register.successDescription"),
