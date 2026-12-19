@@ -122,7 +122,7 @@
     "sharp": "0.35.6",
     "source-map-js": "1.2.2",
     "follow-redirects": "1.16.2",
-    "vite": "7.3.7",
+    "vite": "7.3.8",
     "systeminformation": "5.33.16",
     "deepmerge": "file:./vendor/deepmerge",
     "minimatch": "file:./vendor/minimatch",
