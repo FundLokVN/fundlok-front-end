@@ -15,7 +15,13 @@ export interface Bank {
   vietqr: boolean;
 }
 
-export type PaymentAccountStatus = "PENDING" | "APPROVED" | "REJECTED";
+// RETIRED: an approved account replaced by a newer one once that was approved
+// (one-linked-bank-account.md). Still listed, for history; never paid into.
+export type PaymentAccountStatus =
+  | "PENDING"
+  | "APPROVED"
+  | "REJECTED"
+  | "RETIRED";
 export type HolderType = "INDIVIDUAL" | "ENTITY";
 
 // Mirrors backend PaymentAccountOut.
@@ -32,6 +38,8 @@ export interface PaymentAccount {
   rejection_reason: string | null;
   created_at: string;
   approved_at: string | null;
+  // When a newer approved account replaced it (status RETIRED).
+  retired_at?: string | null;
 }
 
 // Mirrors backend PaymentAccountCreate (POST /payment-accounts). The holder's

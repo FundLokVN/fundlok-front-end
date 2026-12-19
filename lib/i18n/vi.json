@@ -145,6 +145,11 @@
         "PENDING": "Không có tài khoản nào chờ duyệt.",
         "REJECTED": "Không có tài khoản nào bị từ chối."
       },
+      "errors": {
+        "ALREADY_DECIDED": "Tài khoản này đã được quyết định. Vui lòng tải lại để xem.",
+        "ANOTHER_ACCOUNT_APPROVED": "Một tài khoản ngân hàng khác của người dùng này vừa được duyệt. Vui lòng tải lại trước khi quyết định: duyệt tài khoản này sẽ thay thế tài khoản kia.",
+        "OWN_ACCOUNT": "Bạn không thể duyệt tài khoản ngân hàng của chính mình, hoặc tài khoản cá nhân gắn với tài khoản quản trị của bạn. Vui lòng nhờ quản trị viên khác."
+      },
       "filters": {
         "ALL": "Tất cả",
         "APPROVED": "Đã duyệt",
@@ -158,6 +163,7 @@
       "reject": "Từ chối",
       "rejectedBy": "Từ chối bởi {email} ngày {date}",
       "rejectedToast": "Đã từ chối tài khoản ngân hàng",
+      "retiredOn": "Đã được thay bằng tài khoản được duyệt mới hơn của người dùng vào ngày {date}",
       "subtitle": "Tài khoản ngân hàng doanh nghiệp và nhà đầu tư đã lưu. Chỉ tài khoản đã duyệt mới cho phép niêm yết dự án của doanh nghiệp hoặc cho nhà đầu tư đầu tư.",
       "title": "Tài khoản ngân hàng"
     },
@@ -1240,6 +1246,265 @@
       "title": "Giao dịch đang diễn ra",
       "viewAll": "Xem tất cả"
     },
+    "referrals": {
+      "attribution": {
+        "basis": "trên {amount}",
+        "byCustomer": "bởi khách hàng hoặc hệ thống",
+        "byStaff": "bởi nhân viên {id}",
+        "changeLine": "{from} → {to}",
+        "changesTitle": "Lịch sử thay đổi",
+        "correctionsOff": "Chức năng điều chỉnh của bộ phận hỗ trợ đang tắt cho đến khi quy tắc được phê duyệt. Màn hình này chỉ để xem; mọi thay đổi bên dưới lấy từ nhật ký kiểm toán.",
+        "entriesTitle": "Bút toán hoa hồng",
+        "held": "tạm giữ: đang tranh chấp",
+        "invalidId": "Vui lòng nhập đầy đủ ID người dùng.",
+        "lockedAt": "Cố định lúc",
+        "lookUp": "Tra cứu",
+        "noChanges": "Chưa có thay đổi nào.",
+        "noEntries": "Chưa có hoa hồng nào cho khách hàng này.",
+        "notOnStatement": "chưa vào sao kê",
+        "onStatement": "đã vào sao kê",
+        "referrer": "Người giới thiệu",
+        "side": "Loại khách hàng",
+        "source": "Nguồn",
+        "sourceValue": {
+          "ACCOUNT": "Mã trong tài khoản",
+          "LINK": "Đường dẫn mời",
+          "SIGNUP": "Mã khi đăng ký",
+          "SUPPORT": "Điều chỉnh bởi hỗ trợ",
+          "SYSTEM": "Hệ thống"
+        },
+        "staff": "nhân viên",
+        "status": "Trạng thái",
+        "statusValue": {
+          "LOCKED": "Đã cố định",
+          "NONE": "Không có người giới thiệu",
+          "OPEN": "Mở (trước lần giải ngân đầu tiên)"
+        },
+        "userId": "ID người dùng của khách hàng",
+        "version": "Phiên bản"
+      },
+      "entryKind": {
+        "CLAWBACK": "Thu hồi",
+        "CORRECTION": "Điều chỉnh",
+        "EARN": "Phát sinh",
+        "REVERSAL": "Hoàn tác"
+      },
+      "errors": {
+        "ADMIN_ACCOUNT_ALREADY_LINKED": "Tài khoản quản trị này đã được gắn với nhân viên khác.",
+        "AGREEMENT_NOT_FINAL": "Không thể bật mã cho khách hàng cho đến khi thỏa thuận giới thiệu chính thức được nạp bằng cả tiếng Anh và tiếng Việt.",
+        "ALREADY_STAFF": "Tài khoản này đã có trong danh sách nhân viên.",
+        "CORRECTION_DISABLED": "Chức năng điều chỉnh đang tạm tắt.",
+        "EFFECTIVE_FROM_NOT_FUTURE": "Phiên bản mức hoa hồng mới phải bắt đầu từ một ngày trong tương lai.",
+        "EVIDENCE_INVALID": "Không thể dùng chứng từ thanh toán này. Vui lòng tải lên lại.",
+        "FILE_TOO_LARGE": "Tệp quá lớn.",
+        "FORBIDDEN": "Chỉ quản trị hệ thống mới thực hiện được thao tác này.",
+        "IDEMPOTENCY_KEY_REUSED": "Khoản thanh toán này đã được gửi với thông tin khác. Vui lòng đóng và mở lại sao kê.",
+        "INVALID_STATE": "Trạng thái sao kê đã thay đổi. Vui lòng tải lại để xem.",
+        "NOT_A_PERSONAL_ACCOUNT": "Đây không phải tài khoản doanh nghiệp hoặc nhà đầu tư cá nhân. Hãy dùng tài khoản của chính nhân viên, không dùng tài khoản quản trị.",
+        "NOT_FOUND": "Không tìm thấy dữ liệu cho ID này.",
+        "NOT_PAYABLE": "Sao kê này chưa thể thanh toán. Hãy chuyển sang kỳ sau.",
+        "NO_CHANGE": "Không có thay đổi.",
+        "OWN_STAFF_ENTRY": "Bạn không thể sửa thông tin nhân viên gắn với tài khoản quản trị của chính mình.",
+        "PAUSE_IN_PAST": "Không thể tạm dừng từ một ngày trong quá khứ.",
+        "PAUSE_NOTICE_TOO_SHORT": "Ngày tạm dừng phải cách hôm nay ít nhất 14 ngày, trừ khi cơ quan quản lý yêu cầu.",
+        "PAUSE_REASON_REQUIRED": "Vui lòng nêu lý do tạm dừng.",
+        "PAYEE_ACCOUNT_CHANGED": "Tài khoản ngân hàng của người giới thiệu đã thay đổi sau khi duyệt. Hãy chuyển sao kê sang kỳ sau để tháng tới chi trả vào tài khoản mới.",
+        "PIT_MISMATCH": "Số thuế không khớp với số hệ thống tính.",
+        "RATE_VERSION_EXISTS": "Đã có phiên bản mức hoa hồng bắt đầu vào ngày này.",
+        "REFERRER_CONFLICT": "Bạn không thể thao tác trên sao kê gắn với tài khoản quản trị của chính mình. Vui lòng nhờ quản trị hệ thống khác.",
+        "UNSUPPORTED_TYPE": "Vui lòng tải lên tệp JPG, PNG hoặc PDF."
+      },
+      "rates": {
+        "bps": "điểm cơ bản",
+        "confirmDescription": "Phiên bản này áp dụng cho các khoản vay có hiệu lực từ ngày {date}. Không thể sửa sau khi đã thêm.",
+        "confirmTitle": "Thêm phiên bản mức hoa hồng này?",
+        "create": "Thêm phiên bản",
+        "createFailed": "Không thể thêm phiên bản mức hoa hồng",
+        "created": "Đã thêm phiên bản mức hoa hồng",
+        "effectiveFrom": "Hiệu lực từ",
+        "empty": "Chưa có phiên bản mức hoa hồng.",
+        "hint": "Mức hoa hồng được quản lý theo phiên bản và không bao giờ bị sửa. Phiên bản mới bắt đầu từ một ngày trong tương lai; hoa hồng đã ghi nhận giữ nguyên mức cũ.",
+        "inForce": "Đang áp dụng",
+        "invNew": "Nhà đầu tư, vốn mới",
+        "invReinvest": "Nhà đầu tư, tái đầu tư",
+        "newTitle": "Phiên bản mức hoa hồng mới",
+        "reinvestMonths": "Số tháng tái đầu tư",
+        "smeFirst": "Doanh nghiệp, khoản vay đầu",
+        "smeRepeat": "Doanh nghiệp, khoản vay lặp lại",
+        "title": "Mức hoa hồng"
+      },
+      "reports": {
+        "aboveGuardrail": "Tỷ lệ khoản vay có hoa hồng giới thiệu vượt ngưỡng kiểm soát. Vui lòng rà soát các lượt giới thiệu trong tháng.",
+        "columns": {
+          "bank": "Tài khoản ngân hàng",
+          "gross": "Tổng",
+          "idCard": "Giấy tờ tùy thân",
+          "name": "Họ tên / Số giấy tờ",
+          "net": "Thực nhận",
+          "payrollRef": "Mã bảng lương",
+          "tax": "Thuế khấu trừ"
+        },
+        "commission": "Hoa hồng phát sinh",
+        "commissionRate": "Hoa hồng / giải ngân",
+        "disbursed": "Đã giải ngân",
+        "downloadCsv": "Tải CSV",
+        "guardrail": "Ngưỡng kiểm soát",
+        "guardrailHint": "Hoa hồng so với số tiền giải ngân trong tháng, và tỷ lệ khoản vay mới có hoa hồng giới thiệu.",
+        "guardrailTitle": "Báo cáo ngưỡng kiểm soát",
+        "idCardExpiry": "Đường dẫn giấy tờ tùy thân có hiệu lực 15 phút. Tải lại dữ liệu để có đường dẫn mới.",
+        "loadPayroll": "Tải dữ liệu",
+        "loansFormed": "Khoản vay hình thành",
+        "loansWithEntry": "Khoản vay có hoa hồng",
+        "noIdCard": "Chưa có",
+        "openIdCard": "Mở",
+        "payrollEmpty": "Không có sao kê đã duyệt trong tháng này.",
+        "payrollHint": "Các sao kê đã duyệt trong tháng kèm thông tin ngân hàng và số giấy tờ tùy thân, dùng cho bảng lương và kê khai thuế. Có dữ liệu cá nhân: chỉ chia sẻ với bộ phận lương.",
+        "payrollTitle": "Xuất bảng lương",
+        "period": "Tháng"
+      },
+      "settings": {
+        "codesEnabled": "Mã giới thiệu cho khách hàng",
+        "codesEnabledHint": "Cho phép doanh nghiệp và nhà đầu tư chấp nhận thỏa thuận giới thiệu và nhận mã. Mã của nhân viên luôn hoạt động. Không thể bật khi thỏa thuận vẫn là bản nháp.",
+        "confirmDescription": "Thay đổi lịch tạm dừng sẽ gửi thông báo đến mọi người có mã giới thiệu.",
+        "confirmTitle": "Lưu cài đặt giới thiệu?",
+        "hint": "Mọi thay đổi đều được ghi vào nhật ký kiểm toán, và mọi người có mã giới thiệu đều được thông báo khi tạm dừng.",
+        "pauseHint": "Các khoản vay giải ngân từ ngày này không phát sinh hoa hồng. Ngày tạm dừng phải cách hôm nay ít nhất {days} ngày; xóa ngày để hủy tạm dừng.",
+        "pauseReason": "Lý do tạm dừng",
+        "pausedFrom": "Tạm dừng từ",
+        "regulatorRequired": "Cơ quan quản lý yêu cầu tạm dừng, nên có thể bắt đầu sớm hơn.",
+        "save": "Lưu cài đặt",
+        "saveFailed": "Không thể lưu cài đặt",
+        "saved": "Đã lưu cài đặt",
+        "title": "Cài đặt chương trình",
+        "updatedAt": "Thay đổi lần cuối {date}"
+      },
+      "side": {
+        "INVESTOR": "Nhà đầu tư",
+        "SME": "Doanh nghiệp"
+      },
+      "staff": {
+        "add": "Đăng ký",
+        "addFailed": "Không thể đăng ký nhân viên",
+        "addHint": "Dùng tài khoản doanh nghiệp hoặc nhà đầu tư cá nhân của nhân viên, không dùng tài khoản quản trị. Hãy gắn tài khoản quản trị để họ không thể thao tác trên khách hàng hoặc sao kê của chính mình.",
+        "addTitle": "Đăng ký nhân viên",
+        "added": "Đã đăng ký nhân viên",
+        "adminLinked": "đã gắn tài khoản quản trị",
+        "adminNotLinked": "chưa gắn tài khoản quản trị",
+        "adminUserId": "ID tài khoản quản trị (không bắt buộc)",
+        "edit": "Sửa",
+        "empty": "Chưa có nhân viên nào được đăng ký.",
+        "kind": {
+          "BD": "BD",
+          "OTHER": "Nhân viên khác"
+        },
+        "kindLabel": "Vai trò",
+        "leftAt": "Ngày nghỉ việc",
+        "leftHint": "Từ ngày nghỉ việc, hoa hồng của họ được chi trả bằng chuyển khoản thay vì qua bảng lương.",
+        "leftOn": "Nghỉ việc {date}",
+        "payrollRef": "Mã bảng lương",
+        "save": "Lưu",
+        "saveFailed": "Không thể lưu thông tin nhân viên",
+        "saved": "Đã lưu thông tin nhân viên",
+        "userId": "ID tài khoản cá nhân"
+      },
+      "statements": {
+        "actions": {
+          "approve": "Duyệt",
+          "approveDescription": "Người giới thiệu này sẽ được thanh toán {amount}. Bạn không thể duyệt sao kê của khách hàng hoặc nhân viên gắn với tài khoản quản trị của chính bạn.",
+          "approveFailed": "Không thể duyệt sao kê",
+          "approveTitle": "Duyệt sao kê này?",
+          "approved": "Đã duyệt sao kê",
+          "carried": "Đã chuyển sao kê sang kỳ sau",
+          "carry": "Chuyển sang kỳ sau",
+          "carryDescription": "Số dư sẽ được chuyển sang sao kê tháng sau. Lý do: {reason}.",
+          "carryFailed": "Không thể chuyển sao kê sang kỳ sau",
+          "carryReason": "Lý do chuyển sang kỳ sau",
+          "carryTitle": "Chuyển sao kê này sang kỳ sau?",
+          "notPayable": "Sao kê này chưa thể thanh toán. Hãy chuyển sang kỳ sau với lý do ở trên.",
+          "title": "Bước tiếp theo"
+        },
+        "allStatuses": "Tất cả trạng thái",
+        "approvedAt": "Duyệt lúc {date}",
+        "blocker": {
+          "ACCOUNT_CHANGED": "Tài khoản ngân hàng thay đổi sau khi duyệt: chuyển sang kỳ sau để tháng tới chi trả vào tài khoản mới",
+          "ACCOUNT_SUSPENDED": "Tài khoản bị tạm khóa",
+          "NO_ACCOUNT": "Chưa có tài khoản ngân hàng được duyệt",
+          "TAX_PENDING": "Thiếu thông tin thuế"
+        },
+        "carriedBecause": "Đã chuyển sang kỳ sau: {reason}",
+        "carryReason": {
+          "ACCOUNT_CHANGED": "Tài khoản ngân hàng đã thay đổi",
+          "ACCOUNT_SUSPENDED": "Tài khoản bị tạm khóa",
+          "NOT_POSITIVE": "Không có khoản cần thanh toán",
+          "NO_ACCOUNT": "Chưa có tài khoản ngân hàng được duyệt",
+          "TAX_PENDING": "Thiếu thông tin thuế"
+        },
+        "channel": {
+          "BANK": "Chuyển khoản",
+          "PAYROLL": "Bảng lương"
+        },
+        "columns": {
+          "channel": "Hình thức chi trả",
+          "closing": "Số dư cuối kỳ",
+          "period": "Tháng",
+          "referrer": "Người giới thiệu",
+          "status": "Trạng thái"
+        },
+        "empty": "Không có sao kê cho tháng này. Sao kê được lập vào ngày 1 của tháng sau.",
+        "lines": {
+          "customer": "Khách hàng {id}",
+          "empty": "Sao kê không có bút toán nào.",
+          "held": "tạm giữ: đang tranh chấp",
+          "title": "Các bút toán trên sao kê"
+        },
+        "loadFailed": "Không tải được sao kê.",
+        "openRow": "Mở sao kê của {name}",
+        "payout": {
+          "confirmDescription": "Thao tác này ghi nhận khoản thanh toán {amount} trước thuế kèm chứng từ bạn đã tải lên. Không thể hoàn tác.",
+          "confirmTitle": "Đánh dấu sao kê này đã thanh toán?",
+          "evidence": "Chứng từ thanh toán (JPG, PNG hoặc PDF)",
+          "failed": "Không thể ghi nhận thanh toán",
+          "hintBank": "Chuyển số dư sau khi khấu trừ 10% thuế thu nhập cá nhân vào tài khoản đã duyệt của người giới thiệu, sau đó tải lên chứng từ chuyển khoản. Hệ thống tự tính thuế.",
+          "hintPayroll": "Thanh toán qua bảng lương. Tải lên bảng lương khi đã chi trả. Hệ thống tự tính thuế: không khấu trừ với BD (thuế do bộ phận lương xử lý); 10% với nhân viên khác.",
+          "paidAt": "Giờ (Việt Nam)",
+          "paidOn": "Ngày thanh toán",
+          "recorded": "Đã ghi nhận thanh toán",
+          "submit": "Đánh dấu đã thanh toán",
+          "summary": "Tổng {gross}, thuế khấu trừ {tax}, thực trả {net}.",
+          "title": "Ghi nhận thanh toán",
+          "uploadFailed": "Không tải lên được tệp",
+          "uploaded": "Đã tải lên {name}"
+        },
+        "period": "Tháng",
+        "sheetDescription": "Sao kê giới thiệu tháng {period}",
+        "staffKind": {
+          "BD": "Nhân viên · BD",
+          "OTHER": "Nhân viên"
+        },
+        "status": {
+          "APPROVED": "Đã duyệt",
+          "CARRIED": "Chuyển sang kỳ sau",
+          "DRAFT": "Nháp",
+          "PAID": "Đã thanh toán"
+        },
+        "totals": {
+          "closing": "Số dư cuối kỳ",
+          "deducted": "Khoản trừ",
+          "earned": "Phát sinh",
+          "held": "Tạm giữ (đang tranh chấp)",
+          "opening": "Số dư đầu kỳ"
+        }
+      },
+      "subtitle": "Sao kê và thanh toán hoa hồng giới thiệu hằng tháng, tra cứu người giới thiệu của khách hàng kèm lịch sử thay đổi, danh sách nhân viên, cài đặt chương trình và mức hoa hồng. Mọi lượt tra cứu đều được ghi vào nhật ký kiểm toán; chỉ quản trị hệ thống mới được thay đổi.",
+      "tabs": {
+        "attribution": "Tra cứu khách hàng",
+        "reports": "Báo cáo",
+        "settings": "Cài đặt & mức hoa hồng",
+        "staff": "Danh sách nhân viên",
+        "statements": "Sao kê"
+      },
+      "title": "Giới thiệu"
+    },
     "security": {
       "subtitle": "Quản lý các lớp bảo vệ cho tài khoản quản trị của bạn: mật khẩu, xác thực hai lớp, passkey, cảnh báo đăng nhập và phiên đăng nhập đang hoạt động.",
       "title": "Bảo mật"
@@ -1259,6 +1524,7 @@
       "overview": "Tổng quan",
       "projects": "Dự án",
       "rates": "Yêu cầu định phí",
+      "referrals": "Giới thiệu",
       "security": "Bảo mật",
       "skipToContent": "Chuyển đến nội dung trang",
       "systemSettings": "Cài đặt hệ thống",
@@ -2082,6 +2348,10 @@
       "phoneLabel": "Số điện thoại",
       "phonePlaceholder": "09xx xxx xxx",
       "phoneTaken": "Số điện thoại này đã được dùng cho một tài khoản khác. Hãy đăng nhập vào tài khoản đó hoặc dùng số khác.",
+      "referralCodeFromLink": "Mã {code} từ đường dẫn mời sẽ được thêm sau khi bạn đăng nhập.",
+      "referralCodeHint": "Nếu có người giới thiệu bạn, hãy nhập mã của họ. Bạn cũng có thể thêm sau, cho đến lần giải ngân đầu tiên.",
+      "referralCodeLabel": "Mã giới thiệu (không bắt buộc)",
+      "referralCodePlaceholder": "VD: 7K3M9Q2P",
       "submit": "Tạo tài khoản",
       "submitting": "Đang tạo tài khoản...",
       "successDescription": "Tài khoản của bạn đã sẵn sàng. Đăng nhập để tiếp tục.",
@@ -3012,11 +3282,14 @@
           },
           "rejectedHint": "Vui lòng lưu tài khoản đã sửa thành một tài khoản mới.",
           "rejectedReason": "Lý do: {reason}",
+          "replacementPendingHint": "Tài khoản thay thế đang được xem xét. Cho đến khi đội ngũ FundLok duyệt, các khoản vẫn được chuyển vào tài khoản đã duyệt hiện tại của bạn.",
+          "retiredOn": "Đã được thay bằng tài khoản mới hơn của bạn vào ngày {date}. Không còn khoản nào được chuyển vào tài khoản này.",
           "showQr": "Hiện mã QR",
           "status": {
             "APPROVED": "Đã duyệt",
             "PENDING": "Đang chờ duyệt",
-            "REJECTED": "Bị từ chối"
+            "REJECTED": "Bị từ chối",
+            "RETIRED": "Đã thay thế"
           },
           "title": "Tài khoản ngân hàng"
         },
@@ -3088,6 +3361,7 @@
       "needHelp": "Cần hỗ trợ?",
       "notifications": "Thông báo",
       "overview": "Tổng quan",
+      "referrals": "Giới thiệu",
       "roleMember": "Thành viên {role}",
       "security": "Bảo mật",
       "settings": "Cài đặt",
@@ -4809,6 +5083,8 @@
       "payNow": "Chuyển ngay",
       "unlock": "Mở khóa",
       "verify": "Xác minh ngay",
+      "viewReferral": "Tra cứu",
+      "viewReferrals": "Xem giới thiệu",
       "viewRound": "Kiểm tra & báo cáo"
     },
     "alert": {
@@ -4833,6 +5109,19 @@
       "lenderLockedLate": "Khoản chuyển của bạn cho {project} đến muộn nên tài khoản đã bị khóa.",
       "lenderLockedNoShow": "Bạn chưa chuyển tiền cho {project} trước 15:00 ngày giải ngân nên tài khoản đã bị khóa.",
       "loanFormed": "Khoản vay đã bắt đầu. Hãy xem lịch trả nợ trên FundLok.",
+      "referralCommissionEarned": "Bạn vừa có hoa hồng giới thiệu. Khoản này sẽ hiện trên sao kê tháng sau.",
+      "referralCorrectedCustomer": "Bộ phận hỗ trợ đã điều chỉnh người giới thiệu của bạn.",
+      "referralCorrectedReferrer": "Bộ phận hỗ trợ đã điều chỉnh một lượt giới thiệu liên quan đến bạn.",
+      "referralCustomerSwitchedAway": "Một khách hàng đăng ký bằng mã của bạn đã chọn mã giới thiệu khác.",
+      "referralDeduction": "Có một khoản trừ vào hoa hồng giới thiệu của bạn. Khoản này sẽ hiện trên sao kê tiếp theo.",
+      "referralDeductionClawback": "Một nhà đầu tư mới do bạn giới thiệu đã rút lui trong hai vòng vay đầu tiên, nên một nửa hoa hồng vốn mới đó sẽ bị trừ trên sao kê tiếp theo.",
+      "referralDeductionCorrection": "Bộ phận hỗ trợ đã điều chỉnh một lượt giới thiệu, nên hoa hồng sẽ được chuyển khỏi tài khoản của bạn trên sao kê tiếp theo.",
+      "referralDeductionNotReceived": "Một khoản thanh toán làm phát sinh hoa hồng của bạn được xác định là chưa đến, nên hoa hồng đó sẽ bị trừ trên sao kê tiếp theo.",
+      "referralPauseLifted": "Chương trình giới thiệu đã hết tạm dừng.",
+      "referralPauseScheduled": "Chương trình giới thiệu tạm dừng từ ngày {date}. Các khoản vay giải ngân trong thời gian tạm dừng không phát sinh hoa hồng.",
+      "referralReferrerLocked": "Một khách hàng do bạn giới thiệu vừa được giải ngân lần đầu. Họ giờ đã được gắn cố định với bạn.",
+      "referralSelfReferralAtLock": "Mã giới thiệu của một khách hàng hóa ra là của chính họ tại lần giải ngân đầu tiên. Không ghi nhận hoa hồng.",
+      "referralStatementPaid": "Sao kê giới thiệu tháng {month} của bạn đã được thanh toán: {amount} sau thuế.",
       "repaymentDayLate": "Khoản trả nợ {amount} đến hạn ngày {date} (nội dung {memo}) chưa được thanh toán và đã quá hạn.",
       "repaymentDayOverdueSme": "Có {count} khoản trả nợ quá hạn từ {date}, tổng cộng {amount}. Hãy thanh toán khoản đến hạn sớm nhất trước.",
       "repaymentReceiptConfirmed": "Nhà đầu tư {investor} đã xác nhận nhận được khoản trả nợ {amount} của bạn (nội dung {memo}).",
@@ -5209,6 +5498,133 @@
     "variableCost": "Chi phí biến đổi khác, 12 tháng gần nhất",
     "worstMonth": "Doanh thu tháng thấp nhất"
   },
+  "referrals": {
+    "agreement": {
+      "accept": "Chấp nhận và nhận mã",
+      "acceptedDescription": "Cảm ơn bạn. Mã giới thiệu của bạn ở bên dưới.",
+      "acceptedTitle": "Đã chấp nhận thỏa thuận",
+      "checkbox": "Tôi đã đọc và chấp nhận thỏa thuận giới thiệu.",
+      "description": "Đọc và chấp nhận thỏa thuận giới thiệu để nhận mã và đường dẫn của bạn.",
+      "failedTitle": "Không thể chấp nhận thỏa thuận",
+      "loadFailed": "Không tải được thỏa thuận. Vui lòng thử lại.",
+      "title": "Thỏa thuận giới thiệu",
+      "version": "Phiên bản {version}"
+    },
+    "capture": {
+      "addedDescription": "Mã {code} đã được thêm vào tài khoản. Bạn có thể thay đổi cho đến lần giải ngân đầu tiên.",
+      "addedTitle": "Đã thêm mã giới thiệu",
+      "failedTitle": "Chưa thêm được mã giới thiệu",
+      "keepCurrent": "Giữ nguyên",
+      "switchConfirm": "Đổi mã",
+      "switchDescription": "Tài khoản của bạn đã có người giới thiệu. Đổi sang mã {code}?",
+      "switchDescriptionNamed": "Bạn đang được giới thiệu bởi {name}. Đổi sang mã {code}?",
+      "switchTitle": "Đổi người giới thiệu?",
+      "switchedTitle": "Đã đổi mã giới thiệu"
+    },
+    "code": {
+      "codeLabel": "Mã",
+      "copied": "Đã sao chép",
+      "copyCode": "Sao chép mã",
+      "copyFailed": "Không sao chép được. Vui lòng chọn và sao chép thủ công.",
+      "copyLink": "Sao chép đường dẫn",
+      "countsHint": "Chỉ hiển thị số lượng. Để bảo vệ quyền riêng tư của khách hàng, FundLok không hiển thị họ là ai hay họ đầu tư bao nhiêu.",
+      "description": "Chia sẻ mã hoặc đường dẫn của bạn. Khi doanh nghiệp hoặc nhà đầu tư đăng ký bằng mã này, họ được gắn với bạn cho đến lần giải ngân đầu tiên, và từ đó trở đi là cố định.",
+      "descriptionStaff": "Mã giới thiệu nhân viên của bạn. Khách hàng đăng ký bằng mã này được gắn với bạn. Thanh toán qua bảng lương khi bạn còn là nhân viên.",
+      "linkLabel": "Đường dẫn mời",
+      "lockedCount": "Đã gắn cố định",
+      "openCount": "Chưa giải ngân",
+      "qrHint": "Quét để mở đường dẫn mời của bạn",
+      "share": "Chia sẻ",
+      "shareTitle": "Tham gia FundLok cùng tôi",
+      "title": "Mã giới thiệu của bạn"
+    },
+    "errors": {
+      "AGREEMENT_TEXT_MISMATCH": "Thỏa thuận vừa được cập nhật. Vui lòng tải lại trang để đọc bản hiện hành.",
+      "AGREEMENT_VERSION_NOT_CURRENT": "Đã có phiên bản mới của thỏa thuận. Vui lòng tải lại trang để đọc.",
+      "ATTRIBUTION_LOCKED": "Người giới thiệu đã cố định từ lần giải ngân đầu tiên và không thể thay đổi. Vui lòng liên hệ hỗ trợ nếu có sai sót.",
+      "CODE_INVALID": "Mã giới thiệu không hợp lệ. Vui lòng kiểm tra và thử lại.",
+      "SELF_REFERRAL": "Bạn không thể dùng mã giới thiệu của chính mình.",
+      "TOO_MANY_ATTEMPTS": "Nhập sai mã quá nhiều lần. Vui lòng thử lại sau."
+    },
+    "link": {
+      "redirecting": "Đang chuyển bạn đến FundLok..."
+    },
+    "loadFailed": "Không tải được thông tin giới thiệu của bạn. Vui lòng thử lại.",
+    "notOpen": {
+      "description": "Chúng tôi đang hoàn thiện thỏa thuận giới thiệu. Khi sẵn sàng, bạn có thể chấp nhận tại đây và nhận mã cùng đường dẫn của riêng bạn.",
+      "descriptionAccepted": "Bạn đã chấp nhận thỏa thuận giới thiệu. Mã và đường dẫn của bạn sẽ hiện tại đây ngay khi mã giới thiệu cho khách hàng được mở.",
+      "title": "Mã giới thiệu cho khách hàng sắp được mở"
+    },
+    "paused": "Chương trình giới thiệu tạm dừng từ ngày {date}. Các khoản vay giải ngân trong thời gian tạm dừng không phát sinh hoa hồng; hoa hồng đã phát sinh trước đó vẫn được thanh toán.",
+    "payout": {
+      "addBankAccount": "Thêm tài khoản ngân hàng",
+      "amountHint": "Số dư cuối kỳ của sao kê chưa thanh toán gần nhất. Hoa hồng phát sinh sau đó sẽ hiện trên sao kê tháng sau.",
+      "amountLabel": "Sao kê chưa thanh toán gần nhất",
+      "amountNegativeHint": "Các khoản trừ lớn hơn hoa hồng tháng này. Phần chênh lệch được chuyển sang sao kê tiếp theo; bạn không bao giờ phải hoàn trả.",
+      "blocker": {
+        "ACCOUNT_SUSPENDED": "Tài khoản FundLok của bạn đang bị tạm khóa, nên việc thanh toán sẽ chờ đến khi tài khoản hoạt động lại.",
+        "NO_ACCOUNT": "Hãy thêm tài khoản ngân hàng và chờ duyệt để được thanh toán.",
+        "TAX_PENDING": "Chúng tôi cần thông tin thuế của bạn trước khi thanh toán. Đội ngũ FundLok sẽ liên hệ với bạn."
+      },
+      "channelBank": "FundLok chuyển vào tài khoản ngân hàng đã duyệt của bạn, sau khi khấu trừ 10% thuế thu nhập cá nhân.",
+      "channelPayroll": "Thanh toán cùng lương qua bảng lương. Thuế đã khấu trừ được hiển thị trên từng sao kê đã thanh toán.",
+      "nothingYet": "Chưa có khoản nào cần thanh toán. Sao kê được lập vào đầu mỗi tháng.",
+      "payable": "Sẵn sàng thanh toán sau khi sao kê được duyệt.",
+      "title": "Thanh toán hoa hồng"
+    },
+    "referrer": {
+      "add": "Thêm",
+      "change": "Đổi",
+      "changeCode": "Dùng mã khác",
+      "codeLabel": "Mã giới thiệu",
+      "codePlaceholder": "Nhập mã",
+      "description": "Nếu có người giới thiệu FundLok cho bạn, hãy thêm mã của họ. Bạn có thể thay đổi cho đến lần giải ngân đầu tiên.",
+      "failedTitle": "Không thể lưu mã",
+      "loadFailed": "Không tải được thông tin người giới thiệu.",
+      "locked": "Cố định từ lần giải ngân đầu tiên. Không thể thay đổi nữa.",
+      "lockedOn": "Cố định từ lần giải ngân đầu tiên ngày {date}. Không thể thay đổi nữa.",
+      "none": "Tài khoản của bạn chưa có người giới thiệu.",
+      "openHint": "Bạn vẫn có thể thay đổi cho đến lần giải ngân đầu tiên.",
+      "referredBy": "Được giới thiệu bởi {name}",
+      "savedDescription": "Mã {code} đã được thêm vào tài khoản của bạn.",
+      "savedTitle": "Đã lưu mã giới thiệu",
+      "someone": "một thành viên FundLok",
+      "title": "Người giới thiệu bạn"
+    },
+    "statements": {
+      "carryReason": {
+        "ACCOUNT_CHANGED": "Tài khoản ngân hàng của bạn thay đổi sau khi duyệt; khoản này sẽ được chuyển vào tài khoản mới vào tháng sau.",
+        "ACCOUNT_SUSPENDED": "Tài khoản của bạn đang bị tạm khóa.",
+        "NOT_POSITIVE": "Tháng này không có khoản cần thanh toán.",
+        "NO_ACCOUNT": "Chưa có tài khoản ngân hàng được duyệt.",
+        "TAX_PENDING": "Còn thiếu thông tin thuế."
+      },
+      "columns": {
+        "closing": "Số dư cuối kỳ",
+        "deducted": "Khoản trừ",
+        "earned": "Phát sinh",
+        "held": "Tạm giữ",
+        "month": "Tháng",
+        "opening": "Số dư đầu kỳ",
+        "status": "Trạng thái"
+      },
+      "description": "Tổng từng tháng: hoa hồng phát sinh, các khoản trừ do hoàn tác hoặc thu hồi, và số tiền tạm giữ khi một khoản thanh toán đang có tranh chấp.",
+      "empty": "Chưa có sao kê. Sao kê đầu tiên được lập vào đầu tháng sau khi bạn có hoa hồng.",
+      "loadFailed": "Không tải được sao kê của bạn.",
+      "netReceived": "Bạn nhận được: {amount}",
+      "paidOn": "Thanh toán ngày {date}",
+      "status": {
+        "APPROVED": "Đã duyệt",
+        "CARRIED": "Chuyển sang kỳ sau",
+        "DRAFT": "Đang xem xét",
+        "PAID": "Đã thanh toán"
+      },
+      "taxWithheld": "Thuế đã khấu trừ: {amount}",
+      "title": "Sao kê hằng tháng"
+    },
+    "subtitle": "Mời doanh nghiệp và nhà đầu tư tham gia FundLok. Bạn nhận hoa hồng khi khoản vay của khách hàng do bạn giới thiệu được giải ngân, thanh toán hằng tháng sau khi sao kê được duyệt.",
+    "title": "Giới thiệu"
+  },
   "security": {
     "changePassword": {
       "confirmLabel": "Xác nhận mật khẩu mới",
@@ -5320,6 +5736,10 @@
     "rateFaqQ3": "Cách tính lãi suất và phí dịch vụ như thế nào?",
     "rateFaqTitle": "Câu hỏi thường gặp về lãi suất và nhận vốn",
     "rateTitle": "Bảng Lãi Suất Hỗ Trợ Vốn SME Tham Khảo – Giải Ngân Nhanh | FundLok",
+    "referralLinkDescription": "Đăng ký FundLok với lời mời này.",
+    "referralLinkTitle": "Bạn được mời tham gia FundLok",
+    "referralsDescription": "Mã giới thiệu, đường dẫn và sao kê hoa hồng hằng tháng của bạn.",
+    "referralsTitle": "Giới thiệu",
     "registerDescription": "Tạo tài khoản FundLok để đăng ký nhận vốn cho doanh nghiệp hoặc đầu tư vào các cơ hội tín dụng tư nhân.",
     "registerTitle": "Tạo tài khoản: đăng ký nhận vốn hoặc đầu tư",
     "repaymentDescription": "Xem các phiếu trả nợ của khoản đầu tư và trả khoản hôm nay.",

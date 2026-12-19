@@ -5,6 +5,7 @@ import { ClientAssistant } from "@/components/client-assistant";
 import { getServerTranslations } from "@/lib/i18n/server";
 import { ProductTour, ProductTourProvider } from "@/components/product-tour";
 import { NewNotificationsAlert } from "@/components/new-notifications-alert";
+import { ReferralCaptureHandler } from "@/components/referral-capture-handler";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { t } = await getServerTranslations();
@@ -46,6 +47,8 @@ export default function DashboardLayout({
 
         <NewNotificationsAlert />
         <ClientAssistant />
+        {/* Sends a referral code kept from a link or sign-up, once. */}
+        <ReferralCaptureHandler />
       </div>
     </ProductTourProvider>
   );

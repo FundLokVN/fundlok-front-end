@@ -14,6 +14,8 @@ const STATUS_CLASSES = {
   PENDING: "bg-amber-500/10 text-amber-600 border-amber-500/20",
   APPROVED: "bg-primary/10 text-primary border-primary/20",
   REJECTED: "bg-destructive/10 text-destructive border-destructive/20",
+  // Replaced by a newer approved account (one-linked-bank-account.md).
+  RETIRED: "bg-muted text-muted-foreground border-border",
 } as const;
 
 interface BankAccountReviewItemProps {
@@ -89,14 +91,21 @@ export function BankAccountReviewItem({
         <p className="text-xs text-muted-foreground">
           {account.approved_by_email
             ? t(
-                account.status === "APPROVED"
-                  ? `${K}.approvedBy`
-                  : `${K}.rejectedBy`,
+                account.status === "REJECTED"
+                  ? `${K}.rejectedBy`
+                  : `${K}.approvedBy`,
                 { email: account.approved_by_email, date: decidedOn ?? "—" },
               )
-            : account.status === "APPROVED"
+            : account.status === "APPROVED" || account.status === "RETIRED"
               ? t(`${K}.approvedOnSave`)
               : null}
+        </p>
+      )}
+      {account.status === "RETIRED" && account.retired_at && (
+        <p className="text-xs text-muted-foreground">
+          {t(`${K}.retiredOn`, {
+            date: formatDate(account.retired_at, locale),
+          })}
         </p>
       )}
       {account.status === "REJECTED" && account.rejection_reason && (

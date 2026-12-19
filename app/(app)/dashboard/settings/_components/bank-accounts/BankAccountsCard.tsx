@@ -25,6 +25,7 @@ const STATUS_CLASSES: Record<PaymentAccountStatus, string> = {
   APPROVED: "bg-primary/10 text-primary border-primary/20 hover:bg-primary/10",
   REJECTED:
     "bg-destructive/10 text-destructive border-destructive/20 hover:bg-destructive/10",
+  RETIRED: "bg-muted text-muted-foreground border-border hover:bg-muted",
 };
 
 interface BankAccountsCardProps {
@@ -41,6 +42,10 @@ export function BankAccountsCard({ role }: BankAccountsCardProps) {
   const [qrAccount, setQrAccount] = useState<PaymentAccount | null>(null);
 
   const list = accounts.data ?? [];
+  // A PENDING account while one is APPROVED is a replacement: payments keep
+  // going to the approved one until staff approve the new one
+  // (one-linked-bank-account.md).
+  const hasApproved = list.some((account) => account.status === "APPROVED");
 
   return (
     <Card id="bank-account" className="scroll-mt-24 p-6 md:p-8">
@@ -124,8 +129,9 @@ export function BankAccountsCard({ role }: BankAccountsCardProps) {
                     })}
                   </p>
                 </div>
-                {/* A bank outside the list has no BIN, so no VietQR. */}
-                {account.bank_bin && (
+                {/* A bank outside the list has no BIN, so no VietQR; a
+                    replaced account is never paid into, so it gets none. */}
+                {account.bank_bin && account.status !== "RETIRED" && (
                   <Button
                     type="button"
                     variant="ghost"
@@ -141,7 +147,16 @@ export function BankAccountsCard({ role }: BankAccountsCardProps) {
 
               {account.status === "PENDING" && (
                 <p className="mt-3 text-xs text-muted-foreground">
-                  {t(`${K}.pendingHint`)}
+                  {hasApproved
+                    ? t(`${K}.replacementPendingHint`)
+                    : t(`${K}.pendingHint`)}
+                </p>
+              )}
+              {account.status === "RETIRED" && account.retired_at && (
+                <p className="mt-3 text-xs text-muted-foreground">
+                  {t(`${K}.retiredOn`, {
+                    date: formatDate(account.retired_at, locale),
+                  })}
                 </p>
               )}
               {account.status === "REJECTED" && (

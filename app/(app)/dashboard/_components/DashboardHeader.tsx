@@ -10,6 +10,7 @@ import {
   Briefcase,
   History,
   PieChart,
+  Gift,
   ShieldCheck,
   Settings,
   Headphones,
@@ -61,6 +62,11 @@ const navItems = [
     labelKey: "dashboard.sidebar.analytics",
     href: "/dashboard/analytics",
     icon: PieChart,
+  },
+  {
+    labelKey: "dashboard.sidebar.referrals",
+    href: "/dashboard/referrals",
+    icon: Gift,
   },
   {
     labelKey: "dashboard.sidebar.security",

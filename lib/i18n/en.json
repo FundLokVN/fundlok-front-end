@@ -145,6 +145,11 @@
         "PENDING": "No bank accounts are waiting for review.",
         "REJECTED": "No rejected bank accounts."
       },
+      "errors": {
+        "ALREADY_DECIDED": "This account has already been decided. Reload to see the decision.",
+        "ANOTHER_ACCOUNT_APPROVED": "Another bank account of this user was just approved. Reload before deciding this one: approving it would replace that account.",
+        "OWN_ACCOUNT": "You cannot review your own bank account, or the personal account linked to your admin login. Ask another admin."
+      },
       "filters": {
         "ALL": "All",
         "APPROVED": "Approved",
@@ -158,6 +163,7 @@
       "reject": "Reject",
       "rejectedBy": "Rejected by {email} on {date}",
       "rejectedToast": "Bank account rejected",
+      "retiredOn": "Replaced by the user's newer approved account on {date}",
       "subtitle": "The bank accounts SMEs and investors saved. Only an approved account lists an SME's project or lets an investor invest.",
       "title": "Bank accounts"
     },
@@ -1240,6 +1246,265 @@
       "title": "Transactions in progress",
       "viewAll": "View all"
     },
+    "referrals": {
+      "attribution": {
+        "basis": "on {amount}",
+        "byCustomer": "by the customer or the system",
+        "byStaff": "by staff {id}",
+        "changeLine": "{from} → {to}",
+        "changesTitle": "Change history",
+        "correctionsOff": "Support corrections are switched off until their rules are signed off. This view is read-only; every change below comes from the audit trail.",
+        "entriesTitle": "Commission entries",
+        "held": "held: open dispute",
+        "invalidId": "Enter a full user ID.",
+        "lockedAt": "Locked at",
+        "lookUp": "Look up",
+        "noChanges": "No changes recorded.",
+        "noEntries": "No commission written for this customer.",
+        "notOnStatement": "not on a statement yet",
+        "onStatement": "on a statement",
+        "referrer": "Referrer",
+        "side": "Customer type",
+        "source": "Source",
+        "sourceValue": {
+          "ACCOUNT": "Code in account",
+          "LINK": "Invitation link",
+          "SIGNUP": "Code at sign-up",
+          "SUPPORT": "Support correction",
+          "SYSTEM": "System"
+        },
+        "staff": "staff",
+        "status": "Status",
+        "statusValue": {
+          "LOCKED": "Locked",
+          "NONE": "No referrer",
+          "OPEN": "Open (before first disbursement)"
+        },
+        "userId": "Customer user ID",
+        "version": "Version"
+      },
+      "entryKind": {
+        "CLAWBACK": "Clawback",
+        "CORRECTION": "Correction",
+        "EARN": "Earned",
+        "REVERSAL": "Reversal"
+      },
+      "errors": {
+        "ADMIN_ACCOUNT_ALREADY_LINKED": "That admin login is already linked to another staff member.",
+        "AGREEMENT_NOT_FINAL": "Customer codes cannot be switched on until the final referral agreement is loaded in English and Vietnamese.",
+        "ALREADY_STAFF": "This account is already in the staff register.",
+        "CORRECTION_DISABLED": "Support corrections are switched off for now.",
+        "EFFECTIVE_FROM_NOT_FUTURE": "A new rate version must start on a future date.",
+        "EVIDENCE_INVALID": "That proof of payment cannot be used. Upload it again.",
+        "FILE_TOO_LARGE": "The file is too large.",
+        "FORBIDDEN": "Only a system admin can do this.",
+        "IDEMPOTENCY_KEY_REUSED": "This payment was already submitted with different details. Close the panel and open the statement again.",
+        "INVALID_STATE": "The statement has moved on. Reload to see where it stands.",
+        "NOT_A_PERSONAL_ACCOUNT": "That is not a personal SME or investor account. Use the staff member's own account, not an admin login.",
+        "NOT_FOUND": "Nothing found for that ID.",
+        "NOT_PAYABLE": "This statement cannot be paid yet. Carry it forward instead.",
+        "NO_CHANGE": "Nothing changed.",
+        "OWN_STAFF_ENTRY": "You cannot change the staff entry linked to your own admin login.",
+        "PAUSE_IN_PAST": "A pause cannot start in the past.",
+        "PAUSE_NOTICE_TOO_SHORT": "A pause must start at least 14 days from today, unless the regulator requires it.",
+        "PAUSE_REASON_REQUIRED": "Give the reason for the pause.",
+        "PAYEE_ACCOUNT_CHANGED": "The referrer's bank account changed after approval. Carry the statement forward so next month pays the new account.",
+        "PIT_MISMATCH": "The tax amount does not match what the server works out.",
+        "RATE_VERSION_EXISTS": "A rate version already starts on that date.",
+        "REFERRER_CONFLICT": "You cannot act on a statement linked to your own admin login. Ask another system admin.",
+        "UNSUPPORTED_TYPE": "Upload a JPG, PNG or PDF."
+      },
+      "rates": {
+        "bps": "basis points",
+        "confirmDescription": "It applies to loans that become active from {date}. A rate version cannot be edited once added.",
+        "confirmTitle": "Add this rate version?",
+        "create": "Add rate version",
+        "createFailed": "Could not add the rate version",
+        "created": "Rate version added",
+        "effectiveFrom": "Effective from",
+        "empty": "No rate versions.",
+        "hint": "Rates are versioned and never edited. A new version starts on a future date; commission already written keeps its rate.",
+        "inForce": "In force",
+        "invNew": "Investor, new money",
+        "invReinvest": "Investor, reinvested",
+        "newTitle": "New rate version",
+        "reinvestMonths": "Reinvestment months",
+        "smeFirst": "Business, first loan",
+        "smeRepeat": "Business, repeat loan",
+        "title": "Commission rates"
+      },
+      "reports": {
+        "aboveGuardrail": "The share of loans carrying a referral commission is above the guardrail. Review the month's referrals.",
+        "columns": {
+          "bank": "Bank account",
+          "gross": "Gross",
+          "idCard": "ID card",
+          "name": "Name / ID number",
+          "net": "Net",
+          "payrollRef": "Payroll ref",
+          "tax": "Tax withheld"
+        },
+        "commission": "Commission earned",
+        "commissionRate": "Commission / disbursed",
+        "disbursed": "Disbursed",
+        "downloadCsv": "Download CSV",
+        "guardrail": "Guardrail",
+        "guardrailHint": "Commission against the money disbursed that month, and the share of new loans that carry a referral commission.",
+        "guardrailTitle": "Guardrail report",
+        "idCardExpiry": "ID card links work for 15 minutes. Load the export again for fresh links.",
+        "loadPayroll": "Load export",
+        "loansFormed": "Loans formed",
+        "loansWithEntry": "Loans with commission",
+        "noIdCard": "Not on file",
+        "openIdCard": "Open",
+        "payrollEmpty": "No approved statements for this month.",
+        "payrollHint": "Approved statements for the month with bank details and ID numbers, for payroll and the tax filing. Contains personal data: share it only with payroll.",
+        "payrollTitle": "Payroll export",
+        "period": "Month"
+      },
+      "settings": {
+        "codesEnabled": "Customer referral codes",
+        "codesEnabledHint": "Lets businesses and investors accept the referral agreement and get a code. Staff codes work either way. Cannot be switched on while the agreement text is still the draft.",
+        "confirmDescription": "Changing the pause notifies everyone who has a referral code.",
+        "confirmTitle": "Save the referral settings?",
+        "hint": "Every change is recorded in the audit log, and everyone with a code is notified of a pause.",
+        "pauseHint": "Loans disbursed from this date earn no commission. A pause must start at least {days} days from today; clear the date to lift it.",
+        "pauseReason": "Reason for the pause",
+        "pausedFrom": "Pause from",
+        "regulatorRequired": "The regulator requires this pause, so it may start sooner.",
+        "save": "Save settings",
+        "saveFailed": "Could not save the settings",
+        "saved": "Settings saved",
+        "title": "Programme settings",
+        "updatedAt": "Last changed {date}"
+      },
+      "side": {
+        "INVESTOR": "Investor",
+        "SME": "Business"
+      },
+      "staff": {
+        "add": "Register",
+        "addFailed": "Could not register the staff member",
+        "addHint": "Use the staff member's personal SME or investor account, not their admin login. Link their admin login so they can never act on their own customers or statements.",
+        "addTitle": "Register a staff member",
+        "added": "Staff member registered",
+        "adminLinked": "admin login linked",
+        "adminNotLinked": "no admin login linked",
+        "adminUserId": "Admin login user ID (optional)",
+        "edit": "Edit",
+        "empty": "No staff registered yet.",
+        "kind": {
+          "BD": "BD",
+          "OTHER": "Other staff"
+        },
+        "kindLabel": "Role",
+        "leftAt": "Left on",
+        "leftHint": "From the day they leave, their commission is paid by bank transfer instead of payroll.",
+        "leftOn": "Left {date}",
+        "payrollRef": "Payroll reference",
+        "save": "Save",
+        "saveFailed": "Could not save the staff entry",
+        "saved": "Staff entry saved",
+        "userId": "Personal account user ID"
+      },
+      "statements": {
+        "actions": {
+          "approve": "Approve",
+          "approveDescription": "{amount} will be due to this referrer. You cannot approve a statement of a customer or staff member linked to your own admin login.",
+          "approveFailed": "Could not approve the statement",
+          "approveTitle": "Approve this statement?",
+          "approved": "Statement approved",
+          "carried": "Statement carried forward",
+          "carry": "Carry forward",
+          "carryDescription": "The total moves to next month's statement. Reason: {reason}.",
+          "carryFailed": "Could not carry the statement forward",
+          "carryReason": "Reason to carry forward",
+          "carryTitle": "Carry this statement forward?",
+          "notPayable": "This statement cannot be paid yet. Carry it forward with the reason shown above.",
+          "title": "Next step"
+        },
+        "allStatuses": "All statuses",
+        "approvedAt": "Approved {date}",
+        "blocker": {
+          "ACCOUNT_CHANGED": "Bank account changed after approval: carry it so next month pays the new account",
+          "ACCOUNT_SUSPENDED": "Account suspended",
+          "NO_ACCOUNT": "No approved bank account",
+          "TAX_PENDING": "Tax details missing"
+        },
+        "carriedBecause": "Carried forward: {reason}",
+        "carryReason": {
+          "ACCOUNT_CHANGED": "Bank account changed",
+          "ACCOUNT_SUSPENDED": "Account suspended",
+          "NOT_POSITIVE": "Nothing to pay",
+          "NO_ACCOUNT": "No approved bank account",
+          "TAX_PENDING": "Tax details missing"
+        },
+        "channel": {
+          "BANK": "Bank transfer",
+          "PAYROLL": "Payroll"
+        },
+        "columns": {
+          "channel": "Paid through",
+          "closing": "Total",
+          "period": "Month",
+          "referrer": "Referrer",
+          "status": "Status"
+        },
+        "empty": "No statements for this month. Statements are built on the 1st of the following month.",
+        "lines": {
+          "customer": "Customer {id}",
+          "empty": "No entries on this statement.",
+          "held": "held: open dispute",
+          "title": "Entries on this statement"
+        },
+        "loadFailed": "Could not load statements.",
+        "openRow": "Open the statement of {name}",
+        "payout": {
+          "confirmDescription": "This records a payment of {amount} before tax with the proof you uploaded. It cannot be undone.",
+          "confirmTitle": "Mark this statement as paid?",
+          "evidence": "Proof of payment (JPG, PNG or PDF)",
+          "failed": "Could not record the payment",
+          "hintBank": "Transfer the total less 10% personal income tax to the referrer's approved account, then upload the transfer receipt. The server works out the tax.",
+          "hintPayroll": "Paid through payroll. Upload the payroll record once it is paid. The server works out the tax: none for a BD, whose tax payroll handles; 10% for other staff.",
+          "paidAt": "Time (Vietnam)",
+          "paidOn": "Paid on",
+          "recorded": "Payment recorded",
+          "submit": "Mark as paid",
+          "summary": "Gross {gross}, tax withheld {tax}, paid {net}.",
+          "title": "Record the payment",
+          "uploadFailed": "Could not upload the file",
+          "uploaded": "{name} uploaded"
+        },
+        "period": "Month",
+        "sheetDescription": "Referral statement for {period}",
+        "staffKind": {
+          "BD": "Staff · BD",
+          "OTHER": "Staff"
+        },
+        "status": {
+          "APPROVED": "Approved",
+          "CARRIED": "Carried forward",
+          "DRAFT": "Draft",
+          "PAID": "Paid"
+        },
+        "totals": {
+          "closing": "Total",
+          "deducted": "Deducted",
+          "earned": "Earned",
+          "held": "Held (open dispute)",
+          "opening": "Brought forward"
+        }
+      },
+      "subtitle": "Monthly referral statements and payouts, customer referral look-up with its change history, the staff register, programme settings and commission rates. Every look-up is recorded in the audit log; only system admins can make changes.",
+      "tabs": {
+        "attribution": "Customer look-up",
+        "reports": "Reports",
+        "settings": "Settings & rates",
+        "staff": "Staff register",
+        "statements": "Statements"
+      },
+      "title": "Referrals"
+    },
     "security": {
       "subtitle": "Manage the protections on your own admin account: password, two-factor authentication, passkeys, sign-in alerts and active sessions.",
       "title": "Security"
@@ -1259,6 +1524,7 @@
       "overview": "Overview",
       "projects": "Projects",
       "rates": "Rate Inquiries",
+      "referrals": "Referrals",
       "security": "Security",
       "skipToContent": "Skip to page content",
       "systemSettings": "System settings",
@@ -2082,6 +2348,10 @@
       "phoneLabel": "Phone number",
       "phonePlaceholder": "09xx xxx xxx",
       "phoneTaken": "This phone number is already used by another account. Sign in to that account, or use a different number.",
+      "referralCodeFromLink": "Code {code} from your invitation link will be added after you sign in.",
+      "referralCodeHint": "If someone referred you, enter their code. You can also add it later, until your first disbursement.",
+      "referralCodeLabel": "Referral code (optional)",
+      "referralCodePlaceholder": "e.g. 7K3M9Q2P",
       "submit": "Create account",
       "submitting": "Creating account...",
       "successDescription": "Your account is ready. Sign in to continue.",
@@ -3012,11 +3282,14 @@
           },
           "rejectedHint": "Save the corrected account as a new one.",
           "rejectedReason": "Reason: {reason}",
+          "replacementPendingHint": "Replacement under review. Until our team approves it, payments keep going to your current approved account.",
+          "retiredOn": "Replaced by your newer account on {date}. Nothing is paid into it any more.",
           "showQr": "Show QR",
           "status": {
             "APPROVED": "Approved",
             "PENDING": "Pending review",
-            "REJECTED": "Rejected"
+            "REJECTED": "Rejected",
+            "RETIRED": "Replaced"
           },
           "title": "Bank account"
         },
@@ -3088,6 +3361,7 @@
       "needHelp": "Need help?",
       "notifications": "Notifications",
       "overview": "Overview",
+      "referrals": "Referrals",
       "roleMember": "{role} member",
       "security": "Security",
       "settings": "Settings",
@@ -4809,6 +5083,8 @@
       "payNow": "Pay now",
       "unlock": "Unlock",
       "verify": "Verify now",
+      "viewReferral": "Look up",
+      "viewReferrals": "View referrals",
       "viewRound": "Check & report"
     },
     "alert": {
@@ -4833,6 +5109,19 @@
       "lenderLockedLate": "Your transfer for {project} arrived late, so your account is locked.",
       "lenderLockedNoShow": "You did not pay for {project} by 15:00 on disbursement day, so your account is locked.",
       "loanFormed": "The loan has started. View the repayment schedule on FundLok.",
+      "referralCommissionEarned": "You earned referral commission. It shows on next month's statement.",
+      "referralCorrectedCustomer": "Support corrected who referred you.",
+      "referralCorrectedReferrer": "Support corrected a referral linked to you.",
+      "referralCustomerSwitchedAway": "A customer who signed up with your code chose a different referral code.",
+      "referralDeduction": "A deduction was made from your referral commission. It shows on your next statement.",
+      "referralDeductionClawback": "A new investor you referred withdrew within their first two loan rounds, so half of that new-money commission is deducted on your next statement.",
+      "referralDeductionCorrection": "Support corrected a referral, so commission moves off your account on your next statement.",
+      "referralDeductionNotReceived": "A payment behind your commission was found not to have arrived, so that commission is deducted on your next statement.",
+      "referralPauseLifted": "The referral programme pause was lifted.",
+      "referralPauseScheduled": "The referral programme pauses from {date}. Loans disbursed while it is paused earn no commission.",
+      "referralReferrerLocked": "A customer you referred had their first disbursement. They are now linked to you for good.",
+      "referralSelfReferralAtLock": "A customer's referral code turned out to be their own at their first disbursement. No commission was written.",
+      "referralStatementPaid": "Your referral statement for {month} was paid: {amount} after tax.",
       "repaymentDayLate": "Your repayment of {amount} due {date} (memo {memo}) is unpaid and overdue.",
       "repaymentDayOverdueSme": "{count} repayment day(s) totalling {amount} are overdue since {date}. Pay the oldest first.",
       "repaymentReceiptConfirmed": "Investor {investor} confirmed receiving your repayment of {amount} (memo {memo}).",
@@ -5209,6 +5498,133 @@
     "variableCost": "Other variable costs, last 12 months",
     "worstMonth": "Worst month's revenue"
   },
+  "referrals": {
+    "agreement": {
+      "accept": "Accept and get my code",
+      "acceptedDescription": "Thank you. Your referral code is below.",
+      "acceptedTitle": "Agreement accepted",
+      "checkbox": "I have read the referral agreement and accept it.",
+      "description": "Read and accept the referral agreement to get your code and link.",
+      "failedTitle": "Could not accept the agreement",
+      "loadFailed": "Could not load the agreement. Please try again.",
+      "title": "Referral agreement",
+      "version": "Version {version}"
+    },
+    "capture": {
+      "addedDescription": "Code {code} is on your account. You can change it until your first disbursement.",
+      "addedTitle": "Referral code added",
+      "failedTitle": "Referral code not added",
+      "keepCurrent": "Keep current",
+      "switchConfirm": "Switch",
+      "switchDescription": "Your account already has a referrer. Switch to code {code}?",
+      "switchDescriptionNamed": "You were referred by {name}. Switch to code {code}?",
+      "switchTitle": "Change your referrer?",
+      "switchedTitle": "Referral code changed"
+    },
+    "code": {
+      "codeLabel": "Code",
+      "copied": "Copied",
+      "copyCode": "Copy code",
+      "copyFailed": "Could not copy. Select the text and copy it instead.",
+      "copyLink": "Copy link",
+      "countsHint": "Counts only. To protect your customers' privacy, FundLok never shows who they are or how much they invested.",
+      "description": "Share your code or link. When a business or investor signs up with it, they are linked to you until their first disbursement, and from then on for good.",
+      "descriptionStaff": "Your staff referral code. Customers who sign up with it are linked to you. Paid through payroll while you are on staff.",
+      "linkLabel": "Invitation link",
+      "lockedCount": "Linked for good",
+      "openCount": "Not yet disbursed",
+      "qrHint": "Scan to open your invitation link",
+      "share": "Share",
+      "shareTitle": "Join me on FundLok",
+      "title": "Your referral code"
+    },
+    "errors": {
+      "AGREEMENT_TEXT_MISMATCH": "The agreement has just been updated. Reload the page to read the current text.",
+      "AGREEMENT_VERSION_NOT_CURRENT": "A newer version of the agreement is available. Reload the page to read it.",
+      "ATTRIBUTION_LOCKED": "Your referrer is fixed since your first disbursement and can no longer be changed. Contact support if this is wrong.",
+      "CODE_INVALID": "That referral code is not valid. Check it and try again.",
+      "SELF_REFERRAL": "You cannot use your own referral code.",
+      "TOO_MANY_ATTEMPTS": "Too many wrong codes. Please try again later."
+    },
+    "link": {
+      "redirecting": "Taking you to FundLok..."
+    },
+    "loadFailed": "Could not load your referral details. Please try again.",
+    "notOpen": {
+      "description": "We are finalising the referral agreement. Once it is ready you can accept it here and get your own code and link.",
+      "descriptionAccepted": "You have accepted the referral agreement. Your code and link appear here as soon as customer referral codes open.",
+      "title": "Referral codes for customers open soon"
+    },
+    "paused": "The referral programme is paused from {date}. Nothing is earned on loans disbursed while it is paused; commission earned before then is still paid.",
+    "payout": {
+      "addBankAccount": "Add bank account",
+      "amountHint": "The closing total of your latest unpaid statement. Commission earned since then shows on next month's statement.",
+      "amountLabel": "Latest unpaid statement",
+      "amountNegativeHint": "Deductions were larger than this month's commission. The difference carries forward to your next statement; you never pay anything back.",
+      "blocker": {
+        "ACCOUNT_SUSPENDED": "Your FundLok account is suspended, so payouts wait until it is active again.",
+        "NO_ACCOUNT": "Add a bank account and have it approved to be paid.",
+        "TAX_PENDING": "We need your tax details before paying. Our team will contact you."
+      },
+      "channelBank": "Paid by FundLok to your approved bank account, after 10% personal income tax is withheld.",
+      "channelPayroll": "Paid with your salary through payroll. The tax withheld shows on each paid statement.",
+      "nothingYet": "Nothing to pay yet. Statements are built at the start of each month.",
+      "payable": "Ready to be paid once the statement is approved.",
+      "title": "Payout"
+    },
+    "referrer": {
+      "add": "Add",
+      "change": "Change",
+      "changeCode": "Use a different code",
+      "codeLabel": "Referral code",
+      "codePlaceholder": "Enter a code",
+      "description": "If someone told you about FundLok, add their code. You can change it until your first disbursement.",
+      "failedTitle": "Could not save the code",
+      "loadFailed": "Could not load your referrer.",
+      "locked": "Fixed since your first disbursement. It can no longer be changed.",
+      "lockedOn": "Fixed since your first disbursement on {date}. It can no longer be changed.",
+      "none": "No referrer on your account.",
+      "openHint": "You can still change this until your first disbursement.",
+      "referredBy": "Referred by {name}",
+      "savedDescription": "Code {code} is on your account.",
+      "savedTitle": "Referral code saved",
+      "someone": "a FundLok member",
+      "title": "Who referred you"
+    },
+    "statements": {
+      "carryReason": {
+        "ACCOUNT_CHANGED": "Your bank account changed after approval; it is paid to the new one next month.",
+        "ACCOUNT_SUSPENDED": "Your account was suspended.",
+        "NOT_POSITIVE": "Nothing to pay this month.",
+        "NO_ACCOUNT": "No approved bank account yet.",
+        "TAX_PENDING": "Tax details were still missing."
+      },
+      "columns": {
+        "closing": "Total",
+        "deducted": "Deducted",
+        "earned": "Earned",
+        "held": "Held",
+        "month": "Month",
+        "opening": "Brought forward",
+        "status": "Status"
+      },
+      "description": "Totals for each month: commission earned, deductions from reversals or clawbacks, and amounts held while a payment is disputed.",
+      "empty": "No statements yet. Your first one is built at the start of the month after you earn commission.",
+      "loadFailed": "Could not load your statements.",
+      "netReceived": "You received: {amount}",
+      "paidOn": "Paid {date}",
+      "status": {
+        "APPROVED": "Approved",
+        "CARRIED": "Carried forward",
+        "DRAFT": "Under review",
+        "PAID": "Paid"
+      },
+      "taxWithheld": "Tax withheld: {amount}",
+      "title": "Monthly statements"
+    },
+    "subtitle": "Invite businesses and investors to FundLok. You earn a commission when a loan of a customer you referred is disbursed, paid monthly once the statement is approved.",
+    "title": "Referrals"
+  },
   "security": {
     "changePassword": {
       "confirmLabel": "Confirm new password",
@@ -5320,6 +5736,10 @@
     "rateFaqQ3": "How are the rate and service fees calculated?",
     "rateFaqTitle": "Frequently asked questions about rates and funding",
     "rateTitle": "SME Funding Reference Rates – Fast Disbursement | FundLok",
+    "referralLinkDescription": "Sign up to FundLok with this invitation.",
+    "referralLinkTitle": "You were invited to FundLok",
+    "referralsDescription": "Your referral code, link and monthly commission statements.",
+    "referralsTitle": "Referrals",
     "registerDescription": "Create an account on FundLok to apply for SME funding or to invest in private credit opportunities.",
     "registerTitle": "Create an account — apply for funding or invest",
     "repaymentDescription": "See an investment's repayment tickets and pay today's.",

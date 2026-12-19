@@ -12,6 +12,7 @@ import {
   CircleX,
   Clock,
   FileCheck2,
+  Gift,
   Loader2,
   ShieldCheck,
   type LucideIcon,
@@ -74,6 +75,23 @@ interface NotificationAction {
  * the copy is chosen here, in the reader's own language, and a notification
  * written months ago still reads in whichever language they are using now.
  */
+const REFERRALS_ACTION = {
+  labelKey: "notifications.actions.viewReferrals",
+  href: "/dashboard/referrals",
+};
+
+const DEDUCTION_KEYS: Record<string, string> = {
+  NOT_RECEIVED: "notifications.items.referralDeductionNotReceived",
+  CORRECTION: "notifications.items.referralDeductionCorrection",
+  CLAWBACK: "notifications.items.referralDeductionClawback",
+};
+
+// "2026-12-01" → "12/2026".
+function formatStatementMonth(periodMonth: string): string {
+  const [year, month] = periodMonth.split("-");
+  return year && month ? `${month}/${year}` : periodMonth;
+}
+
 const EVENT_PRESENTATION: Record<
   NotificationEvent,
   {
@@ -314,6 +332,75 @@ const EVENT_PRESENTATION: Record<
     }),
     tone: "negative",
     icon: Clock,
+  },
+  // Referral programme: none of these carries a customer or a per-customer
+  // amount, so the texts never name either (commission.md rule 15).
+  REFERRAL_REFERRER_LOCKED: {
+    messageKey: "notifications.items.referralReferrerLocked",
+    tone: "positive",
+    icon: Gift,
+    action: REFERRALS_ACTION,
+  },
+  REFERRAL_COMMISSION_EARNED: {
+    messageKey: "notifications.items.referralCommissionEarned",
+    tone: "positive",
+    icon: Gift,
+    action: REFERRALS_ACTION,
+  },
+  REFERRAL_SELF_REFERRAL_AT_LOCK: {
+    messageKey: "notifications.items.referralSelfReferralAtLock",
+    tone: "negative",
+    icon: CircleX,
+    action: (notification) => ({
+      labelKey: "notifications.actions.viewReferral",
+      href: `/admin/referrals?tab=attribution&user=${encodeURIComponent(
+        String(notification.data.customer_user_id ?? ""),
+      )}`,
+    }),
+  },
+  REFERRAL_DEDUCTION: {
+    messageKey: (notification) =>
+      DEDUCTION_KEYS[String(notification.data.reason ?? "")] ??
+      "notifications.items.referralDeduction",
+    tone: "negative",
+    icon: Gift,
+    action: REFERRALS_ACTION,
+  },
+  REFERRAL_CUSTOMER_SWITCHED_AWAY: {
+    messageKey: "notifications.items.referralCustomerSwitchedAway",
+    tone: "info",
+    icon: Gift,
+  },
+  REFERRAL_CORRECTED: {
+    messageKey: (notification) =>
+      notification.data.role === "CUSTOMER"
+        ? "notifications.items.referralCorrectedCustomer"
+        : "notifications.items.referralCorrectedReferrer",
+    tone: "info",
+    icon: Gift,
+    action: REFERRALS_ACTION,
+  },
+  REFERRAL_PAUSE_SCHEDULED: {
+    messageKey: (notification) =>
+      notification.data.paused_from
+        ? "notifications.items.referralPauseScheduled"
+        : "notifications.items.referralPauseLifted",
+    values: (notification, locale) => ({
+      date: formatDate(String(notification.data.paused_from ?? ""), locale),
+    }),
+    tone: "info",
+    icon: Clock,
+    action: REFERRALS_ACTION,
+  },
+  REFERRAL_STATEMENT_PAID: {
+    messageKey: "notifications.items.referralStatementPaid",
+    values: (notification, locale) => ({
+      amount: formatCurrency(Number(notification.data.net_vnd ?? 0), locale),
+      month: formatStatementMonth(String(notification.data.period_month ?? "")),
+    }),
+    tone: "positive",
+    icon: Banknote,
+    action: REFERRALS_ACTION,
   },
 };
 

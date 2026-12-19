@@ -10,7 +10,18 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { useRegister } from "@/hooks/use-authentication";
-import { User, Mail, Lock, Phone, Loader2, Eye, EyeOff } from "lucide-react";
+import {
+  User,
+  Mail,
+  Lock,
+  Phone,
+  Loader2,
+  Eye,
+  EyeOff,
+  Gift,
+} from "lucide-react";
+import { useCapturedReferralCode } from "@/hooks/use-captured-referral";
+import { saveReferralCode } from "@/lib/referral-capture";
 import { useTranslations } from "@/lib/i18n";
 import { apiErrorMessage } from "@/lib/api-error-message";
 import { isPasswordBreached, passwordProblem } from "@/lib/password-policy";
@@ -56,6 +67,10 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
   const [phone, setPhone] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  // Optional. Kept on this device and sent after the first sign-in
+  // (ReferralCaptureHandler); a code typed here replaces one from a link.
+  const [referralCode, setReferralCode] = useState("");
+  const linkCode = useCapturedReferralCode();
 
   // Cloudflare Turnstile Hook
   const {
@@ -119,6 +134,7 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
       },
       {
         onSuccess: () => {
+          if (referralCode.trim()) saveReferralCode(referralCode, "SIGNUP");
           toast({
             title: t("auth.register.successTitle"),
             description: t("auth.register.successDescription"),
@@ -265,6 +281,33 @@ export function RegistrationForm({ onSuccess }: RegistrationFormProps) {
             )}
           </button>
         </div>
+      </div>
+
+      <div className="space-y-2">
+        <Label htmlFor="referralCode">
+          {t("auth.register.referralCodeLabel")}
+        </Label>
+        <div className="relative">
+          <Gift className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+          <Input
+            id="referralCode"
+            type="text"
+            placeholder={linkCode ?? t("auth.register.referralCodePlaceholder")}
+            className="pl-10 uppercase"
+            autoComplete="off"
+            autoCapitalize="characters"
+            maxLength={64}
+            value={referralCode}
+            onChange={(e) => setReferralCode(e.target.value)}
+            disabled={isPending}
+            aria-describedby="referralCodeHint"
+          />
+        </div>
+        <p id="referralCodeHint" className="text-xs text-muted-foreground">
+          {linkCode && !referralCode.trim()
+            ? t("auth.register.referralCodeFromLink", { code: linkCode })
+            : t("auth.register.referralCodeHint")}
+        </p>
       </div>
 
       {/* Cloudflare Turnstile Spam Prevention */}
