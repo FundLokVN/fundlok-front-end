@@ -81,7 +81,9 @@ test.describe("customer", () => {
     await referralState(context, "code");
     await openReferrals(page);
 
-    await expect(page.getByText(t("referrals.payout.channelBank"))).toBeVisible();
+    await expect(
+      page.getByText(t("referrals.payout.channelBank")),
+    ).toBeVisible();
     const paid = page.getByRole("row").filter({ hasText: "11/2026" });
     await paid.scrollIntoViewIfNeeded();
     await expect(paid).toContainText(t("referrals.statements.status.PAID"));
@@ -100,15 +102,21 @@ test.describe("customer", () => {
     const input = page.getByLabel(t("referrals.referrer.codeLabel"));
 
     await input.fill("BADCODE1");
-    await page.getByRole("button", { name: t("referrals.referrer.add") }).click();
+    await page
+      .getByRole("button", { name: t("referrals.referrer.add") })
+      .click();
     await expect(
       page.getByText(t("referrals.errors.CODE_INVALID")).first(),
     ).toBeVisible();
 
     await input.fill("NA7Q2K9P");
-    await page.getByRole("button", { name: t("referrals.referrer.add") }).click();
+    await page
+      .getByRole("button", { name: t("referrals.referrer.add") })
+      .click();
     await expect(
-      page.getByText(t("referrals.referrer.referredBy", { name: "Nguyễn *** A" })),
+      page.getByText(
+        t("referrals.referrer.referredBy", { name: "Nguyễn *** A" }),
+      ),
     ).toBeVisible();
 
     await page
@@ -126,9 +134,12 @@ test.describe("customer", () => {
       .getByRole("button", { name: t("referrals.capture.switchConfirm") })
       .click();
     await expect(
-      page.getByText(t("referrals.referrer.referredBy", { name: "Phạm *** D" }), {
-        exact: true,
-      }),
+      page.getByText(
+        t("referrals.referrer.referredBy", { name: "Phạm *** D" }),
+        {
+          exact: true,
+        },
+      ),
     ).toBeVisible();
     await expect(dialog).toBeHidden();
   });
@@ -139,11 +150,18 @@ test.describe("customer", () => {
   }) => {
     await signInAs(context, "sme");
     await context.addCookies([
-      { name: "stub_referrer", value: "locked", domain: "127.0.0.1", path: "/" },
+      {
+        name: "stub_referrer",
+        value: "locked",
+        domain: "127.0.0.1",
+        path: "/",
+      },
     ]);
     await openReferrals(page);
     await expect(page.getByText(/Lê \*\*\* C/)).toBeVisible();
-    await expect(page.getByLabel(t("referrals.referrer.codeLabel"))).toHaveCount(0);
+    await expect(
+      page.getByLabel(t("referrals.referrer.codeLabel")),
+    ).toHaveCount(0);
   });
 });
 
@@ -154,7 +172,9 @@ test.describe("invitation link", () => {
     await page.goto("/r/NA7Q2K9P");
     await expect(page).toHaveURL(/\/login\?mode=register/);
     await expect(
-      page.getByText(t("auth.register.referralCodeFromLink", { code: "NA7Q2K9P" })),
+      page.getByText(
+        t("auth.register.referralCodeFromLink", { code: "NA7Q2K9P" }),
+      ),
     ).toBeVisible();
   });
 
@@ -169,7 +189,9 @@ test.describe("invitation link", () => {
       page.getByText(t("referrals.capture.addedTitle")).first(),
     ).toBeVisible();
     await expect(
-      page.getByText(t("referrals.referrer.referredBy", { name: "Nguyễn *** A" })),
+      page.getByText(
+        t("referrals.referrer.referredBy", { name: "Nguyễn *** A" }),
+      ),
     ).toBeVisible();
   });
 });
@@ -187,10 +209,16 @@ test.describe("admin", () => {
       page.getByRole("heading", { name: t("admin.referrals.title") }),
     ).toBeVisible();
 
-    await page.getByRole("button", { name: t(`${S}.openRow`, { name: "Nguyễn Văn An" }) }).click();
+    await page
+      .getByRole("button", {
+        name: t(`${S}.openRow`, { name: "Nguyễn Văn An" }),
+      })
+      .click();
     const sheet = page.getByRole("dialog");
     await expect(sheet).toContainText(t(`${S}.lines.title`));
-    await sheet.getByRole("button", { name: t(`${S}.actions.approve`) }).click();
+    await sheet
+      .getByRole("button", { name: t(`${S}.actions.approve`) })
+      .click();
     await page
       .getByRole("alertdialog")
       .getByRole("button", { name: t(`${S}.actions.approve`) })
@@ -224,7 +252,11 @@ test.describe("admin", () => {
       page.getByRole("tab", { name: t("admin.referrals.tabs.staff") }),
     ).toHaveCount(0);
 
-    await page.getByRole("button", { name: t(`${S}.openRow`, { name: "Nguyễn Văn An" }) }).click();
+    await page
+      .getByRole("button", {
+        name: t(`${S}.openRow`, { name: "Nguyễn Văn An" }),
+      })
+      .click();
     await expect(
       page.getByRole("dialog").getByRole("button", {
         name: t(`${S}.actions.approve`),

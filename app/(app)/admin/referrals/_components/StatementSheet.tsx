@@ -239,7 +239,9 @@ function Actions({ statement }: { statement: AdminStatement }) {
               size="sm"
               disabled={busy || !statement.payable}
             >
-              {approve.isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+              {approve.isPending && (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              )}
               {t(`${K}.actions.approve`)}
             </Button>
           }

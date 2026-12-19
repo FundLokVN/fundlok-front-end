@@ -23,10 +23,7 @@ import { formatDate } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
 import { adminReferralErrorMessage } from "@/lib/referral-errors";
 import type { ApiError } from "@/lib/types";
-import type {
-  StaffEntry,
-  StaffKind,
-} from "@/services/admin-referrals.service";
+import type { StaffEntry, StaffKind } from "@/services/admin-referrals.service";
 
 const K = "admin.referrals.staff";
 
@@ -84,7 +81,10 @@ export function StaffTab() {
                 <div className="min-w-0 space-y-0.5 text-sm">
                   <p className="flex flex-wrap items-center gap-2 font-medium text-foreground">
                     {entry.full_name ?? entry.user_id.slice(0, 8)}
-                    <Badge variant="outline" className="rounded-full text-[10px]">
+                    <Badge
+                      variant="outline"
+                      className="rounded-full text-[10px]"
+                    >
                       {t(`${K}.kind.${entry.kind}`)}
                     </Badge>
                     {entry.left_at && (
@@ -161,10 +161,7 @@ function AddStaffForm() {
   };
 
   return (
-    <form
-      onSubmit={submit}
-      className="space-y-3 rounded-lg border bg-card p-4"
-    >
+    <form onSubmit={submit} className="space-y-3 rounded-lg border bg-card p-4">
       <div>
         <p className="text-sm font-semibold text-foreground">
           {t(`${K}.addTitle`)}

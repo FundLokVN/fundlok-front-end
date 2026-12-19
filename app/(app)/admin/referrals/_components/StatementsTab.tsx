@@ -87,8 +87,7 @@ export function StatementsTab({ canEdit }: { canEdit: boolean }) {
     {
       key: "channel",
       header: t(`${K}.columns.channel`),
-      render: (row) =>
-        row.channel ? t(`${K}.channel.${row.channel}`) : "—",
+      render: (row) => (row.channel ? t(`${K}.channel.${row.channel}`) : "—"),
     },
     {
       key: "status",

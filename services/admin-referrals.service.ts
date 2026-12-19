@@ -154,10 +154,7 @@ export interface CreateRateVersionRequest {
 // ACCOUNT_CHANGED: approved on a bank account the referrer has since replaced;
 // carry it so next month's statement pays the new one.
 export type AdminStatementBlocker =
-  | "NO_ACCOUNT"
-  | "ACCOUNT_SUSPENDED"
-  | "TAX_PENDING"
-  | "ACCOUNT_CHANGED";
+  "NO_ACCOUNT" | "ACCOUNT_SUSPENDED" | "TAX_PENDING" | "ACCOUNT_CHANGED";
 
 export interface StatementReferrer {
   user_id: string;

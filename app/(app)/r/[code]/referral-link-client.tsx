@@ -23,7 +23,9 @@ export function ReferralLinkClient({ code }: { code: string }) {
 
   useEffect(() => {
     if (!settled) return;
-    router.replace(user.isSuccess ? "/dashboard/referrals" : "/login?mode=register");
+    router.replace(
+      user.isSuccess ? "/dashboard/referrals" : "/login?mode=register",
+    );
   }, [settled, user.isSuccess, router]);
 
   return (
