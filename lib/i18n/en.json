@@ -2477,12 +2477,13 @@
     "breadcrumbLabel": "Breadcrumb",
     "empty": "No articles yet. Check back soon.",
     "heading": "FundLok blog",
+    "latest": "Latest article",
     "metaDescription": "Guides from FundLok on working capital, daily repayment, business scores, reference rates and investing in Vietnamese SMEs.",
     "metaTitle": "Blog: funding guides for Vietnamese SMEs",
     "publishedOn": "Published {date}",
     "readMore": "Read article",
     "readingTime": "{minutes} min read",
-    "subtitle": "Practical guides on working capital, funding for small businesses and investing in Vietnamese SMEs.",
+    "subtitle": "Explore working capital, small business funding and investing in Vietnam. Articles are published in Vietnamese.",
     "toc": "In this article",
     "updatedOn": "Updated {date}"
   },
@@ -2635,9 +2636,12 @@
     "emailLabel": "Email",
     "eyebrow": "Contact",
     "form": {
+      "checkFailed": "The security check failed.",
       "completeSecurityCheck": "Please complete the security check.",
       "emailPlaceholder": "Email",
       "failedToSendMessage": "Failed to send message",
+      "heading": "Send a message",
+      "hint": "How can we help?",
       "inquirySubmitted": "Thanks. Your message has been sent.",
       "messagePlaceholder": "Message",
       "messageSent": "Message sent",
@@ -2652,11 +2656,13 @@
         "smeFunding": "Funding for my business",
         "support": "Product support"
       },
+      "retry": "Retry",
       "securityCheckRequired": "Security check required",
       "selectPurpose": "Please choose what your message is about.",
       "sendMessage": "Send message",
       "sending": "Sending...",
-      "subjectPlaceholder": "Subject"
+      "subjectPlaceholder": "Subject",
+      "topic": "Topic"
     },
     "locationLabel": "Location",
     "locationValue": "123 Trương Định, Xuân Hòa, Ho Chi Minh",
@@ -4368,9 +4374,11 @@
     "title": "Something went wrong"
   },
   "faqPage": {
+    "clear": "Clear search",
     "ctaButton": "Contact us",
     "ctaText": "Ask our team how the platform fits your business or portfolio.",
     "ctaTitle": "Still have questions?",
+    "empty": "Try a different keyword",
     "eyebrow": "SUPPORT",
     "general": {
       "a1": "FundLok connects SMEs in Vietnam with investors. Businesses raise funding and repay a fixed amount each business day; investors fund them and see the data behind each business.",
@@ -4404,6 +4412,7 @@
       "q6": "What can investors track on FundLok?",
       "title": "For investors"
     },
+    "matches": "Matching questions · {count}",
     "msme": {
       "a0": "Your business signs the loan agreement directly with the investor. The investor transfers the funds to your business bank account. FundLok connects the two parties and is not the lender.",
       "a1": "SMEs in Vietnam that pass verification and whose revenue can support a daily repayment. Funding typically ranges from 20,000,000 to 100,000,000 VND.",
@@ -4421,8 +4430,10 @@
       "q6": "Why is FundLok's model more flexible for SMEs?",
       "title": "For SMEs"
     },
+    "search": "Search questions and answers",
     "subtitle": "How FundLok works, for businesses raising capital and the investors who fund them.",
-    "title": "Frequently asked questions"
+    "title": "Frequently asked questions",
+    "topics": "Browse by topic"
   },
   "footer": {
     "aboutUs": "About us",

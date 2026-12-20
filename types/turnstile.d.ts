@@ -2,6 +2,7 @@ interface TurnstileInstance {
   render: (
     container: string | HTMLElement,
     options: {
+      size?: "flexible" | "normal" | "compact";
       sitekey: string;
       callback: (token: string) => void;
       "error-callback"?: () => void;
