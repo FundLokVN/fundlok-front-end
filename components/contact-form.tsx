@@ -48,7 +48,7 @@ export function ContactForm() {
     turnstileError,
     turnstileContainerRef,
     reset: resetTurnstile,
-  } = useTurnstile({ appearance: "interaction-only", size: "flexible" });
+  } = useTurnstile({ appearance: "always", size: "flexible" });
 
   const { toast } = useToast();
   const submitContact = useSubmitContact();
