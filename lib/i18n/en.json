@@ -2469,6 +2469,13 @@
   },
   "blog": {
     "allArticles": "All articles",
+    "article": {
+      "backToTop": "Back to top",
+      "copyLink": "Copy link",
+      "inVietnamese": "Article in Vietnamese",
+      "linkCopied": "Link copied",
+      "linkFailed": "Copy the link from your browser’s address bar."
+    },
     "breadcrumbBlog": "Blog",
     "breadcrumbHome": "Home",
     "breadcrumbLabel": "Breadcrumb",

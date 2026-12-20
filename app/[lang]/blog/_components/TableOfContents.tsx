@@ -1,40 +1,40 @@
+"use client";
+import { useState } from "react";
+import { ChevronDown, ListTree } from "lucide-react";
 import type { TocEntry } from "@/lib/blog/render";
-import { cn } from "@/lib/utils";
+import type { BlogLocale } from "@/lib/blog/types";
+import s from "./article.module.css";
 
-/**
- * Jump links to the post's H2/H3 headings. The ids come from the same walk
- * of the document that gave the headings theirs (lib/blog/render.tsx), and
- * anchored headings listed like this are what Google can show as "jump to"
- * links under the result.
- */
 export function TableOfContents({
   entries,
   title,
+  language,
 }: {
   entries: TocEntry[];
   title: string;
+  language: BlogLocale;
 }) {
+  const [expanded, setExpanded] = useState(false);
   return (
-    <nav
-      aria-labelledby="blog-toc-title"
-      className="rounded-xl border bg-card p-5"
-      data-testid="blog-toc"
-    >
-      <p
-        id="blog-toc-title"
-        className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
-      >
+    <nav className={s.toc} aria-label={title} data-testid="blog-toc">
+      <p>
+        <ListTree size={19} aria-hidden />
         {title}
       </p>
-      <ol className="mt-3 space-y-2 text-sm">
+      <button
+        type="button"
+        aria-controls="blog:sections"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        <ListTree size={19} aria-hidden />
+        {title}
+        <ChevronDown size={17} aria-hidden />
+      </button>
+      <ol id="blog:sections" lang={language}>
         {entries.map((entry) => (
-          <li key={entry.id} className={cn(entry.level === 3 && "pl-4")}>
-            <a
-              href={`#${entry.id}`}
-              className="text-foreground underline-offset-4 hover:text-primary hover:underline"
-            >
-              {entry.text}
-            </a>
+          <li key={entry.id} className={entry.level === 3 ? s.sub : undefined}>
+            <a href={"#" + entry.id}>{entry.text}</a>
           </li>
         ))}
       </ol>

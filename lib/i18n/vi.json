@@ -2469,6 +2469,13 @@
   },
   "blog": {
     "allArticles": "Tất cả bài viết",
+    "article": {
+      "backToTop": "Lên đầu trang",
+      "copyLink": "Sao chép liên kết",
+      "inVietnamese": "Bài viết bằng tiếng Việt",
+      "linkCopied": "Đã sao chép",
+      "linkFailed": "Hãy sao chép liên kết từ thanh địa chỉ."
+    },
     "breadcrumbBlog": "Blog",
     "breadcrumbHome": "Trang chủ",
     "breadcrumbLabel": "Đường dẫn",
