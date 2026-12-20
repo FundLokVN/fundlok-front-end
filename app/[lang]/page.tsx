@@ -110,6 +110,7 @@ export async function generateMetadata({
       "FundLok",
       "vay vốn",
       "vay vốn cho doanh nghiệp",
+      "vay tiền cho doanh nghiệp",
       "funding for SMEs in Vietnam",
       "SME funding Vietnam",
       "MSME funding Vietnam",
