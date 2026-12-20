@@ -1,6 +1,7 @@
 "use client";
 
 import styles from "./rate.module.css";
+import { readHeroRate, clearHeroRate } from "@/lib/hero-rate";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
@@ -185,9 +186,16 @@ function InvestorCalculator({ getSessionId }: { getSessionId: () => string }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
-  const [amount, setAmount] = useState("50000000");
-  const [commitment, setCommitment] = useState<InvestorCommitment>(12);
-  const [tier, setTier] = useState<InvestorRiskTier>("balanced");
+  const [draft] = useState(() => {
+    const input = readHeroRate();
+    return input?.audience === "investor" ? input : null;
+  });
+  useEffect(() => clearHeroRate("investor"), []);
+  const [amount, setAmount] = useState(String(draft?.amountVnd ?? 50000000));
+  const [commitment, setCommitment] = useState<InvestorCommitment>(
+    draft?.months ?? 12,
+  );
+  const [tier, setTier] = useState<InvestorRiskTier>(draft?.tier ?? "balanced");
   const [cadence, setCadence] = useState<InvestorCadence>("monthly");
   const [consent, setConsent] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});

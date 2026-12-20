@@ -2,7 +2,9 @@
 
 import React, { useState } from "react";
 import { m } from "framer-motion";
-import { TrendingUp, Lock } from "lucide-react";
+import { heroAmounts, saveHeroRate, type HeroRate } from "@/lib/hero-rate";
+import Link from "next/link";
+import { ArrowRight, TrendingUp, Lock } from "lucide-react";
 import { useTranslations } from "@/lib/i18n";
 import { formatCompactCurrency } from "@/lib/format-currency";
 import { indicativeFigures } from "@/lib/indicative-figures";
@@ -21,6 +23,39 @@ type MockupProps = {
   };
 };
 
+function ResultActions({
+  draft,
+  onAdjust,
+}: {
+  draft: HeroRate;
+  onAdjust: () => void;
+}) {
+  const { t, localize } = useTranslations();
+  const investor = draft.audience === "investor";
+  return (
+    <div className="flex shrink-0 flex-col items-center gap-1 text-center font-sans">
+      <p role="status" className="text-xs leading-4 text-zinc-300">
+        {t(investor ? "mockup.investorCallback" : "mockup.smeCallback")}
+      </p>
+      <Link
+        href={localize("/rate?for=" + draft.audience + "&from=hero")}
+        onNavigate={() => saveHeroRate(draft)}
+        className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-emerald-400 px-2 py-2.5 text-xs font-bold text-zinc-950 transition-colors hover:bg-emerald-300 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+      >
+        {t(investor ? "mockup.estimateYield" : "mockup.estimateRate")}
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
+      <button
+        type="button"
+        onClick={onAdjust}
+        className="w-full cursor-pointer rounded-lg py-1 text-xs font-semibold text-zinc-300 hover:bg-zinc-800 hover:text-white focus-visible:outline-2 focus-visible:outline-white"
+      >
+        {t("mockup.adjustShort")}
+      </button>
+    </div>
+  );
+}
+
 export default function Mockup(props: MockupProps) {
   const { t, locale } = useTranslations();
   const [view, setView] = useState<"investor" | "sme">("sme");
@@ -28,11 +63,13 @@ export default function Mockup(props: MockupProps) {
   // SME Calculator states. VND, matching lib/constants/loan-constraints.ts —
   // there is no USD anywhere in the product (see lib/format-currency.ts).
   const [smeRevenue, setSmeRevenue] = useState<number>(500_000_000);
-  const [smeLoanSize, setSmeLoanSize] = useState<number>(500_000_000);
+  const [smeIndex, setSmeIndex] = useState(2);
+  const smeLoanSize = heroAmounts[smeIndex];
   const [smeDuration, setSmeDuration] = useState<number>(6);
 
   // Investor Calculator states
-  const [invSize, setInvSize] = useState<number>(300_000_000);
+  const [invIndex, setInvIndex] = useState(2);
+  const invSize = heroAmounts[invIndex];
   const [invRisk, setInvRisk] = useState<number>(5.0);
   const [invDuration, setInvDuration] = useState<number>(6);
 
@@ -40,6 +77,18 @@ export default function Mockup(props: MockupProps) {
   const [smeShowResults, setSmeShowResults] = useState(false);
   const [invShowResults, setInvShowResults] = useState(false);
 
+  const smeDraft: HeroRate = {
+    audience: "sme",
+    amountVnd: smeLoanSize,
+    months: smeDuration,
+    revenue: smeRevenue,
+  };
+  const investorDraft: HeroRate = {
+    audience: "investor",
+    amountVnd: invSize,
+    months: invDuration,
+    risk: invRisk,
+  };
   const partner = props.activePartner;
 
   // Illustrative figures only — see lib/indicative-figures.ts for why this is
@@ -75,7 +124,7 @@ export default function Mockup(props: MockupProps) {
 
   const coverageText = coverage.toFixed(2) + "x";
 
-  const matrixSme = (showResults: boolean) => (
+  const matrixSme = (showResults: boolean, phone = false) => (
     <>
       <table className="w-full text-left text-[10px] md:text-[11px] matrix-table">
         <tbody>
@@ -103,43 +152,50 @@ export default function Mockup(props: MockupProps) {
               {t("mockup.durationMonths", { months: smeDuration })}
             </td>
           </tr>
-          <tr className="border-b border-zinc-900/40">
-            <td className="py-1.5 font-semibold text-zinc-400">
-              {t("mockup.indicativeRate")}
-            </td>
-            <td className="py-1.5 text-right font-bold tabular-nums">
-              {showResults ? (
-                <span className="text-emerald-400">{indicativeRateText}</span>
-              ) : (
-                <span className="text-zinc-400 font-sans text-[10px] whitespace-nowrap flex items-center justify-end gap-1">
-                  <Lock className="w-2.5 h-2.5 text-zinc-400" />{" "}
-                  {t("mockup.pending")}
-                </span>
-              )}
-            </td>
-          </tr>
-          <tr>
-            <td className="py-1.5 font-semibold text-zinc-400">
-              {t("mockup.indicativeStatus")}
-            </td>
-            <td className="py-1.5 text-right font-sans font-extrabold uppercase tracking-wide">
-              {showResults ? (
-                <span
-                  className={
-                    isSmeIneligible ? "text-red-400" : "text-emerald-400"
-                  }
-                >
-                  {isSmeIneligible
-                    ? t("mockup.notEligible")
-                    : t("mockup.indicativeFit")}
-                </span>
-              ) : (
-                <span className="text-zinc-400 text-[10px] font-bold">
-                  {t("mockup.locked")}
-                </span>
-              )}
-            </td>
-          </tr>
+          {/* On the phone these values already appear in the result header and gauge. */}
+          {!(phone && showResults) && (
+            <>
+              <tr className="border-b border-zinc-900/40">
+                <td className="py-1.5 font-semibold text-zinc-400">
+                  {t("mockup.indicativeRate")}
+                </td>
+                <td className="py-1.5 text-right font-bold tabular-nums">
+                  {showResults ? (
+                    <span className="text-emerald-400">
+                      {indicativeRateText}
+                    </span>
+                  ) : (
+                    <span className="text-zinc-400 font-sans text-[10px] whitespace-nowrap flex items-center justify-end gap-1">
+                      <Lock className="w-2.5 h-2.5 text-zinc-400" />{" "}
+                      {t("mockup.pending")}
+                    </span>
+                  )}
+                </td>
+              </tr>
+              <tr>
+                <td className="py-1.5 font-semibold text-zinc-400">
+                  {t("mockup.indicativeStatus")}
+                </td>
+                <td className="py-1.5 text-right font-sans font-extrabold uppercase tracking-wide">
+                  {showResults ? (
+                    <span
+                      className={
+                        isSmeIneligible ? "text-red-400" : "text-emerald-400"
+                      }
+                    >
+                      {isSmeIneligible
+                        ? t("mockup.notEligible")
+                        : t("mockup.indicativeFit")}
+                    </span>
+                  ) : (
+                    <span className="text-zinc-400 text-[10px] font-bold">
+                      {t("mockup.locked")}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            </>
+          )}
         </tbody>
       </table>
     </>
@@ -337,12 +393,17 @@ export default function Mockup(props: MockupProps) {
                           </div>
                           <input
                             type="range"
-                            min="20000000"
-                            max="1000000000"
-                            step="20000000"
-                            value={smeLoanSize}
+                            min="0"
+                            max={heroAmounts.length - 1}
+                            step="1"
+                            aria-label={t("mockup.desiredLoanSize")}
+                            aria-valuetext={formatCompactCurrency(
+                              smeLoanSize,
+                              locale,
+                            )}
+                            value={smeIndex}
                             onChange={(e) =>
-                              setSmeLoanSize(Number(e.target.value))
+                              setSmeIndex(Number(e.target.value))
                             }
                             className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 focus:outline-none thumb-sm"
                           />
@@ -482,12 +543,10 @@ export default function Mockup(props: MockupProps) {
                         </div>
                       </div>
 
-                      <button
-                        onClick={() => setSmeShowResults(false)}
-                        className="w-full py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-sans font-semibold hover:bg-zinc-800 hover:border-zinc-700 active:scale-98 transition text-zinc-300 cursor-pointer"
-                      >
-                        {t("mockup.adjustSme")}
-                      </button>
+                      <ResultActions
+                        draft={smeDraft}
+                        onAdjust={() => setSmeShowResults(false)}
+                      />
                     </div>
                   )
                 ) : !invShowResults ? (
@@ -504,11 +563,16 @@ export default function Mockup(props: MockupProps) {
                         </div>
                         <input
                           type="range"
-                          min="50000000"
-                          max="2000000000"
-                          step="50000000"
-                          value={invSize}
-                          onChange={(e) => setInvSize(Number(e.target.value))}
+                          min="0"
+                          max={heroAmounts.length - 1}
+                          step="1"
+                          aria-label={t("mockup.investmentSize")}
+                          aria-valuetext={formatCompactCurrency(
+                            invSize,
+                            locale,
+                          )}
+                          value={invIndex}
+                          onChange={(e) => setInvIndex(Number(e.target.value))}
                           className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 focus:outline-none thumb-sm"
                         />
                       </div>
@@ -574,19 +638,18 @@ export default function Mockup(props: MockupProps) {
 
                     {/* Chart bars */}
                     <div className="h-20 flex items-end justify-between gap-1.5 px-1 py-1">
-                      {[3, 6].map((dur) => {
+                      {[6, 12].map((dur) => {
                         // Midpoint of the target range, only to size the
                         // bar. The figure printed under it is the range.
                         const profit =
                           ((invSize * (targetCentre / 100)) / 12) * dur;
-                        const maxProfit = ((invSize * (17.5 / 100)) / 12) * 6;
+                        const maxProfit = invSize * (17.5 / 100);
                         const heightPct = Math.min(
                           100,
-                          Math.max(15, (profit / maxProfit) * 150),
+                          Math.max(15, (profit / maxProfit) * 60),
                         );
 
-                        const isHighlighted =
-                          dur === 3 ? invDuration <= 3 : invDuration > 3;
+                        const isHighlighted = dur === invDuration;
 
                         return (
                           <div
@@ -615,12 +678,10 @@ export default function Mockup(props: MockupProps) {
                       })}
                     </div>
 
-                    <button
-                      onClick={() => setInvShowResults(false)}
-                      className="w-full py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-sans font-semibold hover:bg-zinc-800 hover:border-zinc-700 active:scale-98 transition text-zinc-300 cursor-pointer"
-                    >
-                      {t("mockup.adjustInv")}
-                    </button>
+                    <ResultActions
+                      draft={investorDraft}
+                      onAdjust={() => setInvShowResults(false)}
+                    />
                   </div>
                 )}
               </div>
@@ -713,7 +774,7 @@ export default function Mockup(props: MockupProps) {
                     )}
               </div>
               {view === "sme"
-                ? matrixSme(smeShowResults)
+                ? matrixSme(smeShowResults, true)
                 : matrixInvestor(invShowResults)}
             </div>
 
@@ -733,13 +794,16 @@ export default function Mockup(props: MockupProps) {
                         </div>
                         <input
                           type="range"
-                          min="20000000"
-                          max="1000000000"
-                          step="20000000"
-                          value={smeLoanSize}
-                          onChange={(e) =>
-                            setSmeLoanSize(Number(e.target.value))
-                          }
+                          min="0"
+                          max={heroAmounts.length - 1}
+                          step="1"
+                          aria-label={t("mockup.desiredLoanSize")}
+                          aria-valuetext={formatCompactCurrency(
+                            smeLoanSize,
+                            locale,
+                          )}
+                          value={smeIndex}
+                          onChange={(e) => setSmeIndex(Number(e.target.value))}
                           className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 focus:outline-none thumb-sm"
                         />
                       </div>
@@ -855,12 +919,10 @@ export default function Mockup(props: MockupProps) {
                       </div>
                     </div>
 
-                    <button
-                      onClick={() => setSmeShowResults(false)}
-                      className="w-full py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-sans font-semibold hover:bg-zinc-800 hover:border-zinc-700 active:scale-98 transition text-zinc-300 cursor-pointer"
-                    >
-                      {t("mockup.adjustShort")}
-                    </button>
+                    <ResultActions
+                      draft={smeDraft}
+                      onAdjust={() => setSmeShowResults(false)}
+                    />
                   </>
                 )
               ) : !invShowResults ? (
@@ -876,11 +938,13 @@ export default function Mockup(props: MockupProps) {
                       </div>
                       <input
                         type="range"
-                        min="50000000"
-                        max="2000000000"
-                        step="50000000"
-                        value={invSize}
-                        onChange={(e) => setInvSize(Number(e.target.value))}
+                        min="0"
+                        max={heroAmounts.length - 1}
+                        step="1"
+                        aria-label={t("mockup.investmentSize")}
+                        aria-valuetext={formatCompactCurrency(invSize, locale)}
+                        value={invIndex}
+                        onChange={(e) => setInvIndex(Number(e.target.value))}
                         className="w-full h-1 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-emerald-500 focus:outline-none thumb-sm"
                       />
                     </div>
@@ -936,17 +1000,16 @@ export default function Mockup(props: MockupProps) {
                   <div className="bg-zinc-900/20 border border-zinc-900/60 rounded-xl p-2 flex flex-col justify-between flex-1 overflow-hidden">
                     {/* Chart bars */}
                     <div className="h-24 flex items-end justify-between gap-1 px-0.5 pt-2">
-                      {[3, 6].map((dur) => {
+                      {[6, 12].map((dur) => {
                         const profit =
                           ((invSize * (targetCentre / 100)) / 12) * dur;
-                        const maxProfit = ((invSize * (17.5 / 100)) / 12) * 6;
+                        const maxProfit = invSize * (17.5 / 100);
                         const heightPct = Math.min(
                           100,
-                          Math.max(15, (profit / maxProfit) * 150),
+                          Math.max(15, (profit / maxProfit) * 60),
                         );
 
-                        const isHighlighted =
-                          dur === 3 ? invDuration <= 3 : invDuration > 3;
+                        const isHighlighted = dur === invDuration;
 
                         return (
                           <div
@@ -976,12 +1039,10 @@ export default function Mockup(props: MockupProps) {
                     </div>
                   </div>
 
-                  <button
-                    onClick={() => setInvShowResults(false)}
-                    className="w-full py-1.5 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-sans font-semibold hover:bg-zinc-800 hover:border-zinc-700 active:scale-98 transition text-zinc-300 cursor-pointer"
-                  >
-                    {t("mockup.adjustShort")}
-                  </button>
+                  <ResultActions
+                    draft={investorDraft}
+                    onAdjust={() => setInvShowResults(false)}
+                  />
                 </>
               )}
             </div>
