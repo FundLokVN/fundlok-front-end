@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 290" fill="none">
+ <defs>
+  <linearGradient id="paper"><stop stop-color="#fffbde"/><stop offset=".85" stop-color="#fffef2"/><stop offset="1" stop-color="#ebe6cc"/></linearGradient>
+  <path id="page" d="M0 87q-43-30-143-10L-131-71Q-53-92 0-58Z"/>
+  <g id="spark" fill="#d59636"><path d="M0-14Q1 0 12 0 1 1 0 14-1 1-12 0-1-1 0-14"/></g>
+  <g id="leaf"><path d="M0 0Q-25-55 3-84 29-44 0 0" fill="#3e9675"/><path d="M0 4V-65" stroke="#116751" stroke-width="2"/></g>
+ </defs>
+ <circle cx="222" cy="143" r="131" fill="#99d6b6" opacity=".28"/>
+ <circle cx="226" cy="147" r="115" stroke="#70af96" stroke-dasharray="3 7"/>
+ <use href="#spark" x="79" y="57"/><use href="#spark" x="408" y="172"/>
+ <g transform="translate(84 203) rotate(-41)"><use href="#leaf"/><use href="#leaf" transform="rotate(25) scale(1.3)"/><use href="#leaf" transform="rotate(-28) scale(.75)"/></g>
+ <ellipse cx="229" cy="254" rx="187" ry="10" fill="#176c52" opacity=".16"/>
+ <g transform="translate(221 147) rotate(-7)">
+  <path fill="#083f37" d="M-157-66Q-60-88 0-50 75-85 154-58L166 104Q62 81 0 109-83 76-168 97Z"/>
+  <path fill="#198067" d="M-155-73Q-81-90 0-55 88-88 152-65L161 95Q64 74 0 101-81 69-163 89Z"/>
+  <path fill="#cec7a9" d="M-137-68Q-56-93 0-53 62-91 137-62L149 86Q72 69 0 95-68 64-150 81Z"/>
+  <use href="#page" fill="url(#paper)"/><use href="#page" transform="scale(-1 1)" fill="url(#paper)"/>
+  <path d="M-111-47Q-64-53-28-42" stroke="#115d50" stroke-width="8" stroke-linecap="round"/>
+  <g stroke="#9ebbb0" stroke-width="4" stroke-linecap="round">
+   <path d="M-112-25Q-59-31-24-18M-114-10Q-54-16-24-3M-115 5Q-63 0-41 6M-117 34Q-62 28-27 43M-118 49Q-81 44-60 48M25 44Q59 30 113 36M25 58Q61 44 96 49"/>
+  </g>
+  <g transform="translate(25 -31) rotate(-5)">
+   <rect width="84" height="60" rx="6" fill="#d6ebd9"/>
+   <path d="M14 48V33m17 15V23m17 25V29m17 19V11" stroke="#147561" stroke-width="10"/>
+  </g>
+  <path d="M-96 73v35l12-9 12 10V71Z" fill="#eb8851"/>
+ </g>
+ <g transform="translate(379 17) rotate(29)">
+  <rect x="-11" width="22" height="169" rx="7" fill="#f8a649"/>
+  <path fill="#ffdb76" d="M-11 25H1v144h-12Z"/>
+  <path fill="#cc7347" d="M6 25h5v144H6Z"/>
+  <path fill="#ffe0ac" d="M-11 169h22L0 199Z"/>
+  <path fill="#113b35" d="M-4 188h8l-4 11ZM-11 14h22v12h-22Z"/>
+ </g>
+</svg>

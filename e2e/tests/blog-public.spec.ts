@@ -232,3 +232,60 @@ test("the header links to the blog", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/\/blog$/);
 });
+
+for (const locale of ["vi", "en"] as const) {
+  test("article navigation and sharing in " + locale, async ({ page }) => {
+    const width = locale === "vi" ? 320 : 1360;
+    const prefix = locale === "vi" ? "" : "/en";
+    const label = (key: string) => t("blog.article." + key, {}, locale);
+    await page.setViewportSize({ width, height: 800 });
+    const path = prefix + "/blog/" + POST.slug;
+    await page.goto(path + "?ref=example");
+    const article = page.getByRole("article");
+    await expect(article.getByRole("heading", { level: 1 })).toHaveAttribute(
+      "lang",
+      "vi",
+    );
+    if (locale === "en")
+      await expect(article.getByText(label("inVietnamese"))).toBeVisible();
+    const toc = article.getByTestId("blog-toc");
+    if (width === 320) {
+      const toggle = toc.getByRole("button");
+      await expect(toc.locator("ol")).toBeHidden();
+      await toggle.press("Enter");
+      await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    }
+    await expect(toc.locator("ol")).toBeVisible();
+    await toc.getByRole("link").last().click();
+    await expect(page).toHaveURL(/#vi-du-2$/);
+    await page.evaluate(() =>
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          async writeText(url: string) {
+            if (document.body.dataset.copied) throw new Error("denied");
+            document.body.dataset.copied = url;
+          },
+        },
+      }),
+    );
+    await article.getByRole("button", { name: label("copyLink") }).click();
+    await expect(page.locator("body")).toHaveAttribute(
+      "data-copied",
+      new URL(path, page.url()).href,
+    );
+    await article.getByRole("button", { name: label("linkCopied") }).click();
+    await expect(article.getByRole("alert")).toHaveText(label("linkFailed"));
+    await article.getByRole("link", { name: label("backToTop") }).click();
+    await expect(page).toHaveURL(/#blog:top$/);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    await page.goto(prefix + "/blog/" + SECOND.slug);
+    await expect(page.getByTestId("blog-toc")).toHaveCount(0);
+    await expect(
+      page
+        .getByRole("article")
+        .getByRole("link", { name: t("blog.allArticles", {}, locale) }),
+    ).toHaveAttribute("href", prefix + "/blog");
+  });
+}

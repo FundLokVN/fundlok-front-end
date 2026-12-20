@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
+import { isBlogMediaUrl } from "@/lib/blog/links";
+import { CopyArticleLink } from "../_components/CopyArticleLink";
+import s from "../_components/article.module.css";
+import { ArrowLeft, ArrowUp, ChevronRight } from "lucide-react";
 
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
@@ -129,70 +133,98 @@ export default async function BlogPostPage({ params }: { params: PostParams }) {
       {/* Opaque and full height, like /blog: see the note there. */}
       <div className="relative flex min-h-[100dvh] w-full flex-col overflow-x-clip bg-background text-foreground">
         <SiteHeader />
-        <article className="mx-auto w-full max-w-3xl flex-1 px-6 py-10 md:py-14">
-          <nav aria-label={t("blog.breadcrumbLabel")}>
-            <ol className="flex flex-wrap items-center gap-1 text-sm text-muted-foreground">
-              <li className="flex items-center gap-1">
-                <Link
-                  href={localizedPath("/", lang)}
-                  className="hover:text-foreground"
-                >
-                  {t("blog.breadcrumbHome")}
-                </Link>
-                <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-              </li>
-              <li className="flex items-center gap-1">
-                <Link
-                  href={localizedPath("/blog", lang)}
-                  className="hover:text-foreground"
-                >
-                  {t("blog.breadcrumbBlog")}
-                </Link>
-                <ChevronRight aria-hidden className="h-3.5 w-3.5" />
-              </li>
-              <li aria-current="page" className="line-clamp-1 max-w-[16rem]">
-                {post.title}
-              </li>
-            </ol>
-          </nav>
-
-          <header className="mt-6 flex flex-col gap-4">
-            <h1 className="text-3xl font-bold leading-tight tracking-tight text-foreground md:text-4xl">
-              {post.title}
-            </h1>
-            <PostMeta post={post} t={t} locale={lang} showUpdated />
-          </header>
-
-          <BlogCover
-            src={post.cover_image_url}
-            alt={post.cover_alt}
-            sizes="(min-width: 768px) 48rem, 100vw"
-            preload
-            className="mt-8 rounded-xl border"
-          />
-
-          {toc.length >= 2 && (
-            <div className="mt-8">
-              <TableOfContents entries={toc} title={t("blog.toc")} />
+        <article className={s.article} id="blog:top">
+          <header className={s.hero}>
+            <div className={s.wrap}>
+              <nav aria-label={t("blog.breadcrumbLabel")}>
+                <ol className={s.crumbs}>
+                  <li>
+                    <Link href={localizedPath("/", lang)}>
+                      {t("blog.breadcrumbHome")}
+                    </Link>
+                    <ChevronRight size={14} aria-hidden />
+                  </li>
+                  <li>
+                    <Link href={localizedPath("/blog", lang)}>
+                      {t("blog.breadcrumbBlog")}
+                    </Link>
+                    <ChevronRight size={14} aria-hidden />
+                  </li>
+                  <li aria-current="page" lang={post.locale}>
+                    {post.title}
+                  </li>
+                </ol>
+              </nav>
+              <div className={s.intro}>
+                <div>
+                  {lang !== post.locale && post.locale === "vi" && (
+                    <p className={s.language}>
+                      {t("blog.article.inVietnamese")}
+                    </p>
+                  )}
+                  <h1 lang={post.locale}>{post.title}</h1>
+                  {post.excerpt && (
+                    <p lang={post.locale} className={s.excerpt}>
+                      {post.excerpt}
+                    </p>
+                  )}
+                  <PostMeta post={post} t={t} locale={lang} showUpdated />
+                </div>
+                {isBlogMediaUrl(post.cover_image_url) ? (
+                  <div lang={post.locale}>
+                    <BlogCover
+                      src={post.cover_image_url}
+                      alt={post.cover_alt}
+                      sizes="(min-width: 940px) 440px, 92vw"
+                      preload
+                      className={s.cover}
+                    />
+                  </div>
+                ) : (
+                  <Image
+                    className={s.illustration}
+                    width={460}
+                    height={290}
+                    alt=""
+                    src="/images/article-notebook.svg"
+                    unoptimized
+                    loading="eager"
+                  />
+                )}
+              </div>
             </div>
-          )}
-
-          <div
-            className="prose prose-neutral mt-8 max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-a:text-primary prose-img:rounded-lg"
-            data-testid="blog-post-body"
-          >
-            {renderBlogContent(post.content)}
+          </header>
+          <div className={s.reading}>
+            <aside className={s.rail}>
+              {toc.length >= 2 && (
+                <TableOfContents
+                  entries={toc}
+                  language={post.locale}
+                  title={t("blog.toc")}
+                />
+              )}
+              <CopyArticleLink key={post.slug} />
+            </aside>
+            <div className={s.column}>
+              <div
+                lang={post.locale}
+                className={s.body}
+                data-testid="blog-post-body"
+              >
+                {renderBlogContent(post.content)}
+              </div>
+              <footer className={s.end}>
+                <Link href={localizedPath("/blog", lang)}>
+                  <ArrowLeft size={17} aria-hidden />
+                  {t("blog.allArticles")}
+                </Link>
+                <a href="#blog:top">
+                  {t("blog.article.backToTop")}
+                  <ArrowUp size={17} aria-hidden />
+                </a>
+              </footer>
+            </div>
           </div>
-
-          <footer className="mt-12 border-t pt-6">
-            <Link
-              href={localizedPath("/blog", lang)}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-            >
-              <ArrowLeft className="h-4 w-4" />
-              {t("blog.allArticles")}
-            </Link>
-          </footer>
         </article>
         <SiteFooter locale={lang} />
       </div>
