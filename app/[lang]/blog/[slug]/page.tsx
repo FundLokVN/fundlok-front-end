@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { isBlogMediaUrl } from "@/lib/blog/links";
+import { ArticleShareLinks } from "../_components/ArticleShareLinks";
 import { CopyArticleLink } from "../_components/CopyArticleLink";
 import s from "../_components/article.module.css";
 import { ArrowLeft, ArrowUp, ChevronRight } from "lucide-react";
@@ -204,6 +205,7 @@ export default async function BlogPostPage({ params }: { params: PostParams }) {
                 />
               )}
               <CopyArticleLink key={post.slug} />
+              <ArticleShareLinks slug={post.slug} locale={lang} />
             </aside>
             <div className={s.column}>
               <div

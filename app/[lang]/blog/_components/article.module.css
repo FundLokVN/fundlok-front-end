@@ -181,6 +181,26 @@
   font-weight: 600;
   cursor: pointer;
 }
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.socials a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: var(--soft);
+}
+.socials a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.socials a:hover,
 .share button:hover {
   box-shadow: inset 0 0 0 1px var(--accent);
 }

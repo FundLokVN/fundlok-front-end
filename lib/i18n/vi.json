@@ -2477,7 +2477,8 @@
       "copyLink": "Sao chép liên kết",
       "inVietnamese": "Bài viết bằng tiếng Việt",
       "linkCopied": "Đã sao chép",
-      "linkFailed": "Hãy sao chép liên kết từ thanh địa chỉ."
+      "linkFailed": "Hãy sao chép liên kết từ thanh địa chỉ.",
+      "shareOn": "Chia sẻ qua {platform}"
     },
     "breadcrumbBlog": "Blog",
     "breadcrumbHome": "Trang chủ",

@@ -2477,7 +2477,8 @@
       "copyLink": "Copy link",
       "inVietnamese": "Article in Vietnamese",
       "linkCopied": "Link copied",
-      "linkFailed": "Copy the link from your browser’s address bar."
+      "linkFailed": "Copy the link from your browser’s address bar.",
+      "shareOn": "Share on {platform}"
     },
     "breadcrumbBlog": "Blog",
     "breadcrumbHome": "Home",
