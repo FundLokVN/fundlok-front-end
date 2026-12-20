@@ -1,5 +1,6 @@
 "use client";
 
+import { readHeroRate, clearHeroRate } from "@/lib/hero-rate";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   computeQuizRate,
@@ -77,7 +78,7 @@ function readTrackingFromUrl(): QuizTracking | null {
   }
 }
 
-function loadInitialState(): QuizState {
+function loadSavedState(): QuizState {
   const fromUrl = readTrackingFromUrl();
   try {
     const raw = window.sessionStorage.getItem(STORAGE_KEY);
@@ -143,7 +144,23 @@ function loadInitialState(): QuizState {
   return { ...EMPTY, tracking: fromUrl };
 }
 
+function loadInitialState(): QuizState {
+  const saved = loadSavedState();
+  const draft = readHeroRate();
+  if (draft?.audience !== "sme") return saved;
+  const base = saved.sentInquiryId ? EMPTY : saved;
+  return {
+    ...base,
+    tracking: saved.tracking,
+    step: base.industry && base.operatingBand ? RESULT_STEP : 1,
+    amountVnd: draft.amountVnd,
+    tenorMonths: draft.months,
+    revenueDigits: String(draft.revenue),
+  };
+}
+
 export function useSmeQuiz() {
+  useEffect(() => clearHeroRate("sme"), []);
   const [state, setState] = useState<QuizState>(loadInitialState);
   // Keep contact details across edits in this tab, never in sessionStorage.
   const [fullName, setFullName] = useState("");
