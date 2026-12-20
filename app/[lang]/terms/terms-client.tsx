@@ -15,7 +15,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import SiteHeader from "@/components/site-header";
-import { BackgroundBlobs } from "@/components/background-blobs";
+import styles from "./terms.module.css";
 import { useTranslations } from "@/lib/i18n";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -63,84 +63,78 @@ export function TermsClient({
   }, [searchQuery, sections]);
 
   return (
-    // overflow-x-clip, not -hidden: `hidden` makes this wrapper a scroll
-    // container, and the sticky table of contents below then sticks to it
-    // (i.e. never) instead of the viewport. `clip` hides the background
-    // blobs' overflow without that side effect.
-    <div className="relative min-h-screen w-full bg-background text-foreground overflow-x-clip">
+    <div className={styles.page}>
       <SiteHeader />
-      <BackgroundBlobs variant="compact" />
-
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
-        {/* Breadcrumb Navigation */}
-        <div className="flex items-center justify-between gap-4 pb-8 border-b border-border/60">
+      <header className={styles.forest}>
+        <div className={`${styles.wrap} ${styles.hero}`}>
           <Link
             href={localize("/")}
-            className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
+            className="inline-flex items-center gap-2 mb-6 text-sm font-medium text-white/80 hover:text-white transition-colors group"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             {t("termsPage.backToHome")}
           </Link>
+          <div className="space-y-4">
+            <div className={styles.label}>
+              <Shield className="size-4" />
+              {t("termsPage.badge")}
+            </div>
+
+            <h1 className="font-bold">{t("termsPage.title")}</h1>
+
+            <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-3 gap-y-2 text-xs sm:text-sm text-white/85">
+              <span>
+                {t("termsPage.version").replace("{version}", version)}
+              </span>
+              <span aria-hidden>•</span>
+              <span>{t("termsPage.lastUpdated")}</span>
+              <span className="hidden sm:inline" aria-hidden>
+                •
+              </span>
+              <button
+                type="button"
+                onClick={handleCopyLink}
+                className="inline-flex items-center gap-1.5 text-(--lime) hover:underline cursor-pointer font-medium transition-colors"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                    <span className="text-(--lime)">
+                      {t("termsPage.shareCopied")}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <Share2 className="h-3.5 w-3.5" />
+                    <span>{t("termsPage.share")}</span>
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="space-y-1 text-sm sm:text-[15px] leading-relaxed max-w-3xl">
+              {preface.map((line, idx) => (
+                <p key={idx}>{line}</p>
+              ))}
+            </div>
+          </div>
         </div>
-
-        {/* Hero Header */}
-        <header className="py-10 space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            <Shield className="h-3.5 w-3.5" />
-            {t("termsPage.badge")}
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-foreground text-balance">
-            {t("termsPage.title")}
-          </h1>
-
-          <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm text-muted-foreground">
-            <span>{t("termsPage.version").replace("{version}", version)}</span>
-            <span aria-hidden>•</span>
-            <span>{t("termsPage.lastUpdated")}</span>
-            <span aria-hidden>•</span>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 hover:text-foreground font-medium transition-colors"
-            >
-              {copiedLink ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-emerald-500" />
-                  <span className="text-emerald-600 dark:text-emerald-400">
-                    {t("termsPage.shareCopied")}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <Share2 className="h-3.5 w-3.5" />
-                  <span>{t("termsPage.share")}</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="space-y-1.5 text-xs sm:text-sm text-muted-foreground leading-relaxed max-w-3xl">
-            {preface.map((line, idx) => (
-              <p key={idx}>{line}</p>
-            ))}
-          </div>
-        </header>
-
+      </header>
+      <div className={`${styles.wrap} pt-7 pb-16`}>
         {/* Mandatory notice: how FundLok works and how money moves */}
         <aside
           aria-label={t("termsPage.noticeTitle")}
-          className="mb-10 rounded-2xl border border-emerald-500/30 bg-emerald-500/5 dark:bg-emerald-950/20 p-5 md:p-6 backdrop-blur-md"
+          className={`${styles.notice} mb-7 p-5 md:p-6`}
         >
-          <div className="flex items-start gap-4">
-            <div className="h-10 w-10 shrink-0 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+          <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2">
+            <div className="sm:row-span-2 h-10 w-10 shrink-0 rounded-xl bg-(--forest) flex items-center justify-center text-(--lime)">
               <Building2 className="h-5 w-5" />
             </div>
-            <div className="space-y-1.5">
-              <h2 className="text-sm font-bold text-foreground">
+            <div className="contents">
+              <h2 className="text-base font-bold self-center sm:self-start">
                 {t("termsPage.noticeTitle")}
               </h2>
-              <p className="text-xs sm:text-sm leading-relaxed text-muted-foreground">
+              <p className="col-span-2 sm:col-span-1 sm:col-start-2 text-sm sm:text-[15px] leading-relaxed">
                 {t("termsPage.noticeBanner")}
               </p>
             </div>
@@ -148,7 +142,7 @@ export function TermsClient({
         </aside>
 
         {/* Content Layout: Sticky Sidebar Navigation + Terms Body */}
-        <div className="grid gap-10 lg:grid-cols-[260px_1fr]">
+        <div className="grid gap-7 lg:grid-cols-[290px_minmax(0,1fr)]">
           {/* Sidebar Navigation */}
           <nav
             aria-label={t("termsPage.tableOfContents")}
@@ -156,8 +150,8 @@ export function TermsClient({
             // a short screen scrolls the list rather than losing its end.
             className="hidden lg:block space-y-6 sticky top-24 self-start max-h-[calc(100dvh-7rem)] overflow-y-auto"
           >
-            <div className="rounded-2xl border border-border/60 bg-card/60 p-4 backdrop-blur-md">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3 px-2">
+            <div className={`${styles.box} ${styles.contents} p-4`}>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-(--action) mb-3 px-2 pt-2">
                 {t("termsPage.tableOfContents")}
               </h3>
               <ul className="space-y-1 text-sm">
@@ -165,7 +159,7 @@ export function TermsClient({
                   <li key={sec.id}>
                     <a
                       href={`#${sec.id}`}
-                      className="flex items-center justify-between rounded-lg px-2.5 py-1.5 font-medium text-muted-foreground hover:bg-muted/50 hover:text-foreground transition-colors group"
+                      className="flex items-center justify-between rounded-lg px-2.5 py-2 font-medium transition-colors group"
                     >
                       <span className="min-w-0 break-words">{sec.title}</span>
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -175,7 +169,7 @@ export function TermsClient({
               </ul>
             </div>
 
-            <div className="rounded-2xl border border-border/60 bg-card/40 p-4 space-y-2.5">
+            <div className={`${styles.box} p-5 space-y-2.5`}>
               <div className="flex items-center gap-2 text-xs font-semibold text-foreground">
                 <Lock className="h-4 w-4 text-emerald-500" />
                 {t("termsPage.complianceTitle")}
@@ -187,16 +181,17 @@ export function TermsClient({
           </nav>
 
           {/* Main Legal Content */}
-          <section className="space-y-12">
+          <section className="space-y-5">
             {/* Search Filter */}
-            <div className="relative">
-              <Search className="absolute left-3.5 top-3.5 h-4 w-4 text-muted-foreground" />
+            <div className={`${styles.search} relative`}>
+              <Search className="absolute left-4 top-3.5 size-5 text-(--action)" />
               <Input
-                type="text"
+                type="search"
+                aria-label={t("termsPage.searchPlaceholder")}
                 placeholder={t("termsPage.searchPlaceholder")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-10 h-11 bg-card/50 border-border/60"
+                className="h-12 pl-12"
               />
             </div>
 
@@ -212,11 +207,11 @@ export function TermsClient({
                 <article
                   key={sec.id}
                   id={sec.id}
-                  className="rounded-3xl border border-border/60 bg-card/60 p-6 md:p-8 shadow-sm backdrop-blur-md scroll-mt-24 space-y-8"
+                  className={`${styles.box} p-5 md:p-8 scroll-mt-24 space-y-6`}
                 >
                   <div className="border-b border-border/50 pb-4">
-                    <span className="eyebrow">{sec.badge}</span>
-                    <h2 className="text-2xl font-bold tracking-tight text-foreground mt-1">
+                    <span className={styles.label}>{sec.badge}</span>
+                    <h2 className="text-2xl md:text-3xl font-bold tracking-tight mt-2">
                       {sec.title}
                     </h2>
                   </div>
@@ -233,7 +228,7 @@ export function TermsClient({
                           </h3>
                         )}
                         <div
-                          className={`space-y-2.5 text-sm text-muted-foreground leading-relaxed ${item.heading ? "pl-6" : ""}`}
+                          className={`space-y-4 text-[15px] sm:text-base leading-[1.75] ${item.heading ? "pl-6" : ""}`}
                         >
                           {item.content.map((paragraph, pIdx) => (
                             <p key={pIdx}>{paragraph}</p>
@@ -247,9 +242,11 @@ export function TermsClient({
             )}
 
             {/* Support Callout Box */}
-            <div className="rounded-2xl border border-border/60 bg-card/40 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div
+              className={`${styles.notice} p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}
+            >
               <div>
-                <h4 className="text-sm font-bold text-foreground">
+                <h4 className="text-base font-bold">
                   {t("termsPage.supportTitle")}
                 </h4>
                 <p className="text-xs text-muted-foreground mt-1">
