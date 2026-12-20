@@ -152,7 +152,7 @@ test.describe("switching language on the marketing site", () => {
     );
     await expect(page.locator('meta[name="keywords"]')).toHaveAttribute(
       "content",
-      /^FundLok,\s*vay vốn,\s*vay vốn cho doanh nghiệp,/,
+      /^FundLok,\s*vay vốn,\s*vay vốn cho doanh nghiệp,\s*vay tiền cho doanh nghiệp,/,
     );
     expect(vietnamese, "partners section").toContain("Đối tác & chương trình");
     expect(vietnamese, "team section").toContain("Đội ngũ sáng lập");
