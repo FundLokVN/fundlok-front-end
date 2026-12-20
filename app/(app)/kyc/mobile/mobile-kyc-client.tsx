@@ -31,7 +31,8 @@ import type {
   VerificationMode,
 } from "@/services/gverify.service";
 import type { ApiError } from "@/lib/types";
-import { apiErrorMessage, backendText } from "@/lib/api-error-message";
+import { rejectionHint } from "@/lib/verification-rejection";
+import { apiErrorMessage } from "@/lib/api-error-message";
 
 // Phone side of the QR handoff: opened by scanning the desktop QR, carries a
 // short-lived token in the query string (?token=…) instead of a login cookie.
@@ -64,6 +65,7 @@ export function MobileKycClient() {
   // The phone session has no query cache to lean on — track the outcome of
   // this submission locally.
   const [verdict, setVerdict] = useState<GVerifyVerifyResponse | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
 
   useEffect(() => {
@@ -74,6 +76,7 @@ export function MobileKycClient() {
 
   const handleSubmit = async () => {
     setFailure(null);
+    setUnavailable(false);
     try {
       const res = await submit({
         expected_mode: effectiveMode,
@@ -87,8 +90,12 @@ export function MobileKycClient() {
         resetFailures();
       }
     } catch (err) {
-      recordFailure();
       const apiError = err as ApiError;
+      if (apiError?.status === 503) {
+        setUnavailable(true);
+        return;
+      }
+      recordFailure();
       const code =
         apiError?.code ||
         (apiError?.details as { code?: string })?.code ||
@@ -150,17 +157,12 @@ export function MobileKycClient() {
           <StatusBlock
             icon={<XCircle className="h-12 w-12 text-destructive" />}
             title={t("kyc.declinedTitle")}
-            hint={backendText(
-              verdict.rejection_reason,
-              locale,
-              t("kyc.declinedHint"),
-            )}
+            hint={rejectionHint(verdict.rejection_reason, locale, t)}
           >
             <div className="flex flex-col gap-2 w-full">
-              <Button className="h-11 w-full" onClick={retake}>
-                <RotateCcw className="mr-2 h-4 w-4" />
-                {t("kyc.retryBtn")}
-              </Button>
+              <p className="text-sm text-muted-foreground">
+                {t("kyc.localCheck.newQr")}
+              </p>
               {failureCount >= 3 && (
                 <Button
                   variant="outline"
@@ -219,6 +221,11 @@ export function MobileKycClient() {
 
             {effectiveMode === "MANUAL" && <ManualReviewNotice />}
 
+            {unavailable && (
+              <p role="alert" className="text-sm text-destructive">
+                {t("kyc.temporarilyUnavailable")}
+              </p>
+            )}
             <CaptureTabs
               images={images}
               disabled={submitting}

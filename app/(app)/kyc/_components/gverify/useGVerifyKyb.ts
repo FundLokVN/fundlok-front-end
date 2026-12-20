@@ -134,7 +134,12 @@ export function useGVerifyKyb() {
     [documentType, setFile],
   );
 
-  const ready = document.file !== null;
+  const tax = details.taxCode.trim();
+  const isBranch = documentType === "COMPANY_BRANCH";
+  const taxInvalid =
+    tax !== "" &&
+    !(isBranch ? /^[0-9]{10}-?[0-9]{3}$/ : /^[0-9]{10}$/).test(tax);
+  const ready = document.file !== null && !taxInvalid;
 
   const submit = useCallback(
     async (options?: {
@@ -146,7 +151,11 @@ export function useGVerifyKyb() {
       setInFlight(true);
       try {
         const document_b64 = await fileToBase64(document.file as File);
-        const trimmedTax = details.taxCode.trim();
+        const rawTax = details.taxCode.trim();
+        const trimmedTax =
+          documentType === "COMPANY_BRANCH"
+            ? rawTax.replace(/^([0-9]{10})([0-9]{3})$/, "$1-$2")
+            : rawTax;
         const trimmedLicense = details.licenseCode.trim();
         return await verify({
           document_b64,
@@ -174,6 +183,7 @@ export function useGVerifyKyb() {
     details,
     setDetail,
     ready,
+    taxInvalid,
     submit,
     submitting,
   };

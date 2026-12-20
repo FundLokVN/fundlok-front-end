@@ -30,6 +30,7 @@ import {
   useAdminKybVerification,
   useResolveKybReview,
 } from "@/hooks/use-admin";
+import { localField, rejectionHint } from "@/lib/verification-rejection";
 import { useTranslations } from "@/lib/i18n";
 import { formatDate, formatDateTime } from "@/lib/format-date";
 import { enumLabel } from "@/lib/enum-labels";
@@ -218,12 +219,23 @@ export function KybReviewSheet({
             )}
 
             {/* --- The certificate --- */}
-            <section className="space-y-3">
-              <h3 className="text-sm font-semibold">
-                {t("admin.kybReviews.certificateHeading")}
-              </h3>
-              <KybCertificatePreview verificationId={data.id} />
-            </section>
+            {data.status === "REJECTED" &&
+            !data.provider_checked &&
+            localField(data.rejection_reason) ? (
+              <section className="space-y-2 text-sm">
+                <p>{t("kyc.localCheck.source")}</p>
+                <p className="text-muted-foreground">
+                  {rejectionHint(data.rejection_reason, locale, t)}
+                </p>
+              </section>
+            ) : (
+              <section className="space-y-3">
+                <h3 className="text-sm font-semibold">
+                  {t("admin.kybReviews.certificateHeading")}
+                </h3>
+                <KybCertificatePreview verificationId={data.id} />
+              </section>
+            )}
 
             <Separator />
 

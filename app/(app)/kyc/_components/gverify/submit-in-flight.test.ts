@@ -138,3 +138,27 @@ describe("KYB submit", () => {
     expect(result.current.submitting).toBe(false);
   });
 });
+
+it.each(["0123456789001", "0123456789-001"])(
+  "keeps a branch suffix on retry for %s",
+  async (tax) => {
+    verifyKyb.mockResolvedValue({ status: "REJECTED" });
+    const { result } = renderHook(() => useGVerifyKyb());
+    act(() => result.current.selectDocumentType("COMPANY_BRANCH"));
+    act(() => {
+      result.current.setFile(image("certificate"));
+      result.current.setDetail("taxCode", tax);
+    });
+    await waitFor(() => expect(result.current.ready).toBe(true));
+    await act(async () => {
+      await result.current.submit();
+    });
+    await act(async () => {
+      await result.current.submit();
+    });
+    expect(verifyKyb).toHaveBeenCalledTimes(2);
+    for (const [body] of verifyKyb.mock.calls) {
+      expect(body.tax_code).toBe("0123456789-001");
+    }
+  },
+);

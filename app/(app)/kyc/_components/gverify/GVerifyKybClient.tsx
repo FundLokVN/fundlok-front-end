@@ -47,7 +47,8 @@ import { useGVerifyKyb } from "./useGVerifyKyb";
 import { useVerificationFailures } from "../use-verification-failures";
 import { VerificationHelpDialog } from "../VerificationHelpDialog";
 import type { ApiError } from "@/lib/types";
-import { apiErrorMessage, backendText } from "@/lib/api-error-message";
+import { localField, rejectionHint } from "@/lib/verification-rejection";
+import { apiErrorMessage } from "@/lib/api-error-message";
 
 // HOUSEHOLD was dropped 2026-07-15 per the provider integration guide — OCR X
 // business verification covers company and branch certificates.
@@ -100,6 +101,7 @@ export function GVerifyKybClient() {
     details,
     setDetail,
     ready,
+    taxInvalid,
     submit,
     submitting,
   } = useGVerifyKyb();
@@ -144,7 +146,9 @@ export function GVerifyKybClient() {
       if (!verdict) return;
       setRetaking(false);
       if (verdict.status === "REJECTED" || verdict.status === "FAILED") {
-        reset();
+        const field = localField(verdict.rejection_reason);
+        if (field === "certificate") setFile(null);
+        else if (field !== "taxCode") reset();
         setStep(1);
         recordFailure();
       } else if (verdict.status === "APPROVED") {
@@ -152,6 +156,14 @@ export function GVerifyKybClient() {
       }
     } catch (err) {
       const apiError = err as ApiError;
+      if (apiError?.status === 503) {
+        toast({
+          variant: "destructive",
+          title: t("kyc.gv.errorTitle"),
+          description: t("kyc.temporarilyUnavailable"),
+        });
+        return;
+      }
       setRetaking(false);
       const code =
         apiError?.code ||
@@ -262,11 +274,7 @@ export function GVerifyKybClient() {
                 ? t("kyc.gv.failedHint")
                 : status.rejection_code === "NOT_A_REPRESENTATIVE"
                   ? t("kyc.kyb.notRepresentativeHint")
-                  : backendText(
-                      status.rejection_reason,
-                      locale,
-                      t("kyc.declinedHint"),
-                    )
+                  : rejectionHint(status.rejection_reason, locale, t)
             }
           >
             <div className="flex flex-col gap-2 w-full">
@@ -411,14 +419,39 @@ export function GVerifyKybClient() {
                   </label>
                   <NumericInput
                     id="kyb-tax-code"
-                    maxLength={14}
-                    placeholder="1501167629"
-                    value={details.taxCode}
+                    aria-invalid={taxInvalid}
+                    aria-describedby="kyb-tax-help"
+                    placeholder={
+                      documentType === "COMPANY_BRANCH"
+                        ? "1501167629-001"
+                        : "1501167629"
+                    }
+                    value={
+                      documentType === "COMPANY_BRANCH"
+                        ? details.taxCode.replace(
+                            /^([0-9]{10})([0-9]+)/,
+                            "$1-$2",
+                          )
+                        : details.taxCode
+                    }
                     disabled={submitting}
                     onValueChange={(digits) => setDetail("taxCode", digits)}
                   />
-                  <p className="text-xs text-muted-foreground">
-                    {t("kyc.kyb.taxCodeHint")}
+                  <p
+                    id="kyb-tax-help"
+                    className={
+                      taxInvalid
+                        ? "text-xs text-destructive"
+                        : "text-xs text-muted-foreground"
+                    }
+                  >
+                    {taxInvalid
+                      ? t(
+                          documentType === "COMPANY_BRANCH"
+                            ? "kyc.kyb.branchTaxFormat"
+                            : "kyc.kyb.companyTaxFormat",
+                        )
+                      : t("kyc.kyb.taxCodeHint")}
                   </p>
                 </div>
 

@@ -101,9 +101,12 @@ export function useGVerifyHandoff() {
   });
 }
 
-export function useGVerifyHandoffToken(enabled = true) {
+export function useGVerifyHandoffToken(
+  enabled = true,
+  previousAttempt: string | null = null,
+) {
   return useQuery<GVerifyHandoffResponse, ApiError>({
-    queryKey: gverifyKeys.handoff(),
+    queryKey: [...gverifyKeys.handoff(), previousAttempt],
     queryFn: () => gverifyService.createHandoff(),
     staleTime: 5 * 60 * 1000,
     retry: false,

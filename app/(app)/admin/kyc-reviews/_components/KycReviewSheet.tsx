@@ -30,6 +30,7 @@ import {
   useAdminKycVerification,
   useResolveKycVerification,
 } from "@/hooks/use-admin";
+import { localField, rejectionHint } from "@/lib/verification-rejection";
 import { useTranslations } from "@/lib/i18n";
 import { formatDate, formatDateTime } from "@/lib/format-date";
 import { enumLabel } from "@/lib/enum-labels";
@@ -387,20 +388,31 @@ export function KycReviewSheet({
             <Separator />
 
             {/* --- Evidence --- */}
-            <section className="space-y-3">
-              <h3 className="text-sm font-semibold">
-                {t("admin.kycReviews.imagesHeading")}
-              </h3>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                {KYC_IMAGE_NAMES.map((name) => (
-                  <KycImageTile
-                    key={name}
-                    verificationId={data.id}
-                    name={name}
-                  />
-                ))}
-              </div>
-            </section>
+            {data.status === "REJECTED" &&
+            !data.provider_checked &&
+            localField(data.rejection_reason) ? (
+              <section className="space-y-2 text-sm">
+                <p>{t("kyc.localCheck.source")}</p>
+                <p className="text-muted-foreground">
+                  {rejectionHint(data.rejection_reason, locale, t)}
+                </p>
+              </section>
+            ) : (
+              <section className="space-y-3">
+                <h3 className="text-sm font-semibold">
+                  {t("admin.kycReviews.imagesHeading")}
+                </h3>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {KYC_IMAGE_NAMES.map((name) => (
+                    <KycImageTile
+                      key={name}
+                      verificationId={data.id}
+                      name={name}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* --- Decision --- */}
             <Separator />

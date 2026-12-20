@@ -4983,7 +4983,9 @@
       "approvedHint": "Doanh nghiệp của bạn hợp lệ. Đang chuyển tới hồ sơ vay…",
       "approvedTitle": "Doanh nghiệp đã được xác minh",
       "backBtn": "Quay lại",
+      "branchTaxFormat": "Nhập 10 chữ số và 3 chữ số của chi nhánh hoặc để trống.",
       "clickToAdd": "Nhấn để thêm ảnh hoặc PDF",
+      "companyTaxFormat": "Nhập mã số thuế gồm 10 chữ số hoặc để trống.",
       "consent": "Giấy chứng nhận của bạn được gửi an toàn tới đối tác xác minh để đọc thông tin và đối chiếu với cơ quan thuế, và được lưu trữ an toàn theo yêu cầu tuân thủ về xác minh doanh nghiệp.",
       "consentManual": "Giấy chứng nhận của bạn được lưu trữ an toàn và được đội ngũ của chúng tôi kiểm tra để xác minh doanh nghiệp, và được lưu trữ an toàn theo yêu cầu tuân thủ về xác minh doanh nghiệp.",
       "declinedTitle": "Xác minh doanh nghiệp thất bại",
@@ -5010,6 +5012,15 @@
       "typeCompany": "Doanh nghiệp",
       "typeLabel": "Loại giấy chứng nhận"
     },
+    "localCheck": {
+      "back": "Vui lòng chụp lại rõ nét mặt sau thẻ căn cước, đủ bốn góc.",
+      "certificate": "Vui lòng tải lại giấy đăng ký rõ nét, đúng loại đã chọn.",
+      "front": "Vui lòng chụp lại rõ nét mặt trước thẻ căn cước, đủ bốn góc.",
+      "newQr": "Trên máy tính, chọn thử lại rồi quét mã QR mới để gửi lại.",
+      "portrait": "Vui lòng chụp lại ảnh chân dung chính diện, rõ nét và chỉ có một khuôn mặt.",
+      "source": "FundLok đã từ chối hồ sơ này trước khi gửi đến đối tác xác minh. Các tệp đã tải lên không được lưu.",
+      "taxCode": "Vui lòng kiểm tra lại mã số thuế trên giấy đăng ký."
+    },
     "manualModeNotice": "Hiện đội ngũ của chúng tôi đang kiểm tra hồ sơ xác minh thủ công, nên bạn sẽ không nhận được kết quả ngay. Hãy gửi giấy tờ như bình thường, chúng tôi sẽ cập nhật trang này sau khi duyệt xong.",
     "modeChanged": "Chế độ xác minh vừa thay đổi. Hãy kiểm tra và gửi lại.",
     "newTab": {
@@ -5019,6 +5030,7 @@
     "retryBtn": "Thử lại",
     "returnBtn": "Quay lại",
     "startErrorDescription": "Đã xảy ra lỗi khi bắt đầu xác minh. Vui lòng thử lại.",
+    "temporarilyUnavailable": "Tạm thời chưa thể xác minh. Các tệp bạn đã chọn vẫn còn trên trang này. Vui lòng thử lại sau ít phút.",
     "title": "Xác minh danh tính"
   },
   "localeSwitcher": {
