@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import {
   Select,
   SelectContent,
@@ -12,49 +12,43 @@ import { useToast } from "@/hooks/use-toast";
 import { useTurnstile } from "@/hooks/use-turnstile";
 import { useSubmitContact } from "@/hooks/use-contact";
 import { CONTACT_PURPOSE_OPTIONS } from "@/lib/constants/contact-purposes";
-import { Loader2 } from "lucide-react";
+import { Loader2, ArrowRight } from "lucide-react";
 import { useTranslations } from "@/lib/i18n";
 import { apiErrorMessage } from "@/lib/api-error-message";
 
-// Matches the plain inputs below: the shadcn trigger ships a compact h-9
-// rounded-md control, so the size/radius/padding are overridden rather than
-// letting the select sit a few pixels shorter than its neighbours.
-const SELECT_TRIGGER_CLASS =
-  "w-full rounded-2xl border-border/40 bg-transparent px-4 py-3 text-sm shadow-none " +
-  "data-[size=default]:h-auto data-[placeholder]:text-muted-foreground " +
-  "dark:bg-transparent dark:hover:bg-transparent " +
-  "focus-visible:border-emerald-500 focus-visible:ring-0";
+const field =
+  "w-full min-w-0 rounded-xl border border-border bg-background/40 px-3.5 py-3 text-base sm:text-sm font-normal outline-none focus-visible:ring-2 focus-visible:ring-ring";
+// Keep the static server render and the first browser render identical.
+const noSubscribe = () => () => {};
+function linkedPurpose() {
+  const value = new URLSearchParams(window.location.search).get("purpose");
+  return (
+    CONTACT_PURPOSE_OPTIONS.find((option) => option.value === value)?.value ??
+    ""
+  );
+}
 
 export function ContactForm() {
   const { t, locale } = useTranslations();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [purpose, setPurpose] = useState(() => {
-    if (typeof window !== "undefined") {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const urlPurpose = params.get("purpose");
-        if (
-          urlPurpose &&
-          CONTACT_PURPOSE_OPTIONS.some((opt) => opt.value === urlPurpose)
-        ) {
-          return urlPurpose;
-        }
-      } catch {
-        // ignore
-      }
-    }
-    return "";
-  });
+  const initialPurpose = useSyncExternalStore(
+    noSubscribe,
+    linkedPurpose,
+    () => "",
+  );
+  const [chosenPurpose, setPurpose] = useState<string>();
+  const purpose = chosenPurpose ?? initialPurpose;
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
 
   // Cloudflare Turnstile Hook
   const {
     turnstileToken,
+    turnstileError,
     turnstileContainerRef,
     reset: resetTurnstile,
-  } = useTurnstile();
+  } = useTurnstile({ appearance: "interaction-only", size: "flexible" });
 
   const { toast } = useToast();
   const submitContact = useSubmitContact();
@@ -108,6 +102,7 @@ export function ContactForm() {
           resetTurnstile();
         },
         onError: (error) => {
+          resetTurnstile();
           toast({
             variant: "destructive",
             title: t("contactPage.form.failedToSendMessage"),
@@ -125,76 +120,107 @@ export function ContactForm() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
+    <form onSubmit={handleSubmit} className="space-y-4 text-sm font-medium">
       <div className="grid gap-4 sm:grid-cols-2">
+        <label className="grid min-w-0 gap-2">
+          {t("contactPage.form.namePlaceholder")}
+          <input
+            type="text"
+            autoComplete="name"
+            name="name"
+            className={field}
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            disabled={isPending}
+          />
+        </label>
+        <label className="grid min-w-0 gap-2">
+          {t("contactPage.form.emailPlaceholder")}
+          <input
+            type="email"
+            autoComplete="email"
+            name="email"
+            className={field}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            disabled={isPending}
+          />
+        </label>
+      </div>
+      <div className="grid gap-2">
+        <label htmlFor="contact-purpose">{t("contactPage.form.topic")}</label>
+        <Select value={purpose} onValueChange={setPurpose} disabled={isPending}>
+          <SelectTrigger
+            id="contact-purpose"
+            aria-required="true"
+            className={
+              field + " data-[size=default]:h-auto whitespace-normal text-left"
+            }
+          >
+            <SelectValue
+              placeholder={t("contactPage.form.purposePlaceholder")}
+            />
+          </SelectTrigger>
+          <SelectContent>
+            {CONTACT_PURPOSE_OPTIONS.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {t("contactPage.form.purposes." + option.labelKey)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+      <label className="grid gap-2">
+        {t("contactPage.form.subjectPlaceholder")}
         <input
           type="text"
-          placeholder={t("contactPage.form.namePlaceholder")}
-          className="w-full rounded-2xl border border-border/40 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-emerald-500"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          name="subject"
+          className={field}
+          value={subject}
+          onChange={(e) => setSubject(e.target.value)}
           required
           disabled={isPending}
         />
-        <input
-          type="email"
-          placeholder={t("contactPage.form.emailPlaceholder")}
-          className="w-full rounded-2xl border border-border/40 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-emerald-500"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
+      </label>
+      <label className="grid gap-2">
+        {t("contactPage.form.messagePlaceholder")}
+        <textarea
+          rows={4}
+          name="message"
+          placeholder={t("contactPage.form.hint")}
+          className={field + " resize-y"}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
           required
           disabled={isPending}
         />
-      </div>
-      <Select value={purpose} onValueChange={setPurpose} disabled={isPending}>
-        <SelectTrigger
-          className={SELECT_TRIGGER_CLASS}
-          aria-label={t("contactPage.form.purposePlaceholder")}
-        >
-          <SelectValue placeholder={t("contactPage.form.purposePlaceholder")} />
-        </SelectTrigger>
-        <SelectContent>
-          {CONTACT_PURPOSE_OPTIONS.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {t(`contactPage.form.purposes.${option.labelKey}`)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <input
-        type="text"
-        placeholder={t("contactPage.form.subjectPlaceholder")}
-        className="w-full rounded-2xl border border-border/40 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-emerald-500"
-        value={subject}
-        onChange={(e) => setSubject(e.target.value)}
-        required
-        disabled={isPending}
-      />
-      <textarea
-        placeholder={t("contactPage.form.messagePlaceholder")}
-        className="h-36 w-full resize-none rounded-2xl border border-border/40 bg-transparent px-4 py-3 text-sm outline-none transition-colors placeholder:text-muted-foreground focus:border-emerald-500"
-        value={message}
-        onChange={(e) => setMessage(e.target.value)}
-        required
-        disabled={isPending}
-      />
-
-      {/* Cloudflare Turnstile Spam Prevention */}
+      </label>
       {process.env.NEXT_PUBLIC_DISABLE_TURNSTILE !== "true" && (
-        <div className="flex justify-center py-2">
-          <div ref={turnstileContainerRef} />
+        <div ref={turnstileContainerRef} />
+      )}
+      {turnstileError && (
+        <div role="alert">
+          {t("contactPage.form.checkFailed")}{" "}
+          <button type="button" className="underline" onClick={resetTurnstile}>
+            {t("contactPage.form.retry")}
+          </button>
         </div>
       )}
-
       <button
         type="submit"
         disabled={isPending || !turnstileToken}
-        className="w-full sm:w-auto inline-flex items-center justify-center rounded-full bg-emerald-500 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-600 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+        className="inline-flex w-full items-center justify-center gap-3 rounded-full bg-emerald-800 px-5 py-3.5 font-semibold text-white hover:bg-emerald-900 dark:bg-emerald-300 dark:text-emerald-950 dark:hover:bg-emerald-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       >
-        {isPending && <Loader2 className="mr-2 h-3 w-3 animate-spin" />}
         {isPending
           ? t("contactPage.form.sending")
           : t("contactPage.form.sendMessage")}
+        {isPending ? (
+          <Loader2 aria-hidden className="size-4 animate-spin" />
+        ) : (
+          <ArrowRight size={18} aria-hidden />
+        )}
       </button>
     </form>
   );

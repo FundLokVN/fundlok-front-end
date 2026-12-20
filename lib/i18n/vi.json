@@ -2474,6 +2474,7 @@
     "breadcrumbLabel": "Đường dẫn",
     "empty": "Chưa có bài viết nào. Hãy quay lại sau.",
     "heading": "Blog FundLok",
+    "latest": "Bài viết mới nhất",
     "metaDescription": "Bài viết của FundLok về vốn lưu động, trả góp hằng ngày, điểm doanh nghiệp, lãi suất tham khảo và cách đầu tư vào doanh nghiệp vừa và nhỏ Việt Nam.",
     "metaTitle": "Blog: kiến thức về vốn cho doanh nghiệp vừa và nhỏ",
     "publishedOn": "Đăng ngày {date}",
@@ -2632,9 +2633,12 @@
     "emailLabel": "Email",
     "eyebrow": "Liên hệ",
     "form": {
+      "checkFailed": "Không thể xác minh bảo mật.",
       "completeSecurityCheck": "Vui lòng hoàn thành kiểm tra bảo mật.",
       "emailPlaceholder": "Email",
       "failedToSendMessage": "Gửi tin nhắn thất bại",
+      "heading": "Gửi tin nhắn",
+      "hint": "Bạn cần FundLok hỗ trợ điều gì?",
       "inquirySubmitted": "Cảm ơn bạn. Tin nhắn của bạn đã được gửi.",
       "messagePlaceholder": "Tin nhắn",
       "messageSent": "Đã gửi tin nhắn",
@@ -2649,11 +2653,13 @@
         "smeFunding": "Nguồn vốn cho doanh nghiệp của tôi",
         "support": "Hỗ trợ sản phẩm"
       },
+      "retry": "Thử lại",
       "securityCheckRequired": "Yêu cầu kiểm tra bảo mật",
       "selectPurpose": "Hãy chọn nội dung bạn muốn trao đổi.",
       "sendMessage": "Gửi tin nhắn",
       "sending": "Đang gửi...",
-      "subjectPlaceholder": "Tiêu đề"
+      "subjectPlaceholder": "Tiêu đề",
+      "topic": "Chủ đề"
     },
     "locationLabel": "Địa điểm",
     "locationValue": "123 Trương Định, Xuân Hòa, Ho Chi Minh",
@@ -4365,9 +4371,11 @@
     "title": "Đã xảy ra lỗi"
   },
   "faqPage": {
+    "clear": "Xóa tìm kiếm",
     "ctaButton": "Liên hệ với chúng tôi",
     "ctaText": "Hỏi đội ngũ FundLok về cách nền tảng phù hợp với doanh nghiệp hoặc danh mục đầu tư của bạn.",
     "ctaTitle": "Vẫn còn thắc mắc?",
+    "empty": "Hãy thử từ khóa khác",
     "eyebrow": "HỖ TRỢ",
     "general": {
       "a1": "FundLok kết nối doanh nghiệp vừa và nhỏ tại Việt Nam với nhà đầu tư. Doanh nghiệp huy động vốn và trả một khoản cố định mỗi ngày làm việc; nhà đầu tư cấp vốn và xem được dữ liệu đằng sau từng doanh nghiệp.",
@@ -4401,6 +4409,7 @@
       "q6": "Nhà đầu tư có thể theo dõi gì trên FundLok?",
       "title": "Dành cho nhà đầu tư"
     },
+    "matches": "Số câu hỏi phù hợp · {count}",
     "msme": {
       "a0": "Doanh nghiệp của bạn ký hợp đồng vay trực tiếp với nhà đầu tư. Nhà đầu tư chuyển tiền vào tài khoản ngân hàng của doanh nghiệp. FundLok kết nối hai bên và không phải là bên cho vay.",
       "a1": "Doanh nghiệp vừa và nhỏ tại Việt Nam đã qua xác minh và có doanh thu đủ để trả một khoản mỗi ngày. Mức vốn phổ biến từ 20.000.000 đến 100.000.000 VND.",
@@ -4418,8 +4427,10 @@
       "q6": "Vì sao mô hình của FundLok linh hoạt hơn cho doanh nghiệp?",
       "title": "Dành cho doanh nghiệp"
     },
+    "search": "Tìm câu hỏi hoặc câu trả lời",
     "subtitle": "Cách FundLok vận hành, cho doanh nghiệp cần vốn và nhà đầu tư cấp vốn.",
-    "title": "Câu hỏi thường gặp"
+    "title": "Câu hỏi thường gặp",
+    "topics": "Chủ đề"
   },
   "footer": {
     "aboutUs": "Về chúng tôi",

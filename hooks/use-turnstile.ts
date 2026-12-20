@@ -10,16 +10,18 @@ export interface UseTurnstileOptions {
    * as before.
    */
   appearance?: "always" | "interaction-only";
+  size?: "flexible";
 }
 
 export function useTurnstile(options: UseTurnstileOptions = {}) {
-  const { appearance } = options;
+  const { appearance, size } = options;
   const [turnstileToken, setTurnstileToken] = useState<string | null>(
     isTurnstileDisabled ? "mock-token" : null,
   );
   // Set when the widget reports an error, so a page can say why its button is
   // waiting instead of leaving it grey with no explanation.
   const [turnstileError, setTurnstileError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const turnstileContainerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
 
@@ -40,14 +42,24 @@ export function useTurnstile(options: UseTurnstileOptions = {}) {
       document.body.appendChild(script);
     }
 
+    let timer: number | undefined;
+    const loadFailed = () => {
+      window.clearTimeout(timer);
+      setTurnstileError(true);
+      if (!window.turnstile) script.remove();
+    };
     const initializeTurnstile = () => {
-      if (window.turnstile && turnstileContainerRef.current) {
+      window.clearTimeout(timer);
+      if (!window.turnstile) return loadFailed();
+      if (!turnstileContainerRef.current) return;
+      try {
         widgetIdRef.current = window.turnstile.render(
           turnstileContainerRef.current,
           {
             sitekey:
               process.env.NEXT_PUBLIC_CLOUDFLARE_TURNSTILE_SITE_KEY ||
               "0x4AAAAAAADgp22IT7NjMKXhN",
+            ...(size ? { size } : {}),
             ...(appearance ? { appearance } : {}),
             callback: (token: string) => {
               setTurnstileToken(token);
@@ -62,48 +74,49 @@ export function useTurnstile(options: UseTurnstileOptions = {}) {
             },
           },
         );
+      } catch {
+        loadFailed();
       }
     };
 
     if (window.turnstile) {
       initializeTurnstile();
     } else {
-      script.onload = initializeTurnstile;
+      script.addEventListener("load", initializeTurnstile);
+      script.addEventListener("error", loadFailed);
+      timer = window.setTimeout(loadFailed, 15000);
     }
 
-    const container = turnstileContainerRef.current;
     return () => {
-      if (window.turnstile && container) {
+      window.clearTimeout(timer);
+      script.removeEventListener("load", initializeTurnstile);
+      script.removeEventListener("error", loadFailed);
+      if (window.turnstile && widgetIdRef.current) {
         try {
-          if (widgetIdRef.current) {
-            window.turnstile.remove(widgetIdRef.current);
-          } else {
-            window.turnstile.remove();
-          }
+          window.turnstile.remove(widgetIdRef.current);
         } catch {
-          // ignore
+          /* Widget already removed. */
         }
+        widgetIdRef.current = null;
       }
     };
-  }, [appearance]);
+  }, [appearance, size, attempt]);
 
   const reset = () => {
     if (isTurnstileDisabled) {
       setTurnstileToken("mock-token");
       return;
     }
-    if (window.turnstile) {
+    setTurnstileToken(null);
+    setTurnstileError(false);
+    if (window.turnstile && widgetIdRef.current) {
       try {
-        if (widgetIdRef.current) {
-          window.turnstile.reset(widgetIdRef.current);
-        } else {
-          window.turnstile.reset();
-        }
-        setTurnstileToken(null);
-        setTurnstileError(false);
+        window.turnstile.reset(widgetIdRef.current);
       } catch {
-        // ignore
+        setAttempt((current) => current + 1);
       }
+    } else {
+      setAttempt((current) => current + 1);
     }
   };
 
