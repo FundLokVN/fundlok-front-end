@@ -5806,38 +5806,45 @@
     "verifyEmailTitle": "Xác minh email",
     "verifyPhoneDescription": "Xác minh số điện thoại di động để hoàn tất thiết lập tài khoản FundLok của bạn.",
     "verifyPhoneTitle": "Xác minh số điện thoại",
-    "whyUsDescription": "Tìm hiểu lý do các doanh nghiệp vừa và nhỏ (SME) tại Việt Nam tin chọn FundLok: quy trình số hóa 100%, thẩm định nhanh, bảo mật dữ liệu và đồng hành tăng trưởng.",
+    "whyUsDescription": "Tìm hiểu cách FundLok kết nối doanh nghiệp Việt Nam với nhà đầu tư, cách trả nợ hằng ngày, rủi ro và các dấu mốc của FundLok.",
     "whyUsTitle": "Giải Pháp Vốn Linh Hoạt Cho Doanh Nghiệp SME | Vì Sao Chọn FundLok?"
   },
   "specialPage": {
-    "subtitle": "Tầm nhìn của chúng tôi, và cách mô hình vận hành cho doanh nghiệp lẫn nhà đầu tư.",
-    "title": "Vì sao chọn FundLok",
-    "vision": {
-      "description": "Khi khoản vốn hợp với cách doanh nghiệp kiếm tiền, doanh nghiệp tăng trưởng vững hơn và nhà đầu tư tin hơn vào khoản mình cấp vốn.",
-      "header": "Tầm nhìn của FundLok",
-      "highlight": "Và tín dụng doanh nghiệp trở thành thứ nhà đầu tư có thể đánh giá dựa trên dữ liệu",
-      "paragraph1": "Dòng tiền, tốc độ tăng trưởng và áp lực trả nợ không giống nhau đối với mọi doanh nghiệp.",
-      "paragraph2": "Vì vậy, trên FundLok, thời hạn trả nợ có thể kéo dài khi doanh thu đã xác minh của doanh nghiệp giảm.",
-      "smeStory": "FundLok tin rằng mỗi doanh nghiệp SME đều có một câu chuyện khác nhau"
+    "audience": "Chọn góc nhìn",
+    "enlarge": "Phóng to {photo}",
+    "explore": "Cách hoạt động",
+    "faq": "Câu hỏi thường gặp",
+    "headline": "Vốn lưu động cho",
+    "highlight": "kinh doanh hằng ngày",
+    "investor": {
+      "body0": "Xem doanh thu đã xác minh, thời điểm cập nhật, dữ liệu còn thiếu và rủi ro tập trung. Điểm doanh nghiệp và lãi suất tham khảo giúp bạn cân nhắc trước khi quyết định.",
+      "body1": "Kiểm tra các khoản phí, lịch trả dự kiến hằng ngày và hạn tất toán cuối cùng. Bạn là người cấp vốn và trực tiếp ký hợp đồng với doanh nghiệp.",
+      "body2": "Thời gian trả có thể kéo dài khi doanh thu giảm. Toàn bộ dư nợ đến hạn vào ngày tất toán cuối cùng. Lợi nhuận chỉ là mục tiêu. Bạn chịu tổn thất nếu doanh nghiệp không trả đủ.",
+      "link": "Xem lợi nhuận mục tiêu",
+      "step0": "Kiểm tra dữ liệu",
+      "step1": "Xem kỹ hợp đồng",
+      "step2": "Hiểu rõ rủi ro",
+      "title": "Nhà đầu tư"
     },
-    "whySpecial": {
-      "fittingDesc": "Lịch trả nợ đi theo nhịp dòng tiền của doanh nghiệp.",
-      "fittingItem1": "Trả nợ từ doanh thu hằng ngày",
-      "fittingItem2": "Quy mô vốn phù hợp, kỳ hạn 1–6 tháng",
-      "fittingItem3": "Nộp hồ sơ bằng chứng từ sẵn có",
-      "fittingTitle": "Phù hợp với từng SME",
-      "header": "Tại sao FundLok đặc biệt?",
-      "safetyDesc": "Cấp vốn cho doanh nghiệp, định giá theo điểm doanh nghiệp. Đây là điểm tham khảo do FundLok tự đánh giá, không phải cam kết. Lợi nhuận là mục tiêu, và nhà đầu tư chịu rủi ro tín dụng.",
-      "safetyItem1": "Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư mỗi ngày làm việc. FundLok không giữ tiền của khách hàng.",
-      "safetyItem2": "Mọi giao dịch đều có mã tham chiếu",
-      "safetyItem3": "Khi doanh thu giảm, thời hạn có thể kéo dài để khoản trả hằng ngày nhẹ hơn",
-      "safetyTitle": "Minh bạch cho nhà đầu tư",
-      "transparencyDesc": "Quyết định dựa trên dữ liệu thuế đã xác minh, mọi bước đều được ghi lại.",
-      "transparencyItem1": "Đọc tài liệu, đánh giá khoản vay và tính lãi được tự động hóa",
-      "transparencyItem2": "Dữ liệu gửi lên phải từ các nguồn đã được xác thực để bảo vệ tất cả các bên",
-      "transparencyItem3": "Trạng thái trả nợ cập nhật mỗi ngày làm việc",
-      "transparencyTitle": "Minh bạch và tự động"
-    }
+    "milestones": "Dấu mốc của FundLok",
+    "model": "FundLok hoạt động ra sao?",
+    "money": "FundLok không giữ tiền của khách hàng. Nhà đầu tư chuyển thẳng vào tài khoản ngân hàng của doanh nghiệp, và doanh nghiệp trả trực tiếp cho từng nhà đầu tư.",
+    "next": "Bạn muốn tìm hiểu thêm?",
+    "pdf": "Xem chứng nhận (PDF)",
+    "recognition": "Thành tựu",
+    "sme": {
+      "body0": "Chọn số vốn cần vay và kỳ hạn từ 1 đến 6 tháng. Cung cấp hóa đơn điện tử có chữ ký số và tờ khai thuế GTGT để xác minh doanh thu.",
+      "body1": "Xem số tiền trả hằng ngày, tiền lãi và hạn tất toán cuối cùng trước khi ký. FundLok xuất hóa đơn riêng cho phí kích hoạt một lần và không trừ phí vào tiền vay.",
+      "body2": "Bạn có thể gửi chứng từ xác minh doanh thu để đề nghị giảm khoản trả mỗi ngày. Kỳ hạn kéo dài làm tăng tiền lãi. Bạn phải trả hết dư nợ vào hạn tất toán cuối cùng.",
+      "link": "Ước tính lãi suất vay",
+      "step0": "Lên kế hoạch nhập hàng",
+      "step1": "Dự tính khoản trả mỗi ngày",
+      "step2": "Khi doanh thu giảm",
+      "title": "Doanh nghiệp"
+    },
+    "subtitle": "FundLok kết nối doanh nghiệp nhỏ và vừa tại Việt Nam với nhà đầu tư. Doanh nghiệp có thể nhập hàng, thực hiện đơn hàng và trả một khoản cố định mỗi ngày làm việc.",
+    "title": "Vì sao chọn FundLok",
+    "transfer": "Tiền được chuyển như thế nào?"
   },
   "suspended": {
     "body": "Bạn không thể đăng nhập hoặc sử dụng FundLok khi tài khoản đang bị tạm khóa.",

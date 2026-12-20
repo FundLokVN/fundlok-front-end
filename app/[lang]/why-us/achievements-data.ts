@@ -2,19 +2,21 @@
 export const achievementsData = {
   en: [
     {
+      year: 2025,
       title: "Seed Stage Start-up Incubation in FinTech Industry 2025",
       subtitle: "Startup and Innovation Hub Ho Chi Minh City (SIHUB)",
       category: "Incubation & Acceleration",
       description:
         "Selected by SIHUB for its premium incubation program, with mentoring and introductions to regional venture capital firms.",
       images: [
-        "/achivements/sustainability-action-1.webp",
-        "/achivements/sihub-announcement.webp",
         "/achivements/sihub-pitching-1.webp",
+        "/achivements/sihub-announcement.webp",
+        "/achivements/sustainability-action-1.webp",
         "/achivements/sihub-pitching-2.webp",
       ],
     },
     {
+      year: 2024,
       title: "Top 3 Project to Facilitate Investments",
       subtitle: "Sustainability in Action 2024 - Australian Government",
       category: "Government Recognition",
@@ -23,6 +25,7 @@ export const achievementsData = {
       images: ["/achivements/sustainability-action-landscape.webp"],
     },
     {
+      year: 2023,
       title: "Top 10 Potential Project Global",
       subtitle: "International Blockchain Olympiad 2023",
       category: "Global Innovation",
@@ -34,19 +37,21 @@ export const achievementsData = {
   ],
   vi: [
     {
+      year: 2025,
       title: "Ươm tạo Khởi nghiệp Giai đoạn Hạt giống ngành FinTech 2025",
       subtitle: "Trung tâm Khởi nghiệp và Đổi mới sáng tạo TP.HCM (SIHUB)",
       category: "Ươm tạo & Tăng tốc",
       description:
         "Được SIHUB chọn vào chương trình ươm tạo cao cấp, nhận cố vấn và được giới thiệu với các quỹ đầu tư mạo hiểm trong khu vực.",
       images: [
-        "/achivements/sustainability-action-1.webp",
-        "/achivements/sihub-announcement.webp",
         "/achivements/sihub-pitching-1.webp",
+        "/achivements/sihub-announcement.webp",
+        "/achivements/sustainability-action-1.webp",
         "/achivements/sihub-pitching-2.webp",
       ],
     },
     {
+      year: 2024,
       title: "Top 3 Dự án Thúc đẩy Đầu tư",
       subtitle: "Sustainability in Action 2024 - Chính phủ Úc",
       category: "Ghi nhận từ Chính phủ",
@@ -55,6 +60,7 @@ export const achievementsData = {
       images: ["/achivements/sustainability-action-landscape.webp"],
     },
     {
+      year: 2023,
       title: "Top 10 Dự án Tiềm năng Toàn cầu",
       subtitle: "Thế vận hội Blockchain Quốc tế 2023 (IBCOL)",
       category: "Sáng tạo Toàn cầu",
