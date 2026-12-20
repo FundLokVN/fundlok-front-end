@@ -2147,6 +2147,7 @@
       "confirmSuspend": "Tài khoản của {name} ({email}) sẽ bị tạm khóa và người dùng sẽ mất quyền truy cập.",
       "confirmSuspendAction": "Xác nhận tạm khóa",
       "confirmSuspendTitle": "Tạm khóa tài khoản người dùng này?",
+      "copyUuid": "Sao chép UUID người dùng",
       "disabled": "Đã tắt",
       "emailNotVerified": "Chưa xác thực",
       "emailSignature": "Chữ ký email",
@@ -2201,6 +2202,8 @@
       "twoFactorEnabled": "Đang bật",
       "unknown": "Không rõ",
       "userUuid": "UUID người dùng",
+      "uuidCopied": "Đã sao chép UUID người dùng",
+      "uuidCopyFailed": "Không thể sao chép UUID. Vui lòng chọn và sao chép thủ công.",
       "verificationAndBanking": "Xác minh & Ngân hàng"
     },
     "userRole": {

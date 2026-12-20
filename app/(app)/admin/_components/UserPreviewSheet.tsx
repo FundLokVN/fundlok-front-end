@@ -7,6 +7,7 @@ import {
   Building2,
   CheckCircle2,
   Clock,
+  Copy,
   Key,
   KeyRound,
   Landmark,
@@ -208,12 +209,35 @@ export function UserPreviewSheet({
                   </span>
                 </div>
               </div>
-              <dl className="mt-4 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t pt-3 text-xs">
+              <dl className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-3 text-xs">
                 <dt className="text-muted-foreground">
                   {t("admin.userPreview.userUuid")}
                 </dt>
-                <dd className="min-w-0 select-all break-all font-mono text-foreground">
-                  {user.id}
+                <dd className="flex min-w-0 items-center gap-1">
+                  <span className="min-w-0 select-all break-all font-mono text-foreground">
+                    {user.id}
+                  </span>
+                  <Button
+                    type="button"
+                    size="icon-sm"
+                    variant="ghost"
+                    className="text-muted-foreground"
+                    title={t("admin.userPreview.copyUuid")}
+                    aria-label={t("admin.userPreview.copyUuid")}
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(user.id);
+                        toast({ title: t("admin.userPreview.uuidCopied") });
+                      } catch {
+                        toast({
+                          variant: "destructive",
+                          title: t("admin.userPreview.uuidCopyFailed"),
+                        });
+                      }
+                    }}
+                  >
+                    <Copy aria-hidden />
+                  </Button>
                 </dd>
               </dl>
             </div>

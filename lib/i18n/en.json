@@ -2147,6 +2147,7 @@
       "confirmSuspend": "The account for {name} ({email}) will be suspended, and this user will lose access.",
       "confirmSuspendAction": "Confirm suspension",
       "confirmSuspendTitle": "Suspend this user?",
+      "copyUuid": "Copy user UUID",
       "disabled": "Disabled",
       "emailNotVerified": "Not verified",
       "emailSignature": "Email Signature",
@@ -2201,6 +2202,8 @@
       "twoFactorEnabled": "Enabled",
       "unknown": "Unknown",
       "userUuid": "User UUID",
+      "uuidCopied": "User UUID copied",
+      "uuidCopyFailed": "Could not copy the UUID. Select it and copy it manually.",
       "verificationAndBanking": "Verification & Banking"
     },
     "userRole": {

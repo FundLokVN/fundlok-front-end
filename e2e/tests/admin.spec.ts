@@ -569,6 +569,51 @@ test.describe("the admin user preview", () => {
       .click();
   };
 
+  test("copies the selected UUID and preserves manual copying on failure", async ({
+    context,
+    page,
+  }) => {
+    await signInAs(context, "admin");
+    await openUser(page, STUB_USERS.investor.full_name);
+    // Keep test IDs out of the system clipboard.
+    await page.evaluate(() => {
+      let copied = false;
+      Object.defineProperty(navigator, "clipboard", {
+        value: {
+          async writeText(id: string) {
+            if (copied) throw new Error("Permission denied");
+            document.body.dataset.copiedUuid = id;
+            copied = true;
+          },
+        },
+      });
+    });
+    const button = page.getByRole("button", {
+      name: t("admin.userPreview.copyUuid"),
+    });
+    await button.click();
+    await expect(page.locator("body")).toHaveAttribute(
+      "data-copied-uuid",
+      STUB_USERS.investor.id,
+    );
+    await expect(
+      page
+        .getByText(t("admin.userPreview.uuidCopied"), { exact: true })
+        .first(),
+    ).toBeVisible();
+    await button.click();
+    await expect(
+      page
+        .getByText(t("admin.userPreview.uuidCopyFailed"), { exact: true })
+        .first(),
+    ).toBeVisible();
+    await expect(
+      page
+        .getByRole("dialog")
+        .getByText(STUB_USERS.investor.id, { exact: true }),
+    ).toBeVisible();
+  });
+
   test("a user row opens the account panel", async ({ context, page }) => {
     await signInAs(context, "admin");
     await openUser(page, STUB_USERS.investor.full_name);
