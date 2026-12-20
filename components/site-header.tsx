@@ -47,7 +47,7 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-30 w-full bg-background/45 backdrop-blur-md border-b border-border/10 flex items-center justify-between gap-4 px-4 sm:px-6 py-4 md:px-12 lg:px-8 xl:px-12">
       <Link
         href={localize("/")}
-        className="flex items-center gap-2 group relative z-40"
+        className="flex min-w-0 items-center gap-2 group relative z-40"
       >
         <Logo />
       </Link>

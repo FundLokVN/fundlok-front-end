@@ -1,33 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Clock3, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { INDUSTRY_OPTIONS } from "@/lib/constants/industries";
-import {
-  OPERATING_BANDS,
-  SME_QUIZ_PARAMS,
-  type OperatingBand,
-} from "@/lib/rate-quiz";
-import { cn } from "@/lib/utils";
-import { AmountInput } from "../../amount-input";
+import { OPERATING_BANDS, SME_QUIZ_PARAMS as params } from "@/lib/rate-quiz";
+import { AmountInput, groupDigits } from "../../amount-input";
+import styles from "../../rate.module.css";
 import { QuizResult } from "./QuizResult";
 import { SmeQuizProvider, useSmeQuizContext } from "./SmeQuizContext";
-import {
-  QUIZ_QUESTION_COUNT,
-  RESULT_STEP,
-  quizAmountLabel,
-  termLabel,
-} from "./use-sme-quiz";
+import { RESULT_STEP, quizAmountLabel, termLabel } from "./use-sme-quiz";
+import { RequestSummary } from "./RequestSummary";
 
-/**
- * The SME tab of /rate: five tap-through questions, then an illustrative rate
- * with the name and phone fields on the same screen.
- *
- * The rate is computed in the browser by lib/rate-quiz.ts — a published,
- * illustrative formula, not the underwriting engine. Spec: backend repo
- * docs/specs/rates/sme-rate-quiz.md.
- */
 export function SmeQuiz({ getSessionId }: { getSessionId: () => string }) {
   return (
     <SmeQuizProvider getSessionId={getSessionId}>
@@ -37,264 +21,272 @@ export function SmeQuiz({ getSessionId }: { getSessionId: () => string }) {
 }
 
 function QuizCard() {
-  const { state, t, back } = useSmeQuizContext();
-  const onResult = state.step >= RESULT_STEP;
-
+  const {
+    state: { step },
+    result,
+    t,
+  } = useSmeQuizContext();
+  const card = useRef<HTMLDivElement>(null);
+  const previous = useRef(step);
+  useEffect(() => {
+    if (previous.current === step) return;
+    previous.current = step;
+    const node = card.current;
+    if (!node) return;
+    node.focus({ preventScroll: true });
+    if (
+      window.matchMedia("(max-width:880px)").matches ||
+      node.getBoundingClientRect().top < 80
+    )
+      node.scrollIntoView({ block: "start" });
+  }, [step]);
+  const progress = t("ratePage.quiz.progress", {
+    n: step + 1,
+    total: RESULT_STEP,
+  });
   return (
-    <div className="mx-auto w-full max-w-xl">
-      <div className="rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-sm sm:p-8">
-        {!onResult && (
-          <div className="mb-6 space-y-3">
-            <div className="flex items-center justify-between gap-3">
-              {state.step > 0 ? (
-                <button
-                  type="button"
-                  onClick={back}
-                  className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 -ml-2 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  {t("ratePage.quiz.back")}
-                </button>
-              ) : (
-                <span />
-              )}
-              <span className="text-xs font-medium text-muted-foreground">
-                {t("ratePage.quiz.progress")
-                  .replace("{n}", String(state.step + 1))
-                  .replace("{total}", String(QUIZ_QUESTION_COUNT))}
-              </span>
-            </div>
-            <div
-              className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-              role="progressbar"
-              aria-valuemin={0}
-              aria-valuemax={QUIZ_QUESTION_COUNT}
-              aria-valuenow={state.step + 1}
-            >
-              <div
-                className="h-full rounded-full bg-primary transition-[width] duration-300"
-                style={{
-                  width: `${((state.step + 1) / QUIZ_QUESTION_COUNT) * 100}%`,
-                }}
-              />
-            </div>
+    <div
+      className={styles.card}
+      ref={card}
+      tabIndex={-1}
+      role="group"
+      aria-label={
+        step === RESULT_STEP
+          ? t(
+              result?.outcome === "DECLINED"
+                ? "ratePage.quiz.adjust"
+                : "ratePage.quiz.resultHeading",
+            )
+          : progress
+      }
+    >
+      {step !== RESULT_STEP && (
+        <>
+          <div className="flex items-center justify-between gap-2 text-xs sm:text-[13px]">
+            <span className="font-semibold text-(--green)">
+              <span>{progress}</span> ·{" "}
+              {t(step === 0 ? "ratePage.quiz.needs" : "ratePage.quiz.details")}
+            </span>
+            <span className="flex shrink-0 items-center gap-1 text-(--quiet)">
+              <Clock3 size={16} aria-hidden />
+              {t("ratePage.quiz.seconds", { n: step === 0 ? 30 : 20 })}
+            </span>
           </div>
-        )}
-
-        {/* The step swaps immediately; the entrance is a CSS animation.
-            Deliberately not AnimatePresence: waiting on an exit animation
-            stalled the quiz on the old question whenever the browser paused
-            animation frames (a backgrounded in-app browser, a busy device),
-            and a JS-driven entrance starts the new step at opacity 0 until
-            it runs. A CSS keyframe can't hold content back. */}
-        <div
-          key={onResult ? "result" : `q${state.step}`}
-          className="motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-right-4 motion-safe:duration-200"
-        >
-          {onResult ? <QuizResult /> : <Question step={state.step} />}
-        </div>
-      </div>
+          <div aria-hidden="true" className="mt-3 mb-6 flex gap-2 sm:mb-8">
+            {[0, 1].map((n) => (
+              <span
+                key={n}
+                className={`h-1.5 flex-1 rounded-full ${n <= step ? "bg-(--green)" : "bg-(--track)"}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {step === 0 ? (
+        <FundingNeeds />
+      ) : step === 1 ? (
+        <BusinessDetails />
+      ) : (
+        <QuizResult />
+      )}
     </div>
   );
 }
 
-function Question({ step }: { step: number }) {
-  switch (step) {
-    case 0:
-      return <AmountQuestion />;
-    case 1:
-      return <TenorQuestion />;
-    case 2:
-      return <BandQuestion />;
-    case 3:
-      return <IndustryQuestion />;
-    default:
-      return <RevenueQuestion />;
-  }
-}
-
-function QuestionTitle({ children }: { children: React.ReactNode }) {
-  return (
-    <h2 className="mb-5 text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-      {children}
-    </h2>
-  );
-}
-
-/** A large tap target. Selected = the answer already given, if they came back. */
-function Choice({
-  label,
-  selected,
-  onClick,
-}: {
-  label: string;
-  selected: boolean;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={selected}
-      className={cn(
-        "min-h-[52px] w-full rounded-xl border px-4 py-3 text-left text-base font-semibold transition active:scale-[0.98]",
-        selected
-          ? "border-primary bg-primary text-primary-foreground shadow-sm"
-          : "border-border bg-background/60 text-foreground hover:border-primary/40 hover:bg-muted",
-      )}
-    >
-      {label}
-    </button>
-  );
-}
-
-function AmountQuestion() {
-  const { state, t, locale, chooseAmount } = useSmeQuizContext();
+function FundingNeeds() {
+  const { state, t, locale, update, goTo } = useSmeQuizContext();
   return (
     <>
-      <QuestionTitle>{t("ratePage.quiz.q1")}</QuestionTitle>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {SME_QUIZ_PARAMS.amountsVnd.map((amount) => (
-          <Choice
-            key={amount}
-            label={quizAmountLabel(amount, locale)}
-            selected={state.amountVnd === amount}
-            onClick={() => chooseAmount(amount)}
-          />
-        ))}
-      </div>
-    </>
-  );
-}
-
-function TenorQuestion() {
-  const { state, t, chooseTenor } = useSmeQuizContext();
-  return (
-    <>
-      <QuestionTitle>{t("ratePage.quiz.q2")}</QuestionTitle>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-        {SME_QUIZ_PARAMS.tenorsMonths.map((months) => (
-          <Choice
-            key={months}
-            label={termLabel(months, t)}
-            selected={state.tenorMonths === months}
-            onClick={() => chooseTenor(months)}
-          />
-        ))}
-      </div>
-    </>
-  );
-}
-
-function BandQuestion() {
-  const { state, t, chooseBand } = useSmeQuizContext();
-  return (
-    <>
-      <QuestionTitle>{t("ratePage.quiz.q3")}</QuestionTitle>
-      <div className="grid gap-3">
-        {OPERATING_BANDS.map((band: OperatingBand) => (
-          <Choice
-            key={band}
-            label={t(`ratePage.quiz.band${band}`)}
-            selected={state.operatingBand === band}
-            onClick={() => chooseBand(band)}
-          />
-        ))}
-      </div>
-    </>
-  );
-}
-
-function IndustryQuestion() {
-  const { state, t, chooseIndustry } = useSmeQuizContext();
-  const options = [
-    ...INDUSTRY_OPTIONS.map((o) => ({
-      value: o.value,
-      label: t(`projectApplication.industries.${o.labelKey}`),
-    })),
-    { value: "Other", label: t("ratePage.quiz.industryOther") },
-  ];
-  return (
-    <>
-      <QuestionTitle>{t("ratePage.quiz.q4")}</QuestionTitle>
-      <div className="grid gap-2.5 sm:grid-cols-2">
-        {options.map((option) => (
-          <Choice
-            key={option.value}
-            label={option.label}
-            selected={state.industry === option.value}
-            onClick={() => chooseIndustry(option.value)}
-          />
-        ))}
-      </div>
-    </>
-  );
-}
-
-function RevenueQuestion() {
-  const {
-    state,
-    t,
-    locale,
-    revenueVnd,
-    setRevenueDigits,
-    chooseRevenue,
-    submitRevenue,
-  } = useSmeQuizContext();
-  const [attempted, setAttempted] = useState(false);
-  const showRequired = attempted && revenueVnd === null;
-  return (
-    <>
-      <QuestionTitle>{t("ratePage.quiz.q5")}</QuestionTitle>
-      <form
-        className="space-y-4"
-        onSubmit={(event) => {
-          event.preventDefault();
-          setAttempted(true);
-          submitRevenue();
-        }}
+      <h2 id="rate-amount">{t("ratePage.quiz.q1")}</h2>
+      <p
+        aria-live="polite"
+        className="mt-3 mb-5 text-[clamp(1.9rem,9vw,3.25rem)] leading-tight font-semibold tracking-[-0.055em] text-(--green) tabular-nums"
       >
-        <AmountInput
-          value={state.revenueDigits}
-          onChange={setRevenueDigits}
-          locale={locale}
-          placeholder={t("ratePage.quiz.q5Placeholder")}
-          invalid={showRequired}
+        {groupDigits(String(state.amountVnd), locale)}{" "}
+        <span className="text-sm font-medium tracking-normal text-(--quiet) sm:text-lg">
+          VND
+        </span>
+      </p>
+      <div
+        role="group"
+        aria-labelledby="rate-amount"
+        className="grid grid-cols-5 gap-1 sm:gap-2"
+      >
+        {params.amountsVnd.map((amountVnd) => (
+          <button
+            type="button"
+            className={styles.choice}
+            key={amountVnd}
+            onClick={() => update({ amountVnd })}
+            aria-pressed={state.amountVnd === amountVnd}
+          >
+            {quizAmountLabel(amountVnd, locale)}
+          </button>
+        ))}
+      </div>
+      <div className="mt-6 mb-3 flex items-center justify-between font-semibold sm:mt-8">
+        <h3 id="rate-term">{t("ratePage.quiz.q2")}</h3>
+        <span className="text-(--green)">
+          {termLabel(state.tenorMonths, t)}
+        </span>
+      </div>
+      <div
+        role="group"
+        aria-labelledby="rate-term"
+        className="mb-6 grid grid-cols-6 gap-1 sm:mb-8 sm:gap-2"
+      >
+        {params.tenorsMonths.map((tenorMonths) => (
+          <button
+            type="button"
+            className={styles.choice}
+            key={tenorMonths}
+            onClick={() => update({ tenorMonths })}
+            aria-pressed={state.tenorMonths === tenorMonths}
+            aria-label={termLabel(tenorMonths, t)}
+          >
+            <span className="text-base">{tenorMonths}</span>
+          </button>
+        ))}
+      </div>
+      <button type="button" className={styles.primary} onClick={() => goTo(1)}>
+        {t("ratePage.quiz.continue")} <ArrowRight size={19} aria-hidden />
+      </button>
+      <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs text-(--quiet) sm:text-[13px]">
+        <ShieldCheck
+          size={16}
+          className="shrink-0 text-(--green)"
+          aria-hidden
         />
-        {showRequired && (
-          <p className="text-sm text-destructive" role="alert">
-            {t("ratePage.quiz.revenueRequired")}
-          </p>
-        )}
-        <div className="flex flex-wrap gap-2">
-          {SME_QUIZ_PARAMS.revenuePresetsVnd.map((amount) => (
+        {t("ratePage.quiz.noApplication")}
+      </p>
+    </>
+  );
+}
+
+function BusinessDetails() {
+  const { state, t, locale, update, revenueVnd, goTo, showRate } =
+    useSmeQuizContext();
+  const [attempted, setAttempted] = useState(false);
+  const bandRef = useRef<HTMLButtonElement>(null);
+  return (
+    <form
+      className="space-y-5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setAttempted(true);
+        if (!state.operatingBand) bandRef.current?.focus();
+        else if (!revenueVnd) document.getElementById("rate-revenue")?.focus();
+        else showRate();
+      }}
+    >
+      <RequestSummary />
+      <div>
+        <label
+          className="mb-2 block text-sm font-semibold"
+          htmlFor="rate-industry"
+        >
+          {t("ratePage.quiz.q4")}
+        </label>
+        <select
+          id="rate-industry"
+          className="h-12 w-full rounded-xl border border-(--line) bg-card px-3"
+          value={state.industry ?? ""}
+          required
+          onChange={(e) => update({ industry: e.target.value || null })}
+        >
+          <option value="">{t("ratePage.quiz.selectIndustry")}</option>
+          {INDUSTRY_OPTIONS.map(({ value, labelKey }) => (
+            <option key={value} value={value}>
+              {t(`projectApplication.industries.${labelKey}`)}
+            </option>
+          ))}
+          <option value="Other">{t("ratePage.quiz.industryOther")}</option>
+        </select>
+      </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold">
+          {t("ratePage.quiz.q3")}
+        </legend>
+        <div className="grid grid-cols-3 gap-1 sm:gap-2">
+          {OPERATING_BANDS.map((operatingBand, i) => (
             <button
-              key={amount}
+              ref={i === 0 ? bandRef : undefined}
               type="button"
-              onClick={() => chooseRevenue(amount)}
-              className={cn(
-                "rounded-lg border px-3 py-2 text-sm font-medium transition active:scale-[0.97]",
-                revenueVnd === amount
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-background/60 text-muted-foreground hover:bg-muted hover:text-foreground",
-              )}
+              key={operatingBand}
+              aria-pressed={state.operatingBand === operatingBand}
+              onClick={() => update({ operatingBand })}
+              className={styles.choice}
             >
-              {quizAmountLabel(amount, locale)}
+              {t(`ratePage.quiz.band${operatingBand}`)}
             </button>
           ))}
         </div>
-        <p className="text-xs leading-relaxed text-muted-foreground">
+        {attempted && !state.operatingBand && (
+          <p className="mt-1 text-sm text-destructive" role="alert">
+            {t("ratePage.quiz.bandRequired")}
+          </p>
+        )}
+      </fieldset>
+      <div>
+        <label
+          className="mb-2 block text-sm font-semibold"
+          htmlFor="rate-revenue"
+        >
+          {t("ratePage.quiz.q5")} (VND)
+        </label>
+        <AmountInput
+          id="rate-revenue"
+          value={state.revenueDigits}
+          locale={locale}
+          invalid={attempted && !revenueVnd}
+          placeholder={t("ratePage.quiz.q5Placeholder")}
+          onChange={(revenueDigits) => update({ revenueDigits })}
+        />
+        <div
+          className="mt-2 grid grid-cols-5 gap-1 sm:gap-2"
+          role="group"
+          aria-label={t("ratePage.quiz.revenuePresets")}
+        >
+          {params.revenuePresetsVnd.map((value) => (
+            <button
+              type="button"
+              key={value}
+              className={styles.choice}
+              aria-pressed={value === revenueVnd}
+              onClick={() => update({ revenueDigits: String(value) })}
+            >
+              {quizAmountLabel(value, locale)}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-(--quiet)">
           {t("ratePage.quiz.q5Hint")}
         </p>
+        {attempted && !revenueVnd && (
+          <p className="text-sm text-destructive" role="alert">
+            {t(
+              state.revenueDigits.length > 15
+                ? "ratePage.quiz.tooLong"
+                : "ratePage.quiz.revenueRequired",
+            )}
+          </p>
+        )}
+      </div>
+      <div className="flex items-center gap-3">
         <Button
-          type="submit"
-          size="lg"
-          className="h-12 w-full text-base font-semibold"
+          type="button"
+          variant="outline"
+          className="h-12"
+          onClick={() => goTo(0)}
         >
-          {t("ratePage.quiz.seeRate")}
-          <ArrowRight className="ml-1 h-4 w-4" />
+          <ArrowLeft />
+          {t("ratePage.quiz.back")}
         </Button>
-      </form>
-    </>
+        <button type="submit" className={styles.primary}>
+          {t("ratePage.quiz.seeRate")}
+          <ArrowRight size={19} aria-hidden />
+        </button>
+      </div>
+    </form>
   );
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import styles from "./rate.module.css";
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { m, useReducedMotion } from "framer-motion";
 import { EASE_OUT } from "@/lib/motion";
@@ -128,16 +129,23 @@ export function InvestorPanel({
       initial={false}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: EASE_OUT }}
-      className="mx-auto max-w-xl space-y-5 rounded-2xl border border-border bg-card p-8 text-center shadow-xs"
+      className={cn(styles.card, "space-y-5")}
     >
-      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-border bg-muted/40">
-        <Lock className="h-4 w-4 text-muted-foreground" />
+      <div className="flex items-center gap-2 text-sm font-semibold text-(--green)">
+        <Lock className="h-4 w-4" />
+        {t("ratePage.investor.eyebrow")}
       </div>
       <h2 className="text-lg font-bold">{t("ratePage.investor.gateTitle")}</h2>
       <p className="text-sm leading-relaxed text-muted-foreground">
         {t("ratePage.investor.gateBody")}
       </p>
-      <label className="flex cursor-pointer items-center justify-center gap-2 text-sm">
+      <div className="space-y-1 rounded-xl bg-(--soft) p-4">
+        <strong>{t("ratePage.investor.riskTitle")}</strong>
+        <p className="text-sm leading-relaxed text-(--quiet)">
+          {t("ratePage.investor.riskNotice")}
+        </p>
+      </div>
+      <label className="flex cursor-pointer items-start gap-2 text-sm">
         <Checkbox
           checked={gateChecked}
           onCheckedChange={(value) => setGateChecked(value === true)}
@@ -146,7 +154,7 @@ export function InvestorPanel({
       </label>
       <Button
         type="button"
-        className="w-full"
+        className={styles.primary}
         disabled={!gateChecked}
         onClick={() => {
           try {
@@ -320,7 +328,12 @@ function InvestorCalculator({ getSessionId }: { getSessionId: () => string }) {
   const contactLocked = !!lead;
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+    <div
+      className={cn(
+        styles.expanded,
+        "grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start",
+      )}
+    >
       <m.form
         onSubmit={onCalculate}
         initial={false}

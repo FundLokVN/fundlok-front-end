@@ -54,6 +54,7 @@ export function groupDigits(digits: string, locale: string): string {
  * stable across the separators shifting around it.
  */
 export function AmountInput({
+  id,
   value,
   onChange,
   locale,
@@ -62,6 +63,7 @@ export function AmountInput({
   onBlur,
   presets,
 }: {
+  id?: string;
   value: string;
   onChange: (digits: string) => void;
   locale: string;
@@ -95,6 +97,7 @@ export function AmountInput({
   const inputElement = (
     <Input
       ref={ref}
+      id={id}
       inputMode="numeric"
       value={groupDigits(value, locale)}
       placeholder={placeholder}

@@ -2,10 +2,10 @@
 
 import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
-import { m } from "framer-motion";
-import { EASE_OUT } from "@/lib/motion";
+import Link from "next/link";
+import { ArrowUpRight, ChartNoAxesCombined, Store } from "lucide-react";
+import styles from "./rate.module.css";
 import SiteHeader from "@/components/site-header";
-import { BackgroundBlobs } from "@/components/background-blobs";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Accordion,
@@ -20,14 +20,14 @@ import { cn } from "@/lib/utils";
  * The public rate page.
  *
  * SME TAB
- * A five-question quiz that shows an ILLUSTRATIVE rate, computed in the
+ * A two-step quiz that shows an ILLUSTRATIVE rate, computed in the
  * browser from a short published formula (lib/rate-quiz.ts). It is not the
  * underwriting engine and is never carried into an application. Name and
  * phone are asked on the same screen as the result and saved to the admin
  * "Rate inquiries" list. Spec: backend repo docs/specs/rates/sme-rate-quiz.md.
  *
  * INVESTOR TAB
- * Unchanged: the target-yield estimate computed on the server
+ * The target-yield estimate computed on the server
  * (investor-panel.tsx).
  *
  * WHAT IT MAY SAY
@@ -146,153 +146,120 @@ export default function RateClient({ footer }: { footer: React.ReactNode }) {
     window.history.replaceState(null, "", url);
   };
 
-  const { t } = useTranslations();
+  const { t, localize } = useTranslations();
+  const intro = audience === "investor" ? "ratePage.investor" : "ratePage";
 
   return (
-    <div className="relative min-h-[100dvh] w-full bg-background text-foreground overflow-x-clip">
+    <div className="min-h-dvh bg-card text-foreground">
       <SiteHeader />
-      <BackgroundBlobs variant="compact" />
-
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 md:py-20">
-        {/* Entrance motion matches the other public pages (see faq-client):
-            the hero drops in, then the two panels rise with a short cascade so
-            the eye lands on the form first. The panels animate individually
-            rather than under a shared parent — a transformed ancestor would
-            become the containing block for the result card's `lg:sticky` and
-            silently kill it. */}
-        <m.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE_OUT }}
-          className="mb-10 space-y-3 text-center"
-        >
-          <h1 className="text-4xl font-extrabold tracking-tight md:text-5xl">
-            {t("ratePage.title")}
-          </h1>
-          <p className="mx-auto max-w-2xl text-sm leading-7 text-muted-foreground md:text-base">
-            {audience === "investor"
-              ? t("ratePage.investor.subtitle")
-              : t("ratePage.subtitle")}
-          </p>
-        </m.div>
-
-        {/* Who is this for. Large and first on purpose: the two panels answer
-            different questions, and a visitor on the wrong one reads a
-            borrowing form as an investment page. */}
-        <m.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.08, ease: EASE_OUT }}
-          className="mx-auto mb-10 max-w-md space-y-2"
-        >
-          <p
-            id="rate-audience-label"
-            className="text-center text-xs font-medium text-muted-foreground"
-          >
-            {t("ratePage.audience.label")}
-          </p>
-          <div
-            role="tablist"
-            aria-labelledby="rate-audience-label"
-            className="grid grid-cols-2 gap-1.5 rounded-xl border border-border bg-card p-1.5 shadow-xs"
-          >
-            {(["sme", "investor"] as const).map((option) => {
-              const active = audience === option;
-              return (
-                <button
-                  key={option}
-                  type="button"
-                  role="tab"
-                  id={`rate-tab-${option}`}
-                  aria-selected={active}
-                  aria-controls={`rate-panel-${option}`}
-                  onClick={() => switchAudience(option)}
-                  className={cn(
-                    "rounded-lg px-4 py-3 text-left transition-colors active:scale-[0.98]",
-                    active
-                      ? "bg-primary text-primary-foreground shadow-sm"
-                      : "text-foreground hover:bg-muted/60",
-                  )}
-                >
-                  <span className="block text-sm font-bold">
-                    {t(`ratePage.audience.${option}`)}
-                  </span>
-                  <span
-                    className={cn(
-                      "block text-xs",
-                      active
-                        ? "text-primary-foreground/80"
-                        : "text-muted-foreground",
-                    )}
-                  >
-                    {t(`ratePage.audience.${option}Hint`)}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </m.div>
-
-        {investorMounted && (
-          <div
-            id="rate-panel-investor"
-            role="tabpanel"
-            aria-labelledby="rate-tab-investor"
-            hidden={audience !== "investor"}
-          >
-            <InvestorPanel getSessionId={getClientSessionId} />
-          </div>
-        )}
-
-        {/* Hidden rather than unmounted: its Turnstile widget renders once, on
-            mount, and the visitor's figures should survive a tab switch. A
-            plain wrapper, not a motion one, so `lg:sticky` inside still works. */}
-        <div
-          id="rate-panel-sme"
-          role="tabpanel"
-          aria-labelledby="rate-tab-sme"
-          hidden={audience !== "sme"}
-        >
-          <SmeQuiz getSessionId={getClientSessionId} />
-        </div>
-
-        {/* FAQ for both audiences — common SME questions around the rate and
-            funding, rendered from the same strings the FAQPage JSON-LD on this
-            page carries (see app/rate/page.tsx). */}
-        <m.section
-          aria-labelledby="rate-faq-heading"
-          className="mx-auto mt-16 w-full max-w-3xl scroll-mt-28"
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.55, ease: EASE_OUT }}
-        >
-          <h2
-            id="rate-faq-heading"
-            className="mb-2 text-2xl font-extrabold tracking-tight text-foreground md:text-3xl"
-          >
-            {t("seo.rateFaqTitle")}
-          </h2>
-          <Accordion type="single" collapsible className="w-full">
-            {[1, 2, 3].map((n) => (
-              <AccordionItem
-                key={n}
-                value={`rate-faq-${n}`}
-                className="border-foreground/15"
+      <main>
+        <div className={styles.hero}>
+          <div className={styles.stage}>
+            <div className={styles.intro}>
+              <div
+                role="tablist"
+                aria-label={t("ratePage.audience.label")}
+                className={styles.tabs}
               >
-                <AccordionTrigger className="text-left text-sm font-semibold md:text-base">
+                {(["sme", "investor"] as const).map((option) => {
+                  const Icon = option === "sme" ? Store : ChartNoAxesCombined;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      role="tab"
+                      id={`rate-tab-${option}`}
+                      aria-selected={audience === option}
+                      aria-controls={`rate-panel-${option}`}
+                      tabIndex={option === audience ? 0 : -1}
+                      onClick={() => switchAudience(option)}
+                      onKeyDown={(e) => {
+                        if (
+                          !["ArrowRight", "ArrowLeft", "Home", "End"].includes(
+                            e.key,
+                          )
+                        )
+                          return;
+                        e.preventDefault();
+                        const next =
+                          e.key === "Home"
+                            ? "sme"
+                            : e.key === "End"
+                              ? "investor"
+                              : option === "sme"
+                                ? "investor"
+                                : "sme";
+                        switchAudience(next);
+                        document.getElementById(`rate-tab-${next}`)?.focus();
+                      }}
+                    >
+                      <Icon size={19} aria-hidden="true" />
+                      {t(`ratePage.audience.${option}`)}
+                    </button>
+                  );
+                })}
+              </div>
+              <h1>
+                {t(`${intro}.title`)} <span>{t(`${intro}.titleAccent`)}</span>
+              </h1>
+              <p>{t(`${intro}.subtitle`)}</p>
+              <div className={styles.scene} aria-hidden="true" />
+            </div>
+            <div
+              id="rate-panel-sme"
+              role="tabpanel"
+              aria-labelledby="rate-tab-sme"
+              hidden={audience !== "sme"}
+              className="min-w-0"
+            >
+              <SmeQuiz getSessionId={getClientSessionId} />
+            </div>
+            <div
+              id="rate-panel-investor"
+              role="tabpanel"
+              aria-labelledby="rate-tab-investor"
+              hidden={audience !== "investor"}
+              className="min-w-0"
+            >
+              {investorMounted && (
+                <InvestorPanel getSessionId={getClientSessionId} />
+              )}
+            </div>
+          </div>
+        </div>
+        <section
+          aria-labelledby="rate-faq-heading"
+          className="mx-auto grid w-[min(89%,72rem)] gap-6 py-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-16"
+        >
+          <div>
+            <h2
+              id="rate-faq-heading"
+              className="mb-3 text-3xl font-semibold tracking-tight text-emerald-950 lg:text-4xl dark:text-emerald-50"
+            >
+              {t("ratePage.faqHeading")}
+            </h2>
+            <Link
+              href={localize("/faq")}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300"
+            >
+              {t("ratePage.allQuestions")}
+              <ArrowUpRight size={16} />
+            </Link>
+          </div>
+          <Accordion type="single" collapsible className="border-t">
+            {[1, 2, 3].map((n) => (
+              <AccordionItem key={n} value={`rate-faq-${n}`}>
+                <AccordionTrigger className="min-h-16 text-left text-base font-semibold text-emerald-950 lg:min-h-18 dark:text-emerald-50">
                   {t(`seo.rateFaqQ${n}`)}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm leading-relaxed text-muted-foreground">
+                <AccordionContent className="text-sm leading-relaxed text-muted-foreground md:text-base">
                   {t(`seo.rateFaqA${n}`)}
                 </AccordionContent>
               </AccordionItem>
             ))}
           </Accordion>
-        </m.section>
-      </div>
-
-      {/* Server-rendered by page.tsx: see components/site-footer.tsx. */}
+        </section>
+      </main>
       {footer}
     </div>
   );
