@@ -1,5 +1,7 @@
 "use client";
 
+import { INDUSTRY_OPTIONS } from "@/lib/constants/industries";
+import { groupDigits } from "../../amount-input";
 import { useState } from "react";
 import { AlertCircle, CheckCircle2, Loader2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,7 +10,8 @@ import { Input } from "@/components/ui/input";
 import { useSubmitSmeQuizLead } from "@/hooks/use-rates";
 import { useTurnstile } from "@/hooks/use-turnstile";
 import { formatRatePct, SME_QUIZ_PARAMS } from "@/lib/rate-quiz";
-import { cn } from "@/lib/utils";
+import { RequestSummary } from "./RequestSummary";
+import styles from "../../rate.module.css";
 import { useSmeQuizContext } from "./SmeQuizContext";
 import { quizAmountLabel, termLabel } from "./use-sme-quiz";
 
@@ -23,96 +26,148 @@ const phoneDigits = (v: string) => (v.match(/\d/g) ?? []).length;
  * 20 Nov 2026).
  */
 export function QuizResult() {
-  const { result, answers, state, t, locale, applySuggestion, restart } =
+  const { result, answers, state, t, locale, applySuggestion, restart, goTo } =
     useSmeQuizContext();
 
+  const submit = useSubmitSmeQuizLead();
   if (!result || !answers) return null;
-
-  const ask = t("ratePage.quiz.askSummary")
-    .replace("{amount}", quizAmountLabel(answers.amountVnd, locale))
-    .replace("{term}", termLabel(answers.tenorMonths, t));
+  const industry = INDUSTRY_OPTIONS.find(
+    (item) => item.value === answers.industry,
+  );
 
   return (
-    <div className="space-y-6">
-      {result.outcome === "QUOTED" ? (
-        <div className="space-y-2 text-center">
-          <p className="text-sm font-medium text-muted-foreground">
-            {t("ratePage.quiz.resultTitle")}
-          </p>
-          <p className="text-5xl font-extrabold tracking-tight text-foreground">
-            {formatRatePct(result.monthlyRatePct, locale)}%
-            <span className="ml-1 text-xl font-semibold text-muted-foreground">
-              {t("ratePage.quiz.perMonthSuffix")}
-            </span>
-          </p>
-          <p className="text-sm text-muted-foreground">
-            {t("ratePage.quiz.perYearLine").replace(
-              "{rate}",
-              formatRatePct(result.annualRatePct, locale),
-            )}{" "}
-            · {ask}
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-3">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
-            {t("ratePage.quiz.declinedTitle")}
-          </h2>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("ratePage.quiz.declinedBody")}
-          </p>
-          {!state.sentInquiryId && (
-            <div className="flex flex-wrap gap-2">
-              {result.suggestion.amountVnd !== null && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() =>
-                    applySuggestion({ amountVnd: result.suggestion.amountVnd! })
-                  }
-                >
-                  {t("ratePage.quiz.tryAmount").replace(
-                    "{amount}",
-                    quizAmountLabel(result.suggestion.amountVnd, locale),
-                  )}
-                </Button>
-              )}
-              {result.suggestion.tenorMonths !== null && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() =>
-                    applySuggestion({
-                      tenorMonths: result.suggestion.tenorMonths!,
-                    })
-                  }
-                >
-                  {t("ratePage.quiz.tryTerm").replace(
-                    "{term}",
-                    termLabel(result.suggestion.tenorMonths, t),
-                  )}
-                </Button>
-              )}
-            </div>
+    <div className="space-y-5">
+      <div className="flex items-center justify-between gap-3 text-sm text-(--green)">
+        <span className="flex items-center gap-2 font-semibold">
+          {result.outcome === "QUOTED" ? (
+            <CheckCircle2 size={17} aria-hidden />
+          ) : (
+            <AlertCircle size={17} aria-hidden />
           )}
-        </div>
-      )}
-
-      <p className="rounded-lg bg-muted/40 px-3 py-2 text-xs leading-relaxed text-muted-foreground">
-        {t("ratePage.quiz.disclaimer")}
-      </p>
-
-      {state.sentInquiryId ? <SentNotice /> : <LeadForm />}
-
-      <div className="text-center">
+          {t(
+            result.outcome === "QUOTED"
+              ? "ratePage.quiz.resultHeading"
+              : "ratePage.quiz.adjust",
+          )}
+        </span>
         <button
           type="button"
+          disabled={submit.isPending}
+          className="inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 underline underline-offset-4"
           onClick={restart}
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
         >
-          <RotateCcw className="h-3.5 w-3.5" />
+          <RotateCcw size={15} aria-hidden />
           {t("ratePage.quiz.restart")}
         </button>
+      </div>
+      <div aria-live="polite" className="space-y-4">
+        {result.outcome === "QUOTED" ? (
+          <div className="space-y-2">
+            <h2>{t("ratePage.quiz.resultTitle")}</h2>
+            <p className="text-5xl font-semibold tracking-tight text-(--green) sm:text-6xl">
+              {formatRatePct(result.monthlyRatePct, locale)}%
+              <span className="ml-2 text-base font-semibold text-muted-foreground">
+                {t("ratePage.quiz.perMonthSuffix")}
+              </span>
+            </p>
+            <p className="text-sm text-muted-foreground">
+              {t("ratePage.quiz.perYearLine").replace(
+                "{rate}",
+                formatRatePct(result.annualRatePct, locale),
+              )}
+            </p>
+          </div>
+        ) : (
+          <div className="space-y-3">
+            <h2 className="text-xl font-bold tracking-tight text-foreground">
+              {t("ratePage.quiz.declinedTitle")}
+            </h2>
+            {!state.sentInquiryId && (
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {t("ratePage.quiz.declinedBody")}
+              </p>
+            )}
+            {!state.sentInquiryId && (
+              <div className="flex flex-wrap gap-2">
+                {result.suggestion.amountVnd !== null && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={submit.isPending}
+                    className="min-h-11 bg-(--soft) text-(--green)"
+                    onClick={() =>
+                      applySuggestion({
+                        amountVnd: result.suggestion.amountVnd!,
+                      })
+                    }
+                  >
+                    {t("ratePage.quiz.tryAmount").replace(
+                      "{amount}",
+                      quizAmountLabel(result.suggestion.amountVnd, locale),
+                    )}
+                  </Button>
+                )}
+                {result.suggestion.tenorMonths !== null && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={submit.isPending}
+                    className="min-h-11 bg-(--soft) text-(--green)"
+                    onClick={() =>
+                      applySuggestion({
+                        tenorMonths: result.suggestion.tenorMonths!,
+                      })
+                    }
+                  >
+                    {t("ratePage.quiz.tryTerm").replace(
+                      "{term}",
+                      termLabel(result.suggestion.tenorMonths, t),
+                    )}
+                  </Button>
+                )}
+              </div>
+            )}
+          </div>
+        )}
+
+        <RequestSummary locked={submit.isPending} />
+        <dl className="grid grid-cols-[1fr_auto] items-start gap-2 text-sm">
+          <dt>{t("ratePage.quiz.q4")}</dt>
+          <dd className="max-w-44 text-right font-semibold">
+            {industry
+              ? t(`projectApplication.industries.${industry.labelKey}`)
+              : t("ratePage.quiz.industryOther")}
+          </dd>
+          <dt>{t("ratePage.quiz.monthlyRevenue")}</dt>
+          <dd className="text-right font-semibold">
+            {groupDigits(String(answers.monthlyRevenueVnd), locale)} ₫
+          </dd>
+        </dl>
+      </div>
+      <div className="space-y-2 text-sm leading-relaxed text-(--quiet)">
+        <p>{t("ratePage.quiz.disclaimer")}</p>
+        {result.outcome === "QUOTED" && <p>{t("ratePage.quiz.fees")}</p>}
+      </div>
+      {!state.sentInquiryId && (
+        <Button
+          type="button"
+          variant="outline"
+          className="h-11"
+          onClick={() => goTo(1)}
+          disabled={submit.isPending}
+        >
+          {t("ratePage.quiz.editDetails")}
+        </Button>
+      )}
+      <div className="border-t border-(--line) pt-5">
+        {state.sentInquiryId ? (
+          <SentNotice />
+        ) : (
+          <LeadForm
+            key={answers.amountVnd + "-" + answers.tenorMonths}
+            submit={submit}
+          />
+        )}
       </div>
     </div>
   );
@@ -140,10 +195,13 @@ function SentNotice() {
   );
 }
 
-function LeadForm() {
+function LeadForm({
+  submit,
+}: {
+  submit: ReturnType<typeof useSubmitSmeQuizLead>;
+}) {
   const { answers, result, state, t, getSessionId, markSent } =
     useSmeQuizContext();
-  const submit = useSubmitSmeQuizLead();
   const {
     turnstileToken,
     turnstileContainerRef,
@@ -151,8 +209,7 @@ function LeadForm() {
     reset: resetTurnstile,
   } = useTurnstile({ appearance: "interaction-only" });
 
-  const [fullName, setFullName] = useState("");
-  const [phone, setPhone] = useState("");
+  const { fullName, setFullName, phone, setPhone } = useSmeQuizContext();
   const [consent, setConsent] = useState(false);
   const [attempted, setAttempted] = useState(false);
 
@@ -299,7 +356,7 @@ function LeadForm() {
         size="lg"
         onClick={onSend}
         disabled={submit.isPending}
-        className={cn("h-12 w-full text-base font-semibold")}
+        className={styles.primary}
       >
         {submit.isPending ? (
           <>

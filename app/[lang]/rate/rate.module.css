@@ -1,0 +1,264 @@
+.hero {
+  --ink: #103c32;
+  --green: #007858;
+  --soft: #eaf8ef;
+  --quiet: #506963;
+  --line: #cddbd4;
+  --track: #dcece3;
+  --action: #007858;
+  --on-action: #fff;
+  background: linear-gradient(113deg, #f4f9f0, #eff8f2 43%, #e7f5ef);
+  color: var(--ink);
+  border-bottom: 1px solid var(--line);
+}
+:global(.dark) .hero {
+  --ink: var(--foreground);
+  --green: var(--color-emerald-300);
+  --soft: color-mix(in srgb, var(--green) 10%, var(--card));
+  --quiet: var(--muted-foreground);
+  --line: color-mix(in srgb, var(--green) 24%, var(--card));
+  --track: var(--soft);
+  --action: var(--color-emerald-300);
+  --on-action: var(--color-emerald-950);
+  background: linear-gradient(113deg, var(--background), var(--soft));
+}
+.stage {
+  width: min(89%, 72rem);
+  margin: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+  gap: 6%;
+  align-items: center;
+  padding: 60px 0 55px;
+}
+.intro h1 {
+  margin: 30px 0 17px;
+  font-size: clamp(48px, 4.85vw, 70px);
+  line-height: 1.05;
+  letter-spacing: -0.06em;
+  font-weight: 670;
+}
+.intro h1 span {
+  color: var(--green);
+  display: block;
+}
+.intro p {
+  color: var(--quiet);
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 435px;
+  letter-spacing: -0.012em;
+}
+.scene {
+  margin: 28px -4% -18px -5%;
+  max-width: 535px;
+  aspect-ratio: 580/312;
+  background: url("/images/rate-storefront.svg") no-repeat center/contain;
+}
+.tabs {
+  background: var(--track);
+  border-radius: 50px;
+  display: inline-flex;
+  padding: 5px;
+  gap: 2px;
+  font-size: 14px;
+}
+.tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 550;
+  cursor: pointer;
+  padding: 10px 19px;
+  border-radius: 32px;
+  color: var(--quiet);
+  min-height: 43px;
+}
+.tabs button[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--card);
+  box-shadow: 0 2px 4px #153a3121;
+}
+.tabs button:hover:not([aria-selected="true"]) {
+  background: var(--card);
+}
+.card {
+  padding: 37px 40px 32px;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow:
+    0 20px 55px -25px #143f3230,
+    0 3px 8px #18392805;
+  border: 1px solid var(--track);
+  min-width: 0;
+  scroll-margin-top: 90px;
+}
+.card h2 {
+  font-size: clamp(22px, 2vw, 26px);
+  font-weight: 650;
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+.card .primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--action);
+  color: var(--on-action);
+  width: 100%;
+  font-weight: 620;
+  border-radius: 11px;
+  min-height: 52px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.card .primary:hover:not(:disabled) {
+  filter: brightness(0.9);
+}
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.choice {
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  min-width: 0;
+  min-height: 49px;
+  font-weight: 550;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+}
+.choice:hover {
+  border-color: var(--green);
+  color: var(--green);
+}
+.choice[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--soft);
+  color: var(--green);
+  font-weight: 700;
+}
+.hero :is(button, select, input):focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 3px;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) {
+  display: block;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) .intro {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) .scene {
+  display: none;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) .intro h1 {
+  font-size: clamp(32px, 4vw, 48px);
+  margin: 18px auto 10px;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) .intro h1 span {
+  display: inline;
+}
+.stage:has([role="tabpanel"]:not([hidden]) .expanded) .intro p {
+  margin: auto;
+  max-width: 650px;
+}
+@media (max-width: 1080px) {
+  .stage {
+    width: 92%;
+    gap: 4%;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
+  .card {
+    padding: 30px 26px;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .tabs button {
+    padding: 9px 13px;
+  }
+}
+@media (max-width: 880px) {
+  .stage {
+    display: block;
+    max-width: 570px;
+    padding: 26px 0 36px;
+  }
+  .intro {
+    text-align: center;
+    margin-bottom: 23px;
+  }
+  .intro h1 {
+    margin: 18px auto 10px;
+    font-size: 42px;
+  }
+  .intro h1 span {
+    display: inline;
+  }
+  .intro p {
+    margin: auto;
+    max-width: 500px;
+  }
+  .scene {
+    display: none;
+  }
+}
+@media (max-width: 540px) {
+  .stage {
+    width: calc(100% - 32px);
+    padding-top: 20px;
+  }
+  .tabs {
+    width: 100%;
+    max-width: 360px;
+    padding: 4px;
+  }
+  .tabs button {
+    flex: 1;
+    padding: 7px 3px;
+    min-height: 40px;
+    font-size: 13px;
+  }
+  .intro {
+    margin-bottom: 19px;
+  }
+  .intro h1 {
+    font-size: clamp(28px, 8vw, 39px);
+    letter-spacing: -0.052em;
+    line-height: 1.12;
+  }
+  .intro p {
+    font-size: 14px;
+    max-width: 360px;
+  }
+  .card {
+    padding: 22px 18px;
+    border-radius: 19px;
+  }
+  .choice {
+    font-size: 13px;
+    min-height: 46px;
+    border-radius: 9px;
+  }
+  .card .primary {
+    min-height: 50px;
+    font-size: 15px;
+  }
+}
+@media (max-width: 365px) {
+  .stage {
+    width: calc(100% - 22px);
+  }
+  .card {
+    padding: 17px 12px;
+  }
+  .choice,
+  .tabs button {
+    font-size: 12px;
+  }
+}
