@@ -174,9 +174,9 @@ export function kybVerifyResponseToStatus(
   };
 }
 
-// OCR + biometrics are slower than plain CRUD — give the verify calls more
-// room than the client's default 20s.
-const VERIFY_TIMEOUT_MS = 60_000;
+// Allow the local document check its 20s deadline before the existing
+// 60s budget for provider OCR and biometric or registry calls.
+const VERIFY_TIMEOUT_MS = 80_000;
 
 // A short-lived read URL for the stored KYB certificate. Absent (404) is a
 // normal answer: document retention is best-effort server-side, so an approved

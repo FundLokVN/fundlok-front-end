@@ -84,6 +84,22 @@ describe("KycReviewSheet conflict acknowledgement and override note", () => {
     mockVerificationData = { ...baseVerification };
   });
 
+  it("identifies a local rejection without requesting unavailable images", () => {
+    mockVerificationData = {
+      ...baseVerification,
+      status: "REJECTED",
+      provider_checked: false,
+      rejection_reason: "Upload a clear photo of the front of your ID card.",
+      conflicts: [],
+    };
+    render(<KycReviewSheet verificationId="v-1" onOpenChange={vi.fn()} />);
+    expect(screen.getByText("kyc.localCheck.source")).toBeInTheDocument();
+    expect(screen.getByText("kyc.localCheck.front")).toBeInTheDocument();
+    expect(
+      screen.queryByText("admin.kycReviews.imagesHeading"),
+    ).not.toBeInTheDocument();
+  });
+
   it("blocks approval until conflict is acknowledged and note has at least 20 chars", async () => {
     render(<KycReviewSheet verificationId="v-1" onOpenChange={vi.fn()} />);
 

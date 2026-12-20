@@ -37,7 +37,8 @@ import { useVerificationFailures } from "../use-verification-failures";
 import { VerificationHelpDialog } from "../VerificationHelpDialog";
 import { ManualReviewNotice } from "../ManualReviewNotice";
 import type { ApiError } from "@/lib/types";
-import { apiErrorMessage, backendText } from "@/lib/api-error-message";
+import { localField, rejectionHint } from "@/lib/verification-rejection";
+import { apiErrorMessage } from "@/lib/api-error-message";
 
 // The personal identity check (GVerify KYC):
 // On desktop / laptop, identity verification is done strictly via mobile phone by
@@ -122,10 +123,10 @@ export function KycCapturePanel({
 
   const {
     data: handoffData,
-    isLoading: handoffLoading,
+    isFetching: handoffLoading,
     error: handoffError,
     refetch: refetchHandoff,
-  } = useGVerifyHandoffToken(!isMobile && !showResult);
+  } = useGVerifyHandoffToken(!isMobile && !showResult, baselineId);
 
   const origin = typeof window !== "undefined" ? window.location.origin : "";
   const effectiveMode = handoffData?.mode || verificationMode?.mode;
@@ -139,7 +140,6 @@ export function KycCapturePanel({
   const handleRetake = () => {
     setBaselineId(status?.verification_id ?? null);
     setRetaking(true);
-    void refetchHandoff();
   };
 
   const handleSubmit = async () => {
@@ -151,14 +151,27 @@ export function KycCapturePanel({
       if (!verdict) return;
       setRetaking(false);
       if (verdict.status === "REJECTED" || verdict.status === "FAILED") {
-        reset();
+        const field = localField(verdict.rejection_reason);
+        if (field === "front" || field === "back" || field === "portrait") {
+          setFile(field, null);
+        } else {
+          reset();
+        }
         recordFailure();
       } else if (verdict.status === "APPROVED") {
         resetFailures();
       }
     } catch (err) {
-      setRetaking(false);
       const apiErr = err as ApiError;
+      if (apiErr?.status === 503) {
+        toast({
+          variant: "destructive",
+          title: t("kyc.gv.errorTitle"),
+          description: t("kyc.temporarilyUnavailable"),
+        });
+        return;
+      }
+      setRetaking(false);
       const code =
         apiErr?.code ||
         (apiErr?.details as { code?: string })?.code ||
@@ -200,11 +213,7 @@ export function KycCapturePanel({
           )}
           hint={
             status.status === "REJECTED"
-              ? backendText(
-                  status.rejection_reason,
-                  locale,
-                  t("kyc.declinedHint"),
-                )
+              ? rejectionHint(status.rejection_reason, locale, t)
               : t("kyc.gv.failedHint")
           }
         >

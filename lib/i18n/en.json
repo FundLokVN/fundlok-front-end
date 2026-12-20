@@ -4983,7 +4983,9 @@
       "approvedHint": "Your business checks out. Taking you to your application…",
       "approvedTitle": "Business verified",
       "backBtn": "Back",
+      "branchTaxFormat": "Enter 10 digits followed by the 3-digit branch suffix, or leave this blank.",
       "clickToAdd": "Tap to add a photo or PDF",
+      "companyTaxFormat": "Enter a 10-digit tax code or leave this blank.",
       "consent": "Your certificate is sent securely to our verification partner to read the details and confirm them with the state tax registry, and is retained securely as required for business-verification compliance.",
       "consentManual": "Your certificate is stored securely and checked by our team to verify your business, and is retained securely as required for business-verification compliance.",
       "declinedTitle": "Business verification failed",
@@ -5010,6 +5012,15 @@
       "typeCompany": "Company",
       "typeLabel": "Certificate type"
     },
+    "localCheck": {
+      "back": "Upload a clear photo of the back of your ID card.",
+      "certificate": "Upload a readable registration certificate of the selected type.",
+      "front": "Upload a clear photo of the front of your ID card.",
+      "newQr": "On your computer, select Try again and scan the new QR code to resubmit.",
+      "portrait": "Retake your portrait with one clearly visible face looking at the camera.",
+      "source": "FundLok rejected this upload before sending it to the verification provider. No files were retained.",
+      "taxCode": "Check the tax code against your certificate."
+    },
     "manualModeNotice": "Our team is checking verifications by hand at the moment, so you won't get an instant result. Submit your documents as usual and we'll update this page once they've been reviewed.",
     "modeChanged": "The verification mode has changed. Check your details and submit again.",
     "newTab": {
@@ -5019,6 +5030,7 @@
     "retryBtn": "Try again",
     "returnBtn": "Return",
     "startErrorDescription": "We couldn't start verification. Try again.",
+    "temporarilyUnavailable": "Verification is temporarily unavailable. Your files are still here. Please try again shortly.",
     "title": "Verify your identity"
   },
   "localeSwitcher": {

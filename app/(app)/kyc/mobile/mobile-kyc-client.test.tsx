@@ -95,6 +95,44 @@ describe("MobileKycClient manual review mode and error handling", () => {
     });
   });
 
+  it("shows the failed side and asks for a fresh QR after local rejection", async () => {
+    mockSearchParams = new URLSearchParams("token=valid-token&mode=AUTOMATIC");
+    mockSubmit.mockResolvedValueOnce({
+      status: "REJECTED",
+      is_approved: false,
+      rejection_reason: "Upload a clear photo of the back of your ID card.",
+    });
+    render(<MobileKycClient />);
+    fireEvent.click(screen.getByRole("button", { name: "kyc.gv.submitBtn" }));
+    expect(await screen.findByText("kyc.localCheck.back")).toBeInTheDocument();
+    expect(screen.getByText("kyc.localCheck.newQr")).toBeInTheDocument();
+    expect(screen.queryByText("kyc.retryBtn")).not.toBeInTheDocument();
+  });
+
+  it("requires a fresh QR after the vendor rejects a completed attempt", async () => {
+    mockSearchParams = new URLSearchParams("token=valid-token&mode=AUTOMATIC");
+    mockSubmit.mockResolvedValueOnce({
+      status: "REJECTED",
+      rejection_reason: "Card invalid",
+    });
+    render(<MobileKycClient />);
+    fireEvent.click(screen.getByText("kyc.gv.submitBtn"));
+    expect(await screen.findByText("kyc.localCheck.newQr")).toBeInTheDocument();
+    expect(screen.queryByText("kyc.retryBtn")).not.toBeInTheDocument();
+  });
+
+  it("preserves the handoff and files on a temporary outage", async () => {
+    mockSearchParams = new URLSearchParams("token=valid-token&mode=AUTOMATIC");
+    mockSubmit.mockRejectedValueOnce({ status: 503 });
+    render(<MobileKycClient />);
+    fireEvent.click(screen.getByText("kyc.gv.submitBtn"));
+    expect(
+      await screen.findByText("kyc.temporarilyUnavailable"),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("capture-tabs")).toBeInTheDocument();
+    expect(screen.getByText("kyc.gv.submitBtn")).toBeEnabled();
+  });
+
   it("handles 409 VERIFICATION_MODE_CHANGED gracefully", async () => {
     mockSubmit.mockRejectedValueOnce({
       code: "VERIFICATION_MODE_CHANGED",

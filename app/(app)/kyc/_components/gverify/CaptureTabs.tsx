@@ -28,7 +28,9 @@ interface CaptureTabsProps {
 // the next empty tab. Shared by the desktop and phone capture screens.
 export function CaptureTabs({ images, disabled, onSelect }: CaptureTabsProps) {
   const { t } = useTranslations();
-  const [active, setActive] = useState<CaptureSlot>("front");
+  const [active, setActive] = useState<CaptureSlot>(
+    () => CAPTURE_SLOTS.find((slot) => !images[slot].file) ?? "front",
+  );
 
   const handleSelect = (slot: CaptureSlot, file: File | null) => {
     onSelect(slot, file);
