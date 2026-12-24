@@ -5,7 +5,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { ApiError } from "@/lib/types";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import { adminBlogKeys } from "@/hooks/use-admin-blog";
-import { historyFor } from "@/lib/admin-assistant";
+import { HISTORY_TURNS, historyFor } from "@/lib/admin-assistant";
 import {
   adminAssistantService,
   type AssistantFinal,
@@ -174,6 +174,8 @@ export interface UserItem {
   id: string;
   role: "user";
   text: string;
+  /** Data URLs of the images attached to this question. */
+  images: string[];
 }
 
 export interface AssistantItem {
@@ -213,6 +215,25 @@ function turnsOf(items: ChatItem[]): AssistantTurn[] {
   });
 }
 
+/**
+ * History is text only, so a follow-up sends the latest images again, while
+ * their question is still among the turns that are replayed.
+ */
+function earlierImages(items: ChatItem[]): string[] {
+  const answered = items.filter((item, i): item is UserItem => {
+    const answer = items[i + 1];
+    return (
+      item.role === "user" &&
+      answer?.role === "assistant" &&
+      answer.state === "done"
+    );
+  });
+  return (
+    answered.slice(-HISTORY_TURNS / 2).findLast((item) => item.images.length)
+      ?.images ?? []
+  );
+}
+
 export function useAssistantConversation({
   page,
   language,
@@ -236,14 +257,20 @@ export function useAssistantConversation({
   );
 
   const send = useCallback(
-    async (message: string, model: string | null) => {
+    /** Resolves to false when it failed, so the question can be put back. */
+    async (
+      message: string,
+      model: string | null,
+      images: string[] = [],
+    ): Promise<boolean> => {
       const text = message.trim();
-      if (!text || busy) return;
+      if (!text || busy) return true;
       const history = historyFor(turnsOf(items));
+      const sent = images.length ? images : earlierImages(items);
       const answerId = newId();
       setItems((all) => [
         ...all,
-        { id: newId(), role: "user", text },
+        { id: newId(), role: "user", text, images },
         {
           id: answerId,
           role: "assistant",
@@ -258,9 +285,19 @@ export function useAssistantConversation({
       const abort = new AbortController();
       controller.current = abort;
       let settled = false;
+      let failed = false;
       try {
         await adminAssistantService.sendMessage(
-          { message: text, model, language, page, history },
+          {
+            message: text,
+            model,
+            language,
+            page,
+            history,
+            ...(sent.length && {
+              images: sent.map((url) => url.slice(url.indexOf(",") + 1)),
+            }),
+          },
           (event) => {
             if (event.event === "status") {
               update(answerId, (item) => ({ ...item, phase: event.data }));
@@ -281,6 +318,7 @@ export function useAssistantConversation({
               }));
             } else {
               settled = true;
+              failed = true;
               update(answerId, (item) => ({
                 ...item,
                 state: "error",
@@ -292,6 +330,7 @@ export function useAssistantConversation({
           abort.signal,
         );
         if (!settled) {
+          failed = true;
           update(answerId, (item) => ({
             ...item,
             state: "error",
@@ -301,6 +340,7 @@ export function useAssistantConversation({
         }
       } catch (err) {
         const stopped = abort.signal.aborted;
+        failed = !stopped;
         const apiError = err as Partial<ApiError> | undefined;
         update(answerId, (item) => ({
           ...item,
@@ -319,6 +359,7 @@ export function useAssistantConversation({
         controller.current = null;
         setBusy(false);
       }
+      return !failed;
     },
     [applyBudget, busy, items, language, page, update],
   );

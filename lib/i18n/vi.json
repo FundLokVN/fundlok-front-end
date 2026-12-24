@@ -9,6 +9,7 @@
     "assistant": {
       "answer": {
         "asOf": "tính đến {time}",
+        "masked": "{count} từ trong ảnh đã được che trước khi gửi cho Claude: số CCCD, số điện thoại, số tài khoản hoặc email bên ngoài.",
         "meta": "{model} · US${cost}",
         "partial": "Câu trả lời có thể chưa đầy đủ: trợ lý đã hết số bước hoặc thời gian trước khi kiểm tra hết.",
         "sources": "Nguồn ({count})",
@@ -39,11 +40,22 @@
       "errors": {
         "BUSY": "Claude đang bận. Vui lòng thử lại sau giây lát.",
         "FAILED": "Trợ lý chưa trả lời được. Hãy thử lại hoặc diễn đạt lại câu hỏi.",
+        "IMAGE_ID_DOCUMENT": "Ảnh này có vẻ là giấy tờ tuỳ thân nên chưa được gửi cho Claude.",
+        "IMAGE_UNCHECKED": "Chưa kiểm tra được dữ liệu cá nhân trong ảnh nên ảnh chưa được gửi. Vui lòng thử lại sau giây lát.",
+        "IMAGE_UNCLEAR": "Chữ trong ảnh chưa đủ rõ để kiểm tra dữ liệu cá nhân nên ảnh chưa được gửi. Hãy thử ảnh nét hơn, thẳng hơn hoặc ảnh chụp màn hình.",
+        "IMAGE_UNREADABLE": "Không đọc được tệp này. Hãy đính kèm ảnh JPEG, PNG hoặc WebP.",
         "NETWORK": "Mất kết nối trước khi có câu trả lời. Vui lòng thử lại.",
         "NO_CREDIT": "Ngân sách Claude tháng này đã hết. Trợ lý tạm dừng cho đến khi ngân sách được đặt lại.",
         "PERSONAL_DATA": "Hãy bỏ số CCCD, số điện thoại, số tài khoản và địa chỉ email bên ngoài rồi gửi lại.",
         "RATE_LIMITED": "Bạn đã gửi 40 tin nhắn trong một giờ qua. Vui lòng thử lại sau ít phút.",
         "UNAVAILABLE": "Hỏi FundLok chưa được bật cho tài khoản của bạn."
+      },
+      "image": {
+        "alt": "Ảnh đính kèm {number}",
+        "attach": "Đính kèm ảnh",
+        "privacy": "Số CCCD, số điện thoại, số tài khoản và email bên ngoài được tự động che. Tên người thì không. Đừng đính kèm giấy tờ tuỳ thân.",
+        "remove": "Bỏ ảnh {number}",
+        "tooMany": "Mỗi tin nhắn tối đa {count} ảnh."
       },
       "loading": "Đang tải…",
       "model": {

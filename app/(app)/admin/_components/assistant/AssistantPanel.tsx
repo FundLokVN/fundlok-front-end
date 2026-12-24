@@ -1,7 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, RotateCcw, Send, Sparkles, Square } from "lucide-react";
+import {
+  ImagePlus,
+  Loader2,
+  RotateCcw,
+  Send,
+  Sparkles,
+  Square,
+  X,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   SheetContent,
@@ -10,6 +18,11 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  ASSISTANT_IMAGE_TYPES,
+  ASSISTANT_IMAGES_MAX,
+  shrinkImage,
+} from "@/lib/assistant-image";
 import { useTranslations } from "@/lib/i18n";
 import { CONTROL_HOVER } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
@@ -25,10 +38,14 @@ export function AssistantPanel() {
   const { status, model, conversation } = useAssistantContext();
   const { items, busy, send, stop, reset } = conversation;
   const [draft, setDraft] = useState("");
+  const [images, setImages] = useState<string[]>([]);
+  const [imageError, setImageError] = useState<string | null>(null);
+  const [reading, setReading] = useState(false);
+  const filePicker = useRef<HTMLInputElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const budget = status?.budget ?? null;
   const paused = budget?.state === "exhausted" || budget?.state === "off";
-  const canSend = !busy && !paused && draft.trim().length > 0;
+  const canSend = !busy && !paused && !reading && draft.trim().length > 0;
 
   // Keep the newest message in view as it streams in.
   useEffect(() => {
@@ -37,9 +54,45 @@ export function AssistantPanel() {
   }, [items]);
 
   const submit = (text = draft) => {
-    if (busy || paused || !text.trim()) return;
-    void send(text, model);
+    if (busy || paused || reading || !text.trim()) return;
+    void send(text, model, images).then((ok) => {
+      // Put a failed question back, images included, unless a new one was begun.
+      if (ok || images.length === 0) return;
+      setDraft((now) => now || text);
+      setImages((now) => (now.length ? now : images));
+    });
     setDraft("");
+    setImages([]);
+    setImageError(null);
+  };
+
+  const attach = async (files: File[]) => {
+    if (reading || files.length === 0) return;
+    const free = ASSISTANT_IMAGES_MAX - images.length;
+    setImageError(
+      files.length > free
+        ? t("admin.assistant.image.tooMany", { count: ASSISTANT_IMAGES_MAX })
+        : null,
+    );
+    setReading(true);
+    const read = await Promise.allSettled(
+      files
+        .slice(0, free)
+        .map((file) =>
+          ASSISTANT_IMAGE_TYPES.includes(file.type)
+            ? shrinkImage(file)
+            : Promise.reject(new Error("Not an image")),
+        ),
+    );
+    setReading(false);
+    if (read.some((result) => result.status === "rejected"))
+      setImageError(t("admin.assistant.errors.IMAGE_UNREADABLE"));
+    setImages((all) => [
+      ...all,
+      ...read.flatMap((result) =>
+        result.status === "fulfilled" ? [result.value] : [],
+      ),
+    ]);
   };
 
   return (
@@ -60,8 +113,12 @@ export function AssistantPanel() {
               variant="ghost"
               size="icon"
               className={cn("h-8 w-8 text-muted-foreground", CONTROL_HOVER)}
-              onClick={reset}
-              disabled={items.length === 0}
+              onClick={() => {
+                reset();
+                setImages([]);
+                setImageError(null);
+              }}
+              disabled={items.length === 0 || reading}
               aria-label={t("admin.assistant.newChat")}
               title={t("admin.assistant.newChat")}
             >
@@ -103,7 +160,20 @@ export function AssistantPanel() {
         ) : (
           items.map((item) =>
             item.role === "user" ? (
-              <div key={item.id} className="flex justify-end">
+              <div key={item.id} className="flex flex-col items-end gap-2">
+                {item.images.length > 0 && (
+                  <div className="flex flex-wrap justify-end gap-2">
+                    {item.images.map((url, i) => (
+                      // eslint-disable-next-line @next/next/no-img-element -- a local data URL
+                      <img
+                        key={i}
+                        src={url}
+                        alt={t("admin.assistant.image.alt", { number: i + 1 })}
+                        className="max-h-40 max-w-[85%] rounded-lg border object-contain"
+                      />
+                    ))}
+                  </div>
+                )}
                 <p className="max-w-[85%] whitespace-pre-wrap rounded-lg bg-primary/10 px-3 py-2 text-sm text-foreground">
                   <span className="sr-only">{t("admin.assistant.you")}: </span>
                   {item.text}
@@ -123,8 +193,58 @@ export function AssistantPanel() {
           submit();
         }}
       >
+        {(images.length > 0 || reading) && (
+          <div className="flex items-center gap-2">
+            {images.map((url, i) => (
+              <div key={i} className="relative">
+                {/* eslint-disable-next-line @next/next/no-img-element -- a local data URL */}
+                <img
+                  src={url}
+                  alt={t("admin.assistant.image.alt", { number: i + 1 })}
+                  className="h-16 w-16 rounded-md border object-cover"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setImages((all) => all.filter((_, at) => at !== i))
+                  }
+                  aria-label={t("admin.assistant.image.remove", {
+                    number: i + 1,
+                  })}
+                  className="absolute -right-2 -top-2 rounded-full border bg-background p-1.5 text-muted-foreground shadow-sm hover:text-foreground"
+                >
+                  <X className="h-3 w-3" />
+                </button>
+              </div>
+            ))}
+            {reading && (
+              <span role="status">
+                <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
+                <span className="sr-only">{t("admin.assistant.loading")}</span>
+              </span>
+            )}
+          </div>
+        )}
+        {images.length > 0 && (
+          <p className="text-[11px] text-muted-foreground">
+            {t("admin.assistant.image.privacy")}
+          </p>
+        )}
+        {imageError && (
+          <p role="alert" className="text-xs text-destructive">
+            {imageError}
+          </p>
+        )}
         <Textarea
           value={draft}
+          onPaste={(event) => {
+            const files = Array.from(event.clipboardData.files);
+            // Excel and Word put a picture of the text beside the text: keep the text.
+            if (files.length === 0 || event.clipboardData.getData("text/plain"))
+              return;
+            event.preventDefault();
+            void attach(files);
+          }}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
             if (
@@ -144,7 +264,32 @@ export function AssistantPanel() {
           className="max-h-40 min-h-16 resize-none text-sm"
         />
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] text-muted-foreground">
+          <input
+            ref={filePicker}
+            type="file"
+            accept={ASSISTANT_IMAGE_TYPES.join(",")}
+            multiple
+            hidden
+            onChange={(event) => {
+              void attach(Array.from(event.target.files ?? []));
+              event.target.value = ""; // the same file can be picked again
+            }}
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon-sm"
+            className={cn("text-muted-foreground", CONTROL_HOVER)}
+            onClick={() => filePicker.current?.click()}
+            disabled={
+              paused || reading || images.length >= ASSISTANT_IMAGES_MAX
+            }
+            aria-label={t("admin.assistant.image.attach")}
+            title={t("admin.assistant.image.attach")}
+          >
+            <ImagePlus className="h-4 w-4" />
+          </Button>
+          <p className="flex-1 text-[11px] text-muted-foreground">
             {t("admin.assistant.disclaimer")}
           </p>
           {busy ? (
