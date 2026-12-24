@@ -53,6 +53,8 @@
       "image": {
         "alt": "Ảnh đính kèm {number}",
         "attach": "Đính kèm ảnh",
+        "drop": "Thả ảnh vào đây để đính kèm",
+        "dropHint": "Ảnh JPEG, PNG hoặc WebP, tối đa {count} ảnh mỗi tin nhắn",
         "privacy": "Số CCCD, số điện thoại, số tài khoản và email bên ngoài được tự động che. Tên người thì không. Đừng đính kèm giấy tờ tuỳ thân.",
         "remove": "Bỏ ảnh {number}",
         "tooMany": "Mỗi tin nhắn tối đa {count} ảnh."

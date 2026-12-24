@@ -139,3 +139,83 @@ test("an admin attaches an image to Ask FundLok", async ({ context, page }) => {
     expect(images?.[0].startsWith("/9j/")).toBe(true);
   }
 });
+
+test("an admin drops images onto Ask FundLok", async ({ context, page }) => {
+  await signInAs(context, "admin");
+  await page.route("**/api/admin/assistant?*", (route) =>
+    route.fulfill({
+      json: { enabled: true, suggestions: [], models: [model], budget },
+    }),
+  );
+  await page.goto("/admin");
+  const png = (await page.screenshot()).toString("base64");
+  await page
+    .getByRole("button", { name: t("admin.assistant.open"), exact: true })
+    .click();
+  const panel = page.getByRole("dialog", { name: t("admin.assistant.title") });
+  const box = panel.getByRole("textbox");
+  const zone = panel.getByText(t("admin.assistant.image.drop"));
+  const preview = (number: number) =>
+    panel.getByRole("img", {
+      name: t("admin.assistant.image.alt", { number }),
+    });
+  /** Whether the browser's own handling of the drag event was stopped. */
+  const drag = (
+    target: typeof box,
+    type: "dragenter" | "dragover" | "dragleave" | "drop",
+    files = 1,
+    text = "",
+  ) =>
+    target.evaluate(
+      (el, [type, data, files, text]) => {
+        const bytes = Uint8Array.from(atob(data as string), (c) =>
+          c.charCodeAt(0),
+        );
+        const dataTransfer = new DataTransfer();
+        for (let i = 0; i < (files as number); i++)
+          dataTransfer.items.add(
+            new File([bytes], `drop-${i}.png`, { type: "image/png" }),
+          );
+        if (text) dataTransfer.setData("text/plain", text as string);
+        return !el.dispatchEvent(
+          new DragEvent(type as string, {
+            dataTransfer,
+            bubbles: true,
+            cancelable: true,
+          }),
+        );
+      },
+      [type, png, files, text] as const,
+    );
+
+  // Dragging a file over the panel shows where to drop it; leaving hides it.
+  expect(await drag(box, "dragenter")).toBe(true);
+  await expect(zone).toBeVisible();
+  expect(await drag(box, "dragover")).toBe(true);
+  await test.info().attach("drop zone", { body: await page.screenshot() });
+  await drag(box, "dragleave");
+  await expect(zone).toBeHidden();
+
+  // Dropped on the message box.
+  await drag(box, "dragenter");
+  expect(await drag(box, "drop")).toBe(true);
+  await expect(zone).toBeHidden();
+  await expect(preview(1)).toBeVisible();
+
+  // Text dragged into the message box is left to the browser.
+  expect(await drag(box, "dragover", 0, "some words")).toBe(false);
+
+  // A near miss outside the panel neither attaches nor opens the file.
+  const outside = page.locator("body");
+  expect(await drag(outside, "dragover")).toBe(true);
+  expect(await drag(outside, "drop")).toBe(true);
+  await expect(preview(2)).toBeHidden();
+
+  // Three more than fit: two are kept and the limit is explained.
+  await drag(box, "dragenter", 3);
+  await drag(box, "drop", 3);
+  await expect(preview(3)).toBeVisible();
+  await expect(panel.getByRole("alert")).toHaveText(
+    t("admin.assistant.image.tooMany", { count: 3 }),
+  );
+});

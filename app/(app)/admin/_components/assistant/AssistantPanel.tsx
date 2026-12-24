@@ -32,15 +32,22 @@ import { AssistantMessage } from "./AssistantMessage";
 import { BudgetMeter } from "./BudgetMeter";
 import { ModelPicker } from "./ModelPicker";
 
+/** Whether a drag carries files (not text or a link being moved). */
+const carriesFiles = (data: DataTransfer | null) =>
+  !!data && Array.from(data.types).includes("Files");
+
 /** The side panel: the month's budget, the conversation and the message box. */
 export function AssistantPanel() {
   const { t } = useTranslations();
-  const { status, model, conversation } = useAssistantContext();
+  const { status, model, conversation, open } = useAssistantContext();
   const { items, busy, send, stop, reset } = conversation;
   const [draft, setDraft] = useState("");
   const [images, setImages] = useState<string[]>([]);
   const [imageError, setImageError] = useState<string | null>(null);
   const [reading, setReading] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  // dragenter and dragleave fire for every child the pointer crosses.
+  const dragDepth = useRef(0);
   const filePicker = useRef<HTMLInputElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const budget = status?.budget ?? null;
@@ -52,6 +59,25 @@ export function AssistantPanel() {
     const el = scroller.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [items]);
+
+  // A file dropped just outside the panel would open in the tab and lose the
+  // conversation: while the panel is open, such a drop does nothing.
+  useEffect(() => {
+    if (!open) return;
+    const ignore = (event: DragEvent) => {
+      // The panel itself has already taken it.
+      if (event.defaultPrevented || !carriesFiles(event.dataTransfer)) return;
+      event.preventDefault();
+      if (event.type === "dragover" && event.dataTransfer)
+        event.dataTransfer.dropEffect = "none";
+    };
+    window.addEventListener("dragover", ignore);
+    window.addEventListener("drop", ignore);
+    return () => {
+      window.removeEventListener("dragover", ignore);
+      window.removeEventListener("drop", ignore);
+    };
+  }, [open]);
 
   const submit = (text = draft) => {
     if (busy || paused || reading || !text.trim()) return;
@@ -95,11 +121,53 @@ export function AssistantPanel() {
     ]);
   };
 
+  const canDrop = !paused && !reading;
+
   return (
     <SheetContent
       side="right"
       className="flex w-full flex-col gap-0 p-0 sm:max-w-md"
+      onDragEnter={(event) => {
+        if (!carriesFiles(event.dataTransfer)) return;
+        event.preventDefault();
+        dragDepth.current += 1;
+        if (!paused) setDragging(true);
+      }}
+      onDragOver={(event) => {
+        if (!carriesFiles(event.dataTransfer)) return;
+        // Without this the browser opens the file instead of dropping it here.
+        event.preventDefault();
+        event.dataTransfer.dropEffect = canDrop ? "copy" : "none";
+      }}
+      onDragLeave={(event) => {
+        if (!carriesFiles(event.dataTransfer)) return;
+        dragDepth.current = Math.max(0, dragDepth.current - 1);
+        if (dragDepth.current === 0) setDragging(false);
+      }}
+      onDrop={(event) => {
+        if (!carriesFiles(event.dataTransfer)) return;
+        event.preventDefault();
+        dragDepth.current = 0;
+        setDragging(false);
+        if (canDrop) void attach(Array.from(event.dataTransfer.files));
+      }}
     >
+      {dragging && (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-2 z-20 flex flex-col items-center justify-center gap-2 rounded-lg border-2 border-dashed border-primary bg-background/90 p-6 text-center"
+        >
+          <ImagePlus className="h-8 w-8 text-primary" />
+          <p className="text-sm font-medium text-foreground">
+            {t("admin.assistant.image.drop")}
+          </p>
+          <p className="text-xs text-muted-foreground">
+            {t("admin.assistant.image.dropHint", {
+              count: ASSISTANT_IMAGES_MAX,
+            })}
+          </p>
+        </div>
+      )}
       <SheetHeader className="space-y-3 border-b p-4 pr-12 text-left">
         <div className="flex items-center justify-between gap-2">
           <SheetTitle className="flex items-center gap-2 text-base">

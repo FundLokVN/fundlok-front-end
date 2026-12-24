@@ -53,6 +53,8 @@
       "image": {
         "alt": "Attached image {number}",
         "attach": "Attach images",
+        "drop": "Drop images to attach",
+        "dropHint": "JPEG, PNG or WebP, up to {count} per message",
         "privacy": "ID, phone and account numbers and outside emails are hidden automatically. Names are not. Don't attach ID documents.",
         "remove": "Remove image {number}",
         "tooMany": "At most {count} images per message."
