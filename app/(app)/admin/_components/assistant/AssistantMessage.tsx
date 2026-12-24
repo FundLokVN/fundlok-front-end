@@ -116,6 +116,13 @@ export function AssistantMessage({ item }: { item: AssistantItem }) {
       {final?.partial && (
         <Notice tone="info">{t("admin.assistant.answer.partial")}</Notice>
       )}
+      {!!final?.masked_in_images && (
+        <Notice tone="info">
+          {t("admin.assistant.answer.masked", {
+            count: final.masked_in_images,
+          })}
+        </Notice>
+      )}
       {final && final.unverified_numbers.length > 0 && (
         <Notice tone="warn">
           {t("admin.assistant.answer.unverified", {

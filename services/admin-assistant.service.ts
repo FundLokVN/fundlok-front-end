@@ -185,6 +185,8 @@ export interface AssistantFinal {
   links: AssistantLink[];
   sources: AssistantSource[];
   unverified_numbers: string[];
+  /** Words blacked out of the attached images before Claude saw them. */
+  masked_in_images?: number;
   partial: boolean;
   model: string;
   cost_usd: number;
@@ -213,6 +215,8 @@ export interface AssistantMessageRequest {
   language: AssistantLanguage;
   page: AssistantPage;
   history: AssistantTurn[];
+  /** Base64, without the data URL prefix. Left out when there are none. */
+  images?: string[];
 }
 
 export const ASSISTANT_MESSAGE_MAX = 2000;

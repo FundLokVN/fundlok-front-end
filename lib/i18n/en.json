@@ -9,6 +9,7 @@
     "assistant": {
       "answer": {
         "asOf": "as of {time}",
+        "masked": "{count} words in your images were hidden before Claude saw them: ID, phone or account numbers, or outside email addresses.",
         "meta": "{model} · US${cost}",
         "partial": "This answer may be incomplete: the assistant ran out of steps or time before checking everything.",
         "sources": "Sources ({count})",
@@ -39,11 +40,22 @@
       "errors": {
         "BUSY": "Claude is busy right now. Try again in a moment.",
         "FAILED": "The assistant could not answer. Try again, or rephrase the question.",
+        "IMAGE_ID_DOCUMENT": "That looks like an identity document. It was not sent to Claude.",
+        "IMAGE_UNCHECKED": "The image could not be checked for personal data, so it was not sent. Try again in a moment.",
+        "IMAGE_UNCLEAR": "The text in that image is not clear enough to check for personal data, so it was not sent. Try a sharper, straighter picture or a screenshot.",
+        "IMAGE_UNREADABLE": "That file could not be read. Attach a JPEG, PNG or WebP image.",
         "NETWORK": "The connection dropped before the answer arrived. Try again.",
         "NO_CREDIT": "This month's Claude budget is used up. The assistant is paused until the budget resets.",
         "PERSONAL_DATA": "Take out ID, phone and account numbers and outside email addresses, then send again.",
         "RATE_LIMITED": "That is 40 messages in the last hour. Try again a little later.",
         "UNAVAILABLE": "Ask FundLok is not switched on for your account."
+      },
+      "image": {
+        "alt": "Attached image {number}",
+        "attach": "Attach images",
+        "privacy": "ID, phone and account numbers and outside emails are hidden automatically. Names are not. Don't attach ID documents.",
+        "remove": "Remove image {number}",
+        "tooMany": "At most {count} images per message."
       },
       "loading": "Loading…",
       "model": {

@@ -124,6 +124,31 @@ describe("useAssistantConversation", () => {
     expect(hook.result.current.busy).toBe(false);
   });
 
+  it("sends an image, and sends it again with a follow-up", async () => {
+    const { hook } = setup();
+    const image = "data:image/jpeg;base64,QUJD";
+    streams(final("Một."));
+    await act(() => hook.result.current.send("Ảnh gì?", null, [image]));
+    streams(final("Hai."));
+    await act(() => hook.result.current.send("Còn dòng hai?", null));
+
+    expect(hook.result.current.items[0]).toMatchObject({ images: [image] });
+    expect(hook.result.current.items[2]).toMatchObject({ images: [] });
+    expect(mocks.sendMessage.mock.calls.map(([body]) => body.images)).toEqual([
+      ["QUJD"],
+      ["QUJD"],
+    ]);
+
+    // Once its question is no longer replayed, neither is the image.
+    for (const n of [3, 4, 5, 6]) {
+      streams(final("Được."));
+      await act(() => hook.result.current.send(`Câu ${n}`, null));
+    }
+    expect(mocks.sendMessage.mock.calls.at(-1)?.[0]).not.toHaveProperty(
+      "images",
+    );
+  });
+
   it("sends answered exchanges back as history, never a failed one", async () => {
     const { hook } = setup();
     streams(final("Một."));
@@ -133,7 +158,9 @@ describe("useAssistantConversation", () => {
       status: 503,
       code: "ADMIN_ASSIST_BUSY",
     });
-    await act(() => hook.result.current.send("Câu 2", null));
+    await act(async () =>
+      expect(await hook.result.current.send("Câu 2", null)).toBe(false),
+    );
     streams(final("Ba."));
     await act(() => hook.result.current.send("Câu 3", null));
 
@@ -168,7 +195,7 @@ describe("useAssistantConversation", () => {
           ),
         ),
     );
-    let pending: Promise<void> = Promise.resolve();
+    let pending: Promise<unknown> = Promise.resolve();
     act(() => {
       pending = hook.result.current.send("Hỏi", null);
     });
