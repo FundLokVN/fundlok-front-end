@@ -758,7 +758,11 @@ export function UserPreviewSheet({
                   {t("admin.userPreview.statusHeading")}
                 </h4>
                 <p className="text-xs leading-relaxed text-muted-foreground">
-                  {t("admin.userPreview.suspendWarning")}
+                  {t(
+                    isStaffRole(currentRole)
+                      ? "admin.userPreview.suspendWarningStaff"
+                      : "admin.userPreview.suspendWarning",
+                  )}
                 </p>
               </div>
 
@@ -813,7 +817,11 @@ export function UserPreviewSheet({
                           key={`${user.id}:${status}`}
                           trigger={button}
                           title={t("admin.userPreview.confirmSuspendTitle")}
-                          description={t("admin.userPreview.confirmSuspend")
+                          description={t(
+                            isStaffRole(currentRole)
+                              ? "admin.userPreview.confirmSuspendStaff"
+                              : "admin.userPreview.confirmSuspend",
+                          )
                             .replace("{name}", displayName)
                             .replace("{email}", detail?.email || user.email)}
                           cancelLabel={t("common.cancel")}
