@@ -23,11 +23,13 @@ import {
   ASSISTANT_IMAGES_MAX,
   shrinkImage,
 } from "@/lib/assistant-image";
+import { accountQuestionKeys, accountReference } from "@/lib/admin-assistant";
 import { useTranslations } from "@/lib/i18n";
 import { CONTROL_HOVER } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
 import { ASSISTANT_MESSAGE_MAX } from "@/services/admin-assistant.service";
 import { useAssistantContext } from "./AssistantContext";
+import { AttachedAccountChip } from "./AttachedAccountChip";
 import { AssistantMessage } from "./AssistantMessage";
 import { BudgetMeter } from "./BudgetMeter";
 import { ModelPicker } from "./ModelPicker";
@@ -39,7 +41,15 @@ const carriesFiles = (data: DataTransfer | null) =>
 /** The side panel: the month's budget, the conversation and the message box. */
 export function AssistantPanel() {
   const { t } = useTranslations();
-  const { status, model, conversation, open } = useAssistantContext();
+  const {
+    status,
+    model,
+    conversation,
+    open,
+    account,
+    removeAccount,
+    returnFocus,
+  } = useAssistantContext();
   const { items, busy, send, stop, reset } = conversation;
   const [draft, setDraft] = useState("");
   const [images, setImages] = useState<string[]>([]);
@@ -53,6 +63,9 @@ export function AssistantPanel() {
   const budget = status?.budget ?? null;
   const paused = budget?.state === "exhausted" || budget?.state === "off";
   const canSend = !busy && !paused && !reading && draft.trim().length > 0;
+  const suggestions = account
+    ? accountQuestionKeys(account.role).map((key) => t(key))
+    : (status?.suggestions ?? []);
 
   // Keep the newest message in view as it streams in.
   useEffect(() => {
@@ -81,7 +94,7 @@ export function AssistantPanel() {
 
   const submit = (text = draft) => {
     if (busy || paused || reading || !text.trim()) return;
-    void send(text, model, images).then((ok) => {
+    void send(text, model, images, account).then((ok) => {
       // Put a failed question back, images included, unless a new one was begun.
       if (ok || images.length === 0) return;
       setDraft((now) => now || text);
@@ -127,6 +140,11 @@ export function AssistantPanel() {
     <SheetContent
       side="right"
       className="flex w-full flex-col gap-0 p-0 sm:max-w-md"
+      onCloseAutoFocus={(event) => {
+        // Opened from a user panel that is still on screen: go back to it, not
+        // to the top bar behind it.
+        if (returnFocus()) event.preventDefault();
+      }}
       onDragEnter={(event) => {
         if (!carriesFiles(event.dataTransfer)) return;
         event.preventDefault();
@@ -183,6 +201,7 @@ export function AssistantPanel() {
               className={cn("h-8 w-8 text-muted-foreground", CONTROL_HOVER)}
               onClick={() => {
                 reset();
+                removeAccount();
                 setImages([]);
                 setImageError(null);
               }}
@@ -210,7 +229,7 @@ export function AssistantPanel() {
             <p className="text-xs font-medium text-muted-foreground">
               {t("admin.assistant.tryAsking")}
             </p>
-            {(status?.suggestions ?? []).map((suggestion) => (
+            {suggestions.map((suggestion) => (
               <button
                 key={suggestion}
                 type="button"
@@ -229,6 +248,12 @@ export function AssistantPanel() {
           items.map((item) =>
             item.role === "user" ? (
               <div key={item.id} className="flex flex-col items-end gap-2">
+                {item.account && (
+                  <AttachedAccountChip
+                    account={item.account}
+                    className="max-w-[85%]"
+                  />
+                )}
                 {item.images.length > 0 && (
                   <div className="flex flex-wrap justify-end gap-2">
                     {item.images.map((url, i) => (
@@ -261,6 +286,16 @@ export function AssistantPanel() {
           submit();
         }}
       >
+        {account && (
+          <div className="space-y-1">
+            <AttachedAccountChip account={account} onRemove={removeAccount} />
+            <p className="text-[11px] text-muted-foreground">
+              {t("admin.assistant.account.privacy", {
+                reference: accountReference(account.id),
+              })}
+            </p>
+          </div>
+        )}
         {(images.length > 0 || reading) && (
           <div className="flex items-center gap-2">
             {images.map((url, i) => (

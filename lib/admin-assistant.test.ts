@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+  accountReference,
   assistantPageFor,
   audienceIsFiltered,
   createSseParser,
@@ -89,6 +90,14 @@ describe("isAdminHref", () => {
     expect(isAdminHref("//evil.example/admin")).toBe(false);
     expect(isAdminHref("/admin//evil.example")).toBe(false);
     expect(isAdminHref("javascript:alert(1)")).toBe(false);
+  });
+});
+
+describe("the attached account", () => {
+  it("is named as the backend names it to Claude", () => {
+    expect(accountReference("6D348015-7d50-419b-9fd3-1dea72b65f37")).toBe(
+      "#6d3480",
+    );
   });
 });
 

@@ -7,6 +7,18 @@
   },
   "admin": {
     "assistant": {
+      "account": {
+        "about": "Về",
+        "ask": "Hỏi về tài khoản này",
+        "privacy": "Claude chỉ thấy {reference}, không thấy tên. Trợ lý đọc trạng thái của tài khoản này: bước đã duyệt, bước đang chờ và bước còn thiếu.",
+        "questions": {
+          "apply": "Vì sao doanh nghiệp này chưa nộp được hồ sơ vay?",
+          "invest": "Vì sao người này chưa đầu tư được?",
+          "missing": "Tài khoản này còn phải làm những bước nào?",
+          "waiting": "Có bước nào của tài khoản này đang chờ mình duyệt không?"
+        },
+        "remove": "Bỏ {name} khỏi câu hỏi"
+      },
       "answer": {
         "asOf": "tính đến {time}",
         "masked": "{count} từ trong ảnh đã được che trước khi gửi cho Claude: số CCCD, số điện thoại, số tài khoản hoặc email bên ngoài.",
@@ -106,7 +118,11 @@
         "check_keyword_usage": "Từ khoá trong các bài viết",
         "count_accounts": "Số lượng tài khoản",
         "count_email_audience": "Số người nhận email",
+        "get_acquisition_funnel": "Các bước thành viên mới hoàn tất",
+        "get_attached_account": "Tài khoản đính kèm",
+        "get_audit_summary": "Thay đổi của nhân viên",
         "get_blog_performance": "Hiệu quả blog",
+        "get_call_results": "Kết quả cuộc gọi BD",
         "get_email_history": "Lịch sử email",
         "get_funding_analytics": "Số liệu gọi vốn",
         "get_loan_pipeline": "Hồ sơ vay",
@@ -114,6 +130,7 @@
         "get_platform_snapshot": "Tổng quan nền tảng",
         "get_project_summary": "Tóm tắt dự án",
         "get_rate_inquiry_stats": "Khách tiềm năng từ trang lãi suất",
+        "get_referral_statements": "Sao kê giới thiệu",
         "get_repayment_trend": "Xu hướng trả nợ",
         "get_review_queues": "Hàng chờ nhân viên xử lý",
         "get_signup_trend": "Lượt đăng ký",
@@ -1040,6 +1057,7 @@
       "filterLabel": "Lọc theo tên",
       "namesToCheck": "Tên cần kiểm tra",
       "reasons": {
+        "DIFFERS_FROM_ID": "Khác tên trên giấy tờ đã duyệt",
         "IMPERSONATION": "Giả danh FundLok hoặc ngân hàng",
         "NUMBER_OR_CONTACT": "Số, liên kết hoặc email",
         "OFFENSIVE": "Từ ngữ phản cảm",

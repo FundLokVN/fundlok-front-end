@@ -114,6 +114,28 @@ export function isAdminHref(href: string): boolean {
 }
 
 // --------------------------------------------------------------------------
+// The attached account
+// --------------------------------------------------------------------------
+
+/**
+ * How Claude names an account: the first six hex digits of its id, as the
+ * backend's `person_ref` writes them. Shown beside the name so the admin can
+ * tell who "#a1b2c3" in an answer is.
+ */
+export function accountReference(id: string): string {
+  return `#${id.replaceAll("-", "").slice(0, 6).toLowerCase()}`;
+}
+
+/** The starter questions for an attached account, by its role. */
+export function accountQuestionKeys(role: string | null): string[] {
+  const first =
+    role === "INVESTOR" ? ["invest"] : role === "SME" ? ["apply"] : [];
+  return [...first, "missing", "waiting"].map(
+    (key) => `admin.assistant.account.questions.${key}`,
+  );
+}
+
+// --------------------------------------------------------------------------
 // The conversation sent back with each message
 // --------------------------------------------------------------------------
 

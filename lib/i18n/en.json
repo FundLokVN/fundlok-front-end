@@ -7,6 +7,18 @@
   },
   "admin": {
     "assistant": {
+      "account": {
+        "about": "About",
+        "ask": "Ask about this account",
+        "privacy": "Claude sees {reference}, not the name. It reads this account's states: checks passed, checks waiting, what is missing.",
+        "questions": {
+          "apply": "Why can't this business apply for a loan yet?",
+          "invest": "Why can't this person invest yet?",
+          "missing": "What does this account still have to do?",
+          "waiting": "Is any of its checks waiting for us?"
+        },
+        "remove": "Stop asking about {name}"
+      },
       "answer": {
         "asOf": "as of {time}",
         "masked": "{count} words in your images were hidden before Claude saw them: ID, phone or account numbers, or outside email addresses.",
@@ -106,7 +118,11 @@
         "check_keyword_usage": "Keyword use across posts",
         "count_accounts": "Account counts",
         "count_email_audience": "Email audience count",
+        "get_acquisition_funnel": "Steps new members finish",
+        "get_attached_account": "The attached account",
+        "get_audit_summary": "Changes staff made",
         "get_blog_performance": "Blog performance",
+        "get_call_results": "BD call results",
         "get_email_history": "Email history",
         "get_funding_analytics": "Funding totals",
         "get_loan_pipeline": "Loan applications",
@@ -114,6 +130,7 @@
         "get_platform_snapshot": "Platform snapshot",
         "get_project_summary": "Project summary",
         "get_rate_inquiry_stats": "Rate-quiz leads",
+        "get_referral_statements": "Referral statements",
         "get_repayment_trend": "Repayment trend",
         "get_review_queues": "Staff review queues",
         "get_signup_trend": "Sign-ups",
@@ -1040,6 +1057,7 @@
       "filterLabel": "Filter by name",
       "namesToCheck": "Names to check",
       "reasons": {
+        "DIFFERS_FROM_ID": "Differs from approved ID",
         "IMPERSONATION": "Posing as FundLok or a bank",
         "NUMBER_OR_CONTACT": "Number, link or email",
         "OFFENSIVE": "Offensive word",

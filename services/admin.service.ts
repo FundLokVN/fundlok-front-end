@@ -52,6 +52,7 @@ export const NAME_CHECK_REASONS = [
   "OFFENSIVE",
   "NUMBER_OR_CONTACT",
   "IMPERSONATION",
+  "DIFFERS_FROM_ID",
 ] as const;
 export type NameCheckReason = (typeof NAME_CHECK_REASONS)[number];
 

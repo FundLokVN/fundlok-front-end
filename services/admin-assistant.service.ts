@@ -57,6 +57,11 @@ export interface AssistantStatus {
   suggestions: string[];
   models: AssistantModel[];
   budget: ClaudeBudget | null;
+  /**
+   * Whether this backend reads `account_id` on a message (§5.4). An older one
+   * leaves it out and refuses the field with a 422, so send it only when true.
+   */
+  account_questions?: boolean;
 }
 
 /** The model Lok Bot answers SMEs and investors with (System settings). */
@@ -220,6 +225,11 @@ export interface AssistantMessageRequest {
   history: AssistantTurn[];
   /** Base64, without the data URL prefix. Left out when there are none. */
   images?: string[];
+  /**
+   * The record id of the one account the admin attached. Never a name, and only
+   * when the status says `account_questions`.
+   */
+  account_id?: string;
 }
 
 export const ASSISTANT_MESSAGE_MAX = 2000;
