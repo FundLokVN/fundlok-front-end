@@ -97,7 +97,12 @@ describe("Admin preview confirmations", () => {
     const ask = screen.getByRole("button", { name: "Ask about this account" });
     await user.click(ask);
     expect(askAboutAccount).toHaveBeenCalledExactlyOnceWith(
-      { id: "sme-1", name: "Delta Owner", role: "SME" },
+      {
+        id: "sme-1",
+        name: "Delta Owner",
+        email: "owner@example.com",
+        role: "SME",
+      },
       ask,
     );
 
