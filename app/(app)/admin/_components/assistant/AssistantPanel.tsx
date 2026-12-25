@@ -18,6 +18,7 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
+import type { ChatItem } from "@/hooks/use-admin-assistant";
 import {
   ASSISTANT_IMAGE_TYPES,
   ASSISTANT_IMAGES_MAX,
@@ -38,6 +39,10 @@ import { ModelPicker } from "./ModelPicker";
 const carriesFiles = (data: DataTransfer | null) =>
   !!data && Array.from(data.types).includes("Files");
 
+/** The account a question was asked with, for the cards in its answer. */
+const accountAsked = (question: ChatItem | undefined) =>
+  question?.role === "user" ? question.account : null;
+
 /** The side panel: the month's budget, the conversation and the message box. */
 export function AssistantPanel() {
   const { t } = useTranslations();
@@ -47,6 +52,7 @@ export function AssistantPanel() {
     conversation,
     open,
     account,
+    cards,
     removeAccount,
     returnFocus,
   } = useAssistantContext();
@@ -64,7 +70,7 @@ export function AssistantPanel() {
   const paused = budget?.state === "exhausted" || budget?.state === "off";
   const canSend = !busy && !paused && !reading && draft.trim().length > 0;
   const suggestions = account
-    ? accountQuestionKeys(account.role).map((key) => t(key))
+    ? accountQuestionKeys(account.role, cards).map((key) => t(key))
     : (status?.suggestions ?? []);
 
   // Keep the newest message in view as it streams in.
@@ -245,7 +251,7 @@ export function AssistantPanel() {
             ))}
           </div>
         ) : (
-          items.map((item) =>
+          items.map((item, i) =>
             item.role === "user" ? (
               <div key={item.id} className="flex flex-col items-end gap-2">
                 {item.account && (
@@ -256,12 +262,12 @@ export function AssistantPanel() {
                 )}
                 {item.images.length > 0 && (
                   <div className="flex flex-wrap justify-end gap-2">
-                    {item.images.map((url, i) => (
+                    {item.images.map((url, at) => (
                       // eslint-disable-next-line @next/next/no-img-element -- a local data URL
                       <img
-                        key={i}
+                        key={at}
                         src={url}
-                        alt={t("admin.assistant.image.alt", { number: i + 1 })}
+                        alt={t("admin.assistant.image.alt", { number: at + 1 })}
                         className="max-h-40 max-w-[85%] rounded-lg border object-contain"
                       />
                     ))}
@@ -273,7 +279,11 @@ export function AssistantPanel() {
                 </p>
               </div>
             ) : (
-              <AssistantMessage key={item.id} item={item} />
+              <AssistantMessage
+                key={item.id}
+                item={item}
+                account={accountAsked(items[i - 1])}
+              />
             ),
           )
         )}

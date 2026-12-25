@@ -13,6 +13,7 @@
         "privacy": "Claude chỉ thấy {reference}, không thấy tên. Trợ lý đọc trạng thái của tài khoản này: bước đã duyệt, bước đang chờ và bước còn thiếu.",
         "questions": {
           "apply": "Vì sao doanh nghiệp này chưa nộp được hồ sơ vay?",
+          "callBack": "Ghi lại là họ hẹn gọi lại",
           "invest": "Vì sao người này chưa đầu tư được?",
           "missing": "Tài khoản này còn phải làm những bước nào?",
           "waiting": "Có bước nào của tài khoản này đang chờ mình duyệt không?"
@@ -36,6 +37,8 @@
         "everyone": "mọi người dùng",
         "from": "đăng ký từ {date}",
         "fundlokOnly": "(chỉ địa chỉ FundLok)",
+        "nameCheck": "có tên cần kiểm tra",
+        "nameCheckReason": "có tên cần kiểm tra ({reason})",
         "to": "đăng ký đến {date}"
       },
       "budget": {
@@ -47,7 +50,7 @@
         "used": "Đã dùng {spent} / {budget}",
         "warning": "Đã dùng {percent}% ngân sách Claude tháng này. Ngân sách đặt lại lúc {date} (giờ Việt Nam)."
       },
-      "description": "Trả lời từ dữ liệu của FundLok. Trợ lý chỉ đọc: email hay bài viết nó soạn đều chờ bạn xem lại.",
+      "description": "Trả lời từ dữ liệu của FundLok. Trợ lý không tự thay đổi gì: mọi bản nháp và thao tác đều chờ bạn xác nhận.",
       "disclaimer": "Hãy đối chiếu số liệu quan trọng trên màn hình tương ứng trước khi xử lý.",
       "errors": {
         "BUSY": "Claude đang bận. Vui lòng thử lại sau giây lát.",
@@ -85,6 +88,8 @@
       },
       "placeholder": "Hỏi về đăng ký, khoản vay, trả nợ, phí, blog…",
       "proposal": {
+        "address": "Đường dẫn",
+        "alreadyUsed": "Thẻ này đã được xác nhận trước đó. Không có gì bị thực hiện hai lần.",
         "blog": {
           "badge": "Bản nháp bài viết",
           "competing": "Đã có bài nhắm tới từ khoá này ({count}): {titles}",
@@ -97,6 +102,16 @@
           "outlineFailed": "Đã tạo bài nháp nhưng chưa lưu được dàn ý.",
           "retry": "Lưu lại dàn ý"
         },
+        "call": {
+          "badge": "Ghi cuộc gọi BD",
+          "confirm": "Ghi cuộc gọi này",
+          "done": "Đã ghi cuộc gọi.",
+          "effect": "Thêm một dòng vào lịch sử cuộc gọi của người này. Dòng đã ghi không sửa hay xoá được.",
+          "last": "Lần gọi trước",
+          "lastValue": "{outcome} · {date} (tổng {count} lần)",
+          "new": "Sẽ ghi"
+        },
+        "changed": "Chưa thực hiện: dữ liệu đã thay đổi sau khi thẻ được soạn. Hãy hỏi lại để có thẻ mới.",
         "dismiss": "Bỏ qua",
         "dismissed": "Đã bỏ qua.",
         "email": {
@@ -107,7 +122,38 @@
           "overLimit": "Mỗi email gửi tối đa {limit} người, nên trình soạn chỉ thêm {limit} người đầu tiên.",
           "placeholders": "Điền trước khi gửi: {list}"
         },
-        "expired": "Bản nháp này đã hết hạn. Hãy hỏi lại để có bản mới.",
+        "expired": "Thẻ này đã hết hạn. Hãy hỏi lại để có thẻ mới.",
+        "failed": "Chưa xác nhận được là thao tác đã xong. Bạn có thể bấm lại: mỗi thẻ chỉ dùng được một lần nên không có gì bị thực hiện hai lần.",
+        "fromTo": "Từ {from} sang {to}",
+        "newer": {
+          "badge": "Loại thẻ mới",
+          "note": "Trang đang mở cũ hơn thẻ này. Hãy tải lại trang rồi hỏi lại."
+        },
+        "noteHint": "Claude không thấy ghi chú này.",
+        "openEditor": "Mở bài viết",
+        "otherAccount": "Thẻ này nói về {reference}, không phải tài khoản bạn đã hỏi, nên không xác nhận được ở đây.",
+        "publish": {
+          "badge": "Đăng bài viết",
+          "confirm": "Đăng bài",
+          "effect": "Đưa bản đã lưu gần nhất lên blog công khai. Phần bạn chưa lưu không được đăng. Bạn có thể gỡ bài sau.",
+          "noKeyword": "Bài viết chưa có từ khóa chính nên chưa kiểm tra SEO được."
+        },
+        "refused": "Chưa thực hiện: thẻ này không hợp lệ với tài khoản của bạn. Hãy hỏi lại để có thẻ mới.",
+        "suspend": {
+          "badge": "Tạm khóa tài khoản",
+          "confirm": "Tạm khóa",
+          "done": "Đã tạm khóa tài khoản. Bạn có thể khôi phục ở trang Người dùng.",
+          "effect": "Chặn khoản đầu tư, dự án và hồ sơ vay mới, ngoài ra không chặn gì: người này vẫn đăng nhập và trả nợ được. Bạn có thể khôi phục ở trang Người dùng.",
+          "reason": "Lý do (không bắt buộc)",
+          "reasonHint": "Được ghi vào nhật ký"
+        },
+        "unpublish": {
+          "badge": "Gỡ bài viết",
+          "confirm": "Gỡ bài",
+          "google": "Google",
+          "googleNone": "Chưa có số liệu Google Search",
+          "googleValue": "{clicks} lượt nhấp, {impressions} lượt hiển thị trong {days} ngày đến {date}"
+        },
         "used": "Đã xong.",
         "validUntil": "Hiệu lực đến {time}"
       },
@@ -139,7 +185,11 @@
         "list_funding_rounds": "Các vòng gọi vốn",
         "open_screen": "Liên kết màn hình",
         "propose_blog_post": "Dàn ý bài viết",
+        "propose_call_log": "Cuộc gọi cần ghi",
         "propose_email": "Bản nháp email",
+        "propose_publish_post": "Bài viết cần đăng",
+        "propose_suspend_account": "Tài khoản cần tạm khóa",
+        "propose_unpublish_post": "Bài viết cần gỡ",
         "report": "Số liệu chính",
         "search_fundlok_docs": "Tài liệu FundLok"
       },
@@ -4326,6 +4376,7 @@
       "REJECTED": "Đã từ chối"
     },
     "auditAction": {
+      "ADMIN_ASSISTANT_PROPOSAL": "Hỏi FundLok đã soạn thẻ",
       "APPLICATION_ADMIN_DECIDED": "Đã quyết định hồ sơ",
       "APPROVE": "Đã duyệt",
       "APPROVE_LOCK": "Đã duyệt và khóa",

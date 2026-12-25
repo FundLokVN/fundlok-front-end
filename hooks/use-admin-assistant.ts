@@ -172,11 +172,13 @@ export function useConfirmBlogProposal() {
 
 /**
  * The account a question is about, attached from a panel the admin has open.
- * Only `id` goes to the server; the name and role are for this screen.
+ * Only `id` goes to the server; the rest is for this screen: the chip, and the
+ * card that asks the admin to confirm something about this person.
  */
 export interface AttachedAccount {
   id: string;
   name: string;
+  email: string;
   role: string | null;
 }
 
@@ -249,9 +251,15 @@ function earlierImages(items: ChatItem[]): string[] {
 export function useAssistantConversation({
   page,
   language,
+  postId,
+  cards,
 }: {
   page: AssistantPage;
   language: AssistantLanguage;
+  /** The post open in the blog editor. */
+  postId?: string | null;
+  /** The action cards to ask for; undefined when the backend has none. */
+  cards?: string[];
 }) {
   const applyBudget = useApplyBudget();
   const [items, setItems] = useState<ChatItem[]>([]);
@@ -311,6 +319,7 @@ export function useAssistantConversation({
               images: sent.map((url) => url.slice(url.indexOf(",") + 1)),
             }),
             ...(account && { account_id: account.id }),
+            ...(cards && { cards, ...(postId && { post_id: postId }) }),
           },
           (event) => {
             if (event.event === "status") {
@@ -375,7 +384,7 @@ export function useAssistantConversation({
       }
       return !failed;
     },
-    [applyBudget, busy, items, language, page, update],
+    [applyBudget, busy, cards, items, language, page, postId, update],
   );
 
   const stop = useCallback(() => controller.current?.abort(), []);

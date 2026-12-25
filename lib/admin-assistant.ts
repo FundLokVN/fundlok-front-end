@@ -113,6 +113,38 @@ export function isAdminHref(href: string): boolean {
   );
 }
 
+const OPEN_POST =
+  /^\/admin\/blog\/([0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12})(?:[/?#]|$)/i;
+
+/** The post open in the blog editor, or null on any other screen. */
+export function openPostId(pathname: string | null): string | null {
+  return OPEN_POST.exec(pathname ?? "")?.[1] ?? null;
+}
+
+// --------------------------------------------------------------------------
+// The cards that act on something
+// --------------------------------------------------------------------------
+
+/** The action cards this build can show (ProposalCard renders each one). */
+const ACTION_CARDS: readonly string[] = [
+  "call_log",
+  "email_name_check",
+  "blog_publish",
+  "blog_unpublish",
+  // Offered only while the backend's ADMIN_ASSISTANT_SUSPEND_CARD is on.
+  "account_suspend",
+];
+
+/**
+ * The cards to ask for: what the backend offers and this build can show.
+ * Undefined for a backend without them, which refuses the field.
+ */
+export function cardsToOffer(
+  offered: string[] | undefined,
+): string[] | undefined {
+  return offered?.filter((card) => ACTION_CARDS.includes(card));
+}
+
 // --------------------------------------------------------------------------
 // The attached account
 // --------------------------------------------------------------------------
@@ -127,10 +159,14 @@ export function accountReference(id: string): string {
 }
 
 /** The starter questions for an attached account, by its role. */
-export function accountQuestionKeys(role: string | null): string[] {
+export function accountQuestionKeys(
+  role: string | null,
+  cards: string[] = [],
+): string[] {
   const first =
     role === "INVESTOR" ? ["invest"] : role === "SME" ? ["apply"] : [];
-  return [...first, "missing", "waiting"].map(
+  const last = cards.includes("call_log") ? ["callBack"] : [];
+  return [...first, "missing", "waiting", ...last].map(
     (key) => `admin.assistant.account.questions.${key}`,
   );
 }
@@ -249,7 +285,8 @@ export function audienceIsFiltered(
     audience.role ||
     audience.fundlok_only ||
     audience.created_from ||
-    audience.created_to,
+    audience.created_to ||
+    audience.name_check,
   );
 }
 

@@ -175,9 +175,11 @@ export function useLogUserCall() {
   return useMutation<
     AdminBdCall,
     ApiError,
-    { userId: string; body: AdminBdCallPayload }
+    // `proposalId`: the Ask FundLok card this confirms, when it is one.
+    { userId: string; body: AdminBdCallPayload; proposalId?: string }
   >({
-    mutationFn: ({ userId, body }) => adminService.logUserCall(userId, body),
+    mutationFn: ({ userId, body, proposalId }) =>
+      adminService.logUserCall(userId, body, proposalId),
     onSuccess: (_call, { userId }) => {
       void queryClient.invalidateQueries({ queryKey: adminKeys.overviewAll() });
       void queryClient.invalidateQueries({
@@ -262,9 +264,11 @@ export function useSetUserStatus() {
   return useMutation<
     AdminUserDetail,
     ApiError,
-    { id: string; body: AdminUserStatusPayload }
+    // `proposalId`: the Ask FundLok card this confirms, when it is one.
+    { id: string; body: AdminUserStatusPayload; proposalId?: string }
   >({
-    mutationFn: ({ id, body }) => adminService.setUserStatus(id, body),
+    mutationFn: ({ id, body, proposalId }) =>
+      adminService.setUserStatus(id, body, proposalId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: adminKeys.all });
     },

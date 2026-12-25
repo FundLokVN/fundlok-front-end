@@ -30,6 +30,8 @@ export const adminBlogKeys = {
   list: (params: BlogPostListParams) =>
     [...adminBlogKeys.lists(), params] as const,
   detail: (id: string) => [...adminBlogKeys.all, "detail", id] as const,
+  version: (id: string, version: number) =>
+    [...adminBlogKeys.all, "version", id, version] as const,
   keywordUsage: (keyword: string, excludeId: string) =>
     [...adminBlogKeys.all, "keyword-usage", keyword, excludeId] as const,
   // Per signed-in admin on the backend, but a session is one admin.
@@ -105,6 +107,23 @@ export function useAdminBlogPost(id: string) {
   });
 }
 
+/**
+ * The saved post as it was at `version`, or null once it has moved on. Apart
+ * from the editor's own copy above, which must not be filled from elsewhere.
+ */
+export function useBlogPostVersion(id: string, version: number) {
+  return useQuery<BlogPostDetail | null, ApiError>({
+    queryKey: adminBlogKeys.version(id, version),
+    queryFn: async () => {
+      const post = await adminBlogService.get(id);
+      return post.version === version ? post : null;
+    },
+    staleTime: Infinity,
+    refetchOnWindowFocus: false,
+    retry: false,
+  });
+}
+
 export function useCreateBlogPost() {
   const queryClient = useQueryClient();
   return useMutation<BlogPostDetail, ApiError, string>({
@@ -121,18 +140,20 @@ export function useUpdateBlogPost(id: string) {
   });
 }
 
-export function usePublishBlogPost(id: string) {
+/** `proposalId`: the Ask FundLok card this confirms, when it is one. */
+export function usePublishBlogPost(id: string, proposalId?: string) {
   const queryClient = useQueryClient();
   return useMutation<BlogPostDetail, ApiError, number>({
-    mutationFn: (version) => adminBlogService.publish(id, version),
+    mutationFn: (version) => adminBlogService.publish(id, version, proposalId),
     onSuccess: (post) => storePost(queryClient, post),
   });
 }
 
-export function useUnpublishBlogPost(id: string) {
+export function useUnpublishBlogPost(id: string, proposalId?: string) {
   const queryClient = useQueryClient();
   return useMutation<BlogPostDetail, ApiError, number>({
-    mutationFn: (version) => adminBlogService.unpublish(id, version),
+    mutationFn: (version) =>
+      adminBlogService.unpublish(id, version, proposalId),
     onSuccess: (post) => storePost(queryClient, post),
   });
 }

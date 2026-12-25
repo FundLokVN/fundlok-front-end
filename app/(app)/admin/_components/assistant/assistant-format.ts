@@ -68,6 +68,14 @@ export function describeAudience(
     parts.push(t("admin.assistant.audience.between", { from, to }));
   else if (from) parts.push(t("admin.assistant.audience.from", { date: from }));
   else if (to) parts.push(t("admin.assistant.audience.to", { date: to }));
+  if (audience.name_check === "ANY")
+    parts.push(t("admin.assistant.audience.nameCheck"));
+  else if (audience.name_check)
+    parts.push(
+      t("admin.assistant.audience.nameCheckReason", {
+        reason: t(`admin.nameCheck.reasons.${audience.name_check}`),
+      }),
+    );
   if (audience.fundlok_only)
     parts.push(t("admin.assistant.audience.fundlokOnly"));
   return parts.join(" ");

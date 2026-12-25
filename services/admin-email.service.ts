@@ -1,5 +1,6 @@
 import { apiClient } from "@/lib/api-client";
 import { ADMIN_EMAIL_ENDPOINTS } from "@/lib/endpoints";
+import type { NameCheckFilter } from "@/services/admin.service";
 
 // Admin > Email: each admin's own Gmail connection (Google OAuth, sent
 // through the Gmail API), the org-wide policy, and templated email composed in
@@ -268,6 +269,8 @@ export const adminEmailService = {
       createdFrom?: string;
       createdTo?: string;
       role?: SignupRoleFilter;
+      // The users table's "Names to check" filter.
+      nameCheck?: NameCheckFilter;
     } = {},
   ) {
     return apiClient.get<EmailRecipient[]>(ADMIN_EMAIL_ENDPOINTS.recipients, {
@@ -277,6 +280,7 @@ export const adminEmailService = {
         created_from: params.createdFrom || undefined,
         created_to: params.createdTo || undefined,
         role: params.role || undefined,
+        name_check: params.nameCheck || undefined,
         limit: 500,
       },
     });

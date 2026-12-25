@@ -200,6 +200,7 @@ describe("AssistantMessage", () => {
   it("renders the answer, its figures and only admin links", () => {
     render(
       <AssistantMessage
+        account={null}
         item={answer({
           answer_markdown:
             "Có **1** khoản trả chậm. Xem [màn hình](/admin/transactions?tab=repayments) hoặc [đây](https://evil.example).",
@@ -245,6 +246,7 @@ describe("AssistantMessage", () => {
   it("says which tool it is reading while it works", () => {
     render(
       <AssistantMessage
+        account={null}
         item={{
           ...answer({}),
           state: "streaming",
@@ -266,6 +268,7 @@ describe("AssistantMessage", () => {
   it("explains a refusal in the admin's language", () => {
     render(
       <AssistantMessage
+        account={null}
         item={{
           ...answer({}),
           state: "error",
@@ -287,7 +290,10 @@ describe("AssistantMessage", () => {
 describe("ProposalCard", () => {
   it("parks an email draft for the composer and sends nothing", () => {
     render(
-      <AssistantMessage item={answer({ proposals: [emailProposal()] })} />,
+      <AssistantMessage
+        account={null}
+        item={answer({ proposals: [emailProposal()] })}
+      />,
     );
     expect(
       screen.getByText(
@@ -313,6 +319,7 @@ describe("ProposalCard", () => {
   it("refuses an expired card", () => {
     render(
       <AssistantMessage
+        account={null}
         item={answer({
           proposals: [emailProposal(new Date(Date.now() - 1000).toISOString())],
         })}
@@ -323,9 +330,7 @@ describe("ProposalCard", () => {
         name: t("admin.assistant.proposal.email.confirm"),
       }),
     );
-    expect(
-      screen.getByText(t("admin.assistant.proposal.expired")),
-    ).toBeTruthy();
+    expect(mocks.markProposal).toHaveBeenCalledWith("p-email", "expired");
     expect(mocks.push).not.toHaveBeenCalled();
     expect(
       window.sessionStorage.getItem("fundlok.assistant.email-draft"),
@@ -334,7 +339,12 @@ describe("ProposalCard", () => {
 
   it("creates a blog draft only on confirm, then opens it", async () => {
     mocks.confirmBlog.mockResolvedValue({ id: "post-9" });
-    render(<AssistantMessage item={answer({ proposals: [blogProposal] })} />);
+    render(
+      <AssistantMessage
+        account={null}
+        item={answer({ proposals: [blogProposal] })}
+      />,
+    );
     expect(mocks.confirmBlog).not.toHaveBeenCalled();
 
     fireEvent.click(
@@ -360,7 +370,12 @@ describe("ProposalCard", () => {
         new BlogOutlineNotSaved(draft as never, { message: "x", status: 500 }),
       )
       .mockResolvedValueOnce({ id: "post-9" });
-    render(<AssistantMessage item={answer({ proposals: [blogProposal] })} />);
+    render(
+      <AssistantMessage
+        account={null}
+        item={answer({ proposals: [blogProposal] })}
+      />,
+    );
 
     fireEvent.click(
       screen.getByRole("button", {
@@ -389,7 +404,12 @@ describe("ProposalCard", () => {
 
   it("shows a used card as done, without its buttons", () => {
     mocks.proposalState = { "p-blog": "used" };
-    render(<AssistantMessage item={answer({ proposals: [blogProposal] })} />);
+    render(
+      <AssistantMessage
+        account={null}
+        item={answer({ proposals: [blogProposal] })}
+      />,
+    );
     expect(screen.getByText(t("admin.assistant.proposal.used"))).toBeTruthy();
     expect(
       screen.queryByRole("button", {

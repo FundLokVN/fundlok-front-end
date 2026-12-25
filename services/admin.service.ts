@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api-client";
+import { confirming } from "@/lib/assistant-proposal";
 import type { FundingWindow } from "@/services/funding.service";
 import type { PaymentAccount } from "@/services/payment-accounts.service";
 import { ADMIN_ENDPOINTS } from "@/lib/endpoints";
@@ -831,10 +832,15 @@ export const adminService = {
   // Admin only. Two server-side guards beyond the role check: nobody may
   // change their own status (self-suspension is unrecoverable), and only a
   // SYSTEM_ADMIN may act on an admin-level account.
-  setUserStatus(userId: string, body: AdminUserStatusPayload) {
+  setUserStatus(
+    userId: string,
+    body: AdminUserStatusPayload,
+    proposalId?: string,
+  ) {
     return apiClient.patch<AdminUserDetail>(
       ADMIN_ENDPOINTS.userStatus(userId),
       body,
+      confirming(proposalId),
     );
   },
 
@@ -852,8 +858,12 @@ export const adminService = {
   getUserCalls(userId: string) {
     return apiClient.get<AdminBdCall[]>(ADMIN_ENDPOINTS.userCalls(userId));
   },
-  logUserCall(userId: string, body: AdminBdCallPayload) {
-    return apiClient.post<AdminBdCall>(ADMIN_ENDPOINTS.userCalls(userId), body);
+  logUserCall(userId: string, body: AdminBdCallPayload, proposalId?: string) {
+    return apiClient.post<AdminBdCall>(
+      ADMIN_ENDPOINTS.userCalls(userId),
+      body,
+      confirming(proposalId),
+    );
   },
 
   // Admin only. The bank-account review queue, oldest first; PENDING by

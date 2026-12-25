@@ -32,10 +32,12 @@ describe("useLogUserCall", () => {
       });
     });
 
-    expect(logUserCall).toHaveBeenCalledWith("user-1", {
-      outcome: "INTERESTED",
-      note: null,
-    });
+    // Not from an Ask FundLok card, so no card id.
+    expect(logUserCall).toHaveBeenCalledWith(
+      "user-1",
+      { outcome: "INTERESTED", note: null },
+      undefined,
+    );
     expect(invalidate).toHaveBeenCalledWith({
       queryKey: adminKeys.overviewAll(),
     });

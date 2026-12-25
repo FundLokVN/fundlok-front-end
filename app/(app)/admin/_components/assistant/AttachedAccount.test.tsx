@@ -48,7 +48,8 @@ vi.mock("@/services/admin-assistant.service", () => ({
 const t = testTranslator("en");
 const NAME = "Trần Thị Bưởi";
 const ID = "6d348015-7d50-419b-9fd3-1dea72b65f37";
-const investor = { id: ID, name: NAME, role: "INVESTOR" };
+const EMAIL = "buoi.tran@example.com";
+const investor = { id: ID, name: NAME, email: EMAIL, role: "INVESTOR" };
 const askLabel = t("admin.assistant.account.ask");
 const canInvest = t("admin.assistant.account.questions.invest");
 
@@ -139,6 +140,7 @@ describe("asking about one account", () => {
     ]);
     expect(sent()[2]).not.toHaveProperty("account_id");
     expect(JSON.stringify(sent())).not.toContain(NAME);
+    expect(JSON.stringify(sent())).not.toContain(EMAIL);
     // Both questions still show who they were about.
     expect(screen.getAllByText(NAME)).toHaveLength(2);
   });

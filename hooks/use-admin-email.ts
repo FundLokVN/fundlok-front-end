@@ -21,6 +21,7 @@ import {
   type ReminderSender,
   type SendEmailPayload,
 } from "@/services/admin-email.service";
+import type { NameCheckFilter } from "@/services/admin.service";
 
 // Settings and the send log belong to the signed-in admin (a system admin's
 // log is everyone's), so their keys carry the admin's id: another admin
@@ -47,6 +48,7 @@ export const adminEmailKeys = {
     to: string,
     role: string,
     fundlokOnly: boolean,
+    nameCheck: string,
   ) =>
     [
       ...adminEmailKeys.all,
@@ -56,6 +58,7 @@ export const adminEmailKeys = {
       to,
       role,
       fundlokOnly,
+      nameCheck,
     ] as const,
 };
 
@@ -250,7 +253,8 @@ export function useLoadFundlokRecipients() {
 }
 
 /** For an email draft from "Ask FundLok": the users its audience names, by
- * the composer's own filters (sign-up window, role, FundLok addresses). */
+ * the composer's own filters (sign-up window, role, FundLok addresses) and
+ * the users table's "Names to check". */
 export function useLoadAudienceRecipients() {
   const queryClient = useQueryClient();
   return (audience: {
@@ -258,6 +262,7 @@ export function useLoadAudienceRecipients() {
     fundlok_only: boolean;
     created_from: string | null;
     created_to: string | null;
+    name_check?: NameCheckFilter | null;
   }) =>
     queryClient.fetchQuery<EmailRecipient[], ApiError>({
       queryKey: adminEmailKeys.audienceRecipients(
@@ -265,6 +270,7 @@ export function useLoadAudienceRecipients() {
         audience.created_to ?? "",
         audience.role ?? "",
         audience.fundlok_only,
+        audience.name_check ?? "",
       ),
       queryFn: () =>
         adminEmailService.listRecipients({
@@ -272,6 +278,7 @@ export function useLoadAudienceRecipients() {
           createdTo: audience.created_to ?? undefined,
           role: audience.role ?? undefined,
           fundlokOnly: audience.fundlok_only,
+          nameCheck: audience.name_check ?? undefined,
         }),
       staleTime: 30 * 1000,
     });

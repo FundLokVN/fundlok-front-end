@@ -13,6 +13,7 @@
         "privacy": "Claude sees {reference}, not the name. It reads this account's states: checks passed, checks waiting, what is missing.",
         "questions": {
           "apply": "Why can't this business apply for a loan yet?",
+          "callBack": "Log that they asked for a call back",
           "invest": "Why can't this person invest yet?",
           "missing": "What does this account still have to do?",
           "waiting": "Is any of its checks waiting for us?"
@@ -36,6 +37,8 @@
         "everyone": "all users",
         "from": "who signed up from {date}",
         "fundlokOnly": "(FundLok addresses only)",
+        "nameCheck": "whose name needs checking",
+        "nameCheckReason": "whose name needs checking ({reason})",
         "to": "who signed up by {date}"
       },
       "budget": {
@@ -47,7 +50,7 @@
         "used": "{spent} of {budget} used",
         "warning": "{percent}% of this month's Claude budget is used. It resets {date} (ICT)."
       },
-      "description": "Answers from FundLok's own data. It only reads: an email or post it drafts waits for you to review.",
+      "description": "Answers from FundLok's own data. It changes nothing by itself: every draft and action waits for you to confirm it.",
       "disclaimer": "Check key figures on their screen before acting on them.",
       "errors": {
         "BUSY": "Claude is busy right now. Try again in a moment.",
@@ -85,6 +88,8 @@
       },
       "placeholder": "Ask about sign-ups, loans, repayments, fees, the blog…",
       "proposal": {
+        "address": "Address",
+        "alreadyUsed": "This card was already confirmed. Nothing was done twice.",
         "blog": {
           "badge": "Blog post draft",
           "competing": "Already targeting this keyword ({count}): {titles}",
@@ -97,6 +102,16 @@
           "outlineFailed": "The draft was created, but its outline was not saved.",
           "retry": "Save the outline again"
         },
+        "call": {
+          "badge": "Log a BD call",
+          "confirm": "Log this call",
+          "done": "Call logged.",
+          "effect": "Adds one entry to this person's call history. An entry cannot be edited or removed.",
+          "last": "Last call",
+          "lastValue": "{outcome} · {date} ({count} in total)",
+          "new": "To log"
+        },
+        "changed": "Not done: this record changed after the card was prepared. Ask again for a new one.",
         "dismiss": "Dismiss",
         "dismissed": "Dismissed.",
         "email": {
@@ -107,7 +122,38 @@
           "overLimit": "One email holds at most {limit} recipients, so the composer adds the first {limit}.",
           "placeholders": "Fill in before sending: {list}"
         },
-        "expired": "This draft has expired. Ask again for a fresh one.",
+        "expired": "This card has expired. Ask again for a new one.",
+        "failed": "We could not confirm that this went through. You can press the button again: a card works only once, so nothing is done twice.",
+        "fromTo": "From {from} to {to}",
+        "newer": {
+          "badge": "New kind of card",
+          "note": "This tab is older than the card. Reload the page, then ask again."
+        },
+        "noteHint": "Claude does not see this note.",
+        "openEditor": "Open the post",
+        "otherAccount": "This card is about {reference}, which is not the account you asked about, so it cannot be confirmed here.",
+        "publish": {
+          "badge": "Publish a post",
+          "confirm": "Publish",
+          "effect": "Puts the last saved version on the public blog. Edits you have not saved are not included. You can unpublish it later.",
+          "noKeyword": "This post has no focus keyword, so there is no SEO check to show."
+        },
+        "refused": "Not done: this card is not valid for your account. Ask again for a new one.",
+        "suspend": {
+          "badge": "Suspend an account",
+          "confirm": "Suspend",
+          "done": "Account suspended. You can undo it on the Users page.",
+          "effect": "Stops new investments, projects and loan applications, nothing else: the person can still sign in and repay. You can undo it on the Users page.",
+          "reason": "Reason (optional)",
+          "reasonHint": "Recorded in the audit log"
+        },
+        "unpublish": {
+          "badge": "Unpublish a post",
+          "confirm": "Unpublish",
+          "google": "Google",
+          "googleNone": "No Google Search figures yet",
+          "googleValue": "{clicks} clicks, {impressions} impressions in the {days} days to {date}"
+        },
         "used": "Done.",
         "validUntil": "Valid until {time}"
       },
@@ -139,7 +185,11 @@
         "list_funding_rounds": "Funding rounds",
         "open_screen": "Screen link",
         "propose_blog_post": "Blog post outline",
+        "propose_call_log": "Call to log",
         "propose_email": "Email draft",
+        "propose_publish_post": "Post to publish",
+        "propose_suspend_account": "Account to suspend",
+        "propose_unpublish_post": "Post to unpublish",
         "report": "Key figures",
         "search_fundlok_docs": "FundLok docs"
       },
@@ -4326,6 +4376,7 @@
       "REJECTED": "Rejected"
     },
     "auditAction": {
+      "ADMIN_ASSISTANT_PROPOSAL": "Ask FundLok card prepared",
       "APPLICATION_ADMIN_DECIDED": "Application decided",
       "APPROVE": "Approved",
       "APPROVE_LOCK": "Approved and locked",
