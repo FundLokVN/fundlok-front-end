@@ -90,6 +90,8 @@
         "email": {
           "audience": "To: {audience} ({count} now)",
           "badge": "Email draft",
+          "button": "Button: {label} → {url}",
+          "buttonNoLink": "Button: {label}. Add its link in the composer.",
           "confirm": "Open in the composer",
           "note": "Nothing is sent. You review it in the composer and press Send yourself.",
           "overLimit": "One email holds at most {limit} recipients, so the composer adds the first {limit}.",

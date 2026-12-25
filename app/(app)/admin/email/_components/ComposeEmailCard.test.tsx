@@ -435,6 +435,29 @@ describe("ComposeEmailCard with a draft from Ask FundLok", () => {
     ).toBeNull();
   });
 
+  it("fills the button link the assistant picked", async () => {
+    mocks.loadAudience.mockResolvedValue([]);
+    park({
+      ...handoff,
+      button_url: "https://www.fundlok.com/kyc",
+    });
+    render(<ComposeEmailCard />);
+    await settle();
+    await settle();
+
+    expect(buttonUrl().value).toBe("https://www.fundlok.com/kyc");
+  });
+
+  it("leaves the button link to the admin when the assistant picked none", async () => {
+    mocks.loadAudience.mockResolvedValue([]);
+    park({ ...handoff, button_url: null });
+    render(<ComposeEmailCard />);
+    await settle();
+    await settle();
+
+    expect(buttonUrl().value).toBe("");
+  });
+
   it("leaves the To list to the admin when the draft was for everyone", async () => {
     park({
       ...handoff,

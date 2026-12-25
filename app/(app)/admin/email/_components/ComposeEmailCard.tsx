@@ -239,8 +239,8 @@ export function ComposeEmailCard() {
   };
 
   // A draft confirmed in "Ask FundLok": the content goes through the same
-  // replace check as "Write with Claude", the template and button label are
-  // set, and the audience is added to the To list (capped like any other
+  // replace check as "Write with Claude", the template and button (label and,
+  // when the assistant picked a page, its link) are set, and the audience is added to the To list (capped like any other
   // add). Nothing is sent: the admin previews and presses Send as usual.
   const latestRecipients = useRef(recipients);
   useEffect(() => {
@@ -251,7 +251,10 @@ export function ComposeEmailCard() {
     if (!handoff) return;
     handleDraft(handoff.draft);
     setTemplate(handoff.template);
-    if (handoff.button_label) setButtonLabel(handoff.button_label);
+    if (handoff.button_label) {
+      setButtonLabel(handoff.button_label);
+      if (handoff.button_url) setButtonUrl(handoff.button_url);
+    }
     const audience = describeAudience(handoff.audience, locale, t);
     if (!audienceIsFiltered(handoff.audience)) {
       toast({

@@ -137,6 +137,21 @@ function EmailPreview({ proposal }: { proposal: EmailProposal }) {
       <p className="line-clamp-6 whitespace-pre-line text-foreground/80">
         {preview.body_text}
       </p>
+      {preview.button_label &&
+        (preview.button_url ? (
+          <p className="break-all text-muted-foreground">
+            {t("admin.assistant.proposal.email.button", {
+              label: preview.button_label,
+              url: preview.button_url,
+            })}
+          </p>
+        ) : (
+          <Notice>
+            {t("admin.assistant.proposal.email.buttonNoLink", {
+              label: preview.button_label,
+            })}
+          </Notice>
+        ))}
       {preview.placeholders.length > 0 && (
         <Notice>
           {t("admin.assistant.proposal.email.placeholders", {

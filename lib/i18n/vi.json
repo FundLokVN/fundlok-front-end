@@ -90,6 +90,8 @@
         "email": {
           "audience": "Gửi đến: {audience} (hiện có {count})",
           "badge": "Bản nháp email",
+          "button": "Nút: {label} → {url}",
+          "buttonNoLink": "Nút: {label}. Thêm liên kết của nút trong trình soạn.",
           "confirm": "Mở trong trình soạn email",
           "note": "Chưa có gì được gửi. Bạn xem lại trong trình soạn và tự bấm Gửi.",
           "overLimit": "Mỗi email gửi tối đa {limit} người, nên trình soạn chỉ thêm {limit} người đầu tiên.",

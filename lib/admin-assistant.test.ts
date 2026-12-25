@@ -137,9 +137,26 @@ describe("email hand-off", () => {
 
   it("is read once", () => {
     storeEmailHandoff(body, 1_000);
-    expect(takeEmailHandoff(2_000)).toEqual(body);
+    expect(takeEmailHandoff(2_000)).toEqual({ ...body, button_url: null });
     expect(takeEmailHandoff(2_000)).toBeNull();
     expect(window.sessionStorage.getItem(EMAIL_HANDOFF_KEY)).toBeNull();
+  });
+
+  it("keeps a button link only when it is a full https address", () => {
+    const withLink = (button_url: unknown) => {
+      storeEmailHandoff(
+        { ...body, button_label: "Xem dự án", button_url } as EmailProposalBody,
+        1_000,
+      );
+      return takeEmailHandoff(2_000)?.button_url;
+    };
+    expect(withLink("https://www.fundlok.com/dashboard/projects")).toBe(
+      "https://www.fundlok.com/dashboard/projects",
+    );
+    expect(withLink("javascript:alert(1)")).toBeNull();
+    expect(withLink("http://www.fundlok.com/kyc")).toBeNull();
+    expect(withLink(42)).toBeNull();
+    expect(withLink(undefined)).toBeNull();
   });
 
   it("expires after ten minutes and ignores junk", () => {

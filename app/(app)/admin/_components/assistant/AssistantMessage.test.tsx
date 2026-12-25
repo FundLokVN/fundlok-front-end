@@ -304,6 +304,42 @@ describe("ProposalCard", () => {
     expect(mocks.push).toHaveBeenCalledWith("/admin/email");
   });
 
+  it("shows where the email's button goes, or that its link is still to add", () => {
+    const withButton = (button_url: string | null): EmailProposal => {
+      const proposal = emailProposal();
+      proposal.preview = {
+        ...proposal.preview,
+        button_label: "Xem các dự án",
+        button_url,
+      };
+      return proposal;
+    };
+    const url = "https://www.fundlok.com/dashboard/projects";
+    const { unmount } = render(
+      <AssistantMessage item={answer({ proposals: [withButton(url)] })} />,
+    );
+    expect(
+      screen.getByText(
+        t("admin.assistant.proposal.email.button", {
+          label: "Xem các dự án",
+          url,
+        }),
+      ),
+    ).toBeTruthy();
+    unmount();
+
+    render(
+      <AssistantMessage item={answer({ proposals: [withButton(null)] })} />,
+    );
+    expect(
+      screen.getByText(
+        t("admin.assistant.proposal.email.buttonNoLink", {
+          label: "Xem các dự án",
+        }),
+      ),
+    ).toBeTruthy();
+  });
+
   it("refuses an expired card", () => {
     render(
       <AssistantMessage

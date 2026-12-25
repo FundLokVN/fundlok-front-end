@@ -120,6 +120,8 @@ export interface EmailProposalBody {
   template: EmailTemplate;
   draft: EmailAssistantDraft;
   button_label: string | null;
+  /** Built by the backend from a fixed list of FundLok pages; absent before 25 Dec 2026. */
+  button_url?: string | null;
   audience: EmailProposalAudience;
 }
 
@@ -143,6 +145,7 @@ export interface EmailProposal extends ProposalBase {
     heading: string;
     body_text: string;
     button_label: string | null;
+    button_url?: string | null;
     placeholders: string[];
     unverified_numbers: string[];
   };

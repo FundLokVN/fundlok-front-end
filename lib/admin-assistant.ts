@@ -210,7 +210,13 @@ export function takeEmailHandoff(now = Date.now()): EmailProposalBody | null {
     ) {
       return null;
     }
-    return body;
+    // The composer takes https links only; anything else is left for the admin.
+    const url = body.button_url;
+    return {
+      ...body,
+      button_url:
+        typeof url === "string" && /^https:\/\/\S+$/i.test(url) ? url : null,
+    };
   } catch {
     return null;
   }
