@@ -70,6 +70,54 @@ describe("DataTable interactive sorting and filtering", () => {
     expect(openRow).toHaveBeenCalledWith(sampleRows[0]);
   });
 
+  it("in cell mode, opens rows from the first cell's button and leaves the row unrolled", () => {
+    const openRow = vi.fn();
+    const logCall = vi.fn();
+    render(
+      <DataTable
+        columns={[
+          { key: "name", header: "Company", render: (row) => row.name },
+          {
+            key: "call",
+            header: "Call",
+            render: (row) => (
+              <button
+                onClick={(event) => {
+                  event.stopPropagation();
+                  logCall(row.id);
+                }}
+              >
+                Log
+              </button>
+            ),
+          },
+        ]}
+        rows={sampleRows.slice(0, 1)}
+        getRowKey={(row) => row.id}
+        onRowClick={openRow}
+        getRowLabel={(row) => `Open ${row.name}`}
+        rowActivation="cell"
+      />,
+    );
+
+    // Screen readers flatten a button inside role="button": the row is not one.
+    const row = screen.getByText("Beta Corp").closest("tr") as HTMLElement;
+    expect(row).not.toHaveAttribute("role");
+    expect(row).not.toHaveAttribute("tabindex");
+
+    fireEvent.click(screen.getByRole("button", { name: "Open Beta Corp" }));
+    expect(openRow).toHaveBeenCalledTimes(1);
+    expect(openRow).toHaveBeenCalledWith(sampleRows[0]);
+
+    fireEvent.click(screen.getByRole("button", { name: "Log" }));
+    expect(logCall).toHaveBeenCalledWith("1");
+    expect(openRow).toHaveBeenCalledTimes(1);
+
+    // A mouse click anywhere else on the row still opens it.
+    fireEvent.click(row);
+    expect(openRow).toHaveBeenCalledTimes(2);
+  });
+
   it("cycles sort order (Asc -> Desc -> Reset) when clicking a column header", () => {
     render(
       <DataTable

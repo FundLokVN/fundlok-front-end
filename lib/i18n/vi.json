@@ -182,24 +182,23 @@
       "title": "Tài khoản ngân hàng"
     },
     "bdCall": {
-      "allCalls": "Tất cả cuộc gọi",
+      "anyCallStatus": "Mọi trạng thái gọi",
       "callNumber": "Gọi {phone}",
       "callSummary": "{count} lần · {date}",
-      "column": "Cuộc gọi BD",
       "dialogDescription": "Ghi lại cuộc gọi với {name}. Mỗi lần ghi được giữ trong lịch sử, không ghi đè lần trước.",
       "dialogTitle": "Ghi cuộc gọi BD",
       "doNotCallWarning": "Người dùng này đã yêu cầu không gọi lại. Chỉ ghi cuộc gọi nếu chính họ liên hệ trước.",
       "filterLabel": "Lọc theo cuộc gọi BD",
-      "historyBy": "bởi {name}",
-      "historyDeletedCaller": "bởi một quản trị viên đã bị xoá",
-      "historyDescription": "Mỗi cuộc gọi BD đã ghi với người dùng này, mới nhất trước.",
+      "historyBy": "Người ghi: {name}",
+      "historyDeletedCaller": "Người ghi: quản trị viên đã bị xoá",
+      "historyDescription": "Tất cả cuộc gọi BD đã ghi với người dùng này, mới nhất ở trên.",
       "historyEmpty": "Chưa có cuộc gọi nào được ghi.",
       "historyLoadFailed": "Không tải được lịch sử cuộc gọi.",
       "historyMore": "Đang hiện {shown} trên {total} cuộc gọi.",
       "historyTitle": "Cuộc gọi BD",
       "logCall": "Ghi cuộc gọi",
       "logCallFor": "Ghi cuộc gọi với {name}",
-      "noPhone": "Tài khoản chưa có số điện thoại. Bạn vẫn có thể ghi cuộc gọi nếu đã liên hệ qua số khác.",
+      "noPhone": "Tài khoản chưa có số điện thoại. Bạn vẫn có thể ghi cuộc gọi nếu đã liên hệ bằng cách khác.",
       "notCalled": "Chưa gọi",
       "noteCount": "{count}/{max}",
       "noteLabel": "Ghi chú (không bắt buộc)",
@@ -213,7 +212,7 @@
         "INTERESTED": "Quan tâm / sẽ tham gia",
         "NOT_INTERESTED": "Không quan tâm",
         "NO_ANSWER": "Không nghe máy",
-        "WRONG_NUMBER": "Sai số"
+        "WRONG_NUMBER": "Sai số điện thoại"
       },
       "save": "Lưu cuộc gọi",
       "saveFailed": "Không ghi được cuộc gọi",
@@ -223,7 +222,8 @@
         "joined": "Mới tham gia trước",
         "next_to_call": "Cần gọi trước",
         "recently_called": "Gọi gần đây"
-      }
+      },
+      "staffAccount": "Tài khoản này giờ là nhân viên FundLok nên không ghi cuộc gọi BD. Tải lại danh sách để xem vai trò mới."
     },
     "blog": {
       "actions": {

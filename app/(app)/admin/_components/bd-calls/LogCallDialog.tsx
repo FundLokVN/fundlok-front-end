@@ -20,6 +20,7 @@ import { useToast } from "@/hooks/use-toast";
 import { apiErrorMessage } from "@/lib/api-error-message";
 import { useTranslations } from "@/lib/i18n";
 import { formatVietnameseMobile } from "@/lib/phone-verification";
+import type { ApiError } from "@/lib/types";
 import { CONTROL_HOVER } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
 import {
@@ -63,16 +64,30 @@ export function LogCallDialog({ target, onOpenChange }: LogCallDialogProps) {
       toast({ title: t("admin.bdCall.saved") });
       onOpenChange(false);
     } catch (err) {
+      // The account became staff after the table loaded: say so in the
+      // site's language rather than "try again".
+      const staff = (err as ApiError | null)?.code === "BD_CALL_STAFF_ACCOUNT";
       toast({
         variant: "destructive",
         title: t("admin.bdCall.saveFailed"),
-        description: apiErrorMessage(err, locale, t("common.tryAgain")),
+        description: staff
+          ? t("admin.bdCall.staffAccount")
+          : apiErrorMessage(err, locale, t("common.tryAgain")),
       });
     }
   };
 
   return (
-    <Dialog open={target !== null} onOpenChange={onOpenChange}>
+    <Dialog
+      open={target !== null}
+      // Escape, the overlay and the close button wait for a save in flight:
+      // closing early let the same call be saved twice, and the late success
+      // closed whichever dialog was open by then.
+      onOpenChange={(open) => {
+        if (!open && isPending) return;
+        onOpenChange(open);
+      }}
+    >
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>{t("admin.bdCall.dialogTitle")}</DialogTitle>
@@ -165,10 +180,12 @@ export function LogCallDialog({ target, onOpenChange }: LogCallDialogProps) {
                 value={note}
                 disabled={isPending}
                 aria-invalid={noteTooLong || undefined}
+                aria-describedby="bd-call-note-count"
                 placeholder={t("admin.bdCall.notePlaceholder")}
                 onChange={(event) => setNote(event.target.value)}
               />
               <p
+                id="bd-call-note-count"
                 className={cn(
                   "text-right text-xs tabular-nums",
                   noteTooLong ? "text-destructive" : "text-muted-foreground",

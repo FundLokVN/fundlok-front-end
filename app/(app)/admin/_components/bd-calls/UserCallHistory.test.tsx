@@ -88,12 +88,12 @@ describe("UserCallHistory", () => {
     const newest = within(items[0]);
     expect(newest.getByText("Do not call")).toBeInTheDocument();
     expect(newest.getByText("12/20/2026 10:00")).toBeInTheDocument();
-    expect(newest.getByText("by Le Van Ops")).toBeInTheDocument();
+    expect(newest.getByText("Logged by Le Van Ops")).toBeInTheDocument();
     expect(newest.getByText("Asked us not to ring again")).toBeInTheDocument();
 
     const oldest = within(items[1]);
     expect(oldest.getByText("No answer")).toBeInTheDocument();
-    expect(oldest.getByText("by a deleted admin")).toBeInTheDocument();
+    expect(oldest.getByText("Logged by a deleted admin")).toBeInTheDocument();
 
     expect(screen.queryByText(/Showing/)).toBeNull();
   });
