@@ -181,6 +181,50 @@
       "subtitle": "The bank accounts SMEs and investors saved. Only an approved account lists an SME's project or lets an investor invest.",
       "title": "Bank accounts"
     },
+    "bdCall": {
+      "allCalls": "All calls",
+      "callNumber": "Call {phone}",
+      "callSummary": "{count}× · {date}",
+      "column": "BD call",
+      "dialogDescription": "Record the call with {name}. Every entry is kept in the history; nothing is overwritten.",
+      "dialogTitle": "Log a BD call",
+      "doNotCallWarning": "This user asked not to be called. Only log a call if they contacted you first.",
+      "filterLabel": "Filter by BD call",
+      "historyBy": "by {name}",
+      "historyDeletedCaller": "by a deleted admin",
+      "historyDescription": "Every BD call logged with this user, newest first.",
+      "historyEmpty": "No calls logged yet.",
+      "historyLoadFailed": "Couldn't load the call history.",
+      "historyMore": "Showing {shown} of {total} calls.",
+      "historyTitle": "BD calls",
+      "logCall": "Log call",
+      "logCallFor": "Log a call with {name}",
+      "noPhone": "This account has no phone number. You can still log a call if you reached them another way.",
+      "notCalled": "Not called",
+      "noteCount": "{count}/{max}",
+      "noteLabel": "Note (optional)",
+      "notePlaceholder": "e.g. in a meeting, call back Monday morning",
+      "optionCount": "{label} ({count})",
+      "outcomeLabel": "Outcome",
+      "outcomes": {
+        "ALREADY_ACTIVE": "Already investing / raising",
+        "CALL_BACK": "Call back later",
+        "DO_NOT_CALL": "Do not call",
+        "INTERESTED": "Interested / will join",
+        "NOT_INTERESTED": "Not interested",
+        "NO_ANSWER": "No answer",
+        "WRONG_NUMBER": "Wrong number"
+      },
+      "save": "Save call",
+      "saveFailed": "Couldn't log the call",
+      "saved": "Call logged",
+      "sortLabel": "Sort",
+      "sorts": {
+        "joined": "Newest sign-ups first",
+        "next_to_call": "Next to call",
+        "recently_called": "Recently called"
+      }
+    },
     "blog": {
       "actions": {
         "delete": "Delete draft",
@@ -1649,6 +1693,7 @@
     "table": {
       "allRoles": "All roles",
       "allStatuses": "All statuses",
+      "bdCall": "BD call",
       "consent": "Consent",
       "created": "Created",
       "email": "Email",
@@ -4253,6 +4298,7 @@
       "APPROVE": "Approved",
       "APPROVE_LOCK": "Approved and locked",
       "AVATAR_UPDATED": "Avatar updated",
+      "BD_CALL_LOGGED": "BD call logged",
       "COMMIT": "Upload confirmed",
       "CONFIRM_UPLOADS": "Uploads confirmed",
       "CREATE": "Created",

@@ -366,6 +366,9 @@ export const ADMIN_ENDPOINTS = {
   userRole: (id: string) => `/admin/users/${id}/role`,
   // Full detail preview for one account (profile + projects + investments + security).
   userDetail: (id: string) => `/admin/users/${id}`,
+  // BD call log: GET a member's calls (newest first), POST one call. Members
+  // only; a staff account answers 409.
+  userCalls: (id: string) => `/admin/users/${id}/calls`,
   // Bank accounts users saved: the review queue and the approve/reject call.
   paymentAccounts: "/admin/payment-accounts",
   paymentAccountDecision: (id: string) =>
