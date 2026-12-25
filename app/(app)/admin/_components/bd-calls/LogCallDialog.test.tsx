@@ -8,9 +8,13 @@ import type { BdCallTarget } from "./bd-call-config";
 
 const logCall = vi.fn();
 const toast = vi.fn();
+const mutation = vi.hoisted(() => ({ isPending: false }));
 
 vi.mock("@/hooks/use-admin", () => ({
-  useLogUserCall: () => ({ mutateAsync: logCall, isPending: false }),
+  useLogUserCall: () => ({
+    mutateAsync: logCall,
+    isPending: mutation.isPending,
+  }),
 }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast }) }));
 
@@ -62,6 +66,7 @@ describe("LogCallDialog", () => {
   beforeEach(() => {
     logCall.mockReset();
     toast.mockReset();
+    mutation.isPending = false;
   });
 
   it("offers every outcome and saves the chosen one with the trimmed note", async () => {
@@ -144,10 +149,42 @@ describe("LogCallDialog", () => {
     );
   });
 
-  it("stays open and says why when saving fails", async () => {
+  it("cannot be closed while a save is in flight", async () => {
+    const user = userEvent.setup();
+    mutation.isPending = true;
+    const { onOpenChange } = renderDialog();
+
+    // Closing early let the same call be saved twice.
+    await user.keyboard("{Escape}");
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Cancel" })).toBeDisabled();
+  });
+
+  it("says the account is now staff when the server refuses it as one", async () => {
     const user = userEvent.setup();
     logCall.mockRejectedValue({
       message: "Calls are logged for members, not staff accounts",
+      code: "BD_CALL_STAFF_ACCOUNT",
+      status: 409,
+    });
+    renderDialog();
+
+    await user.click(screen.getByRole("radio", { name: "Not interested" }));
+    await user.click(saveButton());
+
+    await waitFor(() =>
+      expect(toast).toHaveBeenCalledWith(
+        expect.objectContaining({
+          description: enDictionary.admin.bdCall.staffAccount,
+        }),
+      ),
+    );
+  });
+
+  it("stays open and says why when saving fails", async () => {
+    const user = userEvent.setup();
+    logCall.mockRejectedValue({
+      message: "Something went wrong on the server",
     });
     const { onOpenChange } = renderDialog();
 
@@ -158,7 +195,7 @@ describe("LogCallDialog", () => {
       expect(toast).toHaveBeenCalledWith({
         variant: "destructive",
         title: "Couldn't log the call",
-        description: "Calls are logged for members, not staff accounts",
+        description: "Something went wrong on the server",
       }),
     );
     expect(onOpenChange).not.toHaveBeenCalled();

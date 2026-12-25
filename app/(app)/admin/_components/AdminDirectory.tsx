@@ -75,8 +75,9 @@ const buildUserColumns = (
     header: t("admin.table.name"),
     sortValue: (u) => u.full_name || u.email,
     filterValue: (u) => u.full_name || "",
+    // A <span>, not a <div>: the table wraps this cell in the row's button.
     render: (u) => (
-      <div className="flex items-center gap-3">
+      <span className="flex items-center gap-3">
         <Avatar className="h-8 w-8 shrink-0">
           <AvatarImage
             src={u.avatar_url ?? undefined}
@@ -89,7 +90,7 @@ const buildUserColumns = (
         <span className="font-medium text-foreground">
           {u.full_name || "—"}
         </span>
-      </div>
+      </span>
     ),
   },
   {
@@ -130,11 +131,14 @@ const buildUserColumns = (
           header: t("admin.table.bdCall"),
           filterType: "select" as const,
           // Filtered by the latest outcome on this page; the toolbar filter
-          // asks the server across every page.
+          // asks the server across every page. Staff show a dash, which the
+          // table leaves out of the options.
           filterValue: (u: AdminUserRow) =>
-            u.last_call_outcome
-              ? bdCallOutcomeLabel(t, u.last_call_outcome)
-              : t("admin.bdCall.notCalled"),
+            isStaff(u.role)
+              ? "—"
+              : u.last_call_outcome
+                ? bdCallOutcomeLabel(t, u.last_call_outcome)
+                : t("admin.bdCall.notCalled"),
           sortValue: (u: AdminUserRow) => u.last_called_at ?? "",
           render: (u: AdminUserRow) => (
             <BdCallCell user={u} t={t} locale={locale} onLog={onLogCall} />
@@ -301,8 +305,9 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const [role, setRole] = useState("all");
   // Which project the preview panel is showing; null = closed.
   const [previewProjectId, setPreviewProjectId] = useState<string | null>(null);
-  // The row the user panel is showing; null = closed. The row itself is enough
-  // for this panel — there is no extra detail to fetch.
+  // The row the user panel was opened from; null = closed. The panel reads the
+  // live row from the list below and falls back to this copy only once the
+  // row has left the page (a call logged under the "Not called" filter).
   const [previewUser, setPreviewUser] = useState<AdminUserRow | null>(null);
   const [industryInput, setIndustryInput] = useState("");
   const [industry, setIndustry] = useState("");
@@ -355,6 +360,23 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const table = data?.table;
   const rows = table?.items ?? [];
   const total = table?.total ?? rows.length;
+
+  // Logging calls under a filter empties pages as rows drop out of it; step
+  // back to the new last page instead of showing "Page 3 of 2".
+  const lastPage = Math.ceil(total / PAGE_SIZE);
+  if (table && rows.length === 0 && lastPage >= 1 && page > lastPage) {
+    setPage(lastPage);
+  }
+
+  // The open panel follows the list's row; the copy in state only stands in
+  // once the row has left the page, so keep it at the last version seen.
+  const liveRow = previewUser
+    ? (rows as AdminUserRow[]).find((u) => u.id === previewUser.id)
+    : undefined;
+  if (liveRow && liveRow !== previewUser) {
+    setPreviewUser(liveRow);
+  }
+  const liveUser = liveRow ?? previewUser;
 
   // Filter options come from the stats maps (global counts, so they stay
   // stable while filtering) — only keys that exist in the DB are present.
@@ -469,7 +491,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="all">
-                      {t("admin.bdCall.allCalls")}
+                      {t("admin.bdCall.anyCallStatus")}
                     </SelectItem>
                     {BD_CALL_FILTERS.map((value) => (
                       <SelectItem key={value} value={value}>
@@ -583,6 +605,8 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
             isFetching={isFetching}
             emptyMessage={t("admin.table.noUsers")}
             onRowClick={(u) => setPreviewUser(u)}
+            // The call column puts a button in each row.
+            rowActivation={callLogSupported ? "cell" : "row"}
             getRowLabel={(u) =>
               t("admin.userPreview.openRow").replace(
                 "{name}",
@@ -636,7 +660,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
       {mode === "users" && (
         <UserPreviewSheet
           key={previewUser?.id}
-          user={previewUser}
+          user={liveUser}
           onOpenChange={(open) => {
             if (!open) setPreviewUser(null);
           }}

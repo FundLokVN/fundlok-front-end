@@ -61,6 +61,12 @@ interface DataTableProps<T> {
   onRowClick?: (row: T) => void;
   // Accessible label for an activatable row, e.g. "Preview Acme Holdings".
   getRowLabel?: (row: T) => string;
+  // Where keyboard and screen-reader users activate a row. "row" (default)
+  // makes the whole <tr> a button. "cell" is for rows that hold their own
+  // controls: a button inside role="button" is flattened by screen readers, so
+  // the row keeps only its mouse click and the first cell's content becomes
+  // the real button.
+  rowActivation?: "row" | "cell";
 }
 
 function getRowFilterText<T>(row: T, col: Column<T>): string {
@@ -97,7 +103,10 @@ export function DataTable<T>({
   emptyMessage,
   onRowClick,
   getRowLabel,
+  rowActivation = "row",
 }: DataTableProps<T>) {
+  const rowIsButton = !!onRowClick && rowActivation === "row";
+  const firstCellIsButton = !!onRowClick && rowActivation === "cell";
   const { t, locale } = useTranslations();
   const [sortState, setSortState] = React.useState<SortState | null>(null);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
@@ -289,16 +298,18 @@ export function DataTable<T>({
                 className={cn(
                   "h-16",
                   onRowClick &&
-                    "cursor-pointer transition-colors hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+                    "cursor-pointer transition-colors hover:bg-muted/50",
+                  rowIsButton &&
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
                 )}
                 // A <tr> has no native activation, so keyboard support is
                 // wired by hand rather than left to the mouse only.
-                role={onRowClick ? "button" : undefined}
-                tabIndex={onRowClick ? 0 : undefined}
-                aria-label={onRowClick ? getRowLabel?.(row) : undefined}
+                role={rowIsButton ? "button" : undefined}
+                tabIndex={rowIsButton ? 0 : undefined}
+                aria-label={rowIsButton ? getRowLabel?.(row) : undefined}
                 onClick={onRowClick ? () => onRowClick(row) : undefined}
                 onKeyDown={
-                  onRowClick
+                  rowIsButton && onRowClick
                     ? (event) => {
                         if (
                           event.target === event.currentTarget &&
@@ -311,9 +322,24 @@ export function DataTable<T>({
                     : undefined
                 }
               >
-                {columns.map((col) => (
+                {columns.map((col, index) => (
                   <TableCell key={col.key} className={col.cellClassName}>
-                    {col.render(row)}
+                    {firstCellIsButton && index === 0 ? (
+                      <button
+                        type="button"
+                        aria-label={getRowLabel?.(row)}
+                        className="-m-1 rounded-md p-1 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                        // The row's own click would open it a second time.
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          onRowClick(row);
+                        }}
+                      >
+                        {col.render(row)}
+                      </button>
+                    ) : (
+                      col.render(row)
+                    )}
                   </TableCell>
                 ))}
               </TableRow>

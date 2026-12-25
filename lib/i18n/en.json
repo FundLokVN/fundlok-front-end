@@ -182,16 +182,15 @@
       "title": "Bank accounts"
     },
     "bdCall": {
-      "allCalls": "All calls",
+      "anyCallStatus": "Any call status",
       "callNumber": "Call {phone}",
       "callSummary": "{count}× · {date}",
-      "column": "BD call",
       "dialogDescription": "Record the call with {name}. Every entry is kept in the history; nothing is overwritten.",
       "dialogTitle": "Log a BD call",
       "doNotCallWarning": "This user asked not to be called. Only log a call if they contacted you first.",
       "filterLabel": "Filter by BD call",
-      "historyBy": "by {name}",
-      "historyDeletedCaller": "by a deleted admin",
+      "historyBy": "Logged by {name}",
+      "historyDeletedCaller": "Logged by a deleted admin",
       "historyDescription": "Every BD call logged with this user, newest first.",
       "historyEmpty": "No calls logged yet.",
       "historyLoadFailed": "Couldn't load the call history.",
@@ -223,7 +222,8 @@
         "joined": "Newest sign-ups first",
         "next_to_call": "Next to call",
         "recently_called": "Recently called"
-      }
+      },
+      "staffAccount": "This account is now FundLok staff, so BD calls aren't logged for it. Refresh the list to see the new role."
     },
     "blog": {
       "actions": {

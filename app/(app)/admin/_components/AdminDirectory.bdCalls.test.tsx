@@ -10,6 +10,7 @@ const state = vi.hoisted(() => ({
   params: [] as Array<Record<string, unknown>>,
   stats: null as unknown,
   users: [] as unknown[],
+  total: null as number | null,
 }));
 
 const t = (key: string) => {
@@ -38,7 +39,7 @@ vi.mock("@/hooks/use-admin", () => ({
         stats: state.stats,
         table: {
           items: state.users,
-          total: state.users.length,
+          total: state.total ?? state.users.length,
           page: 1,
           page_size: 14,
           total_pages: 1,
@@ -55,7 +56,11 @@ vi.mock("@/hooks/use-admin", () => ({
 // Stand-ins that show what they were opened with.
 vi.mock("./UserPreviewSheet", () => ({
   UserPreviewSheet: ({ user }: { user: AdminUserRow | null }) =>
-    user ? <div data-testid="user-panel">{user.full_name}</div> : null,
+    user ? (
+      <div data-testid="user-panel">
+        {`${user.full_name}|${user.call_count}`}
+      </div>
+    ) : null,
 }));
 vi.mock("./ProjectPreviewSheet", () => ({ ProjectPreviewSheet: () => null }));
 vi.mock("./bd-calls/LogCallDialog", () => ({
@@ -150,6 +155,7 @@ describe("AdminDirectory users table: BD calls", () => {
     state.params = [];
     state.stats = STATS;
     state.users = USERS;
+    state.total = null;
   });
 
   it("shows each member's latest call, how many and when, and a dash for staff", () => {
@@ -223,7 +229,7 @@ describe("AdminDirectory users table: BD calls", () => {
       screen.getByRole("combobox", { name: "Filter by BD call" }),
     );
     const options = await screen.findAllByRole("option");
-    // "All calls", then "Not called", then the outcomes in picker order.
+    // "Any call status", then "Not called", then the outcomes in picker order.
     expect(options).toHaveLength(9);
     await user.click(options[1]);
 
@@ -260,5 +266,72 @@ describe("AdminDirectory users table: BD calls", () => {
     // The row itself still opens the panel.
     await user.click(screen.getByText("Tran Van An"));
     expect(screen.getByTestId("user-panel")).toHaveTextContent("Tran Van An");
+  });
+
+  it("keeps the call button its own control: the row is not a button, the name is", async () => {
+    const user = userEvent.setup();
+    render(<AdminDirectory mode="users" />);
+
+    // A button inside role="button" is flattened by screen readers.
+    const linhRow = rowOf("Nguyen Thuy Linh");
+    expect(linhRow).not.toHaveAttribute("role");
+    expect(linhRow).not.toHaveAttribute("tabindex");
+
+    // Enter on the call button logs a call and leaves the panel shut.
+    within(linhRow)
+      .getByRole("button", { name: "Log a call with Nguyen Thuy Linh" })
+      .focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByTestId("log-call-dialog")).toBeInTheDocument();
+    expect(screen.queryByTestId("user-panel")).toBeNull();
+
+    // The name is the keyboard way into the panel.
+    within(rowOf("Tran Van An"))
+      .getByRole("button", { name: "Open Tran Van An" })
+      .focus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByTestId("user-panel")).toHaveTextContent("Tran Van An");
+  });
+
+  it("keeps the open panel on the live row, and on its last copy once the row leaves the page", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(<AdminDirectory mode="users" />);
+
+    await user.click(screen.getByText("Nguyen Thuy Linh"));
+    expect(screen.getByTestId("user-panel")).toHaveTextContent(
+      "Nguyen Thuy Linh|2",
+    );
+
+    // A call is logged: the list refetches with the new count.
+    state.users = USERS.map((row) =>
+      row.id === "1" ? { ...row, call_count: 3 } : row,
+    );
+    rerender(<AdminDirectory mode="users" />);
+    expect(screen.getByTestId("user-panel")).toHaveTextContent(
+      "Nguyen Thuy Linh|3",
+    );
+
+    // The row drops out of the filtered list; the panel stays open.
+    state.users = USERS.filter((row) => row.id !== "1");
+    rerender(<AdminDirectory mode="users" />);
+    expect(screen.getByTestId("user-panel")).toHaveTextContent(
+      "Nguyen Thuy Linh|3",
+    );
+  });
+
+  it("steps back to the last page when logging calls empties the current one", async () => {
+    const user = userEvent.setup();
+    state.total = 20;
+    const { rerender } = render(<AdminDirectory mode="users" />);
+
+    await user.click(screen.getByRole("button", { name: /Next/ }));
+    expect(lastParams()).toMatchObject({ page: 2 });
+
+    // The last row on page 2 was called and left the "Not called" filter.
+    state.users = [];
+    state.total = 14;
+    rerender(<AdminDirectory mode="users" />);
+
+    expect(lastParams()).toMatchObject({ page: 1 });
   });
 });
