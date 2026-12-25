@@ -62,7 +62,7 @@ vi.mock("@/hooks/use-underwriting", () => ({
   useStartScoreRun: () => ({ mutateAsync: vi.fn() }),
 }));
 vi.mock("@/hooks/use-authentication", () => ({
-  useCurrentUser: () => ({ data: { id: "admin-1", role: "ADMIN" } }),
+  useCurrentUser: () => ({ data: { id: "admin-1", role: "SYSTEM_ADMIN" } }),
 }));
 vi.mock("@/hooks/use-toast", () => ({ useToast: () => ({ toast: vi.fn() }) }));
 vi.mock("@/lib/i18n", () => ({
@@ -149,14 +149,32 @@ describe("Admin preview confirmations", () => {
     expect(screen.getByText(id)).toBeVisible();
   });
 
-  it("suspends the named user only after confirmation", async () => {
+  it("warns that suspending an admin blocks sign-in", async () => {
+    const user = userEvent.setup();
+    render(
+      <UserPreviewSheet
+        user={{ ...account, role: "ADMIN" }}
+        onOpenChange={vi.fn()}
+      />,
+    );
+    expect(
+      screen.getByText(/blocks sign-in until it is restored/),
+    ).toBeVisible();
+    await user.click(screen.getByRole("button", { name: "Suspend" }));
+    const dialog = screen.getByRole("alertdialog");
+    expect(dialog).toHaveTextContent("Delta Owner (owner@example.com)");
+    expect(dialog).toHaveTextContent("will lose access");
+  });
+
+  it("suspends the named SME only after confirmation", async () => {
     const user = userEvent.setup();
     render(<UserPreviewSheet user={account} onOpenChange={vi.fn()} />);
+    expect(screen.getByText(/can still sign in and repay/)).toBeVisible();
     const suspend = screen.getByRole("button", { name: "Suspend" });
     await user.click(suspend);
     const dialog = screen.getByRole("alertdialog");
     expect(dialog).toHaveTextContent("Delta Owner (owner@example.com)");
-    expect(dialog).toHaveTextContent("will lose access");
+    expect(dialog).toHaveTextContent("can still sign in and repay");
     expect(setUserStatus).not.toHaveBeenCalled();
 
     await user.keyboard("{Escape}");
