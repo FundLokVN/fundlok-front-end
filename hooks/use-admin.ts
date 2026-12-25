@@ -13,6 +13,8 @@ import type { FundingWindow } from "@/services/funding.service";
 import { gverifyKeys } from "@/hooks/use-gverify";
 import {
   adminService,
+  type AdminBdCall,
+  type AdminBdCallPayload,
   type AdminDecisionPayload,
   type AdminDocumentUrl,
   type AdminInvitePayload,
@@ -60,6 +62,8 @@ export const adminKeys = {
   projectDetail: (projectId: string) =>
     [...adminKeys.all, "project", projectId] as const,
   userDetail: (userId: string) => [...adminKeys.all, "user", userId] as const,
+  userCalls: (userId: string) =>
+    [...adminKeys.all, "user-calls", userId] as const,
   kycAll: () => [...adminKeys.all, "kyc"] as const,
   kycQueue: (params: AdminReviewListParams) =>
     [...adminKeys.kycAll(), "list", params] as const,
@@ -150,6 +154,36 @@ export function useAdminUserDetail(userId: string | null) {
     enabled: userId !== null,
     staleTime: 0,
     retry: false,
+  });
+}
+
+// A member's BD calls, newest first. Only fetched while the panel is open.
+export function useAdminUserCalls(userId: string | null, enabled = true) {
+  return useQuery<AdminBdCall[], ApiError>({
+    queryKey: adminKeys.userCalls(userId ?? ""),
+    queryFn: () => adminService.getUserCalls(userId as string),
+    enabled: enabled && userId !== null,
+    staleTime: 30 * 1000,
+    retry: false,
+  });
+}
+
+// Logs one BD call. The users table (column, filter counts) and that member's
+// history both read it, so both are refetched.
+export function useLogUserCall() {
+  const queryClient = useQueryClient();
+  return useMutation<
+    AdminBdCall,
+    ApiError,
+    { userId: string; body: AdminBdCallPayload }
+  >({
+    mutationFn: ({ userId, body }) => adminService.logUserCall(userId, body),
+    onSuccess: (_call, { userId }) => {
+      void queryClient.invalidateQueries({ queryKey: adminKeys.overviewAll() });
+      void queryClient.invalidateQueries({
+        queryKey: adminKeys.userCalls(userId),
+      });
+    },
   });
 }
 

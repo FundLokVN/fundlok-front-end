@@ -2,10 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { useAdminOverview } from "@/hooks/use-admin";
-import type {
-  AdminMode,
-  AdminProjectRow,
-  AdminUserRow,
+import {
+  ADMIN_USER_SORTS,
+  BD_CALL_FILTERS,
+  BD_CALL_NOT_CALLED,
+  type AdminMode,
+  type AdminProjectRow,
+  type AdminUserRow,
+  type AdminUserSort,
+  type BdCallFilter,
 } from "@/services/admin.service";
 import { Search, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -23,6 +28,12 @@ import { DataTable, type Column } from "./DataTable";
 import { TablePager } from "./TablePager";
 import { ProjectPreviewSheet } from "./ProjectPreviewSheet";
 import { UserPreviewSheet } from "./UserPreviewSheet";
+import { BdCallCell } from "./bd-calls/BdCallCell";
+import { LogCallDialog } from "./bd-calls/LogCallDialog";
+import {
+  bdCallOutcomeLabel,
+  type BdCallTarget,
+} from "./bd-calls/bd-call-config";
 import { useTranslations } from "@/lib/i18n";
 import { cn, getInitials } from "@/lib/utils";
 import { enumLabel, roleLabel } from "@/lib/enum-labels";
@@ -52,9 +63,12 @@ function statusVariant(status: string) {
 
 // Column configs — each table just declares how to render its cells.
 // Built with `t` so the headers localize with the active language.
+// `onLogCall` is set once the backend reports the BD call log; an older one
+// gets no call column at all.
 const buildUserColumns = (
   t: TranslateFn,
   locale: string,
+  onLogCall?: (user: AdminUserRow) => void,
 ): Column<AdminUserRow>[] => [
   {
     key: "name",
@@ -109,6 +123,25 @@ const buildUserColumns = (
     sortValue: (u) => u.phone ?? "",
     render: (u) => <PhoneCell user={u} t={t} locale={locale} />,
   },
+  ...(onLogCall
+    ? [
+        {
+          key: "bdCall",
+          header: t("admin.table.bdCall"),
+          filterType: "select" as const,
+          // Filtered by the latest outcome on this page; the toolbar filter
+          // asks the server across every page.
+          filterValue: (u: AdminUserRow) =>
+            u.last_call_outcome
+              ? bdCallOutcomeLabel(t, u.last_call_outcome)
+              : t("admin.bdCall.notCalled"),
+          sortValue: (u: AdminUserRow) => u.last_called_at ?? "",
+          render: (u: AdminUserRow) => (
+            <BdCallCell user={u} t={t} locale={locale} onLog={onLogCall} />
+          ),
+        },
+      ]
+    : []),
   {
     key: "consent",
     header: t("admin.table.consent"),
@@ -273,6 +306,13 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const [previewUser, setPreviewUser] = useState<AdminUserRow | null>(null);
   const [industryInput, setIndustryInput] = useState("");
   const [industry, setIndustry] = useState("");
+  // BD call filter and order (users mode). "all" = no filter.
+  const [callOutcome, setCallOutcome] = useState<BdCallFilter | "all">("all");
+  const [sort, setSort] = useState<AdminUserSort>("joined");
+  // Who the log-call dialog is open for; null = closed. Held here, not in the
+  // row: a dialog rendered inside a clickable row would bubble its clicks to
+  // the row and open the user panel too.
+  const [callTarget, setCallTarget] = useState<BdCallTarget | null>(null);
 
   // Debounce the free-text inputs; reset to the first page whenever they change.
   useEffect(() => {
@@ -306,6 +346,9 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
     // role applies to users mode only; industry to projects mode only.
     role: mode === "users" && role !== "all" ? role : undefined,
     industry: mode === "projects" && industry ? industry : undefined,
+    call_outcome:
+      mode === "users" && callOutcome !== "all" ? callOutcome : undefined,
+    sort: mode === "users" && sort !== "joined" ? sort : undefined,
   });
 
   const stats = data?.stats;
@@ -320,6 +363,26 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
       {},
   );
   const roleOptions = Object.keys(stats?.users_by_role ?? {});
+  // Present only on a backend with the BD call log; without it the call
+  // column, filter and order stay hidden rather than doing nothing.
+  const callCounts = stats?.users_by_call_outcome;
+  const callLogSupported = mode === "users" && callCounts !== undefined;
+  const callOptionLabel = (value: BdCallFilter) => {
+    const label =
+      value === BD_CALL_NOT_CALLED
+        ? t("admin.bdCall.notCalled")
+        : bdCallOutcomeLabel(t, value);
+    return t("admin.bdCall.optionCount")
+      .replace("{label}", label)
+      .replace("{count}", String(callCounts?.[value] ?? 0));
+  };
+  const openLogCall = (u: AdminUserRow) =>
+    setCallTarget({
+      id: u.id,
+      name: u.full_name || u.email,
+      phone: u.phone ?? null,
+      lastOutcome: u.last_call_outcome ?? null,
+    });
 
   return (
     <>
@@ -385,6 +448,60 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                   ))}
                 </SelectContent>
               </Select>
+            )}
+
+            {/* BD call outcome and order — users mode, call-log backends only */}
+            {callLogSupported && (
+              <>
+                <Select
+                  value={callOutcome}
+                  onValueChange={(v) => {
+                    setCallOutcome(v as BdCallFilter | "all");
+                    setPage(1);
+                  }}
+                >
+                  <SelectTrigger
+                    size="sm"
+                    className="w-full sm:w-48"
+                    aria-label={t("admin.bdCall.filterLabel")}
+                  >
+                    <SelectValue placeholder={t("admin.bdCall.filterLabel")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">
+                      {t("admin.bdCall.allCalls")}
+                    </SelectItem>
+                    {BD_CALL_FILTERS.map((value) => (
+                      <SelectItem key={value} value={value}>
+                        {callOptionLabel(value)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+
+                <Select
+                  value={sort}
+                  onValueChange={(v) => {
+                    setSort(v as AdminUserSort);
+                    setPage(1);
+                  }}
+                >
+                  <SelectTrigger
+                    size="sm"
+                    className="w-full sm:w-44"
+                    aria-label={t("admin.bdCall.sortLabel")}
+                  >
+                    <SelectValue placeholder={t("admin.bdCall.sortLabel")} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {ADMIN_USER_SORTS.map((value) => (
+                      <SelectItem key={value} value={value}>
+                        {t(`admin.bdCall.sorts.${value}`)}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </>
             )}
 
             {/* Industry — projects mode only */}
@@ -455,7 +572,11 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
           </div>
         ) : mode === "users" ? (
           <DataTable<AdminUserRow>
-            columns={buildUserColumns(t, locale)}
+            columns={buildUserColumns(
+              t,
+              locale,
+              callLogSupported ? openLogCall : undefined,
+            )}
             rows={rows as AdminUserRow[]}
             getRowKey={(u) => u.id}
             isLoading={isOverviewLoading}
@@ -518,6 +639,18 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
           user={previewUser}
           onOpenChange={(open) => {
             if (!open) setPreviewUser(null);
+          }}
+        />
+      )}
+
+      {/* Opened by a row's call button. Keyed so each user starts with an
+          empty form. */}
+      {callLogSupported && (
+        <LogCallDialog
+          key={callTarget?.id ?? "closed"}
+          target={callTarget}
+          onOpenChange={(open) => {
+            if (!open) setCallTarget(null);
           }}
         />
       )}

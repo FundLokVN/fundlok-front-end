@@ -18,6 +18,61 @@ export interface AdminStats {
   users_by_role: Record<string, number>;
   users_by_status: Record<string, number>;
   projects_by_status: Record<string, number>;
+  // Members (never staff) by their latest BD call outcome, plus NOT_CALLED.
+  // Optional: a backend that predates the call log omits it.
+  users_by_call_outcome?: Record<string, number>;
+}
+
+// How a BD call went (backend app/admin/bd_calls). The order is the order the
+// log dialog offers them in.
+export const BD_CALL_OUTCOMES = [
+  "INTERESTED",
+  "CALL_BACK",
+  "NOT_INTERESTED",
+  "ALREADY_ACTIVE",
+  "NO_ANSWER",
+  "WRONG_NUMBER",
+  "DO_NOT_CALL",
+] as const;
+export type BdCallOutcome = (typeof BD_CALL_OUTCOMES)[number];
+
+// The users-table call filter: an outcome, or members never called.
+export const BD_CALL_NOT_CALLED = "NOT_CALLED" as const;
+export type BdCallFilter = BdCallOutcome | typeof BD_CALL_NOT_CALLED;
+// The filter's options, in the order the toolbar lists them.
+export const BD_CALL_FILTERS: readonly BdCallFilter[] = [
+  BD_CALL_NOT_CALLED,
+  ...BD_CALL_OUTCOMES,
+];
+
+// The users-table order. joined: newest sign-up first (the default).
+// next_to_call: never called first, then the longest since the last call
+// (do-not-call / wrong-number members and staff last). recently_called: the
+// latest call first.
+export const ADMIN_USER_SORTS = [
+  "joined",
+  "next_to_call",
+  "recently_called",
+] as const;
+export type AdminUserSort = (typeof ADMIN_USER_SORTS)[number];
+
+// Mirrors the note limit the backend enforces after trimming.
+export const BD_CALL_NOTE_MAX_LENGTH = 500;
+
+// One logged call (AdminBdCallOut). `caller` is null once the staff account
+// that logged it was deleted.
+export interface AdminBdCall {
+  id: string;
+  user_id: string;
+  outcome: BdCallOutcome;
+  note: string | null;
+  called_at: string;
+  caller: { id: string; full_name: string | null; email: string | null } | null;
+}
+
+export interface AdminBdCallPayload {
+  outcome: BdCallOutcome;
+  note?: string | null;
 }
 
 // A row in the users table (mode=users).
@@ -42,6 +97,11 @@ export interface AdminUserRow {
   // Optional: a backend that predates consent omits them.
   consent_status?: AdminConsentState;
   consent_accepted_at?: string | null;
+  // The latest BD call (null / 0: never called). Optional: a backend that
+  // predates the call log omits all three.
+  last_call_outcome?: BdCallOutcome | null;
+  last_called_at?: string | null;
+  call_count?: number;
 }
 
 // One acceptance record, as stored (user_consents).
@@ -98,6 +158,9 @@ export interface AdminOverviewParams {
   status?: string | null;
   role?: string | null;
   industry?: string | null;
+  // users mode only.
+  call_outcome?: BdCallFilter | null;
+  sort?: AdminUserSort | null;
 }
 
 // A resolved user reference on an audit log (ActorOut on the backend).
@@ -740,6 +803,12 @@ export const adminService = {
       ADMIN_ENDPOINTS.userRole(userId),
       body,
     );
+  },
+  getUserCalls(userId: string) {
+    return apiClient.get<AdminBdCall[]>(ADMIN_ENDPOINTS.userCalls(userId));
+  },
+  logUserCall(userId: string, body: AdminBdCallPayload) {
+    return apiClient.post<AdminBdCall>(ADMIN_ENDPOINTS.userCalls(userId), body);
   },
 
   // Admin only. The bank-account review queue, oldest first; PENDING by

@@ -48,6 +48,8 @@ import { UserBankAccounts } from "./UserBankAccounts";
 import { UserConsentSection } from "./UserConsentSection";
 import { AdminActionConfirmation } from "./AdminActionConfirmation";
 import { UserRoleSection } from "./UserRoleSection";
+import { UserCallHistory } from "./bd-calls/UserCallHistory";
+import { isStaffRole } from "./bd-calls/bd-call-config";
 
 // Account status, changed from the users table.
 //
@@ -120,6 +122,8 @@ export function UserPreviewSheet({
   const avatarInitials = getInitials(displayName);
   const currentStatus = detail?.status || user?.status || "ACTIVE";
   const currentRole = detail?.role || user?.role;
+  const showCalls =
+    !!user && user.call_count !== undefined && !isStaffRole(currentRole);
 
   return (
     <Sheet open={user !== null} onOpenChange={onOpenChange}>
@@ -241,6 +245,20 @@ export function UserPreviewSheet({
                 </dd>
               </dl>
             </div>
+
+            {/* 1b. BD calls: members only, and only on a backend with the
+                call log (the table row then carries call_count). */}
+            {showCalls && (
+              <UserCallHistory
+                target={{
+                  id: user.id,
+                  name: displayName,
+                  phone: detail?.phone ?? user.phone ?? null,
+                  lastOutcome: user.last_call_outcome ?? null,
+                }}
+                callCount={user.call_count}
+              />
+            )}
 
             {isLoading ? (
               <div className="flex flex-col items-center justify-center py-12 gap-2 text-muted-foreground">

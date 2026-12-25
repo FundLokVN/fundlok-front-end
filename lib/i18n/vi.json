@@ -181,6 +181,50 @@
       "subtitle": "Tài khoản ngân hàng doanh nghiệp và nhà đầu tư đã lưu. Chỉ tài khoản đã duyệt mới cho phép niêm yết dự án của doanh nghiệp hoặc cho nhà đầu tư đầu tư.",
       "title": "Tài khoản ngân hàng"
     },
+    "bdCall": {
+      "allCalls": "Tất cả cuộc gọi",
+      "callNumber": "Gọi {phone}",
+      "callSummary": "{count} lần · {date}",
+      "column": "Cuộc gọi BD",
+      "dialogDescription": "Ghi lại cuộc gọi với {name}. Mỗi lần ghi được giữ trong lịch sử, không ghi đè lần trước.",
+      "dialogTitle": "Ghi cuộc gọi BD",
+      "doNotCallWarning": "Người dùng này đã yêu cầu không gọi lại. Chỉ ghi cuộc gọi nếu chính họ liên hệ trước.",
+      "filterLabel": "Lọc theo cuộc gọi BD",
+      "historyBy": "bởi {name}",
+      "historyDeletedCaller": "bởi một quản trị viên đã bị xoá",
+      "historyDescription": "Mỗi cuộc gọi BD đã ghi với người dùng này, mới nhất trước.",
+      "historyEmpty": "Chưa có cuộc gọi nào được ghi.",
+      "historyLoadFailed": "Không tải được lịch sử cuộc gọi.",
+      "historyMore": "Đang hiện {shown} trên {total} cuộc gọi.",
+      "historyTitle": "Cuộc gọi BD",
+      "logCall": "Ghi cuộc gọi",
+      "logCallFor": "Ghi cuộc gọi với {name}",
+      "noPhone": "Tài khoản chưa có số điện thoại. Bạn vẫn có thể ghi cuộc gọi nếu đã liên hệ qua số khác.",
+      "notCalled": "Chưa gọi",
+      "noteCount": "{count}/{max}",
+      "noteLabel": "Ghi chú (không bắt buộc)",
+      "notePlaceholder": "Ví dụ: bận họp, hẹn gọi lại sáng thứ Hai",
+      "optionCount": "{label} ({count})",
+      "outcomeLabel": "Kết quả",
+      "outcomes": {
+        "ALREADY_ACTIVE": "Đang đầu tư / gọi vốn",
+        "CALL_BACK": "Hẹn gọi lại",
+        "DO_NOT_CALL": "Không muốn được gọi",
+        "INTERESTED": "Quan tâm / sẽ tham gia",
+        "NOT_INTERESTED": "Không quan tâm",
+        "NO_ANSWER": "Không nghe máy",
+        "WRONG_NUMBER": "Sai số"
+      },
+      "save": "Lưu cuộc gọi",
+      "saveFailed": "Không ghi được cuộc gọi",
+      "saved": "Đã ghi cuộc gọi",
+      "sortLabel": "Sắp xếp",
+      "sorts": {
+        "joined": "Mới tham gia trước",
+        "next_to_call": "Cần gọi trước",
+        "recently_called": "Gọi gần đây"
+      }
+    },
     "blog": {
       "actions": {
         "delete": "Xoá bản nháp",
@@ -1649,6 +1693,7 @@
     "table": {
       "allRoles": "Tất cả vai trò",
       "allStatuses": "Tất cả trạng thái",
+      "bdCall": "Cuộc gọi BD",
       "consent": "Đồng ý",
       "created": "Ngày tạo",
       "email": "Email",
@@ -4253,6 +4298,7 @@
       "APPROVE": "Đã duyệt",
       "APPROVE_LOCK": "Đã duyệt và khóa",
       "AVATAR_UPDATED": "Đã cập nhật ảnh đại diện",
+      "BD_CALL_LOGGED": "Đã ghi cuộc gọi BD",
       "COMMIT": "Đã xác nhận tải lên",
       "CONFIRM_UPLOADS": "Đã xác nhận các tệp tải lên",
       "CREATE": "Đã tạo",
