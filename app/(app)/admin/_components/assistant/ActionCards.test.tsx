@@ -20,6 +20,7 @@ const mocks = vi.hoisted(() => ({
   status: vi.fn(),
   sendMessage: vi.fn(),
   logUserCall: vi.fn(),
+  setUserStatus: vi.fn(),
   getPost: vi.fn(),
   publish: vi.fn(),
   unpublish: vi.fn(),
@@ -64,7 +65,11 @@ vi.mock("@/services/admin.service", async (original) => {
   const actual = await original<typeof import("@/services/admin.service")>();
   return {
     ...actual,
-    adminService: { ...actual.adminService, logUserCall: mocks.logUserCall },
+    adminService: {
+      ...actual.adminService,
+      logUserCall: mocks.logUserCall,
+      setUserStatus: mocks.setUserStatus,
+    },
   };
 });
 vi.mock("@/services/admin-blog.service", async (original) => {
@@ -499,6 +504,88 @@ describe("the publish and unpublish cards", () => {
         title: t("admin.blog.toast.cacheNotRefreshed"),
       }),
     );
+  });
+});
+
+describe("the suspend card", () => {
+  const suspendCard: AssistantProposal = {
+    id: "5f2f1a52-4f0e-4b55-8c3e-1d9a2f1c7b44",
+    kind: "account_suspend",
+    title: `Suspend ${REFERENCE}`,
+    summary: "",
+    expires_at: inHalfAnHour(),
+    target: { type: "USER", id: account.id, ref: REFERENCE },
+    preview: {
+      status_now: "ACTIVE",
+      status_after: "SUSPENDED",
+      reversible: true,
+    },
+    confirm: {
+      method: "PATCH",
+      path: `/admin/users/${account.id}/status`,
+      body: { status: "SUSPENDED" },
+    },
+  };
+  const suspendLabel = p("suspend.confirm");
+
+  it("asks twice, then suspends with the admin's reason", async () => {
+    mocks.setUserStatus.mockResolvedValue({ id: account.id });
+    answers(suspendCard);
+    const panel = await ask();
+    expect(
+      panel.getByText(
+        p("fromTo", {
+          from: t("enums.userStatus.ACTIVE"),
+          to: t("enums.userStatus.SUSPENDED"),
+        }),
+      ),
+    ).toBeInTheDocument();
+    await user.type(
+      panel.getByLabelText(p("suspend.reason")),
+      "Posing as a bank",
+    );
+    await user.click(panel.getByRole("button", { name: suspendLabel }));
+
+    const sure = await screen.findByRole("alertdialog");
+    expect(sure).toHaveTextContent(`${account.name} (${account.email})`);
+    expect(mocks.setUserStatus).not.toHaveBeenCalled();
+    await user.click(
+      within(sure).getByRole("button", {
+        name: t("admin.userPreview.confirmSuspendAction"),
+      }),
+    );
+
+    expect(await panel.findByText(p("suspend.done"))).toBeVisible();
+    expect(mocks.setUserStatus).toHaveBeenCalledExactlyOnceWith(
+      account.id,
+      { status: "SUSPENDED", note: "Posing as a bank" },
+      suspendCard.id,
+    );
+    expect(JSON.stringify(sent())).not.toContain("Posing");
+  });
+
+  it("changes nothing when the second question is cancelled", async () => {
+    answers(suspendCard);
+    const panel = await ask();
+    await user.click(panel.getByRole("button", { name: suspendLabel }));
+    await user.click(
+      within(await screen.findByRole("alertdialog")).getByRole("button", {
+        name: t("common.cancel"),
+      }),
+    );
+    expect(mocks.setUserStatus).not.toHaveBeenCalled();
+    expect(
+      await panel.findByRole("button", { name: suspendLabel }),
+    ).toBeVisible();
+  });
+
+  it("cannot be confirmed for an account that was not asked about", async () => {
+    answers({
+      ...suspendCard,
+      target: { type: "USER", id: POST_ID, ref: "#0b0f6f" },
+    } as AssistantProposal);
+    const panel = await ask();
+    expect(panel.queryByRole("button", { name: suspendLabel })).toBeNull();
   });
 });
 

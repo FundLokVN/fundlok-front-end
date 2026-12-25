@@ -28,6 +28,7 @@ import { describeAudience } from "./assistant-format";
 import { CallLogCard } from "./CallLogCard";
 import { PublishPostCard, UnpublishPostCard } from "./PostStatusCard";
 import { ProposalFrame, ProposalNotice, useProposal } from "./ProposalFrame";
+import { SuspendAccountCard } from "./SuspendAccountCard";
 
 /**
  * Something the assistant prepared. Nothing happened yet: confirming opens the
@@ -54,6 +55,8 @@ export function ProposalCard({
       return <PublishPostCard proposal={proposal} />;
     case "blog_unpublish":
       return <UnpublishPostCard proposal={proposal} />;
+    case "account_suspend":
+      return <SuspendAccountCard proposal={proposal} account={account} />;
     default:
       return <NewerCard proposal={proposal} />;
   }

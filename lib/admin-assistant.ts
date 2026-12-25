@@ -131,6 +131,8 @@ const ACTION_CARDS: readonly string[] = [
   "email_name_check",
   "blog_publish",
   "blog_unpublish",
+  // Offered only while the backend's ADMIN_ASSISTANT_SUSPEND_CARD is on.
+  "account_suspend",
 ];
 
 /**

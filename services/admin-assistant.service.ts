@@ -2,7 +2,11 @@ import { apiClient, retryAfterSeconds } from "@/lib/api-client";
 import { ADMIN_ASSISTANT_ENDPOINTS, API_URL } from "@/lib/endpoints";
 import { createSseParser } from "@/lib/admin-assistant";
 import type { ApiError } from "@/lib/types";
-import type { BdCallOutcome, NameCheckFilter } from "@/services/admin.service";
+import type {
+  AdminUserStatus,
+  BdCallOutcome,
+  NameCheckFilter,
+} from "@/services/admin.service";
 import type { BlogLocale } from "@/lib/blog/types";
 import type { BlogPostUpdatePayload } from "@/services/admin-blog.service";
 import type {
@@ -244,12 +248,29 @@ export interface BlogUnpublishProposal extends PostStatusProposal {
   };
 }
 
+/** Suspend the attached account. The reason is typed on the card. */
+export interface AccountSuspendProposal extends ProposalBase {
+  kind: "account_suspend";
+  target: ProposalTarget<"USER">;
+  preview: {
+    status_now: string;
+    status_after: AdminUserStatus;
+    reversible: boolean;
+  };
+  confirm: {
+    method: "PATCH";
+    path: string;
+    body: { status: AdminUserStatus };
+  };
+}
+
 export type AssistantProposal =
   | EmailProposal
   | BlogProposal
   | CallLogProposal
   | BlogPublishProposal
-  | BlogUnpublishProposal;
+  | BlogUnpublishProposal
+  | AccountSuspendProposal;
 
 export interface AssistantFinal {
   answer_markdown: string;

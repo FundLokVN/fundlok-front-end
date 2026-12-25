@@ -139,6 +139,14 @@
           "noKeyword": "Bài viết chưa có từ khóa chính nên chưa kiểm tra SEO được."
         },
         "refused": "Chưa thực hiện: thẻ này không hợp lệ với tài khoản của bạn. Hãy hỏi lại để có thẻ mới.",
+        "suspend": {
+          "badge": "Tạm khóa tài khoản",
+          "confirm": "Tạm khóa",
+          "done": "Đã tạm khóa tài khoản. Bạn có thể khôi phục ở trang Người dùng.",
+          "effect": "Chặn khoản đầu tư, dự án và hồ sơ vay mới, ngoài ra không chặn gì: người này vẫn đăng nhập và trả nợ được. Bạn có thể khôi phục ở trang Người dùng.",
+          "reason": "Lý do (không bắt buộc)",
+          "reasonHint": "Được ghi vào nhật ký"
+        },
         "unpublish": {
           "badge": "Gỡ bài viết",
           "confirm": "Gỡ bài",
@@ -180,6 +188,7 @@
         "propose_call_log": "Cuộc gọi cần ghi",
         "propose_email": "Bản nháp email",
         "propose_publish_post": "Bài viết cần đăng",
+        "propose_suspend_account": "Tài khoản cần tạm khóa",
         "propose_unpublish_post": "Bài viết cần gỡ",
         "report": "Số liệu chính",
         "search_fundlok_docs": "Tài liệu FundLok"

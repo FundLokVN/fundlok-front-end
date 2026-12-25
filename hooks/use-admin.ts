@@ -264,9 +264,11 @@ export function useSetUserStatus() {
   return useMutation<
     AdminUserDetail,
     ApiError,
-    { id: string; body: AdminUserStatusPayload }
+    // `proposalId`: the Ask FundLok card this confirms, when it is one.
+    { id: string; body: AdminUserStatusPayload; proposalId?: string }
   >({
-    mutationFn: ({ id, body }) => adminService.setUserStatus(id, body),
+    mutationFn: ({ id, body, proposalId }) =>
+      adminService.setUserStatus(id, body, proposalId),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: adminKeys.all });
     },

@@ -139,6 +139,14 @@
           "noKeyword": "This post has no focus keyword, so there is no SEO check to show."
         },
         "refused": "Not done: this card is not valid for your account. Ask again for a new one.",
+        "suspend": {
+          "badge": "Suspend an account",
+          "confirm": "Suspend",
+          "done": "Account suspended. You can undo it on the Users page.",
+          "effect": "Stops new investments, projects and loan applications, nothing else: the person can still sign in and repay. You can undo it on the Users page.",
+          "reason": "Reason (optional)",
+          "reasonHint": "Recorded in the audit log"
+        },
         "unpublish": {
           "badge": "Unpublish a post",
           "confirm": "Unpublish",
@@ -180,6 +188,7 @@
         "propose_call_log": "Call to log",
         "propose_email": "Email draft",
         "propose_publish_post": "Post to publish",
+        "propose_suspend_account": "Account to suspend",
         "propose_unpublish_post": "Post to unpublish",
         "report": "Key figures",
         "search_fundlok_docs": "FundLok docs"

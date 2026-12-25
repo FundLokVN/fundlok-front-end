@@ -832,10 +832,15 @@ export const adminService = {
   // Admin only. Two server-side guards beyond the role check: nobody may
   // change their own status (self-suspension is unrecoverable), and only a
   // SYSTEM_ADMIN may act on an admin-level account.
-  setUserStatus(userId: string, body: AdminUserStatusPayload) {
+  setUserStatus(
+    userId: string,
+    body: AdminUserStatusPayload,
+    proposalId?: string,
+  ) {
     return apiClient.patch<AdminUserDetail>(
       ADMIN_ENDPOINTS.userStatus(userId),
       body,
+      confirming(proposalId),
     );
   },
 
