@@ -10,6 +10,10 @@ globalThis.ResizeObserver = class ResizeObserver {
   disconnect() {}
 };
 
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(),
+}));
+
 vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({
     locale: "en",

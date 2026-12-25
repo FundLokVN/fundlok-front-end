@@ -104,6 +104,7 @@
       "title": "Hỏi FundLok",
       "tools": {
         "check_keyword_usage": "Từ khoá trong các bài viết",
+        "count_accounts": "Số lượng tài khoản",
         "count_email_audience": "Số người nhận email",
         "get_blog_performance": "Hiệu quả blog",
         "get_email_history": "Lịch sử email",
@@ -1033,6 +1034,19 @@
       "user": "Người dùng",
       "users": "Người dùng đã trò chuyện",
       "usersUnit": "người dùng"
+    },
+    "nameCheck": {
+      "anyName": "Mọi tên",
+      "filterLabel": "Lọc theo tên",
+      "namesToCheck": "Tên cần kiểm tra",
+      "reasons": {
+        "IMPERSONATION": "Giả danh FundLok hoặc ngân hàng",
+        "NUMBER_OR_CONTACT": "Số, liên kết hoặc email",
+        "OFFENSIVE": "Từ ngữ phản cảm",
+        "RANDOM_TYPING": "Gõ ngẫu nhiên hoặc lặp lại",
+        "TEST_WORD": "Từ dùng để thử",
+        "TOO_SHORT": "Trống hoặc một chữ cái"
+      }
     },
     "pagination": {
       "emails": "email",
@@ -4397,7 +4411,8 @@
       "ADMIN": "Quản trị viên",
       "INVESTOR": "Nhà đầu tư",
       "SME": "Doanh nghiệp",
-      "SYSTEM_ADMIN": "Quản trị hệ thống"
+      "SYSTEM_ADMIN": "Quản trị hệ thống",
+      "UNASSIGNED": "Chưa có vai trò"
     },
     "scoreDecision": {
       "AI_PENDING": "Chờ AI xử lý",
@@ -4424,6 +4439,7 @@
     },
     "userStatus": {
       "ACTIVE": "Hoạt động",
+      "CLOSED": "Đã đóng",
       "INACTIVE": "Không hoạt động",
       "PENDING_KYC": "Chờ xác minh danh tính",
       "SUSPENDED": "Đã tạm khóa"

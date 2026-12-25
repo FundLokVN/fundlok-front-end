@@ -22,8 +22,11 @@ export type AssistantPage =
   | "rates"
   | "blog"
   | "email"
+  | "referrals"
   | "system"
-  | "audit-logs";
+  | "audit-logs"
+  | "security"
+  | "lok-bot-chats";
 
 export type AssistantLanguage = "vi" | "en";
 
