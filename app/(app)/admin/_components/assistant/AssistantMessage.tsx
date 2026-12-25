@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { AlertTriangle, ArrowRight, Info, Loader2 } from "lucide-react";
-import type { AssistantItem } from "@/hooks/use-admin-assistant";
+import type {
+  AssistantItem,
+  AttachedAccount,
+} from "@/hooks/use-admin-assistant";
 import { isAdminHref } from "@/lib/admin-assistant";
 import { formatDateTime } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
@@ -48,7 +51,14 @@ export function errorLabel(
     : t("admin.assistant.errors.FAILED");
 }
 
-export function AssistantMessage({ item }: { item: AssistantItem }) {
+export function AssistantMessage({
+  item,
+  account,
+}: {
+  item: AssistantItem;
+  /** The account the question before this answer was asked with. */
+  account: AttachedAccount | null;
+}) {
   const { t, locale } = useTranslations();
   const { setOpen } = useAssistantContext();
   const close = () => setOpen(false);
@@ -132,7 +142,7 @@ export function AssistantMessage({ item }: { item: AssistantItem }) {
       )}
 
       {final?.proposals.map((proposal) => (
-        <ProposalCard key={proposal.id} proposal={proposal} />
+        <ProposalCard key={proposal.id} proposal={proposal} account={account} />
       ))}
 
       {final && final.links.length > 0 && (

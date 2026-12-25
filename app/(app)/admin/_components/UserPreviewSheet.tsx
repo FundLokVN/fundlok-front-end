@@ -250,6 +250,7 @@ export function UserPreviewSheet({
                   account={{
                     id: user.id,
                     name: displayName,
+                    email: detail?.email || user.email,
                     role: currentRole ?? null,
                   }}
                   className="mt-3 w-full sm:w-auto"

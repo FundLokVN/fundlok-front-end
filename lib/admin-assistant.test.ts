@@ -3,10 +3,12 @@ import {
   accountReference,
   assistantPageFor,
   audienceIsFiltered,
+  cardsToOffer,
   createSseParser,
   EMAIL_HANDOFF_KEY,
   historyFor,
   isAdminHref,
+  openPostId,
   parseInline,
   parseMarkdown,
   pickModel,
@@ -77,6 +79,29 @@ describe("assistantPageFor", () => {
     [null, "overview"],
   ])("%s → %s", (path, page) => {
     expect(assistantPageFor(path)).toBe(page);
+  });
+});
+
+describe("openPostId", () => {
+  const id = "0b0f6f3e-6c1c-4c55-8d3f-6c0f1a2b3c4d";
+  it.each([
+    [`/admin/blog/${id}`, id],
+    [`/admin/blog/${id}/`, id],
+    ["/admin/blog", null],
+    ["/admin/blog/new", null],
+    [`/admin/users/${id}`, null],
+    [`/admin/blog/${id}0`, null],
+    [null, null],
+  ])("%s → %s", (path, post) => {
+    expect(openPostId(path)).toBe(post);
+  });
+});
+
+describe("cardsToOffer", () => {
+  it("keeps what this build can show, and asks an older backend for nothing", () => {
+    expect(cardsToOffer(["blog_publish", "newer"])).toEqual(["blog_publish"]);
+    expect(cardsToOffer([])).toEqual([]);
+    expect(cardsToOffer(undefined)).toBeUndefined();
   });
 });
 
@@ -178,6 +203,15 @@ describe("email hand-off", () => {
         created_to: null,
       }),
     ).toBe(false);
+    expect(
+      audienceIsFiltered({
+        role: null,
+        fundlok_only: false,
+        created_from: null,
+        created_to: null,
+        name_check: "ANY",
+      }),
+    ).toBe(true);
   });
 });
 

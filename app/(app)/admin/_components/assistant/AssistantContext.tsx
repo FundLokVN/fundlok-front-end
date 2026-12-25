@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useMemo,
   useRef,
   useState,
   useSyncExternalStore,
@@ -16,7 +17,9 @@ import {
 } from "@/hooks/use-admin-assistant";
 import {
   assistantPageFor,
+  cardsToOffer,
   MODEL_STORAGE_KEY,
+  openPostId,
   pickModel,
 } from "@/lib/admin-assistant";
 import { useTranslations } from "@/lib/i18n";
@@ -26,7 +29,9 @@ import type {
   AssistantStatus,
 } from "@/services/admin-assistant.service";
 
-type ProposalState = "used" | "dismissed";
+/** How a card ended. Only "used" means its action was done from this screen. */
+export type ProposalState =
+  "used" | "alreadyUsed" | "expired" | "changed" | "refused" | "dismissed";
 
 interface AssistantContextValue {
   open: boolean;
@@ -42,6 +47,8 @@ interface AssistantContextValue {
   markProposal: (id: string, state: ProposalState) => void;
   /** The account questions are about, until the admin removes it. */
   account: AttachedAccount | null;
+  /** The action cards the backend offers and this build can show. */
+  cards: string[] | undefined;
   removeAccount: () => void;
   /** Gives focus back to the button that opened the panel, if it is still there. */
   returnFocus: () => boolean;
@@ -117,7 +124,14 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     () => null,
   );
   const model = pickModel(status?.models ?? [], remembered);
-  const conversation = useAssistantConversation({ page, language });
+  const offered = status?.action_cards;
+  const cards = useMemo(() => cardsToOffer(offered), [offered]);
+  const conversation = useAssistantConversation({
+    page,
+    language,
+    postId: openPostId(pathname),
+    cards,
+  });
   const [proposalState, setProposalState] = useState<
     Record<string, ProposalState>
   >({});
@@ -162,6 +176,7 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
         proposalState,
         markProposal,
         account: takesAccounts ? attached : null,
+        cards,
         removeAccount,
         returnFocus,
       }}

@@ -175,9 +175,11 @@ export function useLogUserCall() {
   return useMutation<
     AdminBdCall,
     ApiError,
-    { userId: string; body: AdminBdCallPayload }
+    // `proposalId`: the Ask FundLok card this confirms, when it is one.
+    { userId: string; body: AdminBdCallPayload; proposalId?: string }
   >({
-    mutationFn: ({ userId, body }) => adminService.logUserCall(userId, body),
+    mutationFn: ({ userId, body, proposalId }) =>
+      adminService.logUserCall(userId, body, proposalId),
     onSuccess: (_call, { userId }) => {
       void queryClient.invalidateQueries({ queryKey: adminKeys.overviewAll() });
       void queryClient.invalidateQueries({

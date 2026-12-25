@@ -9,6 +9,7 @@ import { seoChecklist, type SeoCheckState } from "@/lib/blog/seo-checklist";
 import { useTranslations } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useBlogPostEditorContext } from "./BlogPostEditorContext";
+import { checklistInput } from "./post-editor";
 
 /** The value, once it has stopped changing for `delay` ms. */
 function useDebouncedValue<T>(value: T, delay: number): T {
@@ -48,16 +49,12 @@ export function SeoChecklist() {
   // re-read whenever anything the checklist looks at may have changed.
   const result = useMemo(
     () =>
-      seoChecklist({
-        focusKeyword: draft.focusKeyword,
-        secondaryKeywords: draft.secondaryKeywords,
-        postTitle: draft.title,
-        searchTitle: draft.seoTitle.trim() || draft.title,
-        description: draft.excerpt,
-        slug: draft.slug,
-        coverAlt: draft.coverUrl ? draft.coverAlt : "",
-        content: editor && revision >= 0 ? editor.getJSON() : post.content,
-      }),
+      seoChecklist(
+        checklistInput(
+          draft,
+          editor && revision >= 0 ? editor.getJSON() : post.content,
+        ),
+      ),
     [draft, editor, revision, post.content],
   );
 

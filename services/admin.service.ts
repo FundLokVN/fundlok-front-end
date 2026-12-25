@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api-client";
+import { confirming } from "@/lib/assistant-proposal";
 import type { FundingWindow } from "@/services/funding.service";
 import type { PaymentAccount } from "@/services/payment-accounts.service";
 import { ADMIN_ENDPOINTS } from "@/lib/endpoints";
@@ -852,8 +853,12 @@ export const adminService = {
   getUserCalls(userId: string) {
     return apiClient.get<AdminBdCall[]>(ADMIN_ENDPOINTS.userCalls(userId));
   },
-  logUserCall(userId: string, body: AdminBdCallPayload) {
-    return apiClient.post<AdminBdCall>(ADMIN_ENDPOINTS.userCalls(userId), body);
+  logUserCall(userId: string, body: AdminBdCallPayload, proposalId?: string) {
+    return apiClient.post<AdminBdCall>(
+      ADMIN_ENDPOINTS.userCalls(userId),
+      body,
+      confirming(proposalId),
+    );
   },
 
   // Admin only. The bank-account review queue, oldest first; PENDING by

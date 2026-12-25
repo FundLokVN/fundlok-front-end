@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { AlertTriangle, FileText, Loader2, Mail } from "lucide-react";
+import { FileText, Loader2, Mail, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   BlogOutlineNotSaved,
   useConfirmBlogProposal,
+  type AttachedAccount,
 } from "@/hooks/use-admin-assistant";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -15,10 +16,7 @@ import {
   storeEmailHandoff,
 } from "@/lib/admin-assistant";
 import { apiErrorMessage } from "@/lib/api-error-message";
-import { formatTimeIct } from "@/lib/format-date";
 import { useTranslations } from "@/lib/i18n";
-import { CONTROL_HOVER } from "@/lib/ui-tokens";
-import { cn } from "@/lib/utils";
 import type {
   AssistantProposal,
   BlogProposal,
@@ -27,88 +25,86 @@ import type {
 import type { BlogPostDetail } from "@/services/admin-blog.service";
 import { useAssistantContext } from "./AssistantContext";
 import { describeAudience } from "./assistant-format";
+import { CallLogCard } from "./CallLogCard";
+import { PublishPostCard, UnpublishPostCard } from "./PostStatusCard";
+import { ProposalFrame, ProposalNotice, useProposal } from "./ProposalFrame";
 
 /**
- * A draft the assistant prepared. Nothing happened yet: confirming opens the
- * email composer filled in (the admin still presses Send there) or creates a
- * draft blog post. Each card works once and lapses after 30 minutes.
+ * Something the assistant prepared. Nothing happened yet: confirming opens the
+ * email composer filled in (the admin still presses Send there), creates a
+ * draft blog post, or sends the dashboard's own request for one action. Each
+ * card works once and lapses after 30 minutes. `account` is the one the
+ * question was asked with, which the composer may no longer have attached.
  */
-export function ProposalCard({ proposal }: { proposal: AssistantProposal }) {
+export function ProposalCard({
+  proposal,
+  account,
+}: {
+  proposal: AssistantProposal;
+  account: AttachedAccount | null;
+}) {
+  switch (proposal.kind) {
+    case "email_draft":
+      return <EmailCard proposal={proposal} />;
+    case "blog_post_draft":
+      return <BlogDraftCard proposal={proposal} />;
+    case "call_log":
+      return <CallLogCard proposal={proposal} account={account} />;
+    case "blog_publish":
+      return <PublishPostCard proposal={proposal} />;
+    case "blog_unpublish":
+      return <UnpublishPostCard proposal={proposal} />;
+    default:
+      return <NewerCard proposal={proposal} />;
+  }
+}
+
+/** A card from a newer backend than this tab: say so, and confirm nothing. */
+function NewerCard({ proposal }: { proposal: never }) {
   const { t } = useTranslations();
-  const { proposalState, markProposal } = useAssistantContext();
-  const [expired, setExpired] = useState(false);
-  const state = proposalState[proposal.id];
-  const closed = Boolean(state) || expired;
-
-  // Checked on the click itself, so a card left open for an hour cannot act.
-  const stillValid = () => {
-    if (Date.now() <= Date.parse(proposal.expires_at)) return true;
-    setExpired(true);
-    return false;
-  };
-
+  const { id, expires_at, title } = proposal as AssistantProposal;
   return (
-    <div className="space-y-3 rounded-md border bg-muted/20 p-3">
-      <div className="flex items-start gap-2">
-        {proposal.kind === "email_draft" ? (
-          <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-        ) : (
-          <FileText className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-        )}
-        <div className="min-w-0 space-y-0.5">
-          <p className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
-            {t(
-              proposal.kind === "email_draft"
-                ? "admin.assistant.proposal.email.badge"
-                : "admin.assistant.proposal.blog.badge",
-            )}
-          </p>
-          <p className="text-sm font-medium break-words text-foreground">
-            {proposal.kind === "email_draft"
-              ? proposal.preview.subject
-              : proposal.preview.title}
-          </p>
-        </div>
-      </div>
+    <ProposalFrame
+      proposal={{ id, expires_at }}
+      icon={RefreshCw}
+      badge={t("admin.assistant.proposal.newer.badge")}
+      title={title}
+      confirm={null}
+    >
+      <p className="text-xs text-muted-foreground">
+        {t("admin.assistant.proposal.newer.note")}
+      </p>
+    </ProposalFrame>
+  );
+}
 
-      {proposal.kind === "email_draft" ? (
-        <EmailPreview proposal={proposal} />
-      ) : (
-        <BlogPreview proposal={proposal} />
-      )}
+function EmailCard({ proposal }: { proposal: EmailProposal }) {
+  const { t } = useTranslations();
+  return (
+    <ProposalFrame
+      proposal={proposal}
+      icon={Mail}
+      badge={t("admin.assistant.proposal.email.badge")}
+      title={proposal.preview.subject}
+      confirm={<ConfirmEmail proposal={proposal} />}
+    >
+      <EmailPreview proposal={proposal} />
+    </ProposalFrame>
+  );
+}
 
-      {closed ? (
-        <p className="text-xs text-muted-foreground">
-          {expired
-            ? t("admin.assistant.proposal.expired")
-            : state === "used"
-              ? t("admin.assistant.proposal.used")
-              : t("admin.assistant.proposal.dismissed")}
-        </p>
-      ) : (
-        <div className="flex flex-wrap items-center gap-2">
-          {proposal.kind === "email_draft" ? (
-            <ConfirmEmail proposal={proposal} stillValid={stillValid} />
-          ) : (
-            <ConfirmBlog proposal={proposal} stillValid={stillValid} />
-          )}
-          <Button
-            type="button"
-            size="sm"
-            variant="ghost"
-            className={cn("h-8", CONTROL_HOVER)}
-            onClick={() => markProposal(proposal.id, "dismissed")}
-          >
-            {t("admin.assistant.proposal.dismiss")}
-          </Button>
-          <span className="ml-auto text-[11px] text-muted-foreground">
-            {t("admin.assistant.proposal.validUntil", {
-              time: formatTimeIct(proposal.expires_at),
-            })}
-          </span>
-        </div>
-      )}
-    </div>
+function BlogDraftCard({ proposal }: { proposal: BlogProposal }) {
+  const { t } = useTranslations();
+  return (
+    <ProposalFrame
+      proposal={proposal}
+      icon={FileText}
+      badge={t("admin.assistant.proposal.blog.badge")}
+      title={proposal.preview.title}
+      confirm={<ConfirmBlog proposal={proposal} />}
+    >
+      <BlogPreview proposal={proposal} />
+    </ProposalFrame>
   );
 }
 
@@ -125,11 +121,11 @@ function EmailPreview({ proposal }: { proposal: EmailProposal }) {
         })}
       </p>
       {preview.audience_over_limit && (
-        <Notice>
+        <ProposalNotice>
           {t("admin.assistant.proposal.email.overLimit", {
             limit: preview.composer_limit,
           })}
-        </Notice>
+        </ProposalNotice>
       )}
       {preview.heading && (
         <p className="font-medium text-foreground">{preview.heading}</p>
@@ -138,18 +134,18 @@ function EmailPreview({ proposal }: { proposal: EmailProposal }) {
         {preview.body_text}
       </p>
       {preview.placeholders.length > 0 && (
-        <Notice>
+        <ProposalNotice>
           {t("admin.assistant.proposal.email.placeholders", {
             list: preview.placeholders.join(", "),
           })}
-        </Notice>
+        </ProposalNotice>
       )}
       {preview.unverified_numbers.length > 0 && (
-        <Notice>
+        <ProposalNotice>
           {t("admin.assistant.answer.unverified", {
             list: preview.unverified_numbers.join(", "),
           })}
-        </Notice>
+        </ProposalNotice>
       )}
       <p className="text-muted-foreground">
         {t("admin.assistant.proposal.email.note")}
@@ -170,12 +166,12 @@ function BlogPreview({ proposal }: { proposal: BlogProposal }) {
         })}
       </p>
       {competing.length > 0 && (
-        <Notice>
+        <ProposalNotice>
           {t("admin.assistant.proposal.blog.competing", {
             count: competing.length,
             titles: competing.map((post) => `“${post.title}”`).join(", "),
           })}
-        </Notice>
+        </ProposalNotice>
       )}
       <p className="text-foreground/80">{preview.excerpt}</p>
       <div>
@@ -195,25 +191,11 @@ function BlogPreview({ proposal }: { proposal: BlogProposal }) {
   );
 }
 
-function Notice({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="flex items-start gap-1.5 text-amber-700 dark:text-amber-400">
-      <AlertTriangle className="mt-px h-3.5 w-3.5 shrink-0" />
-      <span>{children}</span>
-    </p>
-  );
-}
-
-function ConfirmEmail({
-  proposal,
-  stillValid,
-}: {
-  proposal: EmailProposal;
-  stillValid: () => boolean;
-}) {
+function ConfirmEmail({ proposal }: { proposal: EmailProposal }) {
   const { t } = useTranslations();
   const router = useRouter();
-  const { markProposal, setOpen } = useAssistantContext();
+  const { setOpen } = useAssistantContext();
+  const { mark, stillValid } = useProposal(proposal);
   return (
     <Button
       type="button"
@@ -222,7 +204,7 @@ function ConfirmEmail({
       onClick={() => {
         if (!stillValid()) return;
         storeEmailHandoff(proposal.confirm.body);
-        markProposal(proposal.id, "used");
+        mark("used");
         setOpen(false);
         // A composer already on screen picks it up from the event; one that
         // mounts after the navigation reads it on mount.
@@ -235,17 +217,12 @@ function ConfirmEmail({
   );
 }
 
-function ConfirmBlog({
-  proposal,
-  stillValid,
-}: {
-  proposal: BlogProposal;
-  stillValid: () => boolean;
-}) {
+function ConfirmBlog({ proposal }: { proposal: BlogProposal }) {
   const { t, locale } = useTranslations();
   const router = useRouter();
   const { toast } = useToast();
-  const { markProposal, setOpen } = useAssistantContext();
+  const { setOpen } = useAssistantContext();
+  const { mark, stillValid } = useProposal(proposal);
   const { mutateAsync, isPending } = useConfirmBlogProposal();
   // Set once the draft exists but its outline was not saved: a retry saves
   // into this draft instead of creating another one.
@@ -262,7 +239,7 @@ function ConfirmBlog({
         if (!created && !stillValid()) return;
         try {
           const post = await mutateAsync({ proposal, created });
-          markProposal(proposal.id, "used");
+          mark("used");
           const href = proposal.confirm.open.replace("{id}", post.id);
           setOpen(false);
           router.push(isAdminHref(href) ? href : `/admin/blog/${post.id}`);

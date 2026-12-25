@@ -1,4 +1,5 @@
 import { apiClient } from "@/lib/api-client";
+import { confirming } from "@/lib/assistant-proposal";
 import type { BlogContent, BlogLocale } from "@/lib/blog/types";
 import { ADMIN_BLOG_ENDPOINTS } from "@/lib/endpoints";
 import { uploadsService } from "@/services/uploads.service";
@@ -217,16 +218,20 @@ export const adminBlogService = {
   },
 
   // Publishes what is SAVED, not what is on screen: save first.
-  publish(id: string, version: number) {
-    return apiClient.post<BlogPostDetail>(ADMIN_BLOG_ENDPOINTS.publish(id), {
-      version,
-    });
+  publish(id: string, version: number, proposalId?: string) {
+    return apiClient.post<BlogPostDetail>(
+      ADMIN_BLOG_ENDPOINTS.publish(id),
+      { version },
+      confirming(proposalId),
+    );
   },
 
-  unpublish(id: string, version: number) {
-    return apiClient.post<BlogPostDetail>(ADMIN_BLOG_ENDPOINTS.unpublish(id), {
-      version,
-    });
+  unpublish(id: string, version: number, proposalId?: string) {
+    return apiClient.post<BlogPostDetail>(
+      ADMIN_BLOG_ENDPOINTS.unpublish(id),
+      { version },
+      confirming(proposalId),
+    );
   },
 
   remove(id: string) {

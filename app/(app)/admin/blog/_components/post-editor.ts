@@ -1,5 +1,8 @@
 import { apiErrorMessage } from "@/lib/api-error-message";
-import { normalizeKeyword } from "@/lib/blog/seo-checklist";
+import {
+  normalizeKeyword,
+  type SeoChecklistInput,
+} from "@/lib/blog/seo-checklist";
 import { isValidSlug, slugify } from "@/lib/blog/slug";
 import type { ApiError } from "@/lib/types";
 import type {
@@ -30,6 +33,23 @@ export function draftFromPost(post: BlogPostDetail): PostDraft {
     coverAlt: post.cover_alt ?? "",
     focusKeyword: post.focus_keyword ?? "",
     secondaryKeywords: post.secondary_keywords ?? [],
+  };
+}
+
+/** What the SEO checklist reads of a draft and its body. */
+export function checklistInput(
+  draft: PostDraft,
+  content: BlogContent,
+): SeoChecklistInput {
+  return {
+    focusKeyword: draft.focusKeyword,
+    secondaryKeywords: draft.secondaryKeywords,
+    postTitle: draft.title,
+    searchTitle: draft.seoTitle.trim() || draft.title,
+    description: draft.excerpt,
+    slug: draft.slug,
+    coverAlt: draft.coverUrl ? draft.coverAlt : "",
+    content,
   };
 }
 

@@ -2,6 +2,8 @@ import { apiClient, retryAfterSeconds } from "@/lib/api-client";
 import { ADMIN_ASSISTANT_ENDPOINTS, API_URL } from "@/lib/endpoints";
 import { createSseParser } from "@/lib/admin-assistant";
 import type { ApiError } from "@/lib/types";
+import type { BdCallOutcome, NameCheckFilter } from "@/services/admin.service";
+import type { BlogLocale } from "@/lib/blog/types";
 import type { BlogPostUpdatePayload } from "@/services/admin-blog.service";
 import type {
   EmailAssistantDraft,
@@ -62,6 +64,12 @@ export interface AssistantStatus {
    * leaves it out and refuses the field with a 422, so send it only when true.
    */
   account_questions?: boolean;
+  /**
+   * The cards this backend can prepare that act on something. An older one
+   * leaves it out and refuses `cards` and `post_id` with a 422, so send them
+   * only when it is there. A kind this build does not know is ignored.
+   */
+  action_cards?: string[];
 }
 
 /** The model Lok Bot answers SMEs and investors with (System settings). */
@@ -122,6 +130,8 @@ export interface EmailProposalAudience {
   fundlok_only: boolean;
   created_from: string | null;
   created_to: string | null;
+  /** The users table's "Names to check" filter. An older backend omits it. */
+  name_check?: NameCheckFilter | null;
 }
 
 export interface EmailProposalBody {
@@ -183,7 +193,63 @@ export interface BlogProposal extends ProposalBase {
   };
 }
 
-export type AssistantProposal = EmailProposal | BlogProposal;
+/** What an action card is about: the attached account, or one post. */
+interface ProposalTarget<Type extends string> {
+  type: Type;
+  id: string;
+  /** "#a1b2c3" for a person: how Claude knows them. */
+  ref: string | null;
+}
+
+/** Log one BD call with the attached account. The note is typed on the card. */
+export interface CallLogProposal extends ProposalBase {
+  kind: "call_log";
+  target: ProposalTarget<"USER">;
+  preview: {
+    last_call: { outcome: string; called_at: string } | null;
+    calls: number;
+    outcome: BdCallOutcome;
+    reversible: boolean;
+  };
+  confirm: { method: "POST"; path: string; body: { outcome: BdCallOutcome } };
+}
+
+interface PostStatusProposal extends ProposalBase {
+  target: ProposalTarget<"BLOG_POST">;
+  confirm: { method: "POST"; path: string; body: { version: number } };
+}
+
+interface PostPreview {
+  title: string;
+  slug: string;
+  locale: BlogLocale;
+  url: string;
+  reversible: boolean;
+}
+
+export interface BlogPublishProposal extends PostStatusProposal {
+  kind: "blog_publish";
+  preview: PostPreview & { published_before: boolean };
+}
+
+export interface BlogUnpublishProposal extends PostStatusProposal {
+  kind: "blog_unpublish";
+  preview: PostPreview & {
+    views: number;
+    clicks: number;
+    impressions: number;
+    window_days: number;
+    /** The last day Search Console has figures for; null before any sync. */
+    search_data_through: string | null;
+  };
+}
+
+export type AssistantProposal =
+  | EmailProposal
+  | BlogProposal
+  | CallLogProposal
+  | BlogPublishProposal
+  | BlogUnpublishProposal;
 
 export interface AssistantFinal {
   answer_markdown: string;
@@ -230,6 +296,13 @@ export interface AssistantMessageRequest {
    * when the status says `account_questions`.
    */
   account_id?: string;
+  /**
+   * The post open in the editor, so "publish this" has a meaning. This and
+   * `cards` only when the status carries `action_cards`.
+   */
+  post_id?: string;
+  /** The cards both this build and the backend know: it prepares no others. */
+  cards?: string[];
 }
 
 export const ASSISTANT_MESSAGE_MAX = 2000;

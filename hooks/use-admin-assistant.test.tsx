@@ -151,7 +151,12 @@ describe("useAssistantConversation", () => {
 
   it("sends an attached account as its id only", async () => {
     const { hook } = setup();
-    const account = { id: "user-1", name: "Trần Thị Bưởi", role: "INVESTOR" };
+    const account = {
+      id: "user-1",
+      name: "Trần Thị Bưởi",
+      email: "buoi.tran@example.com",
+      role: "INVESTOR",
+    };
     streams(final("Chưa duyệt CCCD."));
     await act(() => hook.result.current.send("Vì sao?", null, [], account));
     streams(final("Có 5."));
@@ -163,6 +168,7 @@ describe("useAssistantConversation", () => {
     // An older backend refuses the field, so it is left out, not sent empty.
     expect(second).not.toHaveProperty("account_id");
     expect(JSON.stringify([first, second])).not.toContain("Bưởi");
+    expect(JSON.stringify([first, second])).not.toContain("example.com");
   });
 
   it("sends answered exchanges back as history, never a failed one", async () => {
