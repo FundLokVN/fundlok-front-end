@@ -48,6 +48,7 @@ import { UserBankAccounts } from "./UserBankAccounts";
 import { UserConsentSection } from "./UserConsentSection";
 import { AdminActionConfirmation } from "./AdminActionConfirmation";
 import { UserRoleSection } from "./UserRoleSection";
+import { AskAboutAccountButton } from "./assistant/AskAboutAccountButton";
 import { UserCallHistory } from "./bd-calls/UserCallHistory";
 import { isStaffRole } from "./bd-calls/bd-call-config";
 
@@ -244,6 +245,16 @@ export function UserPreviewSheet({
                   </Button>
                 </dd>
               </dl>
+              {!isStaffRole(currentRole) && (
+                <AskAboutAccountButton
+                  account={{
+                    id: user.id,
+                    name: displayName,
+                    role: currentRole ?? null,
+                  }}
+                  className="mt-3 w-full sm:w-auto"
+                />
+              )}
             </div>
 
             {/* 1b. BD calls: members only, and only on a backend with the

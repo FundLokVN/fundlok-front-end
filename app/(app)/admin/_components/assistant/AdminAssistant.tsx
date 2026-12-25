@@ -6,23 +6,15 @@ import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { useTranslations } from "@/lib/i18n";
 import { CONTROL_HOVER } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
-import { AssistantProvider, useAssistantContext } from "./AssistantContext";
+import { useAssistantContext } from "./AssistantContext";
 import { AssistantPanel } from "./AssistantPanel";
 
 /**
  * "Ask FundLok" in the admin top bar (backend docs/specs/admin/admin-assistant.md).
  * Shown only to the admins the backend switches it on for. The conversation
- * lives in the admin layout, so it survives moving between admin screens.
+ * lives in the admin layout's AssistantProvider.
  */
 export function AdminAssistant() {
-  return (
-    <AssistantProvider>
-      <AssistantLauncher />
-    </AssistantProvider>
-  );
-}
-
-function AssistantLauncher() {
   const { t } = useTranslations();
   const { status, open, setOpen } = useAssistantContext();
   if (!status?.enabled) return null;

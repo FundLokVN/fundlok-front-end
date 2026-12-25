@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useRef,
   useState,
   useSyncExternalStore,
 } from "react";
@@ -11,6 +12,7 @@ import { usePathname } from "next/navigation";
 import {
   useAssistantConversation,
   useAssistantStatus,
+  type AttachedAccount,
 } from "@/hooks/use-admin-assistant";
 import {
   assistantPageFor,
@@ -38,9 +40,28 @@ interface AssistantContextValue {
   conversation: ReturnType<typeof useAssistantConversation>;
   proposalState: Record<string, ProposalState>;
   markProposal: (id: string, state: ProposalState) => void;
+  /** The account questions are about, until the admin removes it. */
+  account: AttachedAccount | null;
+  removeAccount: () => void;
+  /** Gives focus back to the button that opened the panel, if it is still there. */
+  returnFocus: () => boolean;
 }
 
 const AssistantContext = createContext<AssistantContextValue | null>(null);
+
+type AskAboutAccount = (account: AttachedAccount, opener: HTMLElement) => void;
+
+// Apart from the context above, whose value changes with every word of an
+// answer: a user panel needs only this function, which never does.
+const AskAboutAccountContext = createContext<AskAboutAccount | null>(null);
+
+/**
+ * Opens Ask FundLok with one account attached. Null when that is not on offer:
+ * the assistant is off for this admin, or the backend is too old for it.
+ */
+export function useAskAboutAccount() {
+  return useContext(AskAboutAccountContext);
+}
 
 export function useAssistantContext() {
   const value = useContext(AssistantContext);
@@ -76,6 +97,10 @@ function writeModel(model: string) {
   modelListeners.forEach((listener) => listener());
 }
 
+/**
+ * Wraps the admin layout, so the conversation survives moving between screens
+ * and a panel on any of them can ask about the account it shows.
+ */
 export function AssistantProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { locale } = useTranslations();
@@ -97,6 +122,25 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
     Record<string, ProposalState>
   >({});
 
+  const [attached, setAttached] = useState<AttachedAccount | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
+  const takesAccounts =
+    status?.enabled === true && status.account_questions === true;
+
+  const askAboutAccount = useCallback<AskAboutAccount>((account, from) => {
+    opener.current = from;
+    setAttached(account);
+    setOpen(true);
+  }, []);
+  const removeAccount = useCallback(() => setAttached(null), []);
+  const returnFocus = useCallback(() => {
+    const from = opener.current;
+    opener.current = null;
+    if (!from?.isConnected) return false;
+    from.focus();
+    return true;
+  }, []);
+
   const markProposal = useCallback(
     (id: string, state: ProposalState) =>
       setProposalState((all) => ({ ...all, [id]: state })),
@@ -117,9 +161,16 @@ export function AssistantProvider({ children }: { children: React.ReactNode }) {
         conversation,
         proposalState,
         markProposal,
+        account: takesAccounts ? attached : null,
+        removeAccount,
+        returnFocus,
       }}
     >
-      {children}
+      <AskAboutAccountContext.Provider
+        value={takesAccounts ? askAboutAccount : null}
+      >
+        {children}
+      </AskAboutAccountContext.Provider>
     </AssistantContext.Provider>
   );
 }

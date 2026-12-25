@@ -169,6 +169,7 @@ describe("AdminDirectory users table: names to check", () => {
       "Offensive word",
       "Number, link or email",
       "Posing as FundLok or a bank",
+      "Differs from approved ID",
     ]);
     await user.click(options[3]);
 

@@ -149,6 +149,22 @@ describe("useAssistantConversation", () => {
     );
   });
 
+  it("sends an attached account as its id only", async () => {
+    const { hook } = setup();
+    const account = { id: "user-1", name: "Trần Thị Bưởi", role: "INVESTOR" };
+    streams(final("Chưa duyệt CCCD."));
+    await act(() => hook.result.current.send("Vì sao?", null, [], account));
+    streams(final("Có 5."));
+    await act(() => hook.result.current.send("Có bao nhiêu SME?", null));
+
+    expect(hook.result.current.items[0]).toMatchObject({ account });
+    const [first, second] = mocks.sendMessage.mock.calls.map(([body]) => body);
+    expect(first).toMatchObject({ account_id: "user-1" });
+    // An older backend refuses the field, so it is left out, not sent empty.
+    expect(second).not.toHaveProperty("account_id");
+    expect(JSON.stringify([first, second])).not.toContain("Bưởi");
+  });
+
   it("sends answered exchanges back as history, never a failed one", async () => {
     const { hook } = setup();
     streams(final("Một."));

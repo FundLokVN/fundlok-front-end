@@ -11,6 +11,7 @@ import { UserPreviewSheet } from "./UserPreviewSheet";
 
 const decideApplication = vi.fn();
 const setUserStatus = vi.fn();
+const askAboutAccount = vi.fn();
 
 const project: AdminProjectDetail = {
   id: "p-1",
@@ -77,10 +78,38 @@ vi.mock("../kyc-reviews/_components/KycReviewSheet", () => ({
   KycReviewSheet: () => null,
 }));
 
+vi.mock("./assistant/AssistantContext", () => ({
+  useAskAboutAccount: () => askAboutAccount,
+}));
+
 describe("Admin preview confirmations", () => {
   beforeEach(() => {
     decideApplication.mockReset();
     setUserStatus.mockReset();
+    askAboutAccount.mockReset();
+  });
+
+  it("asks Ask FundLok about a member, never about a staff account", async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <UserPreviewSheet user={account} onOpenChange={vi.fn()} />,
+    );
+    const ask = screen.getByRole("button", { name: "Ask about this account" });
+    await user.click(ask);
+    expect(askAboutAccount).toHaveBeenCalledExactlyOnceWith(
+      { id: "sme-1", name: "Delta Owner", role: "SME" },
+      ask,
+    );
+
+    rerender(
+      <UserPreviewSheet
+        user={{ ...account, id: "admin-2", role: "ADMIN" }}
+        onOpenChange={vi.fn()}
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Ask about this account" }),
+    ).toBeNull();
   });
 
   it("rejects the selected loan application only after confirmation", async () => {

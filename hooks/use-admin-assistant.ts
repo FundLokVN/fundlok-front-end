@@ -170,12 +170,24 @@ export function useConfirmBlogProposal() {
 // The conversation: local UI state, never cached
 // --------------------------------------------------------------------------
 
+/**
+ * The account a question is about, attached from a panel the admin has open.
+ * Only `id` goes to the server; the name and role are for this screen.
+ */
+export interface AttachedAccount {
+  id: string;
+  name: string;
+  role: string | null;
+}
+
 export interface UserItem {
   id: string;
   role: "user";
   text: string;
   /** Data URLs of the images attached to this question. */
   images: string[];
+  /** The account that was attached when it was asked. */
+  account: AttachedAccount | null;
 }
 
 export interface AssistantItem {
@@ -262,6 +274,7 @@ export function useAssistantConversation({
       message: string,
       model: string | null,
       images: string[] = [],
+      account: AttachedAccount | null = null,
     ): Promise<boolean> => {
       const text = message.trim();
       if (!text || busy) return true;
@@ -270,7 +283,7 @@ export function useAssistantConversation({
       const answerId = newId();
       setItems((all) => [
         ...all,
-        { id: newId(), role: "user", text, images },
+        { id: newId(), role: "user", text, images, account },
         {
           id: answerId,
           role: "assistant",
@@ -297,6 +310,7 @@ export function useAssistantConversation({
             ...(sent.length && {
               images: sent.map((url) => url.slice(url.indexOf(",") + 1)),
             }),
+            ...(account && { account_id: account.id }),
           },
           (event) => {
             if (event.event === "status") {
