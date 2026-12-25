@@ -88,8 +88,11 @@ const PAGE_BY_SEGMENT: Record<string, AssistantPage> = {
   "rate-inquiries": "rates",
   blog: "blog",
   email: "email",
+  referrals: "referrals",
   system: "system",
   "audit-logs": "audit-logs",
+  security: "security",
+  "lok-bot-chats": "lok-bot-chats",
 };
 
 /** The admin screen a pathname belongs to: "/admin/blog/123" → "blog". */

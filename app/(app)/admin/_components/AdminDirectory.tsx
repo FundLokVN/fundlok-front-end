@@ -6,11 +6,14 @@ import {
   ADMIN_USER_SORTS,
   BD_CALL_FILTERS,
   BD_CALL_NOT_CALLED,
+  NAME_CHECK_ANY,
+  NAME_CHECK_FILTERS,
   type AdminMode,
   type AdminProjectRow,
   type AdminUserRow,
   type AdminUserSort,
   type BdCallFilter,
+  type NameCheckFilter,
 } from "@/services/admin.service";
 import { Search, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -34,6 +37,9 @@ import {
   bdCallOutcomeLabel,
   type BdCallTarget,
 } from "./bd-calls/bd-call-config";
+import { NameCheckReasons, nameCheckLabel } from "./NameCheckReasons";
+import { useUserFilters } from "../users/use-user-filters";
+import { NO_USER_FILTERS, type UserFilters } from "../users/user-filters";
 import { useTranslations } from "@/lib/i18n";
 import { cn, getInitials } from "@/lib/utils";
 import { enumLabel, roleLabel } from "@/lib/enum-labels";
@@ -87,8 +93,11 @@ const buildUserColumns = (
             {getInitials(u.full_name)}
           </AvatarFallback>
         </Avatar>
-        <span className="font-medium text-foreground">
-          {u.full_name || "—"}
+        <span className="flex flex-col items-start gap-1">
+          <span className="font-medium text-foreground">
+            {u.full_name || "—"}
+          </span>
+          <NameCheckReasons reasons={u.name_check_reasons} t={t} />
         </span>
       </span>
     ),
@@ -160,6 +169,13 @@ const buildUserColumns = (
     render: (u) => formatDate(u.created_at, locale),
   },
 ];
+
+/** The options, plus the chosen value when the counts do not list it. */
+function withChosen(options: string[], chosen: string): string[] {
+  return chosen === "all" || options.includes(chosen)
+    ? options
+    : [...options, chosen];
+}
 
 function phoneStateKey(u: AdminUserRow): string {
   if (!u.phone) return "admin.phone.missing";
@@ -290,19 +306,50 @@ const buildProjectColumns = (
  *
  * Users and projects live on their own sidebar routes (`/admin/users`,
  * `/admin/projects`) rather than behind an in-page toggle, so this component
- * never switches modes: it is mounted per route and its filter state resets
- * naturally when the operator navigates away. Callers must only render it once
- * the admin guard has passed — the query is enabled unconditionally here.
+ * never switches modes: it is mounted per route. Callers must only render it
+ * once the admin guard has passed — the query is enabled unconditionally here.
  */
 export function AdminDirectory({ mode }: { mode: AdminMode }) {
+  return mode === "users" ? <UsersDirectory /> : <ProjectsDirectory />;
+}
+
+/** Users: the filters live in the page's URL, so a link can set them. */
+function UsersDirectory() {
+  const { filters, setFilters, visit } = useUserFilters();
+  return (
+    <Directory
+      key={visit}
+      mode="users"
+      filters={filters}
+      onFiltersChange={setFilters}
+    />
+  );
+}
+
+/** Projects: only the status applies, and it resets on leaving the page. */
+function ProjectsDirectory() {
+  const [filters, setFilters] = useState(NO_USER_FILTERS);
+  return (
+    <Directory mode="projects" filters={filters} onFiltersChange={setFilters} />
+  );
+}
+
+function Directory({
+  mode,
+  filters,
+  onFiltersChange,
+}: {
+  mode: AdminMode;
+  filters: UserFilters;
+  onFiltersChange: (next: UserFilters) => void;
+}) {
   const { t, locale } = useTranslations();
+  // "all" = no filter.
+  const { status, role, callOutcome, nameCheck, sort } = filters;
 
   const [page, setPage] = useState(1);
   const [searchInput, setSearchInput] = useState("");
   const [search, setSearch] = useState("");
-  // "all" = no filter (Radix Select can't use an empty-string value).
-  const [status, setStatus] = useState("all");
-  const [role, setRole] = useState("all");
   // Which project the preview panel is showing; null = closed.
   const [previewProjectId, setPreviewProjectId] = useState<string | null>(null);
   // The row the user panel was opened from; null = closed. The panel reads the
@@ -311,13 +358,15 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
   const [previewUser, setPreviewUser] = useState<AdminUserRow | null>(null);
   const [industryInput, setIndustryInput] = useState("");
   const [industry, setIndustry] = useState("");
-  // BD call filter and order (users mode). "all" = no filter.
-  const [callOutcome, setCallOutcome] = useState<BdCallFilter | "all">("all");
-  const [sort, setSort] = useState<AdminUserSort>("joined");
   // Who the log-call dialog is open for; null = closed. Held here, not in the
   // row: a dialog rendered inside a clickable row would bubble its clicks to
   // the row and open the user panel too.
   const [callTarget, setCallTarget] = useState<BdCallTarget | null>(null);
+
+  const changeFilters = (change: Partial<UserFilters>) => {
+    onFiltersChange({ ...filters, ...change });
+    setPage(1);
+  };
 
   // Debounce the free-text inputs; reset to the first page whenever they change.
   useEffect(() => {
@@ -353,6 +402,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
     industry: mode === "projects" && industry ? industry : undefined,
     call_outcome:
       mode === "users" && callOutcome !== "all" ? callOutcome : undefined,
+    name_check: mode === "users" && nameCheck !== "all" ? nameCheck : undefined,
     sort: mode === "users" && sort !== "joined" ? sort : undefined,
   });
 
@@ -380,11 +430,16 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
 
   // Filter options come from the stats maps (global counts, so they stay
   // stable while filtering) — only keys that exist in the DB are present.
-  const statusOptions = Object.keys(
-    (mode === "users" ? stats?.users_by_status : stats?.projects_by_status) ??
-      {},
+  // A link can ask for one that no account has: list it too, or the filter
+  // would look empty.
+  const statusOptions = withChosen(
+    Object.keys(
+      (mode === "users" ? stats?.users_by_status : stats?.projects_by_status) ??
+        {},
+    ),
+    status,
   );
-  const roleOptions = Object.keys(stats?.users_by_role ?? {});
+  const roleOptions = withChosen(Object.keys(stats?.users_by_role ?? {}), role);
   // Present only on a backend with the BD call log; without it the call
   // column, filter and order stay hidden rather than doing nothing.
   const callCounts = stats?.users_by_call_outcome;
@@ -398,6 +453,8 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
       .replace("{label}", label)
       .replace("{count}", String(callCounts?.[value] ?? 0));
   };
+  // Present only on a backend with the name check, like the call counts above.
+  const nameCheckFilters = stats?.name_check_filters;
   const openLogCall = (u: AdminUserRow) =>
     setCallTarget({
       id: u.id,
@@ -415,10 +472,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
             {/* Status — both modes */}
             <Select
               value={status}
-              onValueChange={(v) => {
-                setStatus(v);
-                setPage(1);
-              }}
+              onValueChange={(v) => changeFilters({ status: v })}
             >
               <SelectTrigger
                 size="sm"
@@ -447,10 +501,7 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
             {mode === "users" && (
               <Select
                 value={role}
-                onValueChange={(v) => {
-                  setRole(v);
-                  setPage(1);
-                }}
+                onValueChange={(v) => changeFilters({ role: v })}
               >
                 <SelectTrigger
                   size="sm"
@@ -477,10 +528,9 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
               <>
                 <Select
                   value={callOutcome}
-                  onValueChange={(v) => {
-                    setCallOutcome(v as BdCallFilter | "all");
-                    setPage(1);
-                  }}
+                  onValueChange={(v) =>
+                    changeFilters({ callOutcome: v as BdCallFilter | "all" })
+                  }
                 >
                   <SelectTrigger
                     size="sm"
@@ -503,10 +553,9 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
 
                 <Select
                   value={sort}
-                  onValueChange={(v) => {
-                    setSort(v as AdminUserSort);
-                    setPage(1);
-                  }}
+                  onValueChange={(v) =>
+                    changeFilters({ sort: v as AdminUserSort })
+                  }
                 >
                   <SelectTrigger
                     size="sm"
@@ -524,6 +573,38 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
                   </SelectContent>
                 </Select>
               </>
+            )}
+
+            {/* Names worth checking — users mode, name-check backends only */}
+            {mode === "users" && nameCheckFilters && (
+              <Select
+                value={nameCheck}
+                onValueChange={(v) =>
+                  changeFilters({ nameCheck: v as NameCheckFilter | "all" })
+                }
+              >
+                <SelectTrigger
+                  size="sm"
+                  className="w-full sm:w-52"
+                  aria-label={t("admin.nameCheck.filterLabel")}
+                >
+                  <SelectValue placeholder={t("admin.nameCheck.filterLabel")} />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">
+                    {t("admin.nameCheck.anyName")}
+                  </SelectItem>
+                  {NAME_CHECK_FILTERS.filter((value) =>
+                    nameCheckFilters.includes(value),
+                  ).map((value) => (
+                    <SelectItem key={value} value={value}>
+                      {value === NAME_CHECK_ANY
+                        ? t("admin.nameCheck.namesToCheck")
+                        : nameCheckLabel(t, value)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             )}
 
             {/* Industry — projects mode only */}
@@ -607,12 +688,20 @@ export function AdminDirectory({ mode }: { mode: AdminMode }) {
             onRowClick={(u) => setPreviewUser(u)}
             // The call column puts a button in each row.
             rowActivation={callLogSupported ? "cell" : "row"}
-            getRowLabel={(u) =>
-              t("admin.userPreview.openRow").replace(
+            getRowLabel={(u) => {
+              const label = t("admin.userPreview.openRow").replace(
                 "{name}",
                 u.full_name || u.email,
-              )
-            }
+              );
+              // The label replaces what the row shows for screen readers, so
+              // it has to carry the reasons too.
+              const reasons = u.name_check_reasons ?? [];
+              return reasons.length
+                ? `${label}. ${t("admin.nameCheck.namesToCheck")}: ${reasons
+                    .map((reason) => nameCheckLabel(t, reason))
+                    .join(", ")}`
+                : label;
+            }}
           />
         ) : (
           <DataTable<AdminProjectRow>

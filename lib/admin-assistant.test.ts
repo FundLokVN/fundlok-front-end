@@ -68,6 +68,10 @@ describe("assistantPageFor", () => {
     ["/admin/kyc-reviews", "kyc"],
     ["/admin/rate-inquiries", "rates"],
     ["/admin/transactions?tab=fees", "transactions"],
+    ["/admin/users?name_check=ANY", "users"],
+    ["/admin/referrals", "referrals"],
+    ["/admin/security", "security"],
+    ["/admin/lok-bot-chats", "lok-bot-chats"],
     ["/admin/unknown", "overview"],
     [null, "overview"],
   ])("%s → %s", (path, page) => {
@@ -79,6 +83,7 @@ describe("isAdminHref", () => {
   it("follows only this app's admin screens", () => {
     expect(isAdminHref("/admin")).toBe(true);
     expect(isAdminHref("/admin/transactions?tab=repayments")).toBe(true);
+    expect(isAdminHref("/admin/users?role=INVESTOR&name_check=ANY")).toBe(true);
     expect(isAdminHref("/administrator")).toBe(false);
     expect(isAdminHref("https://evil.example/admin")).toBe(false);
     expect(isAdminHref("//evil.example/admin")).toBe(false);

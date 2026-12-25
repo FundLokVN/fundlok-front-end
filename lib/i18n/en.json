@@ -104,6 +104,7 @@
       "title": "Ask FundLok",
       "tools": {
         "check_keyword_usage": "Keyword use across posts",
+        "count_accounts": "Account counts",
         "count_email_audience": "Email audience count",
         "get_blog_performance": "Blog performance",
         "get_email_history": "Email history",
@@ -1033,6 +1034,19 @@
       "user": "User",
       "users": "Users who have chatted",
       "usersUnit": "users"
+    },
+    "nameCheck": {
+      "anyName": "Any name",
+      "filterLabel": "Filter by name",
+      "namesToCheck": "Names to check",
+      "reasons": {
+        "IMPERSONATION": "Posing as FundLok or a bank",
+        "NUMBER_OR_CONTACT": "Number, link or email",
+        "OFFENSIVE": "Offensive word",
+        "RANDOM_TYPING": "Random or repeated typing",
+        "TEST_WORD": "Test word",
+        "TOO_SHORT": "Empty or one letter"
+      }
     },
     "pagination": {
       "emails": "emails",
@@ -4397,7 +4411,8 @@
       "ADMIN": "Admin",
       "INVESTOR": "Investor",
       "SME": "SME",
-      "SYSTEM_ADMIN": "System admin"
+      "SYSTEM_ADMIN": "System admin",
+      "UNASSIGNED": "No role yet"
     },
     "scoreDecision": {
       "AI_PENDING": "AI pending",
@@ -4424,6 +4439,7 @@
     },
     "userStatus": {
       "ACTIVE": "Active",
+      "CLOSED": "Closed",
       "INACTIVE": "Inactive",
       "PENDING_KYC": "Pending KYC",
       "SUSPENDED": "Suspended"

@@ -21,7 +21,47 @@ export interface AdminStats {
   // Members (never staff) by their latest BD call outcome, plus NOT_CALLED.
   // Optional: a backend that predates the call log omits it.
   users_by_call_outcome?: Record<string, number>;
+  // The values name_check accepts. Optional: a backend that predates the name
+  // check omits it, and the filter then stays hidden.
+  name_check_filters?: string[];
 }
+
+// The values the users list can be filtered by (users.status, users.role). A
+// member who has not chosen a role yet is counted and filtered as UNASSIGNED.
+export const ADMIN_USER_STATUS_FILTERS = [
+  "ACTIVE",
+  "PENDING_KYC",
+  "SUSPENDED",
+  "REJECTED",
+  "CLOSED",
+] as const;
+export const ADMIN_USER_ROLE_FILTERS = [
+  "SME",
+  "INVESTOR",
+  "UNASSIGNED",
+  "ADMIN",
+  "SYSTEM_ADMIN",
+] as const;
+
+// Why a member's name is worth checking (backend app/admin/name_check). It
+// flags a name for a person to look at; it does not say the account is fake.
+export const NAME_CHECK_REASONS = [
+  "TOO_SHORT",
+  "TEST_WORD",
+  "RANDOM_TYPING",
+  "OFFENSIVE",
+  "NUMBER_OR_CONTACT",
+  "IMPERSONATION",
+] as const;
+export type NameCheckReason = (typeof NAME_CHECK_REASONS)[number];
+
+// The users-table name filter: any reason, or one of them.
+export const NAME_CHECK_ANY = "ANY" as const;
+export type NameCheckFilter = NameCheckReason | typeof NAME_CHECK_ANY;
+export const NAME_CHECK_FILTERS: readonly NameCheckFilter[] = [
+  NAME_CHECK_ANY,
+  ...NAME_CHECK_REASONS,
+];
 
 // How a BD call went (backend app/admin/bd_calls). The order is the order the
 // log dialog offers them in.
@@ -102,6 +142,9 @@ export interface AdminUserRow {
   last_call_outcome?: BdCallOutcome | null;
   last_called_at?: string | null;
   call_count?: number;
+  // Why this name is worth checking; empty for an ordinary name and for staff.
+  // Optional: a backend that predates the name check omits it.
+  name_check_reasons?: string[];
 }
 
 // One acceptance record, as stored (user_consents).
@@ -160,6 +203,7 @@ export interface AdminOverviewParams {
   industry?: string | null;
   // users mode only.
   call_outcome?: BdCallFilter | null;
+  name_check?: NameCheckFilter | null;
   sort?: AdminUserSort | null;
 }
 

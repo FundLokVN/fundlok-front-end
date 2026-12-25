@@ -30,6 +30,11 @@ vi.mock("@/lib/i18n", () => ({
   useTranslations: () => ({ locale: "en", setLocale: vi.fn(), t }),
 }));
 
+// The filters live in the page's URL.
+vi.mock("next/navigation", () => ({
+  useSearchParams: () => new URLSearchParams(window.location.search),
+}));
+
 vi.mock("@/hooks/use-admin", () => ({
   useAdminOverview: (params: Record<string, unknown>) => {
     state.params.push(params);
@@ -152,6 +157,7 @@ function lastParams() {
 
 describe("AdminDirectory users table: BD calls", () => {
   beforeEach(() => {
+    window.history.replaceState(null, "", "/admin/users");
     state.params = [];
     state.stats = STATS;
     state.users = USERS;

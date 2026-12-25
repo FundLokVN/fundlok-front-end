@@ -216,6 +216,11 @@ describe("AssistantMessage", () => {
               args: {},
               as_of: "2026-12-07T09:00:00Z",
             },
+            {
+              tool: "count_accounts",
+              args: { name_check: "ANY" },
+              as_of: "2026-12-07T09:00:00Z",
+            },
           ],
         })}
       />,
@@ -233,6 +238,7 @@ describe("AssistantMessage", () => {
     ).toBeTruthy();
     expect(screen.getByText(t("admin.assistant.answer.partial"))).toBeTruthy();
     expect(screen.getByText(/Khoản trả chậm · tính đến/)).toBeTruthy();
+    expect(screen.getByText(/Số lượng tài khoản · tính đến/)).toBeTruthy();
     expect(screen.getByText("claude-opus-5-5 · US$0.042")).toBeTruthy();
   });
 
