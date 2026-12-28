@@ -389,6 +389,7 @@ function Leads({ system }: { system: boolean }) {
       </div>
       {allocating && (
         <Allocator
+          onQueueChange={() => f.go(1)}
           staff={staff.data ?? []}
           close={() => setAllocating(false)}
         />

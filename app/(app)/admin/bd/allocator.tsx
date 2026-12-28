@@ -15,18 +15,38 @@ import { control, ErrorText, tiers, useLabels, who } from "./shared";
 
 export function Allocator({
   staff,
+  onQueueChange,
   close,
 }: {
   staff: Actor[];
+  onQueueChange: () => void;
   close: () => void;
 }) {
   const { label } = useLabels();
   const [ids, setIds] = useState<string[]>([]);
   const [tier, setTier] = useState("");
   const [limit, setLimit] = useState("100");
-  const request = useAllocation();
-  const result = request.data;
-  const done = request.isSuccess && !!request.variables?.plan_digest;
+  const { preview, confirm } = useAllocation(onQueueChange);
+  const result = confirm.data ?? preview.data;
+  const pending = preview.isPending || confirm.isPending;
+  const failure = confirm.error as { code?: string; status?: number } | null;
+  const offline = failure?.code === "BD_OFFLINE";
+  const uncertain =
+    failure &&
+    !offline &&
+    (!failure.status || failure.status === 408 || failure.status >= 500);
+  const done = confirm.isSuccess;
+  function submit() {
+    if (pending || uncertain) return;
+    if (preview.data && preview.variables) {
+      confirm.mutate({
+        ...preview.variables,
+        plan_digest: preview.data.plan_digest,
+      });
+    } else {
+      preview.mutate({ staff_ids: ids, tier: tier || null, limit: +limit });
+    }
+  }
   const selected = ids
     .map((id) => staff.find((person) => person.id === id))
     .filter((a): a is Actor => !!a);
@@ -41,7 +61,7 @@ export function Allocator({
     <Dialog
       open
       onOpenChange={(open) => {
-        if (!open && !request.isPending) close();
+        if (!open && !pending) close();
       }}
     >
       <DialogContent className="max-h-[90dvh] overflow-y-auto">
@@ -53,7 +73,7 @@ export function Allocator({
           <DialogDescription>{label("allocationScope")}</DialogDescription>
         </DialogHeader>
         {!result ? (
-          <fieldset className="space-y-4 min-w-0" disabled={request.isPending}>
+          <fieldset className="space-y-4 min-w-0" disabled={pending}>
             <div className="grid grid-cols-2 gap-3">
               <label className="grid gap-1 text-sm">
                 {label("tier")}
@@ -164,30 +184,40 @@ export function Allocator({
             )}
           </div>
         )}
-        <ErrorText error={request.error} />
+        {uncertain ? (
+          <p role="alert" className="rounded-md border p-3 text-sm">
+            {label("splitUncertain")}
+          </p>
+        ) : (
+          <ErrorText error={confirm.error ?? preview.error} />
+        )}
         <DialogFooter>
-          {done ? (
-            <Button onClick={close}>{label("finishSplit")}</Button>
+          {done || uncertain ? (
+            <Button onClick={close}>
+              {label(uncertain ? "checkAssignments" : "finishSplit")}
+            </Button>
           ) : (
             <>
               {result && (
-                <Button variant="outline" onClick={() => request.reset()}>
+                <Button
+                  variant="outline"
+                  disabled={pending}
+                  onClick={() => {
+                    confirm.reset();
+                    preview.reset();
+                  }}
+                >
                   {label("editSplit")}
                 </Button>
               )}
-              <Button
-                disabled={request.isPending || !valid || result?.total === 0}
-                onClick={() =>
-                  request.mutate({
-                    staff_ids: ids,
-                    tier: tier || null,
-                    limit: +limit,
-                    plan_digest: result?.plan_digest,
-                  })
-                }
-              >
-                {label(result ? "confirmSplit" : "previewSplit")}
-              </Button>
+              {(!failure || offline) && (
+                <Button
+                  disabled={pending || !valid || result?.total === 0}
+                  onClick={submit}
+                >
+                  {label(result ? "confirmSplit" : "previewSplit")}
+                </Button>
+              )}
             </>
           )}
         </DialogFooter>
