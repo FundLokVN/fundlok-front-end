@@ -1,3 +1,4 @@
+import { callOutcomes } from "./lead-call";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -40,15 +41,6 @@ const defaults: Record<string, string> = {
   eligibility: "CHECK",
   consent_route: "NONE",
 };
-const outcomes = [
-  "SENT",
-  "NO_ANSWER",
-  "WRONG_CONTACT",
-  "FOLLOW_UP",
-  "INTERESTED",
-  "NOT_INTERESTED",
-  "DO_NOT_CONTACT",
-];
 function value(r: Detail | undefined, k: string) {
   const v = r?.[k];
   return typeof v === "boolean"
@@ -71,6 +63,7 @@ export function LeadPanel({
   const { label, locale } = useLabels();
   const { data: r, error } = useLead(id);
   const write = useWrite();
+  const [channel, setChannel] = useState("CALL");
   const [activity, setActivity] = useState(false);
   const pending = write.isPending;
   function link(user_id: string) {
@@ -221,6 +214,8 @@ export function LeadPanel({
                         <select
                           className={control}
                           name="channel"
+                          value={channel}
+                          onChange={(e) => setChannel(e.target.value)}
                           aria-label={label("channel")}
                         >
                           <Options
@@ -230,9 +225,21 @@ export function LeadPanel({
                         <select
                           className={control}
                           name="outcome"
+                          required
+                          key={channel}
+                          defaultValue=""
                           aria-label={label("outcome")}
                         >
-                          <Options items={outcomes} />
+                          <option value="" disabled>
+                            {label("outcome")}
+                          </option>
+                          <Options
+                            items={
+                              channel === "CALL"
+                                ? callOutcomes
+                                : ["SENT", ...callOutcomes]
+                            }
+                          />
                         </select>
                         <label className="grid gap-1 text-sm">
                           {label("happened_at")}

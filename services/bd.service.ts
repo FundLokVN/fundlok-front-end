@@ -44,6 +44,9 @@ export type Outreach = Counts & {
   by_tier: (Counts & { tier: string | null })[];
 };
 export type Lead = {
+  call_count?: number;
+  last_call_outcome?: string | null;
+  last_called_at?: string | null;
   id: string;
   brand: string;
   source_ref: string | null;

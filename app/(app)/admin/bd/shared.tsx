@@ -21,6 +21,11 @@ export function useLabels() {
   const { t, locale } = useTranslations();
   function label(key: string) {
     if (tiers.includes(key)) return key;
+    if (key === "call_outcome") return t("admin.table.bdCall");
+    if (key === "NOT_CALLED") return t("admin.bdCall.notCalled");
+    if (key === "BD_CALL_USE_USERS") return t("admin.bd.memberCalls");
+    if (key === "next_to_call" || key === "recently_called")
+      return t("admin.bdCall.sorts." + key);
     const id = "admin.bd." + key;
     return t(id) === id ? bdCallOutcomeLabel(t, key) : t(id);
   }

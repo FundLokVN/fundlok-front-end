@@ -10,6 +10,8 @@ const mock = vi.hoisted(() => ({
   role: "ADMIN",
   tab: "calls",
   missing: false,
+  leads: [] as Array<Record<string, unknown>>,
+  mutate: vi.fn(),
 }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/admin/bd",
@@ -63,17 +65,26 @@ vi.mock("@/hooks/use-bd", () => ({
               signed_up: 0,
             },
           }
-        : { data: { items: [], total: 0 } },
+        : {
+            data: {
+              items: mock.leads,
+              total: mock.leads.length,
+              page: 1,
+              total_pages: 1,
+            },
+          },
   useStaff: () => ({ data: [] }),
   useWorkbook: () => ({ template: {} }),
   useLead: () => ({}),
-  useWrite: () => ({}),
+  useWrite: () => ({ mutate: mock.mutate }),
 }));
 describe("BD", () => {
   beforeEach(() => {
     mock.tab = "calls";
     mock.role = "ADMIN";
     mock.missing = false;
+    mock.leads = [];
+    mock.mutate.mockReset();
   });
   it.each([
     ["calls", "User calls"],
@@ -105,6 +116,64 @@ describe("BD", () => {
         "BD",
       ),
     ).toBeNull();
+  });
+  it("logs a phone call directly from a lead without opening the sheet", async () => {
+    mock.tab = "outreach";
+    mock.leads = [
+      {
+        id: "demo",
+        brand: "Example store",
+        status: "NEW",
+        consent_route: "NONE",
+        eligibility: "CHECK",
+        call_count: 0,
+      },
+    ];
+    const user = userEvent.setup();
+    render(<AdminBdClient />);
+    const row = screen.getByText("Example store").closest("tr")!;
+    expect(within(row).getByText("Not called")).toBeTruthy();
+    await user.click(
+      within(row).getByRole("button", {
+        name: "Log a call with Example store",
+      }),
+    );
+    const dialog = within(screen.getByRole("dialog"));
+    expect(dialog.getByRole("alert").textContent).toContain("No consent");
+    const save = dialog.getByRole("button", {
+      name: "Save call",
+    }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+    await user.click(dialog.getByRole("radio", { name: "No answer" }));
+    await user.type(dialog.getByRole("textbox"), " No pickup ");
+    await user.click(save);
+    expect(mock.mutate).toHaveBeenCalledWith(
+      {
+        kind: "activity",
+        id: "demo",
+        body: { channel: "CALL", outcome: "NO_ANSWER", note: "No pickup" },
+      },
+      expect.anything(),
+    );
+  });
+  it("shows the call summary and hides quick logging for linked or opted out leads", () => {
+    mock.tab = "outreach";
+    mock.leads = ["SIGNED_UP", "DO_NOT_CONTACT"].map((status, i) => ({
+      status,
+      id: String(i),
+      brand: "Demo " + i,
+      consent_route: "NONE",
+      eligibility: "CHECK",
+      call_count: 2,
+      last_call_outcome: "FOLLOW_UP",
+      last_called_at: "2026-12-22T20:00:00Z",
+    }));
+    render(<AdminBdClient />);
+    expect(screen.getAllByText("2× · 12/23/2026")).toHaveLength(2);
+    expect(
+      screen.queryByRole("button", { name: /Log a call with/ }),
+    ).toBeNull();
+    expect(screen.getByRole("combobox", { name: "BD call" })).toBeTruthy();
   });
   it("keeps opted-out numbers visible without a dial link", () => {
     const { rerender } = render(<Phone value="0900000000" status="NEW" />);
