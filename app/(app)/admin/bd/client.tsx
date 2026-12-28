@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useRequireAuth } from "@/hooks/use-authentication";
 import { isAdminRole } from "@/services/authentication.service";
 import { BD_CALL_OUTCOMES, type AdminUserRow } from "@/services/admin.service";
-import type { Params, Actor, Counts } from "@/services/bd.service";
+import type { Params, Actor, Counts, Lead } from "@/services/bd.service";
 import { useReport, useStaff, useWorkbook } from "@/hooks/use-bd";
 import { Button } from "@/components/ui/button";
 import { formatDate, formatDateTime } from "@/lib/format-date";
@@ -25,6 +25,7 @@ import {
   statuses,
   eligibility,
 } from "./shared";
+import { LeadCallCell, LeadCallDialog, callOutcomes } from "./lead-call";
 import { LeadPanel } from "./lead-panel";
 import { ImportPanel } from "./import-panel";
 
@@ -119,8 +120,15 @@ function Filters({
           {field("tier", tiers)}
           {field("eligibility", eligibility)}
           {field("status", statuses)}
+          {field("call_outcome", ["NOT_CALLED", ...callOutcomes, "SENT"])}
           {field("next_step_due", ["true", "false"])}
-          {field("sort", ["next_step", "recent_contact", "newest"])}
+          {field("sort", [
+            "next_step",
+            "recent_contact",
+            "newest",
+            "next_to_call",
+            "recently_called",
+          ])}
         </>
       ) : (
         <>
@@ -324,6 +332,7 @@ function Breakdown({
 function Leads({ system }: { system: boolean }) {
   const { label, locale } = useLabels();
   const f = useFilters();
+  const [callTarget, setCallTarget] = useState<Lead | null>(null);
   const [panel, open] = useState<string | null>(null);
   const [upload, setUpload] = useState(false);
   const staff = useStaff();
@@ -388,6 +397,7 @@ function Leads({ system }: { system: boolean }) {
               "brand",
               "tier",
               "business_phone",
+              "call_outcome",
               "consent_route",
               "eligibility",
               "owner_id",
@@ -402,7 +412,7 @@ function Leads({ system }: { system: boolean }) {
                 className="cursor-pointer hover:bg-muted/50"
                 onClick={() => open(r.id)}
               >
-                <td>
+                <td className="min-w-44 max-w-64 break-words">
                   <button
                     className="block text-left font-medium text-primary"
                     onClick={() => open(r.id)}
@@ -414,6 +424,9 @@ function Leads({ system }: { system: boolean }) {
                 <td>{r.tier}</td>
                 <td>
                   <Phone status={r.status} value={r.business_phone} />
+                </td>
+                <td>
+                  <LeadCallCell lead={r} onLog={setCallTarget} />
                 </td>
                 <td>{label(r.consent_route)}</td>
                 <td>{label(r.eligibility)}</td>
@@ -435,6 +448,13 @@ function Leads({ system }: { system: boolean }) {
           </Table>
           <Pager data={list.data} go={f.go} />
         </>
+      )}
+      {callTarget && (
+        <LeadCallDialog
+          key={callTarget.id}
+          lead={callTarget}
+          close={() => setCallTarget(null)}
+        />
       )}
       {panel !== null && (
         <LeadPanel
