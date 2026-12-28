@@ -21,6 +21,7 @@ import type {
 export type AssistantPage =
   | "overview"
   | "projects"
+  | "bd"
   | "users"
   | "kyc"
   | "bank-accounts"

@@ -26,6 +26,7 @@ import {
   eligibility,
 } from "./shared";
 import { LeadCallCell, LeadCallDialog, callOutcomes } from "./lead-call";
+import { Allocator } from "./allocator";
 import { LeadPanel } from "./lead-panel";
 import { ImportPanel } from "./import-panel";
 
@@ -332,6 +333,8 @@ function Breakdown({
 function Leads({ system }: { system: boolean }) {
   const { label, locale } = useLabels();
   const f = useFilters();
+  const { user } = useRequireAuth();
+  const [allocating, setAllocating] = useState(false);
   const [callTarget, setCallTarget] = useState<Lead | null>(null);
   const [panel, open] = useState<string | null>(null);
   const [upload, setUpload] = useState(false);
@@ -355,6 +358,24 @@ function Leads({ system }: { system: boolean }) {
         <Button onClick={() => open("")}>{label("add")}</Button>
         <Button
           variant="outline"
+          disabled={!staff.data?.length}
+          onClick={() => setAllocating(true)}
+        >
+          {label("allocate")}
+        </Button>
+        {user?.id && (
+          <Button
+            variant="outline"
+            aria-pressed={f.params.owner_id === user.id}
+            onClick={() =>
+              f.update("owner_id", f.params.owner_id === user.id ? "" : user.id)
+            }
+          >
+            {label("myLeads")}
+          </Button>
+        )}
+        <Button
+          variant="outline"
           disabled={template.isPending}
           onClick={() => template.mutate()}
         >
@@ -366,6 +387,12 @@ function Leads({ system }: { system: boolean }) {
           </Button>
         )}
       </div>
+      {allocating && (
+        <Allocator
+          staff={staff.data ?? []}
+          close={() => setAllocating(false)}
+        />
+      )}
       <Filters filters={f} staff={staff.data ?? []} outreach />
       <p className="text-xs text-muted-foreground">{label("leadScope")}</p>
       <ErrorText

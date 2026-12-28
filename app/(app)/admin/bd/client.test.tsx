@@ -12,6 +12,7 @@ const mock = vi.hoisted(() => ({
   missing: false,
   leads: [] as Array<Record<string, unknown>>,
   mutate: vi.fn(),
+  allocation: {} as Record<string, unknown>,
 }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/admin/bd",
@@ -73,7 +74,13 @@ vi.mock("@/hooks/use-bd", () => ({
               total_pages: 1,
             },
           },
-  useStaff: () => ({ data: [] }),
+  useStaff: () => ({
+    data: [
+      { id: "a", full_name: "First", email: "a@example.invalid" },
+      { id: "b", full_name: "Second", email: "b@example.invalid" },
+    ],
+  }),
+  useAllocation: () => ({ mutate: mock.mutate, ...mock.allocation }),
   useWorkbook: () => ({ template: {} }),
   useLead: () => ({}),
   useWrite: () => ({ mutate: mock.mutate }),
@@ -85,6 +92,37 @@ describe("BD", () => {
     mock.missing = false;
     mock.leads = [];
     mock.mutate.mockReset();
+    mock.allocation = {};
+  });
+  it("previews the selected team before confirming exactly that split", async () => {
+    mock.tab = "outreach";
+    const user = userEvent.setup();
+    const { rerender } = render(<AdminBdClient />);
+    const button = (name: string) => screen.getByRole("button", { name });
+    await user.click(button("Assign leads"));
+    expect(button("Preview split")).toBeDisabled();
+    await user.click(button("Select all"));
+    await user.click(button("Preview split"));
+    expect(mock.mutate).toHaveBeenCalledWith({
+      staff_ids: ["a", "b"],
+      tier: null,
+      limit: 100,
+      plan_digest: undefined,
+    });
+    mock.allocation = {
+      data: { total: 5, counts: { a: 3, b: 2 }, plan_digest: "preview" },
+    };
+    rerender(<AdminBdClient />);
+    expect(
+      within(screen.getByRole("dialog")).getByText("3"),
+    ).toBeInTheDocument();
+    await user.click(button("Confirm assignments"));
+    expect(mock.mutate).toHaveBeenLastCalledWith({
+      staff_ids: ["a", "b"],
+      tier: null,
+      limit: 100,
+      plan_digest: "preview",
+    });
   });
   it.each([
     ["calls", "User calls"],
