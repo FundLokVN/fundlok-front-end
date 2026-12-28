@@ -1,5 +1,10 @@
+import {
+  onlineManager,
+  QueryClient,
+  QueryClientProvider,
+} from "@tanstack/react-query";
 import { beforeEach, describe, it, vi, expect } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { act, waitFor, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import en from "@/lib/i18n/en.json";
 import { AdminNavigation } from "../_components/AdminNavigation";
@@ -12,7 +17,8 @@ const mock = vi.hoisted(() => ({
   missing: false,
   leads: [] as Array<Record<string, unknown>>,
   mutate: vi.fn(),
-  allocation: {} as Record<string, unknown>,
+  allocate: vi.fn(),
+  pages: 1,
 }));
 vi.mock("next/navigation", () => ({
   usePathname: () => "/admin/bd",
@@ -40,8 +46,12 @@ vi.mock("@/hooks/use-authentication", () => ({
 vi.mock("../_components/UserPreviewSheet", () => ({
   UserPreviewSheet: () => null,
 }));
-vi.mock("@/hooks/use-bd", () => ({
-  useReport: (key: string) =>
+vi.mock("@/services/bd.service", () => ({
+  bdService: { allocate: mock.allocate },
+}));
+vi.mock("@/hooks/use-bd", async (original) => ({
+  ...(await original<typeof import("@/hooks/use-bd")>()),
+  useReport: (key: string, params: { page?: number }) =>
     mock.missing
       ? { error: { status: 404 } }
       : key.endsWith("Stats")
@@ -69,9 +79,9 @@ vi.mock("@/hooks/use-bd", () => ({
         : {
             data: {
               items: mock.leads,
-              total: mock.leads.length,
-              page: 1,
-              total_pages: 1,
+              total: mock.pages > 1 ? 45 : mock.leads.length,
+              page: params.page ?? 1,
+              total_pages: mock.pages,
             },
           },
   useStaff: () => ({
@@ -80,7 +90,7 @@ vi.mock("@/hooks/use-bd", () => ({
       { id: "b", full_name: "Second", email: "b@example.invalid" },
     ],
   }),
-  useAllocation: () => ({ mutate: mock.mutate, ...mock.allocation }),
+
   useWorkbook: () => ({ template: {} }),
   useLead: () => ({}),
   useWrite: () => ({ mutate: mock.mutate }),
@@ -92,37 +102,103 @@ describe("BD", () => {
     mock.missing = false;
     mock.leads = [];
     mock.mutate.mockReset();
-    mock.allocation = {};
+    mock.pages = 1;
+    mock.allocate.mockReset();
   });
-  it("previews the selected team before confirming exactly that split", async () => {
+  const plan = { total: 5, counts: { a: 3, b: 2 }, plan_digest: "preview" };
+  const button = (name: string) => screen.getByRole("button", { name });
+  async function previewBatch(lastPage = false) {
     mock.tab = "outreach";
     const user = userEvent.setup();
-    const { rerender } = render(<AdminBdClient />);
-    const button = (name: string) => screen.getByRole("button", { name });
+    const cache = new QueryClient();
+    const invalidate = vi.spyOn(cache, "invalidateQueries");
+    mock.allocate.mockResolvedValueOnce(plan);
+    if (lastPage) mock.pages = 3;
+    render(
+      <QueryClientProvider client={cache}>
+        <AdminBdClient />
+      </QueryClientProvider>,
+    );
+    if (lastPage) {
+      await user.click(screen.getByRole("button", { name: /Next ›/ }));
+      await user.click(screen.getByRole("button", { name: /Next ›/ }));
+      expect(screen.getByText("3 / 3")).toBeInTheDocument();
+    }
     await user.click(button("Assign leads"));
     expect(button("Preview split")).toBeDisabled();
     await user.click(button("Select all"));
     await user.click(button("Preview split"));
-    expect(mock.mutate).toHaveBeenCalledWith({
+    await screen.findByRole("button", { name: "Confirm assignments" });
+    expect(mock.allocate).toHaveBeenCalledWith({
       staff_ids: ["a", "b"],
       tier: null,
       limit: 100,
-      plan_digest: undefined,
     });
-    mock.allocation = {
-      data: { total: 5, counts: { a: 3, b: 2 }, plan_digest: "preview" },
-    };
-    rerender(<AdminBdClient />);
-    expect(
-      within(screen.getByRole("dialog")).getByText("3"),
-    ).toBeInTheDocument();
+    return { user, invalidate };
+  }
+
+  it("confirms exactly the previewed split and resets pagination", async () => {
+    const { user } = await previewBatch(true);
+    mock.allocate.mockResolvedValueOnce(plan);
     await user.click(button("Confirm assignments"));
-    expect(mock.mutate).toHaveBeenLastCalledWith({
+    expect(mock.allocate).toHaveBeenLastCalledWith({
       staff_ids: ["a", "b"],
       tier: null,
       limit: 100,
       plan_digest: "preview",
     });
+    await user.click(await screen.findByRole("button", { name: "Done" }));
+    expect(screen.getByText("1 / 3")).toBeInTheDocument();
+  });
+
+  it("keeps the original preview and refreshes the queue on a lost response", async () => {
+    const { user, invalidate } = await previewBatch();
+    mock.allocate.mockRejectedValueOnce({ timedOut: true });
+    await user.click(button("Confirm assignments"));
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "couldn’t verify",
+    );
+    expect(
+      within(screen.getByRole("dialog")).getByText("3"),
+    ).toBeInTheDocument();
+    expect(invalidate).toHaveBeenCalledWith({ queryKey: ["admin", "bd"] });
+    expect(screen.queryByRole("button", { name: "Preview split" })).toBeNull();
+    expect(
+      screen.queryByRole("button", { name: "Confirm assignments" }),
+    ).toBeNull();
+    await user.click(button("Check assignments"));
+    expect(mock.allocate).toHaveBeenCalledTimes(2);
+  });
+
+  it("rejects offline confirmation without queuing a write on reconnect", async () => {
+    const { user } = await previewBatch();
+    onlineManager.setOnline(false);
+    try {
+      await user.click(button("Confirm assignments"));
+      expect(await screen.findByRole("alert")).toHaveTextContent("offline");
+      await user.keyboard("{Escape}");
+      await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    } finally {
+      await act(async () => {
+        onlineManager.setOnline(true);
+      });
+    }
+    expect(mock.allocate).toHaveBeenCalledTimes(1);
+  });
+
+  it("requires a new preview after a queue conflict", async () => {
+    const { user } = await previewBatch();
+    mock.allocate.mockRejectedValueOnce({
+      status: 409,
+      code: "BD_ALLOCATION_CHANGED",
+    });
+    await user.click(button("Confirm assignments"));
+    expect(await screen.findByRole("alert")).toHaveTextContent("queue changed");
+    expect(
+      screen.queryByRole("button", { name: "Confirm assignments" }),
+    ).toBeNull();
+    await user.click(button("Change selection"));
+    expect(button("Preview split")).toBeEnabled();
   });
   it.each([
     ["calls", "User calls"],

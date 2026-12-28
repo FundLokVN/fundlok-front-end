@@ -1,5 +1,10 @@
 "use client";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  onlineManager,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { bdService, type Params } from "@/services/bd.service";
 export const bdKeys = {
   all: ["admin", "bd"] as const,
@@ -60,15 +65,29 @@ export function useWorkbook() {
   return { template, preview, confirm };
 }
 
-export function useAllocation() {
+type Batch = Parameters<typeof bdService.allocate>[0];
+
+async function submitBatch(body: Batch) {
+  // Never enqueue a write for automatic submission on reconnect.
+  if (!onlineManager.isOnline() || navigator.onLine === false) {
+    throw Object.assign(new Error("Offline"), { code: "BD_OFFLINE" });
+  }
+  return bdService.allocate(body);
+}
+
+export function useAllocation(onQueueChange: () => void) {
   const cache = useQueryClient();
-  return useMutation({
-    mutationFn: bdService.allocate,
-    retry: false,
-    gcTime: 0,
-    onSuccess: (_, body) => {
-      if (body.plan_digest)
-        return cache.invalidateQueries({ queryKey: bdKeys.all });
+  const options = { networkMode: "always" as const, retry: false, gcTime: 0 };
+  const preview = useMutation({ ...options, mutationFn: submitBatch });
+  const confirm = useMutation({
+    ...options,
+    mutationFn: (body: Batch & { plan_digest: string }) => submitBatch(body),
+    onSettled: (_, error) => {
+      if ((error as { code?: string } | null)?.code === "BD_OFFLINE") return;
+      // A lost response may still mean the server committed the assignment.
+      onQueueChange();
+      void cache.invalidateQueries({ queryKey: bdKeys.all });
     },
   });
+  return { preview, confirm };
 }
