@@ -1,3 +1,4 @@
+import { confirming } from "@/lib/assistant-proposal";
 import { apiClient, retryAfterSeconds } from "@/lib/api-client";
 import { ADMIN_ASSISTANT_ENDPOINTS, API_URL } from "@/lib/endpoints";
 import { createSseParser } from "@/lib/admin-assistant";
@@ -265,7 +266,37 @@ export interface AccountSuspendProposal extends ProposalBase {
   };
 }
 
+export interface BdActionProposal extends ProposalBase {
+  kind: "bd_action";
+  preview: {
+    total?: number;
+    split?: number[];
+    batch_limit?: number;
+    has_more?: boolean;
+    previous_date?: string | null;
+  };
+  confirm: {
+    method: "POST";
+    path: string;
+    body: {
+      action: "assign" | "reassign" | "log_call" | "schedule";
+      lead_id: string | null;
+      batch: {
+        staff_ids: string[];
+        tier: string | null;
+        limit: number;
+        plan_digest: string;
+      } | null;
+      from_owner: string | null;
+      outcome: string | null;
+      follow_up_on: string | null;
+      version: string | null;
+    };
+  };
+}
+
 export type AssistantProposal =
+  | BdActionProposal
   | EmailProposal
   | BlogProposal
   | CallLogProposal
@@ -318,6 +349,7 @@ export interface AssistantMessageRequest {
    * when the status says `account_questions`.
    */
   account_id?: string;
+  lead_id?: string;
   /**
    * The post open in the editor, so "publish this" has a meaning. This and
    * `cards` only when the status carries `action_cards`.
@@ -351,6 +383,14 @@ async function refusal(response: Response): Promise<ApiError> {
 }
 
 export const adminAssistantService = {
+  // Only the fixed BD confirmation endpoint, never a URL from chat.
+  confirmBd(proposal: BdActionProposal) {
+    return apiClient.post<{ total: number; action: string }>(
+      ADMIN_ASSISTANT_ENDPOINTS.confirmBd,
+      proposal.confirm.body,
+      confirming(proposal.id),
+    );
+  },
   status(page: AssistantPage, language: AssistantLanguage) {
     return apiClient.get<AssistantStatus>(ADMIN_ASSISTANT_ENDPOINTS.status, {
       params: { page, language },

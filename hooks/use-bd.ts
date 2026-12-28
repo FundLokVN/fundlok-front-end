@@ -5,6 +5,10 @@ import {
   useQuery,
   useQueryClient,
 } from "@tanstack/react-query";
+import {
+  adminAssistantService,
+  type BdActionProposal,
+} from "@/services/admin-assistant.service";
 import { bdService, type Params } from "@/services/bd.service";
 export const bdKeys = {
   all: ["admin", "bd"] as const,
@@ -21,10 +25,29 @@ export function useReport<
     gcTime: 0,
   });
 }
-export function useStaff() {
+export function useStaff(enabled = true) {
   return useQuery({
     queryKey: bdKeys.report("staff", {}),
     queryFn: bdService.staff,
+    enabled,
+    retry: false,
+  });
+}
+// A suspended owner is absent from the active recipient directory. Read one
+// owned row to identify the source and retain only the owner for display.
+export function useSourceOwner(id: string | null, enabled: boolean) {
+  return useQuery({
+    queryKey: bdKeys.report("sourceOwner", { id: id ?? "" }),
+    enabled: enabled && !!id,
+    // The final transfer can leave this person with no rows to look up.
+    staleTime: "static",
+    gcTime: 0,
+    queryFn: async () => {
+      if (!id) return null;
+      const page = await bdService.leads({ owner_id: id, page_size: 1 });
+      const owner = page.items[0]?.owner;
+      return owner?.id === id ? owner : null;
+    },
     retry: false,
   });
 }
@@ -67,11 +90,14 @@ export function useWorkbook() {
 
 type Batch = Parameters<typeof bdService.allocate>[0];
 
-async function submitBatch(body: Batch) {
+function requireConnection() {
   // Never enqueue a write for automatic submission on reconnect.
   if (!onlineManager.isOnline() || navigator.onLine === false) {
     throw Object.assign(new Error("Offline"), { code: "BD_OFFLINE" });
   }
+}
+async function submitBatch(body: Batch) {
+  requireConnection();
   return bdService.allocate(body);
 }
 
@@ -90,4 +116,20 @@ export function useAllocation(onQueueChange: () => void) {
     },
   });
   return { preview, confirm };
+}
+
+export function useConfirmBdAction() {
+  const cache = useQueryClient();
+  return useMutation({
+    networkMode: "always",
+    retry: false,
+    gcTime: 0,
+    mutationFn: async (proposal: BdActionProposal) => {
+      requireConnection();
+      return adminAssistantService.confirmBd(proposal);
+    },
+    onSettled: () => {
+      void cache.invalidateQueries({ queryKey: bdKeys.all });
+    },
+  });
 }

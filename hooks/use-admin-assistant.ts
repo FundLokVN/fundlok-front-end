@@ -2,6 +2,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import type { Lead } from "@/services/bd.service";
 import type { ApiError } from "@/lib/types";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import { adminBlogKeys } from "@/hooks/use-admin-blog";
@@ -192,7 +193,14 @@ export interface UserItem {
   account: AttachedAccount | null;
 }
 
+// A local label for the confirmation card. Only the id goes on the wire.
+export type AttachedLead = Pick<
+  Lead,
+  "id" | "brand" | "company_name" | "source_ref"
+>;
+
 export interface AssistantItem {
+  lead?: AttachedLead;
   id: string;
   role: "assistant";
   state: "streaming" | "done" | "error" | "stopped";
@@ -283,6 +291,7 @@ export function useAssistantConversation({
       model: string | null,
       images: string[] = [],
       account: AttachedAccount | null = null,
+      lead?: AttachedLead,
     ): Promise<boolean> => {
       const text = message.trim();
       if (!text || busy) return true;
@@ -294,6 +303,7 @@ export function useAssistantConversation({
         { id: newId(), role: "user", text, images, account },
         {
           id: answerId,
+          lead,
           role: "assistant",
           state: "streaming",
           phase: null,
@@ -319,6 +329,9 @@ export function useAssistantConversation({
               images: sent.map((url) => url.slice(url.indexOf(",") + 1)),
             }),
             ...(account && { account_id: account.id }),
+            ...(!account &&
+              lead &&
+              cards?.includes("bd_action") && { lead_id: lead.id }),
             ...(cards && { cards, ...(postId && { post_id: postId }) }),
           },
           (event) => {

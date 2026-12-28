@@ -30,6 +30,8 @@ import { CONTROL_HOVER } from "@/lib/ui-tokens";
 import { cn } from "@/lib/utils";
 import { ASSISTANT_MESSAGE_MAX } from "@/services/admin-assistant.service";
 import { useAssistantContext } from "./AssistantContext";
+import type { AttachedLead } from "@/hooks/use-admin-assistant";
+import { BdLeadPicker } from "./BdLeadPicker";
 import { AttachedAccountChip } from "./AttachedAccountChip";
 import { AssistantMessage } from "./AssistantMessage";
 import { BudgetMeter } from "./BudgetMeter";
@@ -57,6 +59,7 @@ export function AssistantPanel() {
     returnFocus,
   } = useAssistantContext();
   const { items, busy, send, stop, reset } = conversation;
+  const [lead, setLead] = useState<AttachedLead | null>(null);
   const [draft, setDraft] = useState("");
   const [images, setImages] = useState<string[]>([]);
   const [imageError, setImageError] = useState<string | null>(null);
@@ -100,7 +103,8 @@ export function AssistantPanel() {
 
   const submit = (text = draft) => {
     if (busy || paused || reading || !text.trim()) return;
-    void send(text, model, images, account).then((ok) => {
+    void send(text, model, images, account, lead ?? undefined).then((ok) => {
+      if (ok) setLead(null);
       // Put a failed question back, images included, unless a new one was begun.
       if (ok || images.length === 0) return;
       setDraft((now) => now || text);
@@ -207,6 +211,7 @@ export function AssistantPanel() {
               className={cn("h-8 w-8 text-muted-foreground", CONTROL_HOVER)}
               onClick={() => {
                 reset();
+                setLead(null);
                 removeAccount();
                 setImages([]);
                 setImageError(null);
@@ -289,6 +294,13 @@ export function AssistantPanel() {
         )}
       </div>
 
+      {cards?.includes("bd_action") && !account && (
+        <BdLeadPicker
+          lead={lead}
+          onSelect={setLead}
+          disabled={busy || paused}
+        />
+      )}
       <form
         className="space-y-2 border-t p-3"
         onSubmit={(event) => {

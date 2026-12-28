@@ -8,6 +8,7 @@ import {
   BlogOutlineNotSaved,
   useConfirmBlogProposal,
   type AttachedAccount,
+  type AttachedLead,
 } from "@/hooks/use-admin-assistant";
 import { useToast } from "@/hooks/use-toast";
 import {
@@ -25,6 +26,7 @@ import type {
 import type { BlogPostDetail } from "@/services/admin-blog.service";
 import { useAssistantContext } from "./AssistantContext";
 import { describeAudience } from "./assistant-format";
+import { BdActionCard } from "./BdActionCard";
 import { CallLogCard } from "./CallLogCard";
 import { PublishPostCard, UnpublishPostCard } from "./PostStatusCard";
 import { ProposalFrame, ProposalNotice, useProposal } from "./ProposalFrame";
@@ -34,21 +36,25 @@ import { SuspendAccountCard } from "./SuspendAccountCard";
  * Something the assistant prepared. Nothing happened yet: confirming opens the
  * email composer filled in (the admin still presses Send there), creates a
  * draft blog post, or sends the dashboard's own request for one action. Each
- * card works once and lapses after 30 minutes. `account` is the one the
+ * card works once and expires at the time shown. `account` is the one the
  * question was asked with, which the composer may no longer have attached.
  */
 export function ProposalCard({
   proposal,
   account,
+  lead,
 }: {
   proposal: AssistantProposal;
   account: AttachedAccount | null;
+  lead?: AttachedLead;
 }) {
   switch (proposal.kind) {
     case "email_draft":
       return <EmailCard proposal={proposal} />;
     case "blog_post_draft":
       return <BlogDraftCard proposal={proposal} />;
+    case "bd_action":
+      return <BdActionCard proposal={proposal} lead={lead} />;
     case "call_log":
       return <CallLogCard proposal={proposal} account={account} />;
     case "blog_publish":

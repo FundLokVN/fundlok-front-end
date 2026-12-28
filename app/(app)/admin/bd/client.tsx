@@ -349,6 +349,10 @@ function Leads({ system }: { system: boolean }) {
     ),
   );
   const list = useReport("leads", { ...f.params, page: f.page });
+  // A chat action can remove rows from this filtered queue while the page is open.
+  if (list.data && f.page > Math.max(1, list.data.total_pages)) {
+    f.go(Math.max(1, list.data.total_pages));
+  }
   const s = stats.data;
   if ((stats.error as { status?: number })?.status === 404)
     return <ErrorText error={stats.error} />;

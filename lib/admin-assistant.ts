@@ -129,6 +129,7 @@ export function openPostId(pathname: string | null): string | null {
 /** The action cards this build can show (ProposalCard renders each one). */
 const ACTION_CARDS: readonly string[] = [
   "call_log",
+  "bd_action",
   "email_name_check",
   "blog_publish",
   "blog_unpublish",
