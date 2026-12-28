@@ -67,6 +67,8 @@ describe("assistantPageFor", () => {
   it.each([
     ["/admin", "overview"],
     ["/admin/", "overview"],
+    ["/admin/bd?tab=outreach", "bd"],
+    ["/admin/bd?tab=calls", "bd"],
     ["/admin/blog/3f2a", "blog"],
     ["/admin/kyc-reviews", "kyc"],
     ["/admin/rate-inquiries", "rates"],

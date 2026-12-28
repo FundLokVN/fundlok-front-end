@@ -80,6 +80,7 @@ export function createSseParser<
 const PAGE_BY_SEGMENT: Record<string, AssistantPage> = {
   "": "overview",
   projects: "projects",
+  bd: "bd",
   users: "users",
   "kyc-reviews": "kyc",
   "bank-accounts": "bank-accounts",

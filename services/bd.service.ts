@@ -116,6 +116,17 @@ export const bdService = {
     apiClient.get<Page<Lead>>(paths.leads, listOptions(params)),
   leadsStats: (params: Params) =>
     apiClient.get<Outreach>(paths.leadsStats, { params }),
+  allocate: (body: {
+    staff_ids: string[];
+    tier: string | null;
+    limit: number;
+    plan_digest?: string;
+  }) =>
+    apiClient.post<{
+      total: number;
+      counts: Record<string, number>;
+      plan_digest: string;
+    }>(paths.allocate, body),
   staff: () => apiClient.get<Actor[]>(paths.staff),
   detail: (id: string) => apiClient.get<Detail>(paths.lead(id)),
   write: async ({ kind, id, body }: Write) => {

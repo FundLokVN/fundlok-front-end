@@ -614,6 +614,7 @@ export const BD_ENDPOINTS = {
   callsStats: "/admin/bd/calls/stats",
   leads: "/admin/bd/leads",
   leadsStats: "/admin/bd/leads/stats",
+  allocate: "/admin/bd/leads/allocate",
   staff: "/admin/bd/leads/staff",
   template: "/admin/bd/leads/template",
   lead: (id: string) => "/admin/bd/leads/" + id,

@@ -59,3 +59,16 @@ export function useWorkbook() {
   });
   return { template, preview, confirm };
 }
+
+export function useAllocation() {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: bdService.allocate,
+    retry: false,
+    gcTime: 0,
+    onSuccess: (_, body) => {
+      if (body.plan_digest)
+        return cache.invalidateQueries({ queryKey: bdKeys.all });
+    },
+  });
+}
