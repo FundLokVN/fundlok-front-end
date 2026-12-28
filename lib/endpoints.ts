@@ -608,3 +608,17 @@ export const ADMIN_REFERRAL_ENDPOINTS = {
   // GET ?period=YYYY-MM: commission against disbursed loans.
   report: "/admin/referrals/report",
 } as const;
+
+export const BD_ENDPOINTS = {
+  calls: "/admin/bd/calls",
+  callsStats: "/admin/bd/calls/stats",
+  leads: "/admin/bd/leads",
+  leadsStats: "/admin/bd/leads/stats",
+  staff: "/admin/bd/leads/staff",
+  template: "/admin/bd/leads/template",
+  lead: (id: string) => "/admin/bd/leads/" + id,
+  link: (id: string) => "/admin/bd/leads/" + id + "/link",
+  activities: (id: string) => "/admin/bd/leads/" + id + "/activities",
+  preview: "/admin/bd/leads/import/preview",
+  confirm: "/admin/bd/leads/import",
+} as const;

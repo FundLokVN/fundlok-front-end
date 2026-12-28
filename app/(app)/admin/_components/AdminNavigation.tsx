@@ -1,9 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
 import {
   LayoutDashboard,
+  PhoneCall,
+  ContactRound,
   Users,
   Briefcase,
   Calculator,
@@ -76,6 +79,21 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
     ],
   },
   {
+    labelKey: "admin.bd.title",
+    items: [
+      {
+        labelKey: "admin.bd.calls",
+        href: "/admin/bd?tab=calls",
+        icon: PhoneCall,
+      },
+      {
+        labelKey: "admin.bd.outreach",
+        href: "/admin/bd?tab=outreach",
+        icon: ContactRound,
+      },
+    ],
+  },
+  {
     labelKey: "admin.sidebar.communications",
     items: [
       {
@@ -115,16 +133,36 @@ const navGroups: { labelKey: string; items: NavItem[] }[] = [
   },
 ];
 
-export function AdminNavigation({ onNavigate }: { onNavigate?: () => void }) {
+type NavigationProps = { onNavigate?: () => void };
+
+export function AdminNavigation(props: NavigationProps) {
   const pathname = usePathname();
+  if (pathname !== "/admin/bd")
+    return <NavigationLinks {...props} current={pathname} />;
+  return (
+    <Suspense fallback={<NavigationLinks {...props} current={pathname} />}>
+      <BdNavigation {...props} />
+    </Suspense>
+  );
+}
+
+function BdNavigation(props: NavigationProps) {
+  const tab =
+    useSearchParams().get("tab") === "outreach" ? "outreach" : "calls";
+  return <NavigationLinks {...props} current={`/admin/bd?tab=${tab}`} />;
+}
+
+function NavigationLinks({
+  onNavigate,
+  current,
+}: NavigationProps & { current: string }) {
   const { data: user } = useCurrentUser();
   const { t } = useTranslations();
 
   const renderLink = (item: NavItem) => {
-    const isPage = pathname === item.href;
+    const isPage = current === item.href;
     const active =
-      isPage ||
-      (item.href !== "/admin" && pathname.startsWith(item.href + "/"));
+      isPage || (item.href !== "/admin" && current.startsWith(item.href + "/"));
 
     return (
       <Link
