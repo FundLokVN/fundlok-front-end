@@ -142,7 +142,12 @@ export function AssistantMessage({
       )}
 
       {final?.proposals.map((proposal) => (
-        <ProposalCard key={proposal.id} proposal={proposal} account={account} />
+        <ProposalCard
+          key={proposal.id}
+          proposal={proposal}
+          account={account}
+          lead={item.lead}
+        />
       ))}
 
       {final && final.links.length > 0 && (

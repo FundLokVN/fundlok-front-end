@@ -41,6 +41,44 @@
         "nameCheckReason": "whose name needs checking ({reason})",
         "to": "who signed up by {date}"
       },
+      "bd": {
+        "assign": "Assign leads",
+        "callEffect": "Adds one call to the lead’s history at confirmation time. It cannot be removed.",
+        "choose": "Choose a BD lead",
+        "close": "Close lead search",
+        "confirm": {
+          "assign": "Confirm assignment",
+          "callAndDate": "Log call and schedule follow-up",
+          "log_call": "Confirm call log",
+          "reassign": "Confirm reassignment",
+          "schedule": "Confirm follow-up"
+        },
+        "consent": "Check consent before contacting a lead.",
+        "dateEffect": "Updates the next step date only. No message or calendar invite will be sent.",
+        "done": {
+          "assign": "Assigned {count} leads.",
+          "callAndDate": "Call recorded and follow-up scheduled.",
+          "log_call": "Call recorded.",
+          "reassign": "Reassigned {count} leads.",
+          "schedule": "Follow-up scheduled."
+        },
+        "lead": "Outreach lead",
+        "log_call": "Log an outreach call",
+        "more": "More leads match. This confirmation covers only the batch shown.",
+        "noMatch": "No matching leads.",
+        "oneMessage": "Attached to your next message only. The assistant won’t receive the lead’s contact details.",
+        "priority": "Earliest follow-up dates first, then oldest leads. The split follows the order shown.",
+        "reassign": "Reassign leads",
+        "remove": "Remove lead · {brand}",
+        "replace": "This changes the current owner. Check both names before confirming.",
+        "schedule": "Schedule a follow-up",
+        "search": "Search by brand or company",
+        "source": "From",
+        "stale": "Couldn’t verify the lead or staff. Request a new preview.",
+        "stop": "Further contact will be blocked.",
+        "total": "{count} open leads",
+        "unavailable": "Unavailable for this action"
+      },
       "budget": {
         "exhausted": "This month's Claude budget is used up. Every Claude assistant is paused until {date} (ICT).",
         "left": "{remaining} left",
@@ -185,6 +223,7 @@
         "list_fee_invoices": "Service-fee invoices",
         "list_funding_rounds": "Funding rounds",
         "open_screen": "Screen link",
+        "propose_bd_action": "BD action preview",
         "propose_blog_post": "Blog post outline",
         "propose_call_log": "Call to log",
         "propose_email": "Email draft",

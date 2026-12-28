@@ -25,6 +25,8 @@ const ENDS_THE_CARD: Record<string, ProposalState> = {
   ADMIN_ASSIST_CARD_UNKNOWN: "refused",
   // The person became staff after the card was made.
   BD_CALL_STAFF_ACCOUNT: "changed",
+  BD_ALLOCATION_CHANGED: "changed",
+  BD_OWNER_NOT_STAFF: "changed",
 };
 
 /** What every card can do: act once, and only while it is valid. */
@@ -86,6 +88,7 @@ export function ProposalFrame({
   title,
   done,
   error,
+  pending,
   confirm,
   children,
 }: {
@@ -96,6 +99,7 @@ export function ProposalFrame({
   /** What to say once it is confirmed; "Done." when left out. */
   done?: string;
   error?: string | null;
+  pending?: boolean;
   /** The Confirm button, or null when this card cannot be confirmed here. */
   confirm: React.ReactNode;
   children: React.ReactNode;
@@ -134,6 +138,7 @@ export function ProposalFrame({
               size="sm"
               variant="ghost"
               className={cn("h-8", CONTROL_HOVER)}
+              disabled={pending}
               onClick={() => mark("dismissed")}
             >
               {t("admin.assistant.proposal.dismiss")}

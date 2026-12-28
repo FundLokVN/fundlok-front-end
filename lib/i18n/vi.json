@@ -41,6 +41,44 @@
         "nameCheckReason": "có tên cần kiểm tra ({reason})",
         "to": "đăng ký đến {date}"
       },
+      "bd": {
+        "assign": "Phân công khách hàng",
+        "callEffect": "Thêm một cuộc gọi vào lịch sử tại thời điểm xác nhận. Không thể xoá cuộc gọi này.",
+        "choose": "Chọn khách hàng BD",
+        "close": "Đóng tìm kiếm",
+        "confirm": {
+          "assign": "Xác nhận phân công",
+          "callAndDate": "Ghi cuộc gọi và đặt lịch",
+          "log_call": "Xác nhận ghi cuộc gọi",
+          "reassign": "Xác nhận chuyển giao",
+          "schedule": "Xác nhận lịch theo dõi"
+        },
+        "consent": "Kiểm tra sự đồng ý của khách hàng trước khi liên hệ.",
+        "dateEffect": "Chỉ cập nhật ngày theo dõi. Không gửi tin nhắn hoặc lời mời lịch.",
+        "done": {
+          "assign": "Đã phân công {count} khách hàng.",
+          "callAndDate": "Đã ghi cuộc gọi và đặt lịch theo dõi.",
+          "log_call": "Đã ghi nhận cuộc gọi.",
+          "reassign": "Đã chuyển {count} khách hàng.",
+          "schedule": "Đã đặt lịch theo dõi."
+        },
+        "lead": "Khách hàng tiềm năng",
+        "log_call": "Ghi nhận cuộc gọi tiếp cận",
+        "more": "Vẫn còn khách hàng phù hợp. Xác nhận này chỉ áp dụng cho đợt đang hiển thị.",
+        "noMatch": "Không tìm thấy khách hàng.",
+        "oneMessage": "Chỉ đính kèm cho tin nhắn tiếp theo. Trợ lý không nhận thông tin liên hệ của khách hàng.",
+        "priority": "Ưu tiên lịch hẹn sớm nhất, sau đó đến hồ sơ cũ nhất. Chia đều theo thứ tự trên.",
+        "reassign": "Chuyển người phụ trách",
+        "remove": "Bỏ chọn · {brand}",
+        "replace": "Thao tác này thay đổi người phụ trách. Kiểm tra cả hai bên trước khi xác nhận.",
+        "schedule": "Đặt lịch theo dõi",
+        "search": "Tìm theo thương hiệu hoặc công ty",
+        "source": "Từ",
+        "stale": "Không xác minh được khách hàng hoặc nhân viên. Hãy yêu cầu xem trước lại.",
+        "stop": "Mọi liên hệ tiếp theo sẽ bị chặn.",
+        "total": "{count} khách hàng đang theo dõi",
+        "unavailable": "Không thể chọn hồ sơ này"
+      },
       "budget": {
         "exhausted": "Ngân sách Claude tháng này đã hết. Mọi trợ lý Claude tạm dừng đến {date} (giờ Việt Nam).",
         "left": "Còn {remaining}",
@@ -185,6 +223,7 @@
         "list_fee_invoices": "Hoá đơn phí dịch vụ",
         "list_funding_rounds": "Các vòng gọi vốn",
         "open_screen": "Liên kết màn hình",
+        "propose_bd_action": "Xem trước thao tác BD",
         "propose_blog_post": "Dàn ý bài viết",
         "propose_call_log": "Cuộc gọi cần ghi",
         "propose_email": "Bản nháp email",

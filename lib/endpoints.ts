@@ -502,6 +502,7 @@ export const ADMIN_ASSISTANT_ENDPOINTS = {
   status: "/admin/assistant",
   // POST, answered as server-sent events: status, text, final or error.
   messages: "/admin/assistant/messages",
+  confirmBd: "/admin/assistant/bd/confirm",
   // GET: the month's Claude spend against the budget (any admin).
   usage: "/admin/claude/usage",
   // GET: spend by feature, model, day and admin (SYSTEM_ADMIN, audited).

@@ -22,6 +22,7 @@ export function useLabels() {
   function label(key: string) {
     if (tiers.includes(key)) return key;
     if (key === "call_outcome") return t("admin.table.bdCall");
+    if (key === "NO_ANSWER") return bdCallOutcomeLabel(t, key);
     if (key === "NOT_CALLED") return t("admin.bdCall.notCalled");
     if (key === "BD_CALL_USE_USERS") return t("admin.bd.memberCalls");
     if (key === "next_to_call" || key === "recently_called")
@@ -186,7 +187,7 @@ export function Pager({
 }) {
   const { label } = useLabels();
   return data.total ? (
-    <div className="flex items-center justify-end gap-3 text-sm">
+    <div className="flex flex-wrap items-center justify-end gap-3 text-sm">
       <span>
         {label("total")} {data.total}
       </span>

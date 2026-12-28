@@ -17,6 +17,9 @@ import { AssistantProvider } from "./AssistantContext";
 // Ask FundLok's cards that act on something, through the real panel: only the
 // services and the public blog's cache are stand-ins.
 const mocks = vi.hoisted(() => ({
+  confirmBd: vi.fn(),
+  leads: vi.fn(),
+  detail: vi.fn(),
   status: vi.fn(),
   sendMessage: vi.fn(),
   logUserCall: vi.fn(),
@@ -30,6 +33,17 @@ const mocks = vi.hoisted(() => ({
   pathname: "/admin/users",
 }));
 
+vi.mock("@/services/bd.service", () => ({
+  bdService: {
+    staff: async () => [
+      { id: "a", full_name: "Team A", email: "a@example.invalid" },
+      { id: "b", full_name: "Team B", email: "b@example.invalid" },
+      { id: "c", full_name: "Team C", email: "c@example.invalid" },
+    ],
+    leads: mocks.leads,
+    detail: mocks.detail,
+  },
+}));
 vi.mock("@/lib/i18n", async () => {
   const { testTranslator: translator } =
     await import("@/lib/i18n/test-translator");
@@ -57,6 +71,7 @@ vi.mock("../../blog/actions", () => ({
 vi.mock("@/services/admin-assistant.service", () => ({
   ASSISTANT_MESSAGE_MAX: 2000,
   adminAssistantService: {
+    confirmBd: mocks.confirmBd,
     status: mocks.status,
     sendMessage: mocks.sendMessage,
   },
@@ -640,5 +655,210 @@ describe("what is asked of the backend", () => {
     const panel = await ask();
     expect(panel.getByText(p("newer.note"))).toBeVisible();
     expect(panel.queryByRole("button", { name: p("call.confirm") })).toBeNull();
+  });
+});
+
+describe("outreach actions", () => {
+  beforeEach(() => {
+    mocks.status.mockResolvedValue({ ...status, action_cards: ["bd_action"] });
+    mocks.leads.mockResolvedValue({
+      items: [
+        { id: "lead-1", brand: "Example workshop", status: "NEW" },
+        { id: "lead-2", brand: "Private workshop", status: "DO_NOT_CONTACT" },
+      ],
+      total: 2,
+      page: 1,
+      total_pages: 1,
+    });
+    mocks.detail.mockResolvedValue({
+      id: "lead-1",
+      brand: "Example workshop",
+      status: "NEW",
+    });
+    mocks.confirmBd.mockResolvedValue({ total: 1 });
+  });
+  function bdCard(
+    action: "assign" | "reassign" | "log_call" | "schedule",
+  ): AssistantProposal {
+    const batch = action === "assign" || action === "reassign";
+    return {
+      id: "card-bd",
+      kind: "bd_action",
+      title: "BD",
+      summary: "",
+      expires_at: inHalfAnHour(),
+      preview: batch
+        ? { total: 335, split: [168, 167] }
+        : { previous_date: "2027-01-02" },
+      confirm: {
+        path: "/admin/assistant/bd/confirm",
+        method: "POST",
+        body: {
+          action,
+          lead_id: batch ? null : "lead-1",
+          batch: batch
+            ? {
+                staff_ids: ["a", "b"],
+                limit: 500,
+                tier: null,
+                plan_digest: "proof",
+              }
+            : null,
+          from_owner: action === "reassign" ? "c" : null,
+          version: batch ? null : "v1",
+          outcome: action === "log_call" ? "NO_ANSWER" : null,
+          follow_up_on: batch ? null : "2027-01-04",
+        },
+      },
+    };
+  }
+  it("can reach a later eligible lead even with ten unavailable matches first", async () => {
+    mocks.leads.mockImplementation(async ({ page }) => ({
+      page,
+      total: 11,
+      total_pages: 2,
+      items:
+        page === 2
+          ? [
+              {
+                id: "eleven",
+                brand: "Match",
+                source_ref: "BR11",
+                status: "NEW",
+              },
+            ]
+          : Array.from({ length: 10 }, (_, i) => ({
+              id: String(i),
+              brand: "Match",
+              status: "DO_NOT_CONTACT",
+            })),
+    }));
+    answers();
+    const panel = await ask(null);
+    await user.click(panel.getByRole("button", { name: "Choose a BD lead" }));
+    await user.type(panel.getByRole("searchbox"), "Match{Enter}");
+    await user.click(await panel.findByRole("button", { name: /Next ›/ }));
+    await user.click(await panel.findByRole("button", { name: /BR11/ }));
+    await user.type(
+      panel.getByPlaceholderText(t("admin.assistant.placeholder")),
+      "Schedule{Enter}",
+    );
+    expect(sent()[1].lead_id).toBe("eleven");
+  });
+
+  it("verifies the outgoing owner separately from active recipients", async () => {
+    const proposal = bdCard("reassign");
+    if (proposal.kind !== "bd_action") throw new Error();
+    proposal.confirm.body.from_owner = "former";
+    mocks.leads.mockResolvedValue({
+      items: [
+        {
+          owner: {
+            id: "former",
+            full_name: "Former owner",
+            email: "old@example.invalid",
+          },
+        },
+      ],
+    });
+    answers(proposal);
+    const panel = await ask(null);
+    expect(await panel.findByText(/Former owner/)).toBeVisible();
+    await user.click(
+      panel.getByRole("button", { name: "Confirm reassignment" }),
+    );
+    expect(mocks.confirmBd).toHaveBeenCalledWith(proposal);
+    expect(await panel.findByText("Reassigned 335 leads.")).toBeVisible();
+    expect(mocks.leads).toHaveBeenCalledTimes(1);
+    expect(panel.getByText(/Former owner/)).toBeVisible();
+  });
+
+  it("refuses to confirm a single lead without the matching attachment", async () => {
+    answers(bdCard("schedule"));
+    const panel = await ask(null);
+    expect(await panel.findByText(t("admin.assistant.bd.stale"))).toBeVisible();
+    expect(
+      panel.getByRole("button", {
+        name: t("admin.assistant.bd.confirm.schedule"),
+      }),
+    ).toBeDisabled();
+  });
+
+  it.each(["assign", "reassign"] as const)(
+    "shows the exact split and confirms %s once",
+    async (action) => {
+      const proposal = bdCard(action);
+      answers(proposal);
+      const panel = await ask(null);
+      expect(await panel.findByText(/Team A/)).toBeVisible();
+      expect(panel.getByText("168")).toBeVisible();
+      expect(panel.getByText("167")).toBeVisible();
+      if (action === "reassign")
+        expect(panel.getByText(/Team C/)).toBeVisible();
+      expect(mocks.confirmBd).not.toHaveBeenCalled();
+      const name = t("admin.assistant.bd.confirm." + action);
+      await user.click(panel.getByRole("button", { name }));
+      expect(mocks.confirmBd).toHaveBeenCalledWith(proposal);
+      await waitFor(() =>
+        expect(panel.queryByRole("button", { name })).toBeNull(),
+      );
+    },
+  );
+  it.each(["log_call", "schedule"] as const)(
+    "chooses a lead locally and confirms %s",
+    async (action) => {
+      answers();
+      const panel = await ask(null);
+      await user.click(panel.getByRole("button", { name: "Choose a BD lead" }));
+      await user.type(panel.getByRole("searchbox"), "workshop{Enter}");
+      expect(
+        await panel.findByRole("button", { name: /Private workshop/ }),
+      ).toBeDisabled();
+      await user.click(panel.getByRole("button", { name: /Example workshop/ }));
+      const proposal = bdCard(action);
+      answers(proposal);
+      await user.type(
+        panel.getByPlaceholderText(t("admin.assistant.placeholder")),
+        "Do that{Enter}",
+      );
+      expect(sent()[1].lead_id).toBe("lead-1");
+      expect(JSON.stringify(sent()[1])).not.toContain("workshop");
+      await panel.findByText(/Example workshop ·/);
+      if (action === "log_call")
+        expect(panel.getByText("No answer")).toBeVisible();
+      expect(panel.getByText(/\(ICT\)/)).toBeVisible();
+      expect(mocks.confirmBd).not.toHaveBeenCalled();
+      await user.click(
+        panel.getByRole("button", {
+          name: t(
+            "admin.assistant.bd.confirm." +
+              (action === "log_call" ? "callAndDate" : action),
+          ),
+        }),
+      );
+      expect(mocks.confirmBd).toHaveBeenCalledWith(proposal);
+      expect(mocks.logUserCall).not.toHaveBeenCalled();
+      expect(
+        await panel.findByText(
+          t(
+            "admin.assistant.bd.done." +
+              (action === "log_call" ? "callAndDate" : action),
+          ),
+        ),
+      ).toBeVisible();
+      expect(panel.getByText(/Example workshop ·/)).toBeVisible();
+      expect(mocks.detail).not.toHaveBeenCalled();
+    },
+  );
+  it("retires a stale batch rather than applying a replacement", async () => {
+    answers(bdCard("assign"));
+    mocks.confirmBd.mockRejectedValueOnce(refusal("BD_ALLOCATION_CHANGED"));
+    const panel = await ask(null);
+    await panel.findByText(/Team A/);
+    await user.click(panel.getByRole("button", { name: "Confirm assignment" }));
+    expect(await panel.findByText(p("changed"))).toBeVisible();
+    expect(
+      panel.queryByRole("button", { name: "Confirm assignment" }),
+    ).toBeNull();
   });
 });

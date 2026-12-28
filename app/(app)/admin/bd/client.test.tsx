@@ -137,6 +137,29 @@ describe("BD", () => {
     return { user, invalidate };
   }
 
+  it("clamps the current page after a chat action shrinks the filtered queue", async () => {
+    mock.tab = "outreach";
+    mock.pages = 3;
+    const user = userEvent.setup();
+    const { rerender } = render(<AdminBdClient />);
+    await user.click(button("Next ›"));
+    await user.click(button("Next ›"));
+    expect(screen.getByText("3 / 3")).toBeInTheDocument();
+    mock.pages = 1;
+    mock.leads = [
+      {
+        id: "last",
+        brand: "Remaining lead",
+        status: "NEW",
+        consent_route: "NONE",
+        eligibility: "CHECK",
+      },
+    ];
+    rerender(<AdminBdClient />);
+    expect(screen.getByText("1 / 1")).toBeInTheDocument();
+    expect(screen.getByText("Remaining lead")).toBeInTheDocument();
+  });
+
   it("confirms exactly the previewed split and resets pagination", async () => {
     const { user } = await previewBatch(true);
     mock.allocate.mockResolvedValueOnce(plan);
