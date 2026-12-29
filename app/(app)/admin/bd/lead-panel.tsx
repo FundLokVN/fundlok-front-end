@@ -1,5 +1,5 @@
 import { callOutcomes } from "./lead-call";
-import { OutreachMessage } from "./outreach-message";
+import { OutreachScript } from "./outreach-message";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
@@ -264,7 +264,7 @@ export function LeadPanel({
                 )}
               </section>
               {r.status !== "DO_NOT_CONTACT" && (
-                <OutreachMessage key={id} brand={r.brand} />
+                <OutreachScript key={id} lead={r} />
               )}
               <details open>
                 <summary className="cursor-pointer font-medium">
