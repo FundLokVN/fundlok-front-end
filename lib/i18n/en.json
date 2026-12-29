@@ -396,6 +396,7 @@
       "interested": "Interested",
       "invalid_row": "Check required fields, dates and values.",
       "invalid_tax": "Invalid company tax code omitted",
+      "jobTitle": "Your job title",
       "last_contact_at": "Last contact",
       "leadScope": "Owner and tier filter the totals. Other filters apply to the table only.",
       "leads": "Leads",
