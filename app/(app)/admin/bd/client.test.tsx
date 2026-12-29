@@ -7,6 +7,8 @@ import { afterEach, beforeEach, describe, it, vi, expect } from "vitest";
 import {
   act,
   cleanup,
+  fireEvent,
+  renderHook,
   waitFor,
   render,
   screen,
@@ -26,6 +28,10 @@ const mock = vi.hoisted(() => ({
   mutate: vi.fn(),
   allocate: vi.fn(),
   detail: undefined as Record<string, unknown> | undefined,
+  script: {} as { data?: unknown; error?: unknown },
+  saveScript: vi.fn(),
+  saveError: undefined as unknown,
+  readScript: vi.fn(),
   pages: 1,
 }));
 vi.mock("next/navigation", () => ({
@@ -57,7 +63,11 @@ vi.mock("../_components/UserPreviewSheet", () => ({
   UserPreviewSheet: () => null,
 }));
 vi.mock("@/services/bd.service", () => ({
-  bdService: { allocate: mock.allocate },
+  bdService: {
+    allocate: mock.allocate,
+    script: mock.readScript,
+    saveScript: mock.saveScript,
+  },
 }));
 vi.mock("@/hooks/use-bd", async (original) => ({
   ...(await original<typeof import("@/hooks/use-bd")>()),
@@ -101,10 +111,34 @@ vi.mock("@/hooks/use-bd", async (original) => ({
     ],
   }),
 
+  useScript: () => mock.script,
+  useSaveScript: () => ({ mutate: mock.saveScript, error: mock.saveError }),
   useWorkbook: () => ({ template: {} }),
   useLead: () => ({ data: mock.detail }),
   useWrite: () => ({ mutate: mock.mutate }),
 }));
+const script = {
+  job_title: "Chăm sóc khách hàng",
+  shop_line: "sản phẩm của bên mình",
+  messages: {
+    first:
+      "Chào shop {Tên thương hiệu} ạ, em là {Tên}, {chức vụ} của FundLok.\nEm có xem qua {tín hiệu cụ thể}, thấy rất hợp, nên em muốn mời {Tên thương hiệu} làm đối tác.",
+    reminder: "Nhắc lại {link_OA}",
+    welcome: "Chào mừng",
+    consent_call: "Gọi điện",
+    consent_zalo: "Nhắn Zalo",
+    no_thanks: "Cảm ơn",
+    opening: "Em là {Tên} bên FundLok",
+    close_company: "Đăng ký",
+    close_household: "Tiếc quá",
+  },
+  answers: [
+    {
+      question: "Sao em có thông tin shop?",
+      answer: "Em thấy {tín hiệu cụ thể} nên mạnh dạn nhắn ạ.",
+    },
+  ],
+};
 describe("BD", () => {
   afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => {
@@ -113,6 +147,9 @@ describe("BD", () => {
     mock.missing = false;
     mock.leads = [];
     mock.detail = undefined;
+    mock.script = { data: { script, updated_at: null } };
+    mock.saveScript.mockReset();
+    mock.saveError = undefined;
     const stored = new Map<string, string>();
     vi.stubGlobal("localStorage", {
       getItem: (k: string) => stored.get(k) ?? null,
@@ -350,7 +387,7 @@ describe("BD", () => {
     const box = screen.getByRole("textbox", { name: "First message" });
     const text = (box as HTMLTextAreaElement).value;
     expect(text).toContain(
-      "Chào shop Example $& store ạ, em là Demo Caller, Chăm sóc khách hàng",
+      "Chào shop Example $& store ạ, em là Demo Caller, Chăm sóc khách hàng của",
     );
     expect(text).toContain("mời Example $& store làm");
     await user.type(box, " Edited");
@@ -359,49 +396,169 @@ describe("BD", () => {
     expect(button("Copied")).toBeInTheDocument();
     expect(mock.mutate).not.toHaveBeenCalled();
   });
-  it("puts the typed job title in the message, keeps edits and remembers it", async () => {
-    const user = await openLead("NEW");
-    const box = screen.getByRole("textbox", { name: "First message" });
-    const title = screen.getByRole("textbox", { name: "Your job title" });
-    await user.type(box, " Edited");
-    await user.clear(title);
-    expect((box as HTMLTextAreaElement).value).toContain(
-      "Demo Caller, {chức vụ} của FundLok",
-    );
-    await user.type(title, "Trưởng phòng");
-    expect((box as HTMLTextAreaElement).value).toMatch(
-      /Demo Caller, Trưởng phòng của FundLok[^]* Edited$/,
-    );
-    cleanup();
-    await openLead("NEW");
-    expect(screen.getByRole("textbox", { name: "Your job title" })).toHaveValue(
-      "Trưởng phòng",
-    );
-  });
-  it("fills in what the sender noticed, everywhere the script uses it", async () => {
+  it("puts what the sender types in every message, keeps edits and remembers the title", async () => {
     const user = await openLead("NEW");
     expect(screen.getByRole("alert")).toHaveTextContent("Eligibility is not");
-    expect(screen.getByText(/Still to fill in/)).toHaveTextContent(
-      "{tín hiệu cụ thể}",
-    );
-    const box = screen.getByRole("textbox", { name: "First message" });
+    const box = screen.getByRole("textbox", {
+      name: "First message",
+    }) as HTMLTextAreaElement;
+    const title = screen.getByRole("textbox", { name: "Your job title" });
+    expect(box.value).toContain("Em có xem qua sản phẩm của bên mình, thấy");
     await user.type(box, " Edited");
+    await user.type(title, "Trưởng phòng");
     await user.type(
-      screen.getByRole("textbox", { name: "What you noticed about the shop" }),
+      screen.getByRole("textbox", { name: /What you looked at/ }),
       "các mẫu ví",
     );
-    expect((box as HTMLTextAreaElement).value).toMatch(
-      /Em có xem các mẫu ví của shop[^]* Edited$/,
+    expect(box.value).toMatch(
+      /Demo Caller, Trưởng phòng của FundLok[^]*xem qua các mẫu ví, thấy[^]* Edited$/,
     );
-    expect(screen.queryByText(/Still to fill in/)).toBeNull();
     await user.click(button("If they ask"));
     expect(
-      screen.getByDisplayValue(/thấy các mẫu ví nên mạnh dạn/),
+      screen.getByDisplayValue("Em thấy các mẫu ví nên mạnh dạn nhắn ạ."),
+    ).toBeInTheDocument();
+    cleanup();
+    const again = await openLead("NEW");
+    const saved = screen.getByRole("textbox", { name: "Your job title" });
+    expect(saved).toHaveValue("Trưởng phòng");
+    await again.clear(saved);
+    expect(
+      screen.getByDisplayValue(/Demo Caller, Chăm sóc khách hàng của FundLok/),
     ).toBeInTheDocument();
   });
+  it("lists a blank the sender still has to fill in", async () => {
+    await openLead("CONTACTED");
+    expect(screen.getByText(/Still to fill in/)).toHaveTextContent("{link_OA}");
+  });
+  it("lets only a system admin edit the shared script", async () => {
+    await openLead("NEW");
+    expect(screen.queryByRole("button", { name: "Edit templates" })).toBeNull();
+    cleanup();
+    mock.role = "SYSTEM_ADMIN";
+    const user = await openLead("NEW");
+    await user.click(button("Edit templates"));
+    const box = screen.getByRole("textbox", { name: "First message" });
+    expect(box).toHaveValue(script.messages.first);
+    await user.type(box, "\nMới");
+    await user.click(button("Save for everyone"));
+    expect(mock.saveScript).toHaveBeenCalledWith(
+      {
+        updated_at: null,
+        script: {
+          ...script,
+          messages: {
+            ...script.messages,
+            first: script.messages.first + "\nMới",
+          },
+        },
+      },
+      expect.anything(),
+    );
+    act(() => mock.saveScript.mock.calls[0][1].onSuccess({ script }));
+    expect(button("Copy message")).toBeInTheDocument();
+  });
+  it("keeps hand edits when a refresh of the script fails", async () => {
+    const user = await openLead("NEW");
+    await user.type(
+      screen.getByRole("textbox", { name: "First message" }),
+      " Edited",
+    );
+    mock.script = { ...mock.script, error: { status: 500 } };
+    await user.type(
+      screen.getByRole("textbox", { name: "Your job title" }),
+      "BD",
+    );
+    expect(
+      screen.getByDisplayValue(/, BD của[^]* Edited$/),
+    ).toBeInTheDocument();
+  });
+  it("warns when a rewritten message cannot take the new shop line", async () => {
+    const user = await openLead("NEW");
+    const box = screen.getByRole("textbox", { name: "First message" });
+    const text = (box as HTMLTextAreaElement).value;
+    fireEvent.change(box, {
+      target: { value: text.replace("mình, thấy", "mình và thấy") },
+    });
+    await user.type(
+      screen.getByRole("textbox", { name: /What you looked at/ }),
+      "các mẫu ví",
+    );
+    expect(screen.getByText(/by hand/)).toHaveTextContent("các mẫu ví");
+    const old = (box as HTMLTextAreaElement).value;
+    fireEvent.change(box, {
+      target: { value: old.replace("sản phẩm của bên mình", "các mẫu ví") },
+    });
+    expect(screen.queryByText(/by hand/)).toBeNull();
+  });
+  it("keeps the copy being edited through a refresh, and drops only edits of changed templates", async () => {
+    mock.role = "SYSTEM_ADMIN";
+    const user = await openLead("NEW");
+    const first = () => screen.getByRole("textbox", { name: "First message" });
+    await user.type(first(), " Edited");
+    await user.click(button("Edit templates"));
+    await user.click(button("Cancel"));
+    expect(screen.getByDisplayValue(/ Edited$/)).toBeInTheDocument();
+
+    await user.click(button("Edit templates"));
+    mock.script = { data: { script, updated_at: "2026-12-29T00:00:00Z" } };
+    mock.saveError = { status: 409, code: "BD_SCRIPT_CHANGED" };
+    await user.click(button("Save for everyone"));
+    expect(mock.saveScript.mock.calls[0][0].updated_at).toBeNull();
+    cleanup();
+
+    const again = await openLead("NEW");
+    await again.type(first(), " Edited");
+    await again.click(button("Edit templates"));
+    expect(screen.getByText(/Someone else changed/)).toBeInTheDocument();
+    await again.click(button("Save for everyone"));
+    const saved = mock.saveScript.mock.calls[1][1];
+    act(() => saved.onSuccess({ script }));
+    expect(screen.getByDisplayValue(/ Edited$/)).toBeInTheDocument();
+    await again.click(button("Edit templates"));
+    await again.click(button("Save for everyone"));
+    const messages = { ...script.messages, first: "Mới" };
+    act(() =>
+      mock.saveScript.mock.calls[2][1].onSuccess({
+        script: { ...script, messages },
+      }),
+    );
+    expect(screen.queryByDisplayValue(/ Edited$/)).toBeNull();
+  });
+  it("does not let an older read replace a saved script", async () => {
+    const { bdKeys, useScript, useSaveScript } =
+      await vi.importActual<typeof import("@/hooks/use-bd")>("@/hooks/use-bd");
+    const old = { script, updated_at: null };
+    const saved = { script, updated_at: "2026-12-29T00:00:00Z" };
+    let finishRead: (value: unknown) => void = () => {};
+    mock.readScript.mockResolvedValueOnce(old).mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishRead = resolve;
+      }),
+    );
+    mock.saveScript.mockResolvedValueOnce(saved);
+    const cache = new QueryClient();
+    const { result } = renderHook(
+      () => ({ read: useScript(), save: useSaveScript() }),
+      {
+        wrapper: ({ children }) => (
+          <QueryClientProvider client={cache}>{children}</QueryClientProvider>
+        ),
+      },
+    );
+    await waitFor(() => expect(result.current.read.data).toEqual(old));
+    act(() => void result.current.read.refetch());
+    await act(() => result.current.save.mutateAsync(old));
+    await act(async () => finishRead(old));
+    expect(cache.getQueryData(bdKeys.report("script", {}))).toEqual(saved);
+  });
+  it("says so when the script cannot be loaded", async () => {
+    mock.script = { error: { status: 500 } };
+    await openLead("NEW");
+    expect(screen.getByRole("alert")).toHaveTextContent("could not be loaded");
+  });
   it.each([
-    ["CONTACTED", "2. Reminder", /Dạ em nhắn lại một lần này/],
-    ["INTERESTED", "4. Call", /em là Demo Caller bên FundLok/],
+    ["CONTACTED", "2. Reminder", /Nhắc lại/],
+    ["INTERESTED", "4. Call", /Em là Demo Caller bên FundLok/],
   ])("opens the script of a %s lead at %s", async (status, step, text) => {
     await openLead(status);
     expect(button(step)).toHaveAttribute("aria-pressed", "true");

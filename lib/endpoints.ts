@@ -616,6 +616,8 @@ export const BD_ENDPOINTS = {
   leads: "/admin/bd/leads",
   leadsStats: "/admin/bd/leads/stats",
   allocate: "/admin/bd/leads/allocate",
+  // GET (staff) / PUT (SYSTEM_ADMIN): the outreach script everyone copies from.
+  script: "/admin/bd/leads/script",
   staff: "/admin/bd/leads/staff",
   template: "/admin/bd/leads/template",
   lead: (id: string) => "/admin/bd/leads/" + id,

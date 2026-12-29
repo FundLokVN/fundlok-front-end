@@ -264,7 +264,7 @@ export function LeadPanel({
                 )}
               </section>
               {r.status !== "DO_NOT_CONTACT" && (
-                <OutreachScript key={id} lead={r} />
+                <OutreachScript key={id} lead={r} system={system} />
               )}
               <details open>
                 <summary className="cursor-pointer font-medium">
