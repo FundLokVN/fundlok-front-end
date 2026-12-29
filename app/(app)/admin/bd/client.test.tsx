@@ -3,7 +3,7 @@ import {
   QueryClient,
   QueryClientProvider,
 } from "@tanstack/react-query";
-import { beforeEach, describe, it, vi, expect } from "vitest";
+import { afterEach, beforeEach, describe, it, vi, expect } from "vitest";
 import {
   act,
   cleanup,
@@ -106,6 +106,7 @@ vi.mock("@/hooks/use-bd", async (original) => ({
   useWrite: () => ({ mutate: mock.mutate }),
 }));
 describe("BD", () => {
+  afterEach(() => vi.unstubAllGlobals());
   beforeEach(() => {
     mock.tab = "calls";
     mock.role = "ADMIN";
@@ -346,7 +347,7 @@ describe("BD", () => {
   }
   it("copies the outreach message with the names filled in and edits kept", async () => {
     const user = await openLead("NEW");
-    const box = screen.getByRole("textbox", { name: "Message template" });
+    const box = screen.getByRole("textbox", { name: "First message" });
     const text = (box as HTMLTextAreaElement).value;
     expect(text).toContain(
       "Chào shop Example $& store ạ, em là Demo Caller, Chăm sóc khách hàng",
@@ -360,7 +361,7 @@ describe("BD", () => {
   });
   it("puts the typed job title in the message, keeps edits and remembers it", async () => {
     const user = await openLead("NEW");
-    const box = screen.getByRole("textbox", { name: "Message template" });
+    const box = screen.getByRole("textbox", { name: "First message" });
     const title = screen.getByRole("textbox", { name: "Your job title" });
     await user.type(box, " Edited");
     await user.clear(title);
@@ -376,6 +377,60 @@ describe("BD", () => {
     expect(screen.getByRole("textbox", { name: "Your job title" })).toHaveValue(
       "Trưởng phòng",
     );
+  });
+  it("fills in what the sender noticed, everywhere the script uses it", async () => {
+    const user = await openLead("NEW");
+    expect(screen.getByRole("alert")).toHaveTextContent("Eligibility is not");
+    expect(screen.getByText(/Still to fill in/)).toHaveTextContent(
+      "{tín hiệu cụ thể}",
+    );
+    const box = screen.getByRole("textbox", { name: "First message" });
+    await user.type(box, " Edited");
+    await user.type(
+      screen.getByRole("textbox", { name: "What you noticed about the shop" }),
+      "các mẫu ví",
+    );
+    expect((box as HTMLTextAreaElement).value).toMatch(
+      /Em có xem các mẫu ví của shop[^]* Edited$/,
+    );
+    expect(screen.queryByText(/Still to fill in/)).toBeNull();
+    await user.click(button("If they ask"));
+    expect(
+      screen.getByDisplayValue(/thấy các mẫu ví nên mạnh dạn/),
+    ).toBeInTheDocument();
+  });
+  it.each([
+    ["CONTACTED", "2. Reminder", /Dạ em nhắn lại một lần này/],
+    ["INTERESTED", "4. Call", /em là Demo Caller bên FundLok/],
+  ])("opens the script of a %s lead at %s", async (status, step, text) => {
+    await openLead(status);
+    expect(button(step)).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByDisplayValue(text)).toBeInTheDocument();
+  });
+  it("copies the picture as a PNG", async () => {
+    const user = await openLead("NEW");
+    const png = new Blob(["png"], { type: "image/png" });
+    const fetched = vi.fn().mockResolvedValue({ ok: true, blob: () => png });
+    vi.stubGlobal("fetch", fetched);
+    const items: Record<string, Promise<Blob>>[] = [];
+    vi.stubGlobal(
+      "ClipboardItem",
+      class {
+        constructor(data: Record<string, Promise<Blob>>) {
+          items.push(data);
+        }
+      },
+    );
+    const write = vi
+      .spyOn(navigator.clipboard, "write")
+      .mockResolvedValue(undefined);
+    await user.click(button("Copy picture"));
+    expect(fetched).toHaveBeenCalledWith(
+      "/images/outreach/how-fundlok-works-vi.png",
+    );
+    expect(write).toHaveBeenCalledTimes(1);
+    expect(await items[0]["image/png"]).toBe(png);
+    expect(button("Copied")).toBeInTheDocument();
   });
   it("offers no outreach message for an opted-out lead", async () => {
     await openLead("DO_NOT_CONTACT");

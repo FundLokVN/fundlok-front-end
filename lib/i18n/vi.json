@@ -407,8 +407,6 @@
       "member": "Thành viên",
       "memberCalls": "Ghi cuộc gọi thành viên tại mục Người dùng.",
       "members_total": "Thành viên",
-      "messageHint": "Điền các phần còn trong dấu ngoặc nhọn trước khi sao chép. Nội dung sửa ở đây không được lưu.",
-      "messageTemplate": "Mẫu tin nhắn",
       "month_needed": "Tháng cần vốn",
       "myLeads": "Khách hàng của tôi",
       "need_vnd": "Nhu cầu vốn (VND)",
@@ -441,6 +439,49 @@
       "role": "Vai trò",
       "row": "Dòng",
       "save": "Lưu",
+      "script": {
+        "copyPicture": "Sao chép hình",
+        "heading": "Kịch bản tiếp cận",
+        "messages": {
+          "answer": "Câu trả lời",
+          "closeCompany": "Nếu phù hợp",
+          "closeHousehold": "Nếu là hộ kinh doanh",
+          "consentCall": "Nếu khách chọn gọi điện",
+          "consentZalo": "Nếu khách chọn nhắn Zalo",
+          "first": "Tin nhắn đầu tiên",
+          "noThanks": "Nếu khách từ chối",
+          "opening": "Mở đầu cuộc gọi",
+          "reminder": "Nhắc lại, chỉ một lần",
+          "welcome": "Lời chào"
+        },
+        "missing": "Còn cần điền:",
+        "notEligible": "Khách hàng này chưa được đánh dấu đủ điều kiện. Kiểm tra công ty trước khi nhắn tin.",
+        "notFit": {
+          "1": "Chưa phù hợp: không phải công ty TNHH hoặc cổ phần, doanh thu dưới 24 tháng, hoặc không có hoá đơn điện tử.",
+          "2": "Chưa phù hợp: doanh thu trên 1 tỷ nhiều mỗi tháng và cần hơn 100 triệu.",
+          "3": "Chưa phù hợp: cần hơn 100 triệu, và riêng 100 triệu không đủ giúp.",
+          "4": "Đang trễ một khoản vay khác: nhắn Loc ngay trong ngày."
+        },
+        "picture": "Hình gửi kèm",
+        "pictureAlt": "Cách FundLok hoạt động",
+        "signal": "Điều bạn chú ý ở shop",
+        "steps": {
+          "call": "4. Gọi điện",
+          "close": "5. Chốt",
+          "first": "1. Tin đầu tiên",
+          "questions": "Nếu khách hỏi",
+          "reminder": "2. Nhắc lại",
+          "welcome": "3. Chào trên OA"
+        },
+        "tips": {
+          "call": "Chỉ gọi sau khi shop đồng ý, trong 1 ngày làm việc. Đọc mục cần kiểm tra trước khi gọi.",
+          "close": "Gửi liên kết đăng ký sau cuộc gọi, và chỉ gửi cho công ty đạt điều kiện. Giấy tờ nộp trên nền tảng, không gửi qua chat.",
+          "first": "Dán tin nhắn vào Zalo, rồi sao chép và dán hình. Tối đa 10 tin đầu tiên mỗi ngày, thứ Hai đến thứ Sáu, 9:30 đến 18:00.",
+          "questions": "Không hứa duyệt, lãi suất hay ngày có vốn. Không nêu tên ngân hàng, luật hay nghị định. Nếu khách yêu cầu dừng, ghi nhận không liên hệ ngay trong ngày. Câu hỏi về giấy phép hoặc câu chưa có ở đây thì hỏi Loc.",
+          "reminder": "Chỉ gửi một lần, sau 3 ngày làm việc không có phản hồi. Vẫn không trả lời thì dừng.",
+          "welcome": "Dành cho shop nhắn vào OA FundLok. Trả lời trong vòng một giờ. Chụp màn hình lời đồng ý và ghi lại ở đây. Nếu khách muốn xem thêm trước, gửi www.fundlok.com/rate và hỏi lại một lần."
+        }
+      },
       "scrub": "Xóa lịch sử và chỉ giữ thông tin cần thiết để tránh liên hệ lại?",
       "search": "Tìm kiếm",
       "segment": "Phân khúc",

@@ -407,8 +407,6 @@
       "member": "Member",
       "memberCalls": "Log member calls under Users.",
       "members_total": "Members",
-      "messageHint": "Fill in anything still in curly brackets before you copy. Edits here are not saved.",
-      "messageTemplate": "Message template",
       "month_needed": "Month needed",
       "myLeads": "My leads",
       "need_vnd": "Amount needed (VND)",
@@ -441,6 +439,49 @@
       "role": "Role",
       "row": "Row",
       "save": "Save",
+      "script": {
+        "copyPicture": "Copy picture",
+        "heading": "Outreach script",
+        "messages": {
+          "answer": "Your reply",
+          "closeCompany": "If it is a fit",
+          "closeHousehold": "If it is a household business",
+          "consentCall": "If they pick a call",
+          "consentZalo": "If they pick Zalo",
+          "first": "First message",
+          "noThanks": "If they say no thanks",
+          "opening": "Open the call with",
+          "reminder": "Reminder, once only",
+          "welcome": "Welcome"
+        },
+        "missing": "Still to fill in:",
+        "notEligible": "Eligibility is not Yes for this lead. Check the company before you message it.",
+        "notFit": {
+          "1": "Not a fit yet: not a TNHH or CP company, under 24 months of revenue, or no e-invoices.",
+          "2": "Not a fit yet: well over 1 billion VND a month and needing more than 100 million.",
+          "3": "Not a fit yet: needs over 100 million, and 100 million alone won’t help.",
+          "4": "Late on another loan: message Loc the same day."
+        },
+        "picture": "Picture to send with it",
+        "pictureAlt": "How FundLok works, in Vietnamese",
+        "signal": "What you noticed about the shop",
+        "steps": {
+          "call": "4. Call",
+          "close": "5. Close",
+          "first": "1. First message",
+          "questions": "If they ask",
+          "reminder": "2. Reminder",
+          "welcome": "3. OA welcome"
+        },
+        "tips": {
+          "call": "Only after the shop says yes, within 1 working day. Read “Check before calling” first.",
+          "close": "Send the sign-up link after the call, and only to companies that pass the fit check. Documents go on the platform, never by chat.",
+          "first": "Paste the message in Zalo, then copy and paste the picture. At most 10 first messages a day, Monday to Friday, 9:30 to 18:00.",
+          "questions": "Never promise approval, a rate or a date. Never name a bank, a law or a decree. If they ask you to stop, log Do not contact the same day. For licence questions or anything not listed, ask Loc.",
+          "reminder": "Send it once, after 3 working days without a reply. Still nothing? Stop.",
+          "welcome": "For a shop that writes to the FundLok OA. Reply within the hour. Save a screenshot of the yes and log it here. If they want to see more first, send www.fundlok.com/rate and ask once more."
+        }
+      },
       "scrub": "Remove the history and retain only the details needed to prevent future outreach?",
       "search": "Search",
       "segment": "Segment",
