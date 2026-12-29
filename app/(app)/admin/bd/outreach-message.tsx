@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { useCurrentUser } from "@/hooks/use-authentication";
 import { useToast } from "@/hooks/use-toast";
 import { CONTROL_HOVER } from "@/lib/ui-tokens";
-import { card, useLabels } from "./shared";
+import { card, control, useLabels } from "./shared";
 
 // Sent to Vietnamese shops as is, so it stays Vietnamese in both UI languages.
 const TEMPLATE = `Chào shop {Tên thương hiệu} ạ, em là {Tên}, {chức vụ} của FundLok (www.fundlok.com). FundLok là nền tảng cho vay ngang hàng (P2P lending), vừa mới ra mắt ạ.
@@ -20,18 +20,46 @@ Hiện FundLok nhận công ty TNHH hoặc cổ phần, có doanh thu từ 24 th
 Khi hồ sơ đạt và khoản vay lên sàn, FundLok bắt tay vào làm marketing cho shop liền, có cả chạy quảng cáo để nhiều người biết đến shop hơn, shop không cần đợi có vốn đâu ạ. Còn góp vốn hay không là do nhà đầu tư quyết định, nên có thể cần chút thời gian và em xin phép chưa hẹn trước ngày. Có tin gì mới em sẽ báo shop ngay nha.
 Shop thấy sao ạ? Nếu anh chị cần thêm thông tin thì cứ nhắn lại trực tiếp cho em ạ, em sẽ tư vấn thêm những bước tiếp theo.`;
 
+const TITLE_KEY = "bd-outreach-job-title";
+function savedTitle() {
+  try {
+    const saved = window.localStorage.getItem(TITLE_KEY);
+    if (saved !== null) return saved;
+  } catch {
+    // Storage blocked: use the default.
+  }
+  return "Chăm sóc khách hàng";
+}
+// How the job title appears in the message; an empty field leaves the blank.
+const titlePart = (title: string) =>
+  `, ${title.trim() || "{chức vụ}"} của FundLok`;
+
 export function OutreachMessage({ brand }: { brand: string }) {
   const { label } = useLabels();
   const { toast } = useToast();
   const { data: user } = useCurrentUser();
+  // Rendered only after a lead is opened, so never on the server.
+  const [title, setTitle] = useState(savedTitle);
   const [draft, setDraft] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const text =
     draft ??
-    TEMPLATE.replaceAll("{Tên thương hiệu}", () => brand).replace(
-      "{Tên}",
-      (blank) => user?.full_name || blank,
-    );
+    TEMPLATE.replace(titlePart(""), () => titlePart(title))
+      .replaceAll("{Tên thương hiệu}", () => brand)
+      .replace("{Tên}", (blank) => user?.full_name || blank);
+
+  function changeTitle(next: string) {
+    // Keep manual edits: swap only the job title inside them.
+    if (draft !== null)
+      setDraft(draft.replace(titlePart(title), () => titlePart(next)));
+    setTitle(next);
+    setCopied(false);
+    try {
+      window.localStorage.setItem(TITLE_KEY, next);
+    } catch {
+      // Storage blocked: the title just isn't remembered.
+    }
+  }
 
   async function copy() {
     try {
@@ -59,6 +87,15 @@ export function OutreachMessage({ brand }: { brand: string }) {
         </Button>
       </div>
       <p className="text-sm text-muted-foreground">{label("messageHint")}</p>
+      <label className="grid gap-1 text-sm">
+        {label("jobTitle")}
+        <input
+          className={control}
+          maxLength={100}
+          value={title}
+          onChange={(e) => changeTitle(e.target.value)}
+        />
+      </label>
       <Textarea
         lang="vi"
         className="field-sizing-fixed"

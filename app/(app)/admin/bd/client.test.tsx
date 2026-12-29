@@ -4,7 +4,14 @@ import {
   QueryClientProvider,
 } from "@tanstack/react-query";
 import { beforeEach, describe, it, vi, expect } from "vitest";
-import { act, waitFor, render, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  waitFor,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import en from "@/lib/i18n/en.json";
 import { AdminNavigation } from "../_components/AdminNavigation";
@@ -105,6 +112,11 @@ describe("BD", () => {
     mock.missing = false;
     mock.leads = [];
     mock.detail = undefined;
+    const stored = new Map<string, string>();
+    vi.stubGlobal("localStorage", {
+      getItem: (k: string) => stored.get(k) ?? null,
+      setItem: (k: string, v: string) => stored.set(k, v),
+    });
     mock.mutate.mockReset();
     mock.pages = 1;
     mock.allocate.mockReset();
@@ -337,7 +349,7 @@ describe("BD", () => {
     const box = screen.getByRole("textbox", { name: "Message template" });
     const text = (box as HTMLTextAreaElement).value;
     expect(text).toContain(
-      "Chào shop Example $& store ạ, em là Demo Caller, {chức vụ}",
+      "Chào shop Example $& store ạ, em là Demo Caller, Chăm sóc khách hàng",
     );
     expect(text).toContain("mời Example $& store làm");
     await user.type(box, " Edited");
@@ -345,6 +357,25 @@ describe("BD", () => {
     expect(await navigator.clipboard.readText()).toBe(text + " Edited");
     expect(button("Copied")).toBeInTheDocument();
     expect(mock.mutate).not.toHaveBeenCalled();
+  });
+  it("puts the typed job title in the message, keeps edits and remembers it", async () => {
+    const user = await openLead("NEW");
+    const box = screen.getByRole("textbox", { name: "Message template" });
+    const title = screen.getByRole("textbox", { name: "Your job title" });
+    await user.type(box, " Edited");
+    await user.clear(title);
+    expect((box as HTMLTextAreaElement).value).toContain(
+      "Demo Caller, {chức vụ} của FundLok",
+    );
+    await user.type(title, "Trưởng phòng");
+    expect((box as HTMLTextAreaElement).value).toMatch(
+      /Demo Caller, Trưởng phòng của FundLok[^]* Edited$/,
+    );
+    cleanup();
+    await openLead("NEW");
+    expect(screen.getByRole("textbox", { name: "Your job title" })).toHaveValue(
+      "Trưởng phòng",
+    );
   });
   it("offers no outreach message for an opted-out lead", async () => {
     await openLead("DO_NOT_CONTACT");
