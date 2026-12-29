@@ -18,6 +18,7 @@ const mock = vi.hoisted(() => ({
   leads: [] as Array<Record<string, unknown>>,
   mutate: vi.fn(),
   allocate: vi.fn(),
+  detail: undefined as Record<string, unknown> | undefined,
   pages: 1,
 }));
 vi.mock("next/navigation", () => ({
@@ -40,7 +41,9 @@ vi.mock("@/lib/i18n", () => ({
   }),
 }));
 vi.mock("@/hooks/use-authentication", () => ({
-  useCurrentUser: () => ({ data: { role: mock.role } }),
+  useCurrentUser: () => ({
+    data: { role: mock.role, full_name: "Demo Caller" },
+  }),
   useRequireAuth: () => ({ user: { role: mock.role } }),
 }));
 vi.mock("../_components/UserPreviewSheet", () => ({
@@ -92,7 +95,7 @@ vi.mock("@/hooks/use-bd", async (original) => ({
   }),
 
   useWorkbook: () => ({ template: {} }),
-  useLead: () => ({}),
+  useLead: () => ({ data: mock.detail }),
   useWrite: () => ({ mutate: mock.mutate }),
 }));
 describe("BD", () => {
@@ -101,6 +104,7 @@ describe("BD", () => {
     mock.role = "ADMIN";
     mock.missing = false;
     mock.leads = [];
+    mock.detail = undefined;
     mock.mutate.mockReset();
     mock.pages = 1;
     mock.allocate.mockReset();
@@ -311,6 +315,41 @@ describe("BD", () => {
       screen.queryByRole("button", { name: /Log a call with/ }),
     ).toBeNull();
     expect(screen.getByRole("combobox", { name: "BD call" })).toBeTruthy();
+  });
+  async function openLead(status: string) {
+    mock.tab = "outreach";
+    const lead = {
+      id: "demo",
+      brand: "Example $& store",
+      status,
+      consent_route: "NONE",
+      eligibility: "CHECK",
+    };
+    mock.leads = [lead];
+    mock.detail = { ...lead, suggestions: [], activities: [] };
+    const user = userEvent.setup();
+    render(<AdminBdClient />);
+    await user.click(screen.getByText(lead.brand));
+    return user;
+  }
+  it("copies the outreach message with the names filled in and edits kept", async () => {
+    const user = await openLead("NEW");
+    const box = screen.getByRole("textbox", { name: "Message template" });
+    const text = (box as HTMLTextAreaElement).value;
+    expect(text).toContain(
+      "Chào shop Example $& store ạ, em là Demo Caller, {chức vụ}",
+    );
+    expect(text).toContain("mời Example $& store làm");
+    await user.type(box, " Edited");
+    await user.click(button("Copy message"));
+    expect(await navigator.clipboard.readText()).toBe(text + " Edited");
+    expect(button("Copied")).toBeInTheDocument();
+    expect(mock.mutate).not.toHaveBeenCalled();
+  });
+  it("offers no outreach message for an opted-out lead", async () => {
+    await openLead("DO_NOT_CONTACT");
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Copy message" })).toBeNull();
   });
   it("keeps opted-out numbers visible without a dial link", () => {
     const { rerender } = render(<Phone value="0900000000" status="NEW" />);
