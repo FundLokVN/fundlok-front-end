@@ -302,6 +302,7 @@
       "BD_LINK_STAFF_ACCOUNT": "Staff accounts cannot be linked.",
       "BD_OFFLINE": "You’re offline. Nothing was sent. Reconnect and try again.",
       "BD_OWNER_NOT_STAFF": "Choose an active staff account.",
+      "BD_SCRIPT_CHANGED": "Someone else changed the script while you were editing. Copy your changes, press Cancel, then open Edit templates again.",
       "CALL": "Call",
       "CHECK": "Check first",
       "CONTACTED": "Contacted",
@@ -440,16 +441,24 @@
       "row": "Row",
       "save": "Save",
       "script": {
+        "cancel": "Cancel",
         "copyPicture": "Copy picture",
+        "defaults": {
+          "job_title": "Default job title",
+          "shop_line": "Default shop line"
+        },
+        "edit": "Edit templates",
+        "editHint": "Changes apply to every lead and every colleague. Keep the parts in curly brackets: the brand, the sender’s name, the job title and the shop line are filled in automatically.",
         "heading": "Outreach script",
+        "loading": "Loading the outreach script…",
         "messages": {
           "answer": "Your reply",
-          "closeCompany": "If it is a fit",
-          "closeHousehold": "If it is a household business",
-          "consentCall": "If they pick a call",
-          "consentZalo": "If they pick Zalo",
+          "close_company": "If it is a fit",
+          "close_household": "If it is a household business",
+          "consent_call": "If they pick a call",
+          "consent_zalo": "If they pick Zalo",
           "first": "First message",
-          "noThanks": "If they say no thanks",
+          "no_thanks": "If they say no thanks",
           "opening": "Open the call with",
           "reminder": "Reminder, once only",
           "welcome": "Welcome"
@@ -462,9 +471,11 @@
           "3": "Not a fit yet: needs over 100 million, and 100 million alone won’t help.",
           "4": "Late on another loan: message Loc the same day."
         },
+        "outdated": "You rewrote this part by hand, so put this in yourself:",
         "picture": "Picture to send with it",
         "pictureAlt": "How FundLok works, in Vietnamese",
-        "signal": "What you noticed about the shop",
+        "save": "Save for everyone",
+        "signal": "What you looked at (optional)",
         "steps": {
           "call": "4. Call",
           "close": "5. Close",
@@ -480,7 +491,8 @@
           "questions": "Never promise approval, a rate or a date. Never name a bank, a law or a decree. If they ask you to stop, log Do not contact the same day. For licence questions or anything not listed, ask Loc.",
           "reminder": "Send it once, after 3 working days without a reply. Still nothing? Stop.",
           "welcome": "For a shop that writes to the FundLok OA. Reply within the hour. Save a screenshot of the yes and log it here. If they want to see more first, send www.fundlok.com/rate and ask once more."
-        }
+        },
+        "unavailable": "The outreach script could not be loaded. Close this lead and try again."
       },
       "scrub": "Remove the history and retain only the details needed to prevent future outreach?",
       "search": "Search",

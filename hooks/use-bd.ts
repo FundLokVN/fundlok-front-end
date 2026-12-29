@@ -60,6 +60,28 @@ export function useLead(id: string) {
     retry: false,
   });
 }
+export function useScript() {
+  return useQuery({
+    queryKey: bdKeys.report("script", {}),
+    queryFn: bdService.script,
+    retry: false,
+  });
+}
+export function useSaveScript() {
+  const cache = useQueryClient();
+  return useMutation({
+    mutationFn: bdService.saveScript,
+    onSuccess: async (saved) => {
+      const queryKey = bdKeys.report("script", {});
+      // A read that started before the save must not land on top of it.
+      await cache.cancelQueries({ queryKey });
+      cache.setQueryData(queryKey, saved);
+    },
+    // Someone else saved first, so the copy on screen is out of date.
+    onError: () =>
+      cache.invalidateQueries({ queryKey: bdKeys.report("script", {}) }),
+  });
+}
 export function useWrite() {
   const cache = useQueryClient();
   return useMutation({

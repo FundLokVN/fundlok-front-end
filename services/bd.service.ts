@@ -107,7 +107,29 @@ function listOptions({ search, ...params }: Params) {
     ? { params, headers: { "X-BD-Search": encodeURIComponent(String(search)) } }
     : { params };
 }
+export type Script = {
+  job_title: string;
+  shop_line: string;
+  messages: Record<
+    | "first"
+    | "reminder"
+    | "welcome"
+    | "consent_call"
+    | "consent_zalo"
+    | "no_thanks"
+    | "opening"
+    | "close_company"
+    | "close_household",
+    string
+  >;
+  answers: { question: string; answer: string }[];
+};
+export type ScriptState = { script: Script; updated_at: string | null };
 export const bdService = {
+  script: () => apiClient.get<ScriptState>(paths.script),
+  // updated_at as it was read: the backend refuses to overwrite a newer script.
+  saveScript: (body: ScriptState) =>
+    apiClient.put<ScriptState>(paths.script, body),
   calls: (params: Params) =>
     apiClient.get<Page<Call>>(paths.calls, listOptions(params)),
   callsStats: (params: Params) =>
