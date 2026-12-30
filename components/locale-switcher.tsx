@@ -72,6 +72,10 @@ export function LocaleSwitcher({
         // other language's server-rendered <title> and canonical (see
         // setLocale in lib/i18n).
         //
+        // Before hydration, or in a new tab, the browser follows the href
+        // without running this; proxy.ts recognises that switch and writes
+        // the cookie itself (isLanguageSwitch).
+        //
         // The blog has no English URL: there the English option links to the
         // English home page, and is not marked as this page's translation.
         if (route.locale !== null) {

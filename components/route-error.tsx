@@ -17,7 +17,7 @@ export default function Error({
   error: Error & { digest?: string };
   retry: () => void;
 }) {
-  const { t } = useTranslations();
+  const { t, localize } = useTranslations();
 
   useEffect(() => {
     console.error(error);
@@ -43,7 +43,7 @@ export default function Error({
         <div className="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
           <Button onClick={() => retry()}>{t("errorPage.retry")}</Button>
           <Button asChild variant="outline">
-            <Link href="/">{t("common.backToHome")}</Link>
+            <Link href={localize("/")}>{t("common.backToHome")}</Link>
           </Button>
         </div>
       </div>

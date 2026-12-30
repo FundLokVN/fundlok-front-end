@@ -11,6 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import {
   LOCALE_COOKIE,
+  localeCookie,
   localeSwitchPath,
   localizedHref,
   localizedPath,
@@ -27,10 +28,6 @@ export const LOCALE_COOKIE_NAME = LOCALE_COOKIE;
 
 export const supportedLocales = ["en", "vi"] as const;
 
-/** One year, so a returning visitor keeps the language they chose. */
-function writeLocaleCookie(locale: string): void {
-  document.cookie = `${LOCALE_COOKIE_NAME}=${locale}; path=/; max-age=31536000; samesite=lax`;
-}
 export type Locale = (typeof supportedLocales)[number];
 
 export type MessageTree = typeof en;
@@ -176,7 +173,7 @@ export function LocaleProvider({
     (nextLocale: Locale) => {
       // The cookie is written HERE, synchronously, rather than in an effect
       // keyed on `locale`. Everything below depends on the order.
-      writeLocaleCookie(nextLocale);
+      document.cookie = localeCookie(nextLocale);
       setLocaleState(nextLocale);
 
       // A public page has a URL per language: switching means going to the

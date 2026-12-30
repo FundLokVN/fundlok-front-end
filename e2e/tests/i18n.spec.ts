@@ -180,4 +180,33 @@ test.describe("switching language on the marketing site", () => {
       }),
     ).toBeVisible();
   });
+
+  /**
+   * The switcher's options are links that also run script. Until the page
+   * hydrates only the link works, and the cookie still names the old language,
+   * so the proxy used to redirect the visitor back to the page they were
+   * leaving. JavaScript is off here so that window is every click, not a race.
+   */
+  test.describe("before the page's script has loaded", () => {
+    test.use({ javaScriptEnabled: false });
+
+    test("a click on the switcher still changes the language", async ({
+      page,
+      context,
+    }) => {
+      await useLocale(context, "en");
+      await page.goto("/");
+      await page.getByRole("link", { name: "Vietnamese" }).click();
+      await expect(page).toHaveURL("/");
+      await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+
+      await page.getByRole("link", { name: "Tiếng Anh" }).click();
+      await expect(page).toHaveURL("/en");
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
+
+      // The choice sticks, exactly as a click after hydration would.
+      await page.goto("/faq");
+      await expect(page).toHaveURL("/en/faq");
+    });
+  });
 });
