@@ -49,8 +49,14 @@ const stubFile = (name: string) => ({
 });
 
 async function openWizard(page: Page) {
+  // The dashboard arrives as server-rendered HTML, so its file inputs exist
+  // before React does, and a file set on one then is silently lost. The wizard
+  // asks for the KYB certificate as it mounts in the browser: once that request
+  // goes out, its inputs are live.
+  const hydrated = page.waitForRequest("**/api/gverify/kyb/certificate");
   await page.goto("/dashboard");
   await settle(page);
+  await hydrated;
   await expect(
     page.getByText(t("dashboard.sme.submitLoanApplication")),
   ).toBeVisible();
