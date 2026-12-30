@@ -7,6 +7,7 @@ import { RefreshCw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   adminFundingKeys,
+  useAdminDuplicateReceipts,
   useAdminOverdueRepayments,
 } from "@/hooks/use-admin-funding";
 import { useRequireAuth } from "@/hooks/use-authentication";
@@ -37,6 +38,7 @@ import {
 } from "@/services/admin-funding.service";
 import { AdminPageLoader } from "../_components/AdminPageLoader";
 import { ActivityLog } from "./_components/ActivityLog";
+import { DuplicateReceipts } from "./_components/DuplicateReceipts";
 import { FeeInvoiceSheet } from "./_components/FeeInvoiceSheet";
 import { FeeInvoicesTable } from "./_components/FeeInvoicesTable";
 import { FundingRoundsTable } from "./_components/FundingRoundsTable";
@@ -44,12 +46,14 @@ import { LateCount, OverdueRepayments } from "./_components/OverdueRepayments";
 import { RepaymentQueue } from "./_components/RepaymentQueue";
 import { TransferQueue } from "./_components/TransferQueue";
 
-type Tab = "rounds" | "transfers" | "repayments" | "fees" | "activity";
+type Tab =
+  "rounds" | "transfers" | "duplicates" | "repayments" | "fees" | "activity";
 // The tabs `?tab=` can open: the overview's "View all" links and the
 // assistant's "open this screen" links land on these.
 const LINKABLE_TABS: readonly Tab[] = [
   "rounds",
   "transfers",
+  "duplicates",
   "repayments",
   "fees",
   "activity",
@@ -58,7 +62,9 @@ const LINKABLE_TABS: readonly Tab[] = [
 // The admin Transactions tab. "Open rounds" is every funding round taking
 // investment, with what it has raised and how many of its tickets wait on
 // staff. "Transfers" is every investor ticket: a receipt to read and a review
-// to decide come first. Clicking a round opens its transfers. "Repayments" is
+// to decide come first. Clicking a round opens its transfers. "Duplicate
+// receipts" is every refused receipt FundLok had already seen, until staff
+// close it with a note. "Repayments" is
 // every receipt a business uploaded when it repaid an investor, waiting ones
 // first, under a red list of every ticket a business has not repaid on time
 // (the tab carries their count in red from any tab). "Service fees" is each closed round's 3% (+ VAT) fee to FundLok with
@@ -91,6 +97,10 @@ export default function AdminTransactionsClient() {
   // Called before the admin check below (hooks cannot follow an early return),
   // so it waits for it.
   const { data: overdue } = useAdminOverdueRepayments(
+    Boolean(user && isAdminRole(user.role)),
+  );
+
+  const { data: duplicates } = useAdminDuplicateReceipts(
     Boolean(user && isAdminRole(user.role)),
   );
 
@@ -132,6 +142,20 @@ export default function AdminTransactionsClient() {
           </TabsTrigger>
           <TabsTrigger value="transfers">
             {t("admin.transactions.tabTransfers")}
+          </TabsTrigger>
+          <TabsTrigger value="duplicates">
+            {t("admin.transactions.tabDuplicates")}
+            {duplicates && duplicates.length > 0 && (
+              <span
+                className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-muted-foreground/20 px-1 text-[10px] font-semibold tabular-nums leading-none text-foreground"
+                aria-label={t("admin.transactions.duplicates.tabCount", {
+                  count: duplicates.length,
+                })}
+                data-testid="duplicate-count"
+              >
+                {duplicates.length}
+              </span>
+            )}
           </TabsTrigger>
           <TabsTrigger value="repayments">
             {t("admin.transactions.tabRepayments")}
@@ -233,6 +257,18 @@ export default function AdminTransactionsClient() {
               status={transferFilter}
               windowId={round?.id}
             />
+          </div>
+        </TabsContent>
+
+        <TabsContent value="duplicates">
+          <div className="rounded-lg border bg-card">
+            <div className="flex flex-col gap-2 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">
+                {t("admin.transactions.duplicates.intro")}
+              </p>
+              <RefetchButton queryKey={adminFundingKeys.duplicateReceipts()} />
+            </div>
+            <DuplicateReceipts />
           </div>
         </TabsContent>
 

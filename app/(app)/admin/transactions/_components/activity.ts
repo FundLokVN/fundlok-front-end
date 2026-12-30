@@ -48,6 +48,8 @@ export function activityKind(entry: AdminFundingActivity): {
       return { key: "repaymentMarked", tone: "neutral" };
     case "INVESTMENT_REPORTED_MISSING":
       return { key: "reportedMissing", tone: "review" };
+    case "DUPLICATE_RECEIPT_REVIEWED":
+      return { key: "duplicateReviewed", tone: "neutral" };
     case "REPAYMENT_RECEIPT_VIEWED":
       return { key: "repaymentViewed", tone: "neutral" };
     default:

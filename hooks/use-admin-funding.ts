@@ -13,6 +13,8 @@ import type { AdminTable } from "@/services/admin.service";
 import {
   adminFundingService,
   type AdminActivityParams,
+  type AdminDuplicateReceipt,
+  type AdminDuplicateReview,
   type AdminFeeInvoice,
   type AdminFundingActivity,
   type AdminFundingAnalytics,
@@ -46,6 +48,8 @@ export const adminFundingKeys = {
     [...adminFundingKeys.all, "activity", params] as const,
   repaymentPreview: (trancheId: string) =>
     [...adminFundingKeys.all, "repayment-preview", trancheId] as const,
+  duplicateReceipts: () =>
+    [...adminFundingKeys.all, "duplicate-receipts"] as const,
   repayments: (params: AdminRepaymentListParams) =>
     [...adminFundingKeys.all, "repayments", params] as const,
   // Under "repayments" so the Repayments tab's refresh reloads it too.
@@ -165,6 +169,41 @@ export function useApproveLateMoney() {
     onSettled: () => {
       void queryClient.invalidateQueries({ queryKey: adminFundingKeys.all });
       void queryClient.invalidateQueries({ queryKey: fundingKeys.all });
+    },
+  });
+}
+
+// Receipts FundLok had already seen, waiting for staff. Read on the
+// Transactions page itself so the tab can show its count from any tab.
+export function useAdminDuplicateReceipts(enabled = true) {
+  return useQuery<AdminDuplicateReceipt[], ApiError>({
+    queryKey: adminFundingKeys.duplicateReceipts(),
+    queryFn: () => adminFundingService.listDuplicateReceipts(),
+    enabled,
+    staleTime: 60 * 1000,
+    retry: false,
+  });
+}
+
+/** Closes a duplicate with a note: it leaves the list and joins the log. */
+export function useReviewDuplicateReceipt() {
+  const queryClient = useQueryClient();
+  return useMutation<
+    AdminDuplicateReview,
+    ApiError,
+    { duplicateEventId: string; note: string }
+  >({
+    mutationFn: ({ duplicateEventId, note }) =>
+      adminFundingService.reviewDuplicateReceipt(duplicateEventId, note),
+    // Only what a review changes. Everything under `all` would refetch the
+    // receipts still open in the panel, and each fetch is audited as a view.
+    onSuccess: () => {
+      void queryClient.invalidateQueries({
+        queryKey: adminFundingKeys.duplicateReceipts(),
+      });
+      void queryClient.invalidateQueries({
+        queryKey: [...adminFundingKeys.all, "activity"],
+      });
     },
   });
 }
