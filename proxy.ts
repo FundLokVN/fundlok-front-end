@@ -10,6 +10,7 @@ import {
   LOCALE_COOKIE,
   LOCALE_HEADER,
   isMarketingPath,
+  localeCookie,
   localizedPath,
   marketingRoute,
   parseLocalePath,
@@ -230,8 +231,36 @@ function applyRefreshedCookies(request: NextRequest, setCookies: string[]) {
   }
 }
 
+// Did the visitor get here through the language switcher's link, without its
+// script? The switcher writes the cookie and then navigates, but until the page
+// hydrates (or in a new tab, or with JavaScript off) the browser just follows
+// the href, and the cookie still names the language being left.
+//
+// The Referer tells that apart from someone arriving on the other language's
+// URL: it is the SAME page of this site in the other language, which only the
+// switcher links to (every other internal link goes through localize(); an
+// unlocalized one to its own page would count as a switch). Browsers send the full path same-origin under our
+// Referrer-Policy (next.config.ts); without one the cookie decides, as before.
+function isLanguageSwitch(
+  request: NextRequest,
+  route: ParsedLocalePath,
+): boolean {
+  const referer = request.headers.get("referer");
+  if (!referer || !URL.canParse(referer)) return false;
+  const from = new URL(referer);
+  // The Host header, not nextUrl: Next normalises nextUrl's hostname.
+  if (from.host !== request.headers.get("host")) return false;
+  const previous = parseLocalePath(from.pathname);
+  return (
+    previous.locale !== null &&
+    previous.locale !== route.locale &&
+    previous.path === route.path
+  );
+}
+
 export async function proxy(request: NextRequest) {
-  // Set-Cookie lines from a session refresh made while routing this request.
+  // Set-Cookie lines from a session refresh made while routing this request,
+  // or from a language switch (isLanguageSwitch).
   // Appended here, once, because routeRequest has a dozen exits (every
   // redirect and pass-through) and each must hand the browser its new pair —
   // a redirect that dropped them would leave the browser holding a refresh
@@ -312,18 +341,25 @@ async function routeRequest(request: NextRequest, refreshed: string[]) {
   // URL they asked for and every URL keeps its own language. 307 plus
   // no-store/Vary so neither the browser nor a CDN caches the redirect and
   // replays it to someone without the cookie.
+  //
+  // Unless they are choosing a language right now: then the URL is the newer
+  // choice, and the cookie is brought into line with it instead.
   const preferred = request.cookies.get(LOCALE_COOKIE)?.value;
   if (
     route.locale !== null &&
     (preferred === "en" || preferred === "vi") &&
     preferred !== route.locale
   ) {
-    const url = request.nextUrl.clone();
-    url.pathname = localizedPath(route.path, preferred);
-    const response = NextResponse.redirect(url, 307);
-    response.headers.set("Cache-Control", "private, no-store");
-    response.headers.set("Vary", "Cookie");
-    return response;
+    if (isLanguageSwitch(request, route)) {
+      refreshed.push(localeCookie(route.locale));
+    } else {
+      const url = request.nextUrl.clone();
+      url.pathname = localizedPath(route.path, preferred);
+      const response = NextResponse.redirect(url, 307);
+      response.headers.set("Cache-Control", "private, no-store");
+      response.headers.set("Vary", "Cookie");
+      return response;
+    }
   }
 
   const pathname = route.path;

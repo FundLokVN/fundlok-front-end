@@ -29,8 +29,17 @@ export const DEFAULT_ROUTE_LOCALE: RouteLocale = "vi";
 /** Prefix for the non-default language. The default has none. */
 export const EN_PREFIX = "/en";
 
-/** The visitor's explicit language choice, written only by the switcher. */
+/**
+ * The visitor's explicit language choice, written only by a language switch:
+ * by the switcher's script, or by proxy.ts when the browser followed the
+ * switcher's link without it (see isLanguageSwitch there).
+ */
 export const LOCALE_COOKIE = "NEXT_LOCALE";
+
+/** The cookie as written; one year, so a returning visitor keeps their choice. */
+export function localeCookie(locale: RouteLocale): string {
+  return `${LOCALE_COOKIE}=${locale}; path=/; max-age=31536000; samesite=lax`;
+}
 
 /**
  * Set by proxy.ts on requests for a localized page, read by the server to pick

@@ -342,6 +342,52 @@ describe("the blog, at /blog and /en/blog", () => {
   });
 });
 
+// The language switcher's links work without its JavaScript: clicked before the
+// page hydrates, or opened in a new tab, the browser just follows the href and
+// the cookie still names the old language. The redirect to the cookie's
+// language used to send that visitor straight back to the page they left.
+describe("a language switch the browser made without the switcher's script", () => {
+  const visit = (path: string, cookie: string, referer?: string) =>
+    proxy(
+      new NextRequest(`https://www.fundlok.com${path}`, {
+        headers: {
+          host: "www.fundlok.com",
+          cookie: `NEXT_LOCALE=${cookie}`,
+          ...(referer ? { referer } : {}),
+        },
+      }),
+    );
+
+  it.each([
+    ["/en", "vi", "https://www.fundlok.com/", "en"],
+    ["/", "en", "https://www.fundlok.com/en", "vi"],
+    ["/en/rate", "vi", "https://www.fundlok.com/rate?for=investor", "en"],
+    ["/login", "en", "https://www.fundlok.com/en/login", "vi"],
+  ])(
+    "serves %s to a %s-cookie visitor coming from %s, and remembers %s",
+    async (path, cookie, referer, chosen) => {
+      const response = await visit(path, cookie, referer);
+      expect(response.headers.get("location")).toBeNull();
+      expect(response.headers.get("set-cookie")).toMatch(
+        new RegExp(`^NEXT_LOCALE=${chosen};`),
+      );
+    },
+  );
+
+  it.each([
+    ["no referer", undefined],
+    ["another page", "https://www.fundlok.com/faq"],
+    ["the same page in the same language", "https://www.fundlok.com/en"],
+    ["another site", "https://example.com/"],
+    ["an unreadable referer", "not a url"],
+  ])("still follows the cookie with %s", async (_, referer) => {
+    const response = await visit("/en", "vi", referer);
+    expect(response.status).toBe(307);
+    expect(response.headers.get("location")).toBe("https://www.fundlok.com/");
+    expect(response.headers.get("set-cookie")).toBeNull();
+  });
+});
+
 describe("the brand-accent header", () => {
   it("marks the signed-out entry pages, in either language", async () => {
     for (const path of ["/login", "/en/login", "/forgot-password"]) {
