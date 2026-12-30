@@ -461,6 +461,52 @@ export interface AdminOverdueRepayments {
   items: AdminOverdueRepayment[];
 }
 
+// Mirrors backend AdminDuplicateOriginalOut: where the receipt was first used.
+export interface AdminDuplicateOriginal {
+  tranche_id: string;
+  transfer_id: string;
+  /** What the first upload proved. Anything but DISBURSEMENT was not an
+   *  investor paying for an investment; a business uploads a REPAYMENT or
+   *  REFUND, whoever owns the ticket. */
+  kind: "DISBURSEMENT" | "REFUND" | "REPAYMENT" | "FEE_PAYMENT";
+  investor_id: string;
+  reference_code: string;
+  has_receipt: boolean;
+}
+
+// Mirrors backend AdminDuplicateReceiptOut: a refused receipt FundLok had
+// already seen, not reviewed yet.
+export interface AdminDuplicateReceipt {
+  duplicate_event_id: string;
+  /** FILE: the same file again (never stored, so only the original opens).
+   *  BANK_TXN: a different file showing a bank transaction already used. */
+  duplicate_type: "FILE" | "BANK_TXN";
+  tranche_id: string;
+  transfer_id: string | null;
+  investor_id: string;
+  /** The first use was on this same investor's investment. */
+  same_investor: boolean;
+  occurred_at: string;
+  amount_vnd: number;
+  reference_code: string;
+  failure_codes: string[];
+  has_receipt: boolean;
+  original: AdminDuplicateOriginal | null;
+}
+
+/** The backend's limit on a review note. */
+export const DUPLICATE_NOTE_MAX = 1000;
+
+// Mirrors backend AdminDuplicateReviewOut. Closing one someone already closed
+// returns the first review, so `reviewed_by` may be another admin.
+export interface AdminDuplicateReview {
+  duplicate_event_id: string;
+  review_event_id: string;
+  reviewed_by: string | null;
+  note: string | null;
+  reviewed_at: string;
+}
+
 export const adminFundingService = {
   getAnalytics() {
     return apiClient.get<AdminFundingAnalytics>(
@@ -540,6 +586,19 @@ export const adminFundingService = {
     return apiClient.post<AdminInvestorTransfer>(
       ADMIN_ENDPOINTS.approveLateMoney(transferId),
       { reason },
+    );
+  },
+
+  listDuplicateReceipts() {
+    return apiClient.get<AdminDuplicateReceipt[]>(
+      ADMIN_ENDPOINTS.duplicateReceipts,
+    );
+  },
+
+  reviewDuplicateReceipt(duplicateEventId: string, note: string) {
+    return apiClient.post<AdminDuplicateReview>(
+      ADMIN_ENDPOINTS.duplicateReceiptReview(duplicateEventId),
+      { note },
     );
   },
 

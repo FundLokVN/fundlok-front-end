@@ -2096,6 +2096,7 @@
         },
         "kinds": {
           "approvedMatch": "Đã duyệt: biên lai khớp",
+          "duplicateReviewed": "Đã xem xét biên lai trùng",
           "notReceived": "Từ chối",
           "received": "Đã duyệt",
           "rejected": "Từ chối: mã giao dịch đã dùng",
@@ -2129,6 +2130,55 @@
         "SME_DISPUTE": "Doanh nghiệp cho biết chưa nhận được tiền. Hãy xem xét cả hai bên rồi quyết định."
       },
       "clearRound": "Hiện mọi đợt",
+      "duplicates": {
+        "alreadyClosed": "Trường hợp này đã được đóng trước đó",
+        "alreadyClosedBody": "Ghi chú đầu tiên được giữ lại, ghi chú của bạn không được lưu.",
+        "amount": "Số tiền đầu tư",
+        "closeHeading": "Đóng trường hợp trùng này",
+        "closeHelp": "Ghi lại kết quả kiểm tra. Ghi chú là cuối cùng và được lưu kèm tên bạn.",
+        "closed": "Đã đóng trường hợp trùng",
+        "detailsFailed": "Không tải được thông tin nhà đầu tư và dự án.",
+        "empty": "Không có biên lai trùng nào đang chờ.",
+        "explain": {
+          "BANK_TXN": "Biên lai này thể hiện một giao dịch ngân hàng đã được dùng trước đó nên bị từ chối.",
+          "FILE": "Chính tệp này đã được tải lên trước đó nên bị từ chối."
+        },
+        "failed": "Không đóng được trường hợp trùng",
+        "fileNotKept": "Tệp tải lên lặp lại không được lưu. Hãy mở tệp đầu tiên bên dưới.",
+        "fileNotKeptOnly": "Tệp tải lên lặp lại không được lưu.",
+        "firstUse": "Nơi dùng lần đầu",
+        "firstUsed": "Dùng lần đầu cho",
+        "intro": "Các biên lai bị từ chối vì FundLok đã từng nhận tệp hoặc giao dịch ngân hàng này. Đóng một trường hợp không chuyển tiền và không thay đổi khoản đầu tư.",
+        "kind": {
+          "FEE_PAYMENT": "Biên lai thanh toán phí",
+          "REFUND": "Biên lai hoàn tiền của doanh nghiệp",
+          "REPAYMENT": "Biên lai trả nợ của doanh nghiệp"
+        },
+        "loadFailed": "Không tải được danh sách biên lai trùng. Hãy thử lại.",
+        "noReceipt": "Không có tệp biên lai để mở.",
+        "notInvestment": "Biên lai này ban đầu không được tải lên để thanh toán cho một khoản đầu tư. Thông tin bên dưới là của khoản đầu tư liên quan.",
+        "noteLabel": "Ghi chú",
+        "notePlaceholder": "VD: Cùng nhà đầu tư chọn nhầm tệp; sau đó đã tải lên biên lai đúng.",
+        "noteRequired": "Hãy nhập ghi chú trước.",
+        "originalMissing": "Không có ghi nhận về lần dùng đầu tiên.",
+        "originalUnknown": "Không có ghi nhận",
+        "otherInvestor": "Nhà đầu tư khác",
+        "refreshFailed": "Không làm mới được danh sách này nên có thể đã cũ.",
+        "rowLabel": "Xem biên lai trùng có nội dung {memo}",
+        "sameInvestor": "Cùng nhà đầu tư",
+        "sheetTitle": "Biên lai trùng",
+        "submit": "Đóng trường hợp",
+        "submitting": "Đang đóng…",
+        "tabCount": "{count} đang chờ",
+        "thisUpload": "Biên lai bị từ chối",
+        "type": {
+          "BANK_TXN": "Cùng giao dịch ngân hàng",
+          "FILE": "Cùng tệp"
+        },
+        "uploaded": "Đã tải lên",
+        "uploadedFor": "Tải lên cho",
+        "what": "Nội dung bị trùng"
+      },
       "empty": "Không có khoản chuyển nào khớp bộ lọc này.",
       "emptyQueue": "Không có việc nào chờ nhân viên. Mọi biên lai đã được kiểm tra.",
       "errors": {
@@ -2535,6 +2585,7 @@
         "verifiedAccount": "Tài khoản đã xác minh của doanh nghiệp"
       },
       "tabActivity": "Nhật ký hoạt động",
+      "tabDuplicates": "Biên lai trùng",
       "tabFees": "Phí dịch vụ",
       "tabRepayments": "Trả nợ",
       "tabRounds": "Đợt đang mở",
@@ -4666,6 +4717,7 @@
       "CREATE": "Đã tạo",
       "CREATE_BUSINESS": "Đã tạo doanh nghiệp",
       "DISBURSEMENT": "Giải ngân",
+      "DUPLICATE_RECEIPT_REVIEWED": "Đã xem xét biên lai trùng",
       "FUNDING_WINDOW_OPENED": "Mở nhận đầu tư",
       "INVESTMENT_RECEIPT_UPLOADED": "Tải lên biên lai đầu tư",
       "INVESTMENT_RESERVED": "Giữ chỗ đầu tư",

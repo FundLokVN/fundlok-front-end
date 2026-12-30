@@ -403,6 +403,11 @@ export const ADMIN_ENDPOINTS = {
     `/admin/funding/transfers/${transferId}/decision`,
   approveLateMoney: (transferId: string) =>
     `/admin/funding/transfers/${transferId}/approve-late-money`,
+  // Receipts refused because FundLok had already seen the file or its bank
+  // transaction, until staff close each one with a note.
+  duplicateReceipts: "/admin/funding/duplicate-receipts",
+  duplicateReceiptReview: (duplicateEventId: string) =>
+    `/admin/funding/duplicate-receipts/${duplicateEventId}/review`,
   // The receipts businesses upload when they repay an investor. Read-only:
   // the investor confirms a repayment, not staff.
   fundingRepayments: "/admin/funding/repayments",

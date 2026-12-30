@@ -2096,6 +2096,7 @@
         },
         "kinds": {
           "approvedMatch": "Approved: receipt matched",
+          "duplicateReviewed": "Duplicate receipt reviewed",
           "notReceived": "Denied",
           "received": "Approved",
           "rejected": "Rejected: bank transaction reused",
@@ -2129,6 +2130,55 @@
         "SME_DISPUTE": "The business says the money didn't arrive. Weigh both sides, then decide."
       },
       "clearRound": "Show every round",
+      "duplicates": {
+        "alreadyClosed": "This duplicate was already closed",
+        "alreadyClosedBody": "The first note was kept, and yours wasn't saved.",
+        "amount": "Investment amount",
+        "closeHeading": "Close this duplicate",
+        "closeHelp": "Say what you found. Your note is final and is recorded with your name.",
+        "closed": "Duplicate closed",
+        "detailsFailed": "Couldn't load the investor and project.",
+        "empty": "No duplicate receipts are waiting.",
+        "explain": {
+          "BANK_TXN": "This receipt shows a bank transaction that had already been used, so it was refused.",
+          "FILE": "This exact file had already been uploaded, so it was refused."
+        },
+        "failed": "Couldn't close the duplicate",
+        "fileNotKept": "The repeated file isn't stored. Open the first one below.",
+        "fileNotKeptOnly": "The repeated file isn't stored.",
+        "firstUse": "Where it was first used",
+        "firstUsed": "First used for",
+        "intro": "Receipts refused because FundLok had already seen the file or its bank transaction. Closing one doesn't move money or change an investment.",
+        "kind": {
+          "FEE_PAYMENT": "Fee payment receipt",
+          "REFUND": "Business's refund receipt",
+          "REPAYMENT": "Business's repayment receipt"
+        },
+        "loadFailed": "Couldn't load duplicate receipts. Try again.",
+        "noReceipt": "No receipt file to open.",
+        "notInvestment": "This receipt wasn't first uploaded to pay for an investment. The details below are for the investment it was about.",
+        "noteLabel": "Note",
+        "notePlaceholder": "e.g. Same investor picked the wrong file; they have since uploaded the right one.",
+        "noteRequired": "Write a note first.",
+        "originalMissing": "The first use isn't on record.",
+        "originalUnknown": "Not recorded",
+        "otherInvestor": "Different investor",
+        "refreshFailed": "Couldn't refresh this list, so it may be out of date.",
+        "rowLabel": "Review the duplicate receipt with memo {memo}",
+        "sameInvestor": "Same investor",
+        "sheetTitle": "Duplicate receipt",
+        "submit": "Close duplicate",
+        "submitting": "Closing…",
+        "tabCount": "{count} waiting",
+        "thisUpload": "The refused receipt",
+        "type": {
+          "BANK_TXN": "Same bank transaction",
+          "FILE": "Same file"
+        },
+        "uploaded": "Uploaded",
+        "uploadedFor": "Uploaded for",
+        "what": "What was reused"
+      },
       "empty": "No transfers match this filter.",
       "emptyQueue": "Nothing waits on staff. Every receipt has been checked.",
       "errors": {
@@ -2535,6 +2585,7 @@
         "verifiedAccount": "Business's verified account"
       },
       "tabActivity": "Activity log",
+      "tabDuplicates": "Duplicate receipts",
       "tabFees": "Service fees",
       "tabRepayments": "Repayments",
       "tabRounds": "Open rounds",
@@ -4666,6 +4717,7 @@
       "CREATE": "Created",
       "CREATE_BUSINESS": "Business created",
       "DISBURSEMENT": "Disbursement",
+      "DUPLICATE_RECEIPT_REVIEWED": "Duplicate receipt reviewed",
       "FUNDING_WINDOW_OPENED": "Opened for investment",
       "INVESTMENT_RECEIPT_UPLOADED": "Investment receipt uploaded",
       "INVESTMENT_RESERVED": "Investment reserved",
