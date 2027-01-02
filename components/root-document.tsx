@@ -19,7 +19,12 @@ import {
 } from "@/lib/appearance";
 import { LocaleProvider } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/server";
-import { OG_LOCALE, type SeoLocale, type seoStringsFor } from "@/lib/seo";
+import {
+  OG_IMAGES,
+  OG_LOCALE,
+  type SeoLocale,
+  type seoStringsFor,
+} from "@/lib/seo";
 import { QueryProvider } from "@/providers/query-provider";
 import type { User } from "@/services/authentication.service";
 import { sessionUserState } from "@/lib/session-user-state";
@@ -81,6 +86,7 @@ export function rootMetadata(locale: SeoLocale, seo: SeoStrings): Metadata {
       type: "website",
       siteName: "FundLok",
       locale: OG_LOCALE[locale],
+      images: OG_IMAGES[locale],
     },
     twitter: {
       card: "summary_large_image",

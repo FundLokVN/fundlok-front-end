@@ -289,3 +289,33 @@ for (const locale of ["vi", "en"] as const) {
     ).toHaveAttribute("href", prefix + "/blog");
   });
 }
+
+test("a post ends with one link to the loan rates page", async ({ page }) => {
+  await page.goto(`/blog/${POST.slug}`);
+  await page
+    .getByRole("link", { name: t("blog.nextStep.rate.link", undefined, "vi") })
+    .click();
+  await expect(page).toHaveURL(/\/rate$/);
+});
+
+for (const path of ["/", "/rate"]) {
+  test(`${path} links to useful articles`, async ({ page }) => {
+    await page.goto(path);
+    const articles = page.getByRole("region", {
+      name: t("blog.usefulArticles", undefined, "vi"),
+    });
+    await expect(
+      articles.getByRole("heading", { level: 3, name: POST.title }),
+    ).toBeVisible();
+  });
+}
+
+test("the sign-in pages ask not to be indexed", async ({ page }) => {
+  for (const path of ["/login", "/en/login", "/login?mode=register"]) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex, follow",
+    );
+  }
+});

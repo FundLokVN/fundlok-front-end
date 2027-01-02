@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { calculateBreakEven } from "./break-even";
+import {
+  calculateBreakEven,
+  examples,
+  type BreakEvenInputs,
+} from "./break-even";
 
 const cafe = {
   fixedCosts: "24.000.000",
@@ -18,6 +22,27 @@ describe("café break-even calculator", () => {
       revenue: 60_000_000,
     });
   });
+
+  // The page states these results in words (breakEvenPage.examples).
+  it.each([
+    ["cafe", 1200, 40],
+    ["retail", 500, 17],
+    ["service", 300, 12],
+  ] as const)(
+    "matches the %s example",
+    (name, ordersPerMonth, ordersPerDay) => {
+      const inputs = Object.fromEntries(
+        Object.entries(examples[name]).map(([key, value]) => [
+          key,
+          String(value),
+        ]),
+      ) as BreakEvenInputs;
+      expect(calculateBreakEven(inputs)).toMatchObject({
+        ordersPerMonth,
+        ordersPerDay,
+      });
+    },
+  );
 
   it("rounds up to whole orders and bases revenue on the monthly target", () => {
     expect(

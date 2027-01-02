@@ -23,11 +23,16 @@ export async function generateMetadata({
   const { mode } = await searchParams;
   const { locale, t } = await getServerTranslations();
 
-  // The register view keeps the copy the old /register page was indexed under,
-  // and canonicalises to itself so the 308 does not land on a URL that then
-  // points somewhere else.
+  // noindex on both views: neither answers a search. `follow` keeps the links
+  // on the page counting. Never also block /login in robots.ts, or Google
+  // cannot read this and keeps the URL.
+  const robots = { index: false, follow: true };
+
+  // The register view keeps the old /register page's copy and canonicalises to
+  // itself, so the 308 does not land on a URL that points somewhere else.
   return isRegister(mode)
     ? {
+        robots,
         // hreflang is keyed to the page, not the query: both languages of the
         // register view carry the same ?mode=register suffix.
         alternates: {
@@ -43,6 +48,7 @@ export async function generateMetadata({
         description: t("seo.registerDescription"),
       }
     : {
+        robots,
         alternates: localeAlternates("/login", locale),
         title: t("seo.loginTitle"),
         description: t("seo.loginDescription"),

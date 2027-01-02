@@ -2959,18 +2959,46 @@
     "latest": "Latest article",
     "metaDescription": "Guides from FundLok on working capital, daily repayment, business scores, reference rates and investing in Vietnamese SMEs.",
     "metaTitle": "Blog: funding guides for Vietnamese SMEs",
+    "nextStep": {
+      "calculator": {
+        "body": "How much does your shop need to sell to cover its costs?",
+        "link": "Work out your break-even point"
+      },
+      "rate": {
+        "body": "Thinking about a loan for your business?",
+        "link": "See loan rates and a worked cost example"
+      }
+    },
     "publishedOn": "Published {date}",
     "readMore": "Read article",
     "readingTime": "{minutes} min read",
     "subtitle": "Explore working capital, small business funding and investing in Vietnam. Articles are published in Vietnamese.",
     "toc": "In this article",
-    "updatedOn": "Updated {date}"
+    "updatedOn": "Updated {date}",
+    "usefulArticles": "Useful articles"
   },
   "breakEvenPage": {
     "contribution": "Amount per order left to cover fixed costs",
     "dailyOrders": "Orders per open day to break even",
-    "description": "Find out how many orders your café or shop needs each day to cover costs. Enter your monthly costs, average order value and cost per order for an instant estimate.",
-    "example": "Load café example",
+    "description": "Find out how many orders you need each day to cover your costs. Enter your fixed costs, average order value and cost per order for an instant estimate, or try a café, retail or service example.",
+    "example": "Try an example:",
+    "examples": {
+      "cafe": {
+        "body": "A café with 24 million VND in monthly fixed costs, a 50,000 VND average order and 30,000 VND in variable costs per order needs 1,200 orders a month. If it opens 30 days, that’s 40 orders per open day.",
+        "label": "Café",
+        "title": "Café example"
+      },
+      "retail": {
+        "body": "A clothing shop has 30 million VND in monthly fixed costs. Its average sale is 200,000 VND, of which stock and packaging cost 140,000 VND, leaving 60,000 VND. The shop needs 500 sales a month. If it opens 30 days, that’s 17 sales a day.",
+        "label": "Retail shop",
+        "title": "Retail example"
+      },
+      "service": {
+        "body": "A hair salon has 36 million VND in monthly fixed costs, including wages. Each customer pays 150,000 VND on average and uses 30,000 VND of supplies, leaving 120,000 VND. The salon needs 300 customers a month. If it opens 26 days, that’s 12 customers a day. If stylists earn commission per customer, count it as a variable cost.",
+        "label": "Service",
+        "title": "Service example"
+      }
+    },
     "fields": {
       "fixedCosts": {
         "hint": "Rent, wages and other monthly costs you pay regardless of how many orders you sell.",
@@ -2991,16 +3019,16 @@
     },
     "footer": "Break-even calculator",
     "formula": "Monthly orders = monthly fixed costs ÷ (average order value − variable cost per order).",
-    "formulaExample": "A café with 24 million VND in monthly fixed costs, a 50,000 VND average order and 30,000 VND in variable costs per order needs 1,200 orders a month. If it opens 30 days, that’s 40 orders per open day.",
     "formulaTitle": "How the break-even point is calculated",
     "inputs": "Your shop’s numbers",
     "invalid": "Enter whole VND amounts, an order value above zero and 1 to 31 open days.",
+    "metaTitle": "Break-even calculator for cafés, shops and services",
     "monthlyOrders": "Orders per month",
     "monthlyRevenue": "Monthly sales at break-even",
     "noBreakEven": "With these numbers, an order leaves nothing to cover fixed costs. Try increasing the average order value or reducing the cost per order.",
     "result": "Your break-even target",
     "rounding": "Order targets round up to whole orders. This estimate assumes your average order value and cost per order stay constant.",
-    "title": "Break-even calculator for cafés and small shops"
+    "title": "Break-even calculator for cafés, shops and services"
   },
   "clientAssistant": {
     "consentRequired": "Accept FundLok’s current terms and data consent to use Lok Bot.",
@@ -5825,6 +5853,62 @@
     "ctaButton": "Get started",
     "ctaTitle": "Ready for your actual rate?",
     "debtToRevenueLabel": "Debt to Revenue",
+    "details": {
+      "conditions": {
+        "amount": "Loans of 20 to 100 million VND for 1 to 6 months. The most a business can owe on FundLok is 100 million VND.",
+        "business": "A small or medium business registered and operating in Vietnam that has passed verification.",
+        "decision": "Meeting these conditions does not mean a loan is certain. Every application is assessed, and investors decide whether to lend.",
+        "documents": "Business registration certificate, VAT declarations and e-invoices (signed electronic originals), cost figures and a CIC report.",
+        "excluded": "FundLok does not accept businesses whose main activity is gambling, alcohol, tobacco or weapons.",
+        "guarantor": "A personal guarantor who also signs the contract and repays if the business does not.",
+        "title": "Conditions"
+      },
+      "example": {
+        "cost": "Total cost of borrowing: interest plus fee, before VAT",
+        "fee": "Activation fee paid to FundLok ({fee}%, before VAT)",
+        "flat": "Interest is charged on the original amount and does not fall as you repay. When you compare loans, compare the total repayable, not only the rate.",
+        "interest": "Interest for the whole term ({rate}% a year × {months} months)",
+        "intro": "A retail shop has revenue of {revenue} a month. The calculator above gives it an illustrative rate of {rate}% a year.",
+        "note": "This is an illustration, not an offer of a loan. The actual rate is set after assessment and never exceeds 20% a year.",
+        "principal": "Amount borrowed",
+        "title": "Example: borrowing {amount} for {months} months",
+        "total": "Total repaid to investors"
+      },
+      "factors": {
+        "burden": "The loan amount against your revenue. The smaller the loan is relative to revenue, the lower the rate tends to be.",
+        "debt": "Your existing debts and the credit history in your CIC report.",
+        "industry": "The general risk of your industry.",
+        "intro": "The calculator above uses only your industry and the size of the loan against your revenue. When FundLok assesses an application, it looks closer:",
+        "profit": "What is left after cost of goods and fixed costs, because that is what repays the loan.",
+        "revenue": "Your verified revenue, and how steady it is from month to month.",
+        "title": "What changes the rate?"
+      },
+      "fees": {
+        "activation": "Activation fee: {fee}% of the amount disbursed, plus VAT, paid once to FundLok. The invoice is due in 7 days. If no loan is formed, there is no fee.",
+        "early": "Early repayment: no penalty.",
+        "extension": "Extension: if revenue drops and the term is extended, interest for the extra days is added to the total repayable.",
+        "interest": "Interest: set at signing and paid to investors within the fixed amount each working day.",
+        "late": "Late interest: only when an instalment is overdue, at the rates in the late payment section below.",
+        "separate": "FundLok invoices its fee separately and never deducts it from loan money.",
+        "title": "Fees and interest"
+      },
+      "late": {
+        "deadline": "Every loan has a final due date. For the {months}-month example above it is working day {deadline}, or about 4 months. On that day everything still unpaid falls due.",
+        "default": "If an instalment is still not paid in full after 7 days, the loan is in default: the outstanding principal and the interest up to that day fall due at once. Investors can claim from the business and the guarantor.",
+        "interest": "Overdue principal bears interest at 150% of the loan rate, up to 30% a year. Overdue interest bears 10% a year. Both are counted in calendar days.",
+        "relief": "If last month’s revenue fell, ask for an extension by the 5th of the next month, with your tax declaration or bank statement. With an extension you pay less each day for longer, and the total repayable goes up. A request is processed only when no instalment is overdue, so send it early.",
+        "title": "What if a payment is late?"
+      },
+      "schedule": {
+        "day": "After {day} working days",
+        "early": "You can repay in full early with no penalty, but the total repayable does not go down.",
+        "intro": "The shop pays {daily} each working day for {days} days. The last payment is {lastDay} because of rounding. Working days are Monday to Friday, including public holidays. The money goes straight to each investor.",
+        "left": "Left to pay",
+        "paid": "Paid so far",
+        "title": "The repayment schedule for this example",
+        "when": "When"
+      }
+    },
     "duration": "Over how long",
     "ebitdaLabel": "EBITDA Margin",
     "email": "Email",
@@ -5860,7 +5944,7 @@
       "UNSCOREABLE": "We cannot estimate a rate from these figures."
     },
     "errorGeneric": "We could not work out a rate from these figures. Check the amounts and try again.",
-    "faqHeading": "Rates & funding",
+    "faqHeading": "Questions about rates and loans",
     "fillSample": "Fill sample figures",
     "fixedCost": "Fixed costs, last 12 months",
     "fixedCostHint": "Rent, salaries, insurance: what you pay whether you sell or not.",
@@ -6032,8 +6116,8 @@
     "tierGood": "Standard Fit",
     "tierLabel": "Profile Tier",
     "tierReview": "Under Review",
-    "title": "Check your",
-    "titleAccent": "funding rate.",
+    "title": "SME loan rates",
+    "titleAccent": "in Vietnam.",
     "top1": "Largest customer, % of revenue",
     "top3": "Top 3 customers, % of revenue",
     "variableCost": "Other variable costs, last 12 months",
@@ -6271,15 +6355,21 @@
     "projectDetailsTitle": "Project details",
     "projectsDescription": "Browse businesses seeking funding on FundLok, with their business score, verified revenue and repayment terms.",
     "projectsTitle": "Investment projects",
-    "rateDescription": "Look up reference rates and estimate your cost of capital as an SME. Transparent pricing, no hidden fees, flexible working-capital support for Vietnamese businesses.",
+    "rateDescription": "Estimate a loan rate for your small business in about 30 seconds. See what 50 million VND over 3 months costs: interest, activation fee, repayment schedule and conditions.",
     "rateFaqA1": "A small or medium business operating in Vietnam with revenue that can be verified through VAT declarations and signed electronic-original e-invoices, declaring a funding term of 1 to 6 months. Investors provide the capital. FundLok is a technology platform that arranges and supports the process; it is not a bank and does not lend its own money.",
     "rateFaqA2": "The process is fully digital: you enter your details, upload documents and receive the assessment on the same platform. Actual timing depends on verifying the tax records and revenue data; complete, clear documents are processed faster. FundLok does not commit to a fixed timeframe for every application.",
     "rateFaqA3": "The reference rate starts from what commercial banks charge for unsecured lending and moves with the business score: the stronger the score, the closer the rate is to the reference level, capped at the statutory 20%/year. The rate covers all the interest. The only other charge is a one-time activation fee, shown in your offer and invoiced separately, so your all-in cost is the interest plus that fee. The total repayable is set at signing and you repay a fixed amount each business day; if revenue drops, the term can stretch out and interest on the extra time raises the total.",
+    "rateFaqA4": "On the original loan amount for the whole term. It does not fall as you repay. When you compare with a loan that charges interest on the falling balance, compare the total repayable, because the same annual rate produces a different amount of interest.",
+    "rateFaqA5": "Yes, at any time and with no prepayment penalty. You pay everything still owed, including interest for the rest of the term. Repaying early does not reduce the total.",
+    "rateFaqA6": "Overdue principal bears late interest at 150% of the loan rate, up to 30% a year. Overdue interest bears 10% a year. Both are counted by days late and paid to the investor. If an instalment is still not paid in full after 7 days, the loan is in default.",
     "rateFaqQ1": "What does an SME need to receive capital through FundLok?",
     "rateFaqQ2": "How long do assessment and disbursement take?",
     "rateFaqQ3": "How are the rate and service fees calculated?",
+    "rateFaqQ4": "Is interest charged on the original loan or on the falling balance?",
+    "rateFaqQ5": "Can I repay early?",
+    "rateFaqQ6": "What does a late payment cost?",
     "rateFaqTitle": "Frequently asked questions about rates and funding",
-    "rateTitle": "SME Funding Reference Rates – Fast Disbursement | FundLok",
+    "rateTitle": "SME loan rates in Vietnam: costs and a worked example | FundLok",
     "referralLinkDescription": "Sign up to FundLok with this invitation.",
     "referralLinkTitle": "You were invited to FundLok",
     "referralsDescription": "Your referral code, link and monthly commission statements.",

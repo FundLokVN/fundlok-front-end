@@ -17,11 +17,12 @@ import {
   breadcrumbJsonLd,
   serializeJsonLd,
 } from "@/lib/blog/json-ld";
+import { articleNextStep } from "@/lib/blog/next-step";
 import { extractToc, renderBlogContent } from "@/lib/blog/render";
 import type { PublicBlogPost } from "@/lib/blog/types";
 import { createServerTranslator } from "@/lib/i18n/server";
 import { localizedPath } from "@/lib/locale-routing";
-import { OG_LOCALE, type SeoLocale } from "@/lib/seo";
+import { OG_IMAGES, OG_LOCALE, type SeoLocale } from "@/lib/seo";
 import { getPublishedPost } from "@/lib/server/blog-api";
 import { SITE_URL } from "@/lib/site";
 import { BlogCover } from "../_components/BlogCover";
@@ -71,7 +72,7 @@ export async function generateMetadata({
   const url = `/blog/${post.slug}`;
   const images = post.cover_image_url
     ? [{ url: post.cover_image_url, alt: post.cover_alt ?? post.title }]
-    : undefined;
+    : OG_IMAGES[lang];
 
   return {
     // The root template appends "| FundLok". An SEO title an admin already
@@ -93,10 +94,10 @@ export async function generateMetadata({
       images,
     },
     twitter: {
-      card: images ? "summary_large_image" : "summary",
+      card: "summary_large_image",
       title,
       description,
-      images: images?.map((image) => image.url),
+      images: images.map((image) => image.url),
     },
     robots: { index: true, follow: true },
   };
@@ -108,6 +109,7 @@ export default async function BlogPostPage({ params }: { params: PostParams }) {
 
   const t = createServerTranslator(lang);
   const toc = extractToc(post.content);
+  const next = articleNextStep(post.slug);
   const crumbs = [
     { name: t("blog.breadcrumbHome"), url: SITE_URL },
     { name: t("blog.breadcrumbBlog"), url: BLOG_URL },
@@ -215,6 +217,17 @@ export default async function BlogPostPage({ params }: { params: PostParams }) {
               >
                 {renderBlogContent(post.content)}
               </div>
+              <aside className="mt-10 rounded-xl border bg-card p-5 sm:p-6">
+                <p className="text-sm text-muted-foreground">
+                  {t(`blog.nextStep.${next.key}.body`)}
+                </p>
+                <Link
+                  href={localizedPath(next.path, lang)}
+                  className="mt-2 inline-block font-semibold text-emerald-700 underline underline-offset-4 dark:text-emerald-300"
+                >
+                  {t(`blog.nextStep.${next.key}.link`)}
+                </Link>
+              </aside>
               <footer className={s.end}>
                 <Link href={localizedPath("/blog", lang)}>
                   <ArrowLeft size={17} aria-hidden />
