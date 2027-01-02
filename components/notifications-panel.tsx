@@ -120,6 +120,11 @@ const EVENT_PRESENTATION: Record<
     tone: "action",
     icon: Clock,
   },
+  ACCEPTANCE_DUE_TODAY: {
+    messageKey: "notifications.items.acceptanceDueToday",
+    tone: "action",
+    icon: Clock,
+  },
   COMMITMENT_RECEIVED: {
     messageKey: "notifications.items.commitmentReceived",
     tone: "info",

@@ -5616,6 +5616,7 @@
     "items": {
       "acceptanceDueOneDay": "You have 1 day left to decide whether to accept the pledged funding. Open your dashboard to see the deadline.",
       "acceptanceDueThreeDays": "You have 3 days left to decide whether to accept the pledged funding. Open your dashboard to see the deadline.",
+      "acceptanceDueToday": "Today is the last day to decide whether to accept the pledged funding. Open your dashboard to decide before the deadline.",
       "applicationApproved": "Your funding request has been approved. Sign your listing documents to publish it.",
       "applicationRejected": "Your funding request was not approved.",
       "commitmentReceived": "FundLok recorded your investment commitment.",

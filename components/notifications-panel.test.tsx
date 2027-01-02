@@ -155,6 +155,21 @@ describe("NotificationsPanel", () => {
     expect(message).toContain("Khoản vay đã được gia hạn.");
   });
 
+  it.each(["ACCEPTANCE_DUE_TODAY", "LOAN_FORMED"] as const)(
+    "has its own Vietnamese copy for %s",
+    (event) => {
+      const items = vietnamese.notifications.items;
+      const { message } = presentNotification(
+        notification({ event }),
+        (key) => items[key.split(".")[2] as keyof typeof items],
+        "vi",
+      );
+
+      expect(message).toBeTruthy();
+      expect(message).not.toBe(items.unknown);
+    },
+  );
+
   it("marks one read when its row is clicked", async () => {
     render(<NotificationsPanel />);
     await userEvent.hover(screen.getAllByRole("button")[0]);

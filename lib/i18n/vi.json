@@ -5616,6 +5616,7 @@
     "items": {
       "acceptanceDueOneDay": "Còn 1 ngày để quyết định có nhận khoản vốn nhà đầu tư đã cam kết hay không. Hãy mở trang tổng quan để xem hạn chót.",
       "acceptanceDueThreeDays": "Còn 3 ngày để quyết định có nhận khoản vốn nhà đầu tư đã cam kết hay không. Hãy mở trang tổng quan để xem hạn chót.",
+      "acceptanceDueToday": "Hôm nay là hạn chót để quyết định có nhận khoản vốn nhà đầu tư đã cam kết hay không. Hãy mở trang tổng quan để quyết định trước hạn.",
       "applicationApproved": "Hồ sơ vay của bạn đã được duyệt. Hãy ký các văn bản gọi vốn để đăng dự án.",
       "applicationRejected": "Hồ sơ vay của bạn chưa được duyệt.",
       "commitmentReceived": "FundLok đã ghi nhận cam kết đầu tư của bạn.",
