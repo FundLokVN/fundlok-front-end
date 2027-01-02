@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { ArrowUpRight, ChartNoAxesCombined, Store } from "lucide-react";
+import { RATE_FAQ_NUMBERS } from "./rate-faq";
 import styles from "./rate.module.css";
 import SiteHeader from "@/components/site-header";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -118,7 +119,16 @@ const noSubscribe = () => () => {};
 const linkedToInvestor = () =>
   new URLSearchParams(window.location.search).get("for") === "investor";
 
-export default function RateClient({ footer }: { footer: React.ReactNode }) {
+export default function RateClient({
+  details,
+  articles,
+  footer,
+}: {
+  /** Loan costs and conditions: the business tab only. */
+  details: React.ReactNode;
+  articles: React.ReactNode;
+  footer: React.ReactNode;
+}) {
   const linkedInvestor = useSyncExternalStore(
     noSubscribe,
     linkedToInvestor,
@@ -227,6 +237,7 @@ export default function RateClient({ footer }: { footer: React.ReactNode }) {
             </div>
           </div>
         </div>
+        <div hidden={audience !== "sme"}>{details}</div>
         <section
           aria-labelledby="rate-faq-heading"
           className="mx-auto grid w-[min(89%,72rem)] gap-6 py-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-16"
@@ -247,7 +258,7 @@ export default function RateClient({ footer }: { footer: React.ReactNode }) {
             </Link>
           </div>
           <Accordion type="single" collapsible className="border-t">
-            {[1, 2, 3].map((n) => (
+            {RATE_FAQ_NUMBERS.map((n) => (
               <AccordionItem key={n} value={`rate-faq-${n}`}>
                 <AccordionTrigger className="min-h-16 text-left text-base font-semibold text-emerald-950 lg:min-h-18 dark:text-emerald-50">
                   {t(`seo.rateFaqQ${n}`)}
@@ -259,6 +270,7 @@ export default function RateClient({ footer }: { footer: React.ReactNode }) {
             ))}
           </Accordion>
         </section>
+        {articles}
       </main>
       {footer}
     </div>

@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 
 import {
   localeAlternates,
+  OG_IMAGES,
   OG_LOCALE,
   pageLocale,
   seoStringsFor,
@@ -13,12 +14,16 @@ import SiteHeader from "@/components/site-header";
 import { SectionLocator } from "@/components/section-locator";
 import SiteFooter from "@/components/site-footer";
 import { HeroInteractive } from "@/components/hero-interactive";
+import { UsefulArticles } from "./blog/_components/UsefulArticles";
 
 // /fr/..., /anything/...: not a language, so a 404 rather than a third build.
 // Set per page, not on app/[lang]/layout.tsx: Next applies the strictest value
 // of every segment to the whole route, which would also 404 the blog's posts,
 // whose slugs are only known at request time.
 export const dynamicParams = false;
+
+// For the article block. BLOG_REVALIDATE_SECONDS; Next needs the literal here.
+export const revalidate = 3600;
 
 const InteractiveFlow = dynamic(
   () =>
@@ -169,6 +174,7 @@ export async function generateMetadata({
       type: "website",
       siteName: "FundLok",
       locale: OG_LOCALE[locale],
+      images: OG_IMAGES[locale],
     },
     twitter: {
       card: "summary_large_image",
@@ -259,6 +265,11 @@ export default async function Page({ params }: { params: LangParams }) {
 
             <InteractiveFlow />
           </section>
+
+          <UsefulArticles
+            locale={locale}
+            className="w-full py-16 px-6 max-w-6xl mx-auto border-t border-border/10 relative z-20"
+          />
 
           {/* Partners / Sponsors Section */}
           <section

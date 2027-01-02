@@ -67,6 +67,11 @@ describe("sitemap", () => {
     expect(urls).toContain("/en/tao-ma-qr");
   });
 
+  it("leaves out the sign-in pages, which are noindex", async () => {
+    const urls = (await sitemap()).map(({ url }) => new URL(url).pathname);
+    expect(urls.filter((url) => url.includes("login"))).toEqual([]);
+  });
+
   it("lists both break-even calculator pages", async () => {
     const urls = (await sitemap()).map(({ url }) => new URL(url).pathname);
     expect(urls).toContain("/tinh-diem-hoa-von");

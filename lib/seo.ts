@@ -66,6 +66,34 @@ export const OG_LOCALE: Record<SeoLocale, string> = {
 };
 
 /**
+ * The share image for a page without one of its own. Every page that sets
+ * `openGraph` must name it: Next replaces the layout's openGraph whole rather
+ * than merging it, so an image set only there would never reach the page.
+ * The Twitter card picks it up from openGraph.
+ */
+export const OG_IMAGES: Record<
+  SeoLocale,
+  { url: string; width: number; height: number; alt: string }[]
+> = {
+  vi: [
+    {
+      url: "/images/og-vi.png",
+      width: 1200,
+      height: 630,
+      alt: vi.seo.siteTitle,
+    },
+  ],
+  en: [
+    {
+      url: "/images/og-en.png",
+      width: 1200,
+      height: 630,
+      alt: en.seo.siteTitle,
+    },
+  ],
+};
+
+/**
  * The SEO strings for a language the caller already knows: the prerendered
  * marketing pages (app/[lang]/) take it from their route param, and must not
  * touch headers() or cookies(), which would make them dynamic again.

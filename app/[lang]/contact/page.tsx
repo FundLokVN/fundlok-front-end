@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import {
   localeAlternates,
+  OG_IMAGES,
   OG_LOCALE,
   pageLocale,
   seoStringsFor,
@@ -49,8 +50,9 @@ export async function generateMetadata({
       siteName: "FundLok",
       type: "website",
       locale: OG_LOCALE[locale],
+      images: OG_IMAGES[locale],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
   };
 }

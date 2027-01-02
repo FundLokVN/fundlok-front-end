@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -10,8 +9,10 @@ import { formatCurrency } from "@/lib/format-currency";
 import { useTranslations } from "@/lib/i18n";
 import {
   calculateBreakEven,
-  example,
+  EXAMPLE_NAMES,
+  examples,
   type BreakEvenInputs,
+  type ExampleName,
 } from "./break-even";
 
 const fields = ["fixedCosts", "orderPrice", "orderCost", "openDays"] as const;
@@ -19,13 +20,15 @@ const fields = ["fixedCosts", "orderPrice", "orderCost", "openDays"] as const;
 export default function BreakEvenCalculator() {
   const { locale, t } = useTranslations();
   const number = new Intl.NumberFormat(locale === "vi" ? "vi-VN" : "en-US");
-  const exampleInputs = () => ({
-    fixedCosts: number.format(example.fixedCosts),
-    orderPrice: number.format(example.orderPrice),
-    orderCost: number.format(example.orderCost),
-    openDays: String(example.openDays),
+  const exampleInputs = (name: ExampleName) => ({
+    fixedCosts: number.format(examples[name].fixedCosts),
+    orderPrice: number.format(examples[name].orderPrice),
+    orderCost: number.format(examples[name].orderCost),
+    openDays: String(examples[name].openDays),
   });
-  const [inputs, setInputs] = useState<BreakEvenInputs>(exampleInputs);
+  const [inputs, setInputs] = useState<BreakEvenInputs>(() =>
+    exampleInputs("cafe"),
+  );
   const result = calculateBreakEven(inputs);
 
   return (
@@ -34,19 +37,31 @@ export default function BreakEvenCalculator() {
         className="space-y-5 p-5 sm:p-8"
         aria-labelledby="break-even-inputs"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="break-even-inputs" className="text-lg font-semibold">
-            {t("breakEvenPage.inputs")}
-          </h2>
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => setInputs(exampleInputs())}
+        <h2 id="break-even-inputs" className="text-lg font-semibold">
+          {t("breakEvenPage.inputs")}
+        </h2>
+        <div
+          role="group"
+          aria-labelledby="break-even-examples"
+          className="flex flex-wrap items-center gap-2"
+        >
+          <span
+            id="break-even-examples"
+            className="text-sm text-muted-foreground"
           >
-            <RotateCcw aria-hidden="true" />
             {t("breakEvenPage.example")}
-          </Button>
+          </span>
+          {EXAMPLE_NAMES.map((name) => (
+            <Button
+              key={name}
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setInputs(exampleInputs(name))}
+            >
+              {t(`breakEvenPage.examples.${name}.label`)}
+            </Button>
+          ))}
         </div>
         {fields.map((field) => (
           <div key={field} className="space-y-2">

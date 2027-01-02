@@ -27,8 +27,9 @@ type PageMeta = Pick<
   "changeFrequency" | "priority"
 >;
 
-// Keyed by default-language path; must cover LOCALIZED_PATHS exactly.
-const PAGES: Record<(typeof LOCALIZED_PATHS)[number], PageMeta> = {
+// Keyed by default-language path; must cover LOCALIZED_PATHS exactly. `null`
+// keeps a page out of the sitemap.
+const PAGES: Record<(typeof LOCALIZED_PATHS)[number], PageMeta | null> = {
   "/": { changeFrequency: "daily", priority: 1 },
   "/why-us": { changeFrequency: "weekly", priority: 0.8 },
   // The rate calculator: the page most likely to match what an SME actually
@@ -42,9 +43,9 @@ const PAGES: Record<(typeof LOCALIZED_PATHS)[number], PageMeta> = {
   // Legal boilerplate: crawlable, but far below the pages that match what an
   // SME actually searches for.
   "/terms": { changeFrequency: "monthly", priority: 0.3 },
-  // Sign-up lives on this page too, at ?mode=register. The query variant is
-  // deliberately not listed separately — it is the same document.
-  "/login": { changeFrequency: "monthly", priority: 0.5 },
+  // noindex (app/(app)/login/page.tsx), and a sitemap lists only pages that
+  // should be indexed.
+  "/login": null,
 };
 
 const LOCALES: RouteLocale[] = ["vi", "en"];
@@ -73,6 +74,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
  */
 function pageEntries(): MetadataRoute.Sitemap {
   return LOCALIZED_PATHS.flatMap((path) => {
+    const meta = PAGES[path];
+    if (!meta) return [];
     const languages = Object.fromEntries(
       Object.entries(languageAlternates(path)).map(([lang, href]) => [
         lang,
@@ -81,7 +84,7 @@ function pageEntries(): MetadataRoute.Sitemap {
     );
     return LOCALES.map((locale) => ({
       url: absolute(localizedPath(path, locale)),
-      ...PAGES[path],
+      ...meta,
       alternates: { languages },
     }));
   });

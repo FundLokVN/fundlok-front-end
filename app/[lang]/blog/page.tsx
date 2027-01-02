@@ -9,7 +9,7 @@ import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { createServerTranslator } from "@/lib/i18n/server";
 import { localizedPath } from "@/lib/locale-routing";
-import { OG_LOCALE, pageLocale, type LangParams } from "@/lib/seo";
+import { OG_IMAGES, OG_LOCALE, pageLocale, type LangParams } from "@/lib/seo";
 import { listPublishedPosts, readAtBuildOrDefer } from "@/lib/server/blog-api";
 import { BlogCover } from "./_components/BlogCover";
 import { PostMeta } from "./_components/PostMeta";
@@ -54,8 +54,9 @@ export async function generateMetadata({
       siteName: "FundLok",
       type: "website",
       locale: OG_LOCALE[lang],
+      images: OG_IMAGES[lang],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
   };
 }

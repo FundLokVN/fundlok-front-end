@@ -2959,18 +2959,46 @@
     "latest": "Bài viết mới nhất",
     "metaDescription": "Bài viết của FundLok về vốn lưu động, trả góp hằng ngày, điểm doanh nghiệp, lãi suất tham khảo và cách đầu tư vào doanh nghiệp vừa và nhỏ Việt Nam.",
     "metaTitle": "Blog: kiến thức về vốn cho doanh nghiệp vừa và nhỏ",
+    "nextStep": {
+      "calculator": {
+        "body": "Cửa hàng của bạn cần bán bao nhiêu để đủ bù chi phí?",
+        "link": "Tính điểm hòa vốn với số liệu của bạn"
+      },
+      "rate": {
+        "body": "Bạn đang cân nhắc vay vốn cho doanh nghiệp?",
+        "link": "Xem lãi suất vay và ví dụ chi phí"
+      }
+    },
     "publishedOn": "Đăng ngày {date}",
     "readMore": "Đọc bài viết",
     "readingTime": "{minutes} phút đọc",
     "subtitle": "Kiến thức thực tế về vốn lưu động, nguồn vốn cho doanh nghiệp nhỏ và đầu tư vào doanh nghiệp vừa và nhỏ Việt Nam.",
     "toc": "Nội dung bài viết",
-    "updatedOn": "Cập nhật ngày {date}"
+    "updatedOn": "Cập nhật ngày {date}",
+    "usefulArticles": "Bài viết hữu ích"
   },
   "breakEvenPage": {
     "contribution": "Số tiền mỗi đơn còn lại để bù chi phí cố định",
     "dailyOrders": "Đơn mỗi ngày mở cửa để hòa vốn",
-    "description": "Tính số đơn quán cà phê hoặc cửa hàng nhỏ cần bán mỗi ngày để đủ bù chi phí. Nhập chi phí cố định, giá trị đơn hàng và chi phí biến đổi để xem kết quả ngay.",
-    "example": "Dùng ví dụ quán cà phê",
+    "description": "Tính số đơn bạn cần bán mỗi ngày để đủ bù chi phí. Nhập chi phí cố định, giá trị đơn hàng và chi phí biến đổi để xem kết quả ngay, hoặc thử ví dụ quán cà phê, bán lẻ và dịch vụ.",
+    "example": "Thử ví dụ:",
+    "examples": {
+      "cafe": {
+        "body": "Một quán có chi phí cố định 24 triệu đồng mỗi tháng, giá trị trung bình 50.000 đồng mỗi đơn và chi phí biến đổi 30.000 đồng mỗi đơn cần bán 1.200 đơn mỗi tháng. Nếu mở cửa 30 ngày, quán cần 40 đơn mỗi ngày mở cửa.",
+        "label": "Quán cà phê",
+        "title": "Ví dụ quán cà phê"
+      },
+      "retail": {
+        "body": "Một cửa hàng quần áo có chi phí cố định 30 triệu đồng mỗi tháng. Mỗi hóa đơn trung bình 200.000 đồng, trong đó tiền nhập hàng và bao bì là 140.000 đồng, nên còn lại 60.000 đồng. Cửa hàng cần 500 hóa đơn mỗi tháng. Nếu mở cửa 30 ngày, đó là 17 hóa đơn mỗi ngày.",
+        "label": "Cửa hàng bán lẻ",
+        "title": "Ví dụ cửa hàng bán lẻ"
+      },
+      "service": {
+        "body": "Một tiệm cắt tóc có chi phí cố định 36 triệu đồng mỗi tháng, gồm cả lương thợ. Mỗi lượt khách trả trung bình 150.000 đồng và tốn 30.000 đồng vật tư, nên còn lại 120.000 đồng. Tiệm cần 300 lượt khách mỗi tháng. Nếu mở cửa 26 ngày, đó là 12 lượt mỗi ngày. Nếu thợ hưởng hoa hồng theo lượt, hãy tính khoản đó vào chi phí biến đổi.",
+        "label": "Dịch vụ",
+        "title": "Ví dụ tiệm dịch vụ"
+      }
+    },
     "fields": {
       "fixedCosts": {
         "hint": "Tiền thuê, lương và các chi phí hằng tháng không thay đổi theo số đơn.",
@@ -2991,16 +3019,16 @@
     },
     "footer": "Công cụ tính điểm hòa vốn",
     "formula": "Số đơn mỗi tháng = chi phí cố định mỗi tháng ÷ (giá trị trung bình mỗi đơn − chi phí biến đổi mỗi đơn).",
-    "formulaExample": "Một quán có chi phí cố định 24 triệu đồng mỗi tháng, giá trị trung bình 50.000 đồng mỗi đơn và chi phí biến đổi 30.000 đồng mỗi đơn cần bán 1.200 đơn mỗi tháng. Nếu mở cửa 30 ngày, quán cần 40 đơn mỗi ngày mở cửa.",
     "formulaTitle": "Cách tính điểm hòa vốn",
     "inputs": "Thông tin của cửa hàng",
     "invalid": "Hãy nhập số tiền nguyên theo VND, giá trị đơn hàng lớn hơn 0 và số ngày mở cửa từ 1 đến 31.",
+    "metaTitle": "Công cụ tính điểm hòa vốn cho quán, cửa hàng, dịch vụ",
     "monthlyOrders": "Số đơn mỗi tháng",
     "monthlyRevenue": "Doanh thu tháng tại điểm hòa vốn",
     "noBreakEven": "Với số liệu hiện tại, mỗi đơn không còn dư để bù chi phí cố định. Hãy thử tăng giá trị đơn hàng hoặc giảm chi phí biến đổi mỗi đơn.",
     "result": "Mục tiêu hòa vốn",
     "rounding": "Số đơn được làm tròn lên. Kết quả ước tính dựa trên giá trị đơn hàng và chi phí mỗi đơn không đổi.",
-    "title": "Tính điểm hòa vốn quán cà phê"
+    "title": "Tính điểm hòa vốn cho quán cà phê, cửa hàng và dịch vụ"
   },
   "clientAssistant": {
     "consentRequired": "Chấp nhận điều khoản và đồng ý xử lý dữ liệu hiện hành của FundLok để sử dụng Lok Bot.",
@@ -5825,6 +5853,62 @@
     "ctaButton": "Bắt đầu",
     "ctaTitle": "Sẵn sàng xem lãi suất thực tế?",
     "debtToRevenueLabel": "Dư nợ / Doanh thu",
+    "details": {
+      "conditions": {
+        "amount": "Vay từ 20 đến 100 triệu đồng, trong 1 đến 6 tháng. Tổng dư nợ trên FundLok tối đa 100 triệu đồng.",
+        "business": "Doanh nghiệp vừa và nhỏ đăng ký và đang hoạt động tại Việt Nam, đã qua xác minh.",
+        "decision": "Đáp ứng các điều kiện này chưa có nghĩa là chắc chắn vay được. Mỗi hồ sơ đều được thẩm định, và nhà đầu tư là bên quyết định cho vay.",
+        "documents": "Giấy chứng nhận đăng ký kinh doanh, tờ khai thuế GTGT và hóa đơn điện tử (bản gốc điện tử có chữ ký), số liệu chi phí và báo cáo CIC.",
+        "excluded": "FundLok không nhận doanh nghiệp kinh doanh chính về cờ bạc, rượu bia, thuốc lá hoặc vũ khí.",
+        "guarantor": "Một người bảo lãnh cá nhân cùng ký hợp đồng và trả nợ thay nếu doanh nghiệp không trả.",
+        "title": "Điều kiện vay"
+      },
+      "example": {
+        "cost": "Tổng chi phí vay: lãi và phí, chưa gồm VAT",
+        "fee": "Phí kích hoạt trả cho FundLok ({fee}%, chưa gồm VAT)",
+        "flat": "Lãi tính trên số tiền vay ban đầu và không giảm theo dư nợ. Khi so sánh với khoản vay khác, hãy so tổng số tiền phải trả thay vì chỉ so lãi suất.",
+        "interest": "Tiền lãi cả thời hạn ({rate}%/năm × {months} tháng)",
+        "intro": "Một cửa hàng bán lẻ có doanh thu {revenue} mỗi tháng. Công cụ ở trên cho ra lãi suất minh họa {rate}%/năm.",
+        "note": "Đây là ví dụ minh họa, không phải đề nghị cho vay. Lãi suất thực tế được xác định sau khi thẩm định và không vượt quá 20%/năm.",
+        "principal": "Số tiền vay",
+        "title": "Ví dụ: vay {amount} trong {months} tháng",
+        "total": "Tổng trả cho nhà đầu tư"
+      },
+      "factors": {
+        "burden": "Số tiền vay so với doanh thu. Khoản vay càng nhỏ so với doanh thu thì lãi suất thường càng thấp.",
+        "debt": "Các khoản nợ hiện có và lịch sử tín dụng trên báo cáo CIC.",
+        "industry": "Rủi ro chung của ngành nghề.",
+        "intro": "Công cụ ở trên chỉ dùng ngành nghề và quy mô khoản vay so với doanh thu. Khi thẩm định hồ sơ, FundLok xem kỹ hơn:",
+        "profit": "Phần còn lại sau giá vốn và chi phí cố định, vì đó là nguồn tiền để trả nợ.",
+        "revenue": "Doanh thu đã xác minh, và doanh thu giữa các tháng đều hay biến động mạnh.",
+        "title": "Điều gì làm lãi suất thay đổi?"
+      },
+      "fees": {
+        "activation": "Phí kích hoạt: {fee}% trên số tiền đã giải ngân, cộng VAT, trả một lần cho FundLok. Hóa đơn đến hạn sau 7 ngày. Nếu khoản vay không được hình thành thì không có phí này.",
+        "early": "Trả trước hạn: không có phí.",
+        "extension": "Gia hạn: nếu doanh thu giảm và thời hạn được kéo dài, lãi của số ngày thêm được cộng vào tổng số tiền phải trả.",
+        "interest": "Tiền lãi: chốt khi ký, trả cho nhà đầu tư trong khoản cố định mỗi ngày làm việc.",
+        "late": "Lãi chậm trả: chỉ phát sinh khi một kỳ bị quá hạn, theo mức nêu ở phần trả chậm bên dưới.",
+        "separate": "FundLok xuất hóa đơn phí riêng và không bao giờ trừ phí vào tiền vay.",
+        "title": "Các khoản phí và lãi"
+      },
+      "late": {
+        "deadline": "Mỗi khoản vay có một hạn tất toán cuối cùng. Với ví dụ {months} tháng ở trên, đó là ngày làm việc thứ {deadline}, tức khoảng 4 tháng. Đến ngày đó, toàn bộ số còn lại đến hạn.",
+        "default": "Nếu một kỳ vẫn chưa trả đủ sau 7 ngày, khoản vay bị coi là vi phạm: số gốc còn nợ và lãi tính đến ngày đó đến hạn ngay. Nhà đầu tư có thể yêu cầu doanh nghiệp và người bảo lãnh trả.",
+        "interest": "Phần gốc quá hạn chịu lãi bằng 150% lãi suất khoản vay, tối đa 30%/năm. Phần lãi quá hạn chịu 10%/năm. Cả hai tính theo ngày dương lịch.",
+        "relief": "Nếu doanh thu tháng vừa rồi giảm, hãy gửi đề nghị gia hạn chậm nhất ngày 05 của tháng sau, kèm tờ khai thuế hoặc sao kê ngân hàng. Khi được gia hạn, bạn trả ít hơn mỗi ngày trong thời gian dài hơn, và tổng số tiền phải trả tăng lên. Đề nghị chỉ được xử lý khi không còn kỳ nào quá hạn, nên hãy gửi sớm.",
+        "title": "Nếu trả chậm thì sao?"
+      },
+      "schedule": {
+        "day": "Sau {day} ngày làm việc",
+        "early": "Bạn có thể trả hết sớm mà không mất phí, nhưng tổng số tiền phải trả không giảm.",
+        "intro": "Cửa hàng trả {daily} mỗi ngày làm việc trong {days} ngày; ngày cuối trả {lastDay} do làm tròn. Ngày làm việc là thứ Hai đến thứ Sáu, kể cả ngày lễ. Tiền đi thẳng đến từng nhà đầu tư.",
+        "left": "Còn lại",
+        "paid": "Đã trả",
+        "title": "Lịch trả nợ của ví dụ này",
+        "when": "Thời điểm"
+      }
+    },
     "duration": "Trong bao lâu",
     "ebitdaLabel": "Biên EBITDA",
     "email": "Email",
@@ -5860,7 +5944,7 @@
       "UNSCOREABLE": "Chúng tôi chưa thể ước tính lãi suất từ các số liệu này."
     },
     "errorGeneric": "Chúng tôi chưa tính được lãi suất từ các số liệu này. Hãy kiểm tra lại và thử lần nữa.",
-    "faqHeading": "Lãi suất và vốn vay",
+    "faqHeading": "Câu hỏi về lãi suất và khoản vay",
     "fillSample": "Điền số liệu mẫu",
     "fixedCost": "Chi phí cố định, 12 tháng gần nhất",
     "fixedCostHint": "Tiền thuê, lương, bảo hiểm: các khoản phải trả dù có bán được hay không.",
@@ -6032,8 +6116,8 @@
     "tierGood": "Hồ sơ đạt chuẩn",
     "tierLabel": "Phân hạng hồ sơ",
     "tierReview": "Cần thẩm định thêm",
-    "title": "Ước tính",
-    "titleAccent": "lãi suất vay.",
+    "title": "Lãi suất vay vốn",
+    "titleAccent": "doanh nghiệp.",
     "top1": "Khách hàng lớn nhất, % doanh thu",
     "top3": "Top 3 khách hàng, % doanh thu",
     "variableCost": "Chi phí biến đổi khác, 12 tháng gần nhất",
@@ -6271,15 +6355,21 @@
     "projectDetailsTitle": "Chi tiết dự án",
     "projectsDescription": "Xem các doanh nghiệp đang cần vốn trên FundLok, kèm điểm doanh nghiệp, doanh thu đã xác minh và điều khoản hoàn trả.",
     "projectsTitle": "Dự án đầu tư",
-    "rateDescription": "Tra cứu lãi suất tham khảo và ước tính chi phí vốn cho doanh nghiệp SME. Minh bạch chi phí, không phí ẩn, hỗ trợ dòng tiền linh hoạt cho doanh nghiệp Việt Nam.",
+    "rateDescription": "Ước tính lãi suất vay vốn cho doanh nghiệp nhỏ trong khoảng 30 giây. Xem ví dụ vay 50 triệu đồng trong 3 tháng: tiền lãi, phí kích hoạt, lịch trả nợ và điều kiện vay.",
     "rateFaqA1": "Doanh nghiệp vừa và nhỏ đang hoạt động tại Việt Nam, có doanh thu được xác minh qua tờ khai thuế GTGT và hóa đơn điện tử bản gốc điện tử có chữ ký, và khai báo thời hạn cần vốn từ 1 đến 6 tháng. Nhà đầu tư là bên cấp vốn; FundLok là nền tảng công nghệ sắp xếp và hỗ trợ quy trình, không phải ngân hàng và không cho vay bằng nguồn vốn riêng.",
     "rateFaqA2": "Quy trình được số hóa toàn bộ: bạn nhập thông tin, tải chứng từ và nhận kết quả thẩm định trên cùng một nền tảng. Thời gian cụ thể phụ thuộc vào việc xác minh chứng từ thuế và dữ liệu doanh thu; hồ sơ đủ và rõ ràng sẽ được xử lý nhanh hơn. FundLok không cam kết một mức thời gian cố định cho mọi hồ sơ.",
     "rateFaqA3": "Lãi suất tham khảo bắt đầu từ mức mà ngân hàng thương mại áp dụng cho vay không bảo đảm và di chuyển theo điểm doanh nghiệp: điểm càng tốt, lãi suất càng gần mức tham chiếu, với trần theo quy định 20%/năm. Lãi suất bao gồm toàn bộ tiền lãi. Khoản phí duy nhất ngoài lãi là phí kích hoạt một lần, ghi rõ trong đề xuất và xuất hóa đơn riêng, nên tổng chi phí của bạn gồm tiền lãi và khoản phí này. Tổng số tiền phải trả được ấn định khi ký và bạn trả một khoản cố định mỗi ngày làm việc; nếu doanh thu giảm, thời hạn có thể giãn và lãi của phần thời gian thêm làm tổng tăng lên.",
+    "rateFaqA4": "Lãi tính trên số tiền vay ban đầu cho cả thời hạn và không giảm theo dư nợ. Khi so sánh với khoản vay tính lãi trên dư nợ giảm dần, hãy so tổng số tiền phải trả, vì cùng một mức lãi suất năm sẽ cho số tiền lãi khác nhau.",
+    "rateFaqA5": "Có, bất kỳ lúc nào và không mất phí trả trước hạn. Bạn trả toàn bộ số còn lại, gồm cả tiền lãi của phần thời hạn chưa dùng. Trả sớm không làm giảm tổng số tiền phải trả.",
+    "rateFaqA6": "Phần gốc quá hạn chịu lãi chậm trả bằng 150% lãi suất khoản vay, tối đa 30%/năm. Phần lãi quá hạn chịu 10%/năm. Cả hai tính theo số ngày chậm và trả cho nhà đầu tư. Nếu một kỳ vẫn chưa trả đủ sau 7 ngày, khoản vay bị coi là vi phạm.",
     "rateFaqQ1": "Điều kiện để doanh nghiệp SME nhận vốn qua FundLok là gì?",
     "rateFaqQ2": "Thời gian thẩm định và giải ngân mất bao lâu?",
     "rateFaqQ3": "Cách tính lãi suất và phí dịch vụ như thế nào?",
+    "rateFaqQ4": "Lãi tính trên số tiền vay ban đầu hay trên dư nợ giảm dần?",
+    "rateFaqQ5": "Tôi có thể trả trước hạn không?",
+    "rateFaqQ6": "Trả chậm thì bị tính lãi thế nào?",
     "rateFaqTitle": "Câu hỏi thường gặp về lãi suất và nhận vốn",
-    "rateTitle": "Bảng Lãi Suất Hỗ Trợ Vốn SME Tham Khảo – Giải Ngân Nhanh | FundLok",
+    "rateTitle": "Lãi suất vay vốn doanh nghiệp: cách tính và ví dụ | FundLok",
     "referralLinkDescription": "Đăng ký FundLok với lời mời này.",
     "referralLinkTitle": "Bạn được mời tham gia FundLok",
     "referralsDescription": "Mã giới thiệu, đường dẫn và sao kê hoa hồng hằng tháng của bạn.",

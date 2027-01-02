@@ -7,6 +7,7 @@ import { TERMS_DISPLAY_VERSION } from "@/lib/legal/terms";
 import { createServerTranslator } from "@/lib/i18n/server";
 import {
   localeAlternates,
+  OG_IMAGES,
   OG_LOCALE,
   pageLocale,
   type LangParams,
@@ -50,9 +51,10 @@ export async function generateMetadata({
       siteName: "FundLok",
       type: "website",
       locale: OG_LOCALE[locale],
+      images: OG_IMAGES[locale],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title,
       description,
     },

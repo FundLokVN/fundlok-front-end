@@ -1,11 +1,28 @@
-export const example = {
-  fixedCosts: 24_000_000,
-  orderPrice: 50_000,
-  orderCost: 30_000,
-  openDays: 30,
+export const examples = {
+  cafe: {
+    fixedCosts: 24_000_000,
+    orderPrice: 50_000,
+    orderCost: 30_000,
+    openDays: 30,
+  },
+  retail: {
+    fixedCosts: 30_000_000,
+    orderPrice: 200_000,
+    orderCost: 140_000,
+    openDays: 30,
+  },
+  service: {
+    fixedCosts: 36_000_000,
+    orderPrice: 150_000,
+    orderCost: 30_000,
+    openDays: 26,
+  },
 };
 
-export type BreakEvenInputs = Record<keyof typeof example, string>;
+export type ExampleName = keyof typeof examples;
+export const EXAMPLE_NAMES = Object.keys(examples) as ExampleName[];
+
+export type BreakEvenInputs = Record<keyof (typeof examples)["cafe"], string>;
 
 function readWholeNumber(value: string) {
   const text = value.trim().replace(/[\u00a0\u202f]/g, " ");

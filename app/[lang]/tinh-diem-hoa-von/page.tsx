@@ -6,10 +6,12 @@ import { createServerTranslator } from "@/lib/i18n/server";
 import { BREAK_EVEN_PATH } from "@/lib/locale-routing";
 import {
   localeAlternates,
+  OG_IMAGES,
   OG_LOCALE,
   pageLocale,
   type LangParams,
 } from "@/lib/seo";
+import { EXAMPLE_NAMES } from "./break-even";
 import BreakEvenCalculator from "./calculator";
 
 export const dynamicParams = false;
@@ -21,7 +23,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const locale = await pageLocale(params);
   const t = createServerTranslator(locale);
-  const title = t("breakEvenPage.title");
+  const title = t("breakEvenPage.metaTitle");
   const description = t("breakEvenPage.description");
   const alternates = localeAlternates(BREAK_EVEN_PATH, locale);
   return {
@@ -35,8 +37,9 @@ export async function generateMetadata({
       type: "website",
       siteName: "FundLok",
       locale: OG_LOCALE[locale],
+      images: OG_IMAGES[locale],
     },
-    twitter: { card: "summary", title, description },
+    twitter: { card: "summary_large_image", title, description },
     robots: { index: true, follow: true },
   };
 }
@@ -71,9 +74,16 @@ export default async function BreakEvenPage({
           <p className="rounded-lg border bg-card px-4 py-3 text-sm font-medium">
             {t("breakEvenPage.formula")}
           </p>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {t("breakEvenPage.formulaExample")}
-          </p>
+          {EXAMPLE_NAMES.map((name) => (
+            <div key={name} className="pt-3">
+              <h3 className="font-semibold">
+                {t(`breakEvenPage.examples.${name}.title`)}
+              </h3>
+              <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                {t(`breakEvenPage.examples.${name}.body`)}
+              </p>
+            </div>
+          ))}
         </section>
       </div>
       <SiteFooter locale={locale} />
